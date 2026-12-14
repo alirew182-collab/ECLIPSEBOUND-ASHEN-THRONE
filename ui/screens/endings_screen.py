@@ -1,86 +1,126 @@
+"""Endings: the epilogue after the final boss, and the gallery of all endings."""
+
 import pygame
+
+from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_CREATION
+from localization.localization_manager import loc_text, safe_format, t
+from story import content
 from ui.screens.base_screen import BaseScreen
-from config import (
-    COLOR_BG, COLOR_PANEL, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM,
-    COLOR_BORDER, STATE_MENU
-)
-from localization.localization_manager import t
+from ui.ui_manager import ListView, MenuList
+
+
+def seen_ending_ids(game):
+    profile = game.ngplus_profile() or {}
+    return {r.get("ending_id") for r in profile.get("completed_playthroughs", [])}
 
 
 class EndingsScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
-        self.selected_index = 0
-        self.scroll_offset = 0
-        self.font_norm = None
-        self.font_small = None
+        self.mode = "gallery"
+        self.list = ListView(40, 120, 420, 500, row_h=46)
+        self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 560, width=420, height=50)
+        self.chars = 0.0
+        self.ending = None
 
     def on_enter(self):
-        self.font_norm = self.ui.get_font(18)
-        self.font_small = self.ui.get_font(14)
+        self.mode = getattr(self.game, "endings_mode", "gallery")
+        self.game.endings_mode = "gallery"
+        self.chars = 0.0
+        if self.mode == "reached":
+            eid = self.game.reached_ending
+            self.ending = next((e for e in self.endings() if e["ending_id"] == eid), None)
+            self.menu.set_items([(t("endings.new_cycle"), "ngplus"), (t("endings.to_menu"), "menu")])
+            self.sound.play_music("ending")
+        self.list.index = 0
+
+    @staticmethod
+    def endings():
+        return sorted(content.load("story_endings").get("endings", []), key=lambda e: -e.get("priority", 0))
+
+    def _menu(self, action):
+        if action == "ngplus":
+            self.game.ngplus_requested = True
+            self.game.player = None
+            self.state_machine.change(STATE_CHARACTER_CREATION)
+        else:
+            self.game.quit_to_menu()
+
+    def epilogue(self, ending):
+        name = self.player.name if self.player else ""
+        return safe_format(loc_text(ending.get("epilogue_text"), ""), player_name=name)
 
     def handle_event(self, event):
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                self.game.pop_state()
-            elif event.key == pygame.K_UP:
-                self.selected_index = max(0, self.selected_index - 1)
-            elif event.key == pygame.K_DOWN:
-                endings = self.player.ending_manager.get_unlocked()
-                self.selected_index = min(len(endings) - 1, self.selected_index + 1)
-                if self.selected_index >= self.scroll_offset + 10:
-                    self.scroll_offset = self.selected_index - 9
-
-    def draw(self, surface):
-        surface.fill(COLOR_BG)
-        w, h = surface.get_size()
-        cx = w // 2
-
-        self.ui.draw_text(surface, t("ui.endings.title"), cx, 40, size=36, color=COLOR_GOLD, center=True)
-
-        endings = self.player.ending_manager.get_unlocked()
-        seen = self.player.ending_manager.seen_endings
-
-        self.ui.draw_text(surface, f"{t('ui.endings.stats', unlocked=len(endings), seen=len(seen))}", 50, 90, size=18, color=COLOR_GOLD)
-        self.ui.draw_text(surface, t("ui.game.controls2"), cx, h - 35, size=14, color=COLOR_TEXT_DIM, center=True)
-
-        x = 50
-        y = 120
-        self.ui.draw_panel(surface, x, y, 420, 500)
-        self.ui.draw_text(surface, t("ui.endings.unlocked"), x + 15, y + 15, size=18, color=COLOR_GOLD)
-
-        visible_count = 11
-        for i, ending in enumerate(endings):
-            if i < self.scroll_offset or i >= self.scroll_offset + visible_count:
-                continue
-            yy = y + 50 + (i - self.scroll_offset) * 40
-            row_rect = pygame.Rect(x + 15, yy - 3, 390, 36)
-            if i == self.selected_index:
-                pygame.draw.rect(surface, COLOR_PANEL, row_rect, border_radius=3)
-            color = COLOR_GOLD if ending.ending_id in seen else COLOR_TEXT_DIM
-            prefix = "[*] " if ending.ending_id in seen else "[ ] "
-            self.ui.draw_text(surface, prefix + ending.name, x + 20, yy, size=15, color=color)
-            self.ui.draw_text(surface, ending.category.upper(), x + 300, yy, size=12, color=COLOR_TEXT_DIM)
-
-        if not endings:
-            self.ui.draw_text(surface, t("ui.endings.no_endings"), x + 20, y + 50, size=16, color=COLOR_TEXT_DIM)
-
-        x2 = 500
-        self.ui.draw_panel(surface, x2, y, w - x2 - 40, 500)
-        self.ui.draw_text(surface, t("ui.endings.description"), x2 + 15, y + 15, size=18, color=COLOR_GOLD)
-        if endings and self.selected_index < len(endings):
-            ending = endings[self.selected_index]
-            self.ui.draw_text(surface, ending.name, x2 + 25, y + 50, size=24, color=COLOR_GOLD)
-            self.ui.draw_text(surface, f"{t('ui.endings.category', category=ending.category.upper())}", x2 + 25, y + 84, size=15, color=COLOR_TEXT_DIM)
-            status = t("ui.endings.status_seen") if ending.ending_id in seen else t("ui.endings.status_unseen")
-            self.ui.draw_text(surface, f"{t('ui.endings.status')} {status}", x2 + 25, y + 106, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, ending.description, x2 + 25, y + 134, size=15, color=COLOR_TEXT)
-            if ending.secret_hint:
-                self.ui.draw_text(surface, f"{t('ui.endings.hint')} {ending.secret_hint}", x2 + 25, y + 170, size=15, color=COLOR_GOLD)
-            if ending.epilogue_text and ending.ending_id in seen:
-                self.ui.draw_text(surface, f"{t('ui.endings.epilogue')} {ending.epilogue_text}", x2 + 25, y + 194, size=14, color=COLOR_TEXT)
-        else:
-            self.ui.draw_text(surface, t("ui.endings.select_ending"), x2 + 25, y + 50, size=16, color=COLOR_TEXT_DIM)
+        if self.mode == "reached":
+            text = self.epilogue(self.ending) if self.ending else ""
+            if self.chars < len(text):
+                if event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                    self.chars = len(text)
+                return
+            self.menu.handle_event(event, self._menu)
+            return
+        if self.is_back(event):
+            self.back()
+            return
+        self.list.handle_event(event, len(self.endings()))
 
     def update(self, dt):
-        pass
+        self.chars += dt * 45
+
+    def draw(self, surface):
+        self.fill(surface)
+        if self.mode == "reached":
+            self._draw_reached(surface)
+        else:
+            self._draw_gallery(surface)
+
+    def _draw_reached(self, surface):
+        if self.ending is None:
+            self.ui.draw_title(surface, t("endings.title"), 60)
+            self.menu.draw(surface, self.ui)
+            return
+        self.ui.draw_text(surface, t("endings.reached"), LOGICAL_WIDTH // 2, 60, size=20, color=COLOR_TEXT_DIM,
+                          center=True)
+        self.ui.draw_title(surface, loc_text(self.ending.get("name"), ""), 110)
+        text = self.epilogue(self.ending)
+        self.ui.draw_text(surface, text[:int(self.chars)], 160, 170, size=21, width=LOGICAL_WIDTH - 320,
+                          color=COLOR_TEXT)
+        if self.chars >= len(text):
+            self.menu.draw(surface, self.ui)
+        else:
+            self.ui.draw_hint(surface, t("dialogue.continue"))
+
+    def _draw_gallery(self, surface):
+        self.ui.draw_title(surface, t("endings.title"), 40)
+        endings = self.endings()
+        seen = seen_ending_ids(self.game)
+        if self.player is not None:
+            seen |= set(self.player.ending_manager.seen_endings)
+        self.ui.draw_text(surface, t("endings.count", seen=len(seen & {e["ending_id"] for e in endings}),
+                                     total=len(endings)), 40, 90, size=17, color=COLOR_TEXT_DIM)
+        self.ui.draw_panel(surface, 30, 110, 440, 520)
+        for i, rect in self.list.rows(len(endings)):
+            e = endings[i]
+            known = e["ending_id"] in seen
+            if i == self.list.index:
+                pygame.draw.rect(surface, COLOR_PANEL_HOVER, rect, border_radius=6)
+            name = loc_text(e.get("name"), e["ending_id"]) if known else "???"
+            self.ui.draw_text(surface, name, rect.x + 12, rect.y + 10, size=19,
+                              color=COLOR_GOLD if known else COLOR_TEXT_DIM)
+            self.ui.draw_text(surface, t(f"endings.cat_{e.get('category', 'neutral')}", default=e.get("category", "")),
+                              rect.right - 10, rect.y + 13, size=14, color=COLOR_TEXT_DIM, align="right")
+        self.list.draw_scrollbar(surface, len(endings))
+        if endings:
+            e = endings[min(self.list.index, len(endings) - 1)]
+            known = e["ending_id"] in seen
+            self.ui.draw_panel(surface, 490, 110, 760, 520)
+            if known:
+                self.ui.draw_text(surface, loc_text(e.get("name"), ""), 510, 126, size=26, color=COLOR_GOLD)
+                self.ui.draw_text(surface, loc_text(e.get("description"), ""), 510, 170, size=17, width=720,
+                                  color=COLOR_TEXT_DIM)
+                self.ui.draw_text(surface, self.epilogue(e), 510, 240, size=18, width=720, max_lines=14)
+            else:
+                self.ui.draw_text(surface, t("endings.locked"), 510, 126, size=24, color=COLOR_TEXT_DIM)
+                self.ui.draw_text(surface, t("endings.hint_label"), 510, 176, size=17, color=COLOR_GOLD)
+                self.ui.draw_text(surface, loc_text(e.get("secret_hint"), "?"), 510, 204, size=17, width=720)
+        self.ui.draw_hint(surface, t("endings.hint"))

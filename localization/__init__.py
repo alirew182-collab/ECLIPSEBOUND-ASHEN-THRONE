@@ -1,6 +1,4 @@
-# localization/__init__.py
-
-from .localization_manager import LocalizationManager, get_localization, set_language, get_language, t
+from .localization_manager import LocalizationManager, get_localization, set_language, get_language, t, loc_text
 
 __all__ = [
     "LocalizationManager",
@@ -8,4 +6,5 @@ __all__ = [
     "set_language",
     "get_language",
     "t",
+    "loc_text",
 ]

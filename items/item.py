@@ -1,5 +1,7 @@
 import random
-from config import RARETY_COLORS
+
+from config import RARITY_COLORS
+from localization.localization_manager import loc_text, t
 
 
 RARITIES = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Divine", "Ancient"]
@@ -41,25 +43,55 @@ class Item:
         self.is_equipped = False
         self.generate_stats()
 
+    # stat -> (base, per_level)
+    STAT_SCALING = {
+        "ATTACK": (4, 2.2), "DEFENSE": (3, 1.6), "HP": (15, 8), "MP": (10, 5),
+        "STR": (1, 0.35), "AGI": (1, 0.35), "VIT": (1, 0.35), "INT": (1, 0.35), "WIS": (1, 0.35), "LUCK": (1, 0.35),
+        "ALL_ATTR": (1, 0.2), "CRIT": (2, 0.1), "ALL_DMG": (3, 0.2), "RESIST_ALL": (2, 0.5),
+    }
+    RARITY_MULT = {
+        "Common": 1.0, "Uncommon": 1.15, "Rare": 1.35, "Epic": 1.6,
+        "Legendary": 2.0, "Mythic": 2.5, "Divine": 3.0, "Ancient": 3.6,
+    }
+
     def generate_stats(self):
-        # Base stat from type and level
-        base = 5 + self.level * 2
-        stats = STAT_MAP.get(self.item_type, ["ATTACK"])
-        for stat in stats:
-            self.base_stats[stat] = base
-        # Rarity multiplier
-        rarity_mult = {
-            "Common": 1.0, "Uncommon": 1.2, "Rare": 1.5, "Epic": 2.0,
-            "Legendary": 3.0, "Mythic": 4.5, "Divine": 6.0, "Ancient": 8.0
-        }.get(self.rarity, 1.0)
-        for stat in self.base_stats:
-            self.base_stats[stat] = int(self.base_stats[stat] * rarity_mult)
-        # Add random affixes based on rarity
+        mult = self.RARITY_MULT.get(self.rarity, 1.0)
+        self.base_stats = {}
+        for stat in STAT_MAP.get(self.item_type, ["ATTACK"]):
+            base, per = self.STAT_SCALING.get(stat, (3, 1))
+            self.base_stats[stat] = max(1, int((base + per * self.level) * mult))
         affix_count = {
             "Common": 0, "Uncommon": 1, "Rare": 2, "Epic": 3,
             "Legendary": 4, "Mythic": 5, "Divine": 6, "Ancient": 7
         }.get(self.rarity, 0)
         self.affixes = self._roll_affixes(affix_count)
+
+    @property
+    def display_name(self):
+        return loc_text(self.name, str(self.name))
+
+    @property
+    def rarity_name(self):
+        return t(f"rarity.{self.rarity}", self.rarity)
+
+    @property
+    def type_name(self):
+        return t(f"item_types.{self.item_type}", self.item_type)
+
+    def required_level(self):
+        return max(1, self.level - 2)
+
+    def all_stats(self):
+        total = dict(self.base_stats)
+        for affix in self.affixes:
+            total[affix["stat"]] = total.get(affix["stat"], 0) + affix["value"]
+        return total
+
+    def value(self):
+        base = 10 + self.level * 6
+        mult = {"Common": 1, "Uncommon": 2, "Rare": 4, "Epic": 8, "Legendary": 16,
+                "Mythic": 32, "Divine": 64, "Ancient": 128}.get(self.rarity, 1)
+        return int(base * mult)
 
     def _roll_affixes(self, count):
         affix_pool = [
@@ -77,7 +109,8 @@ class Item:
             if not eligible:
                 eligible = affix_pool
             chosen = random.choice(eligible)
-            result.append({"stat": chosen[0], "value": chosen[1], "rarity": chosen[2]})
+            value = max(1, int(chosen[1] * (1 + self.level / 15)))
+            result.append({"stat": chosen[0], "value": value, "rarity": chosen[2]})
         return result
 
     def get_total_stat(self, stat):
@@ -116,7 +149,7 @@ class Item:
         return item
 
     def get_color(self):
-        return RARETY_COLORS.get(self.rarity, (200, 200, 200))
+        return RARITY_COLORS.get(self.rarity, (200, 200, 200))
 
     def __repr__(self):
-        return f"Item({self.name}, {self.rarity}, {self.item_type}, lvl {self.level})"
+        return f"Item({self.display_name}, {self.rarity}, {self.item_type}, lvl {self.level})"

@@ -1,250 +1,402 @@
-import pygame
-import sys
+"""Eclipsebound: Ashen Throne — entry point.
+
+Every screen draws onto a fixed 1280x720 logical canvas which is scaled
+(letter-boxed) to the real window, so the UI works at any resolution, in
+fullscreen and on phones. Mouse / touch coordinates are translated back.
+
+Command line:
+    --selftest            run the automated self test and exit (used for the EXE check)
+    --screenshot DIR      with --selftest: save PNG screenshots of every screen
+    --windowed / --fullscreen
+"""
+
+import argparse
+import logging
+import logging.handlers
 import os
+import sys
+import time
+import traceback
+
+import pygame
 
 from config import (
-    GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, FPS, WINDOW_FLAGS,
-    COLOR_BG, STATE_MENU, STATE_GAME, STATE_PAUSE, STATE_CHARACTER_CREATION,
-    STATE_INVENTORY, STATE_CHARACTER_SCREEN, STATE_SKILL_TREE, STATE_QUEST_LOG,
-    STATE_WORLD_MAP, STATE_DIALOGUE, STATE_BOSS_SCREEN, STATE_SETTINGS,
-    STATE_SAVE_LOAD, STATE_SECRET_JOURNAL, STATE_ENDINGS, STATE_NG_PLUS
+    GAME_TITLE, VERSION, WINDOW_WIDTH, WINDOW_HEIGHT, FPS, LOGICAL_WIDTH, LOGICAL_HEIGHT,
+    COLOR_BG, STATE_MENU, STATE_GAME, STATE_PAUSE, STATE_CHARACTER_CREATION, STATE_INVENTORY,
+    STATE_CHARACTER_SCREEN, STATE_SKILL_TREE, STATE_QUEST_LOG, STATE_WORLD_MAP, STATE_DIALOGUE,
+    STATE_BOSS_SCREEN, STATE_SETTINGS, STATE_SAVE_LOAD, STATE_SECRET_JOURNAL, STATE_ENDINGS,
+    STATE_NG_PLUS, STATE_LANGUAGE, STATE_SHOP, AUTOSAVE_SLOT, AUTOSAVE_INTERVAL,
+    GRAPHICS_QUALITY, DEFAULT_GRAPHICS_QUALITY,
 )
-from engine.state_machine import StateMachine
-from ui.ui_manager import UIManager
-from db.save_manager import SaveManager
+from engine.paths import resource_path, user_data_dir, is_android
 
-from ui.screens.main_menu import MainMenuScreen
-from ui.screens.game_screen import GameScreen
-from ui.screens.pause_screen import PauseScreen
-from ui.screens.boss_screen import BossScreen
-from ui.screens.character_creation import CharacterCreationScreen
-from ui.screens.inventory_screen import InventoryScreen
-from ui.screens.character_screen import CharacterScreen
-from ui.screens.skill_tree_screen import SkillTreeScreen
-from ui.screens.quest_log_screen import QuestLogScreen
-from ui.screens.world_map_screen import WorldMapScreen
-from ui.screens.dialogue_screen import DialogueScreen
-from ui.screens.settings_screen import SettingsScreen
-from ui.screens.save_load_screen import SaveLoadScreen
-from ui.screens.secret_journal_screen import SecretJournalScreen
-from ui.screens.endings_screen import EndingsScreen
-from ui.screens.ngplus_screen import NGPlusScreen
-from ui.screens.language_select import LanguageSelectScreen
-from audio.sound_manager import SoundManager
-from localization.localization_manager import get_localization, set_language, get_language, t
+logger = logging.getLogger("eclipsebound")
+
+
+def setup_logging():
+    log_dir = os.path.join(user_data_dir(), "logs")
+    os.makedirs(log_dir, exist_ok=True)
+    handler = logging.handlers.RotatingFileHandler(os.path.join(log_dir, "game.log"), maxBytes=512 * 1024,
+                                                   backupCount=3, encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    root.addHandler(handler)
+    if sys.stderr is not None:  # windowed EXE has no console
+        console = logging.StreamHandler()
+        console.setLevel(logging.WARNING)
+        root.addHandler(console)
+    return log_dir
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, fullscreen=None, headless=False):
         pygame.init()
         pygame.display.set_caption(GAME_TITLE)
-        # App icon
+        self.headless = headless
+        from db.save_manager import SaveManager
+        self.save_manager = SaveManager()
+        if fullscreen is None:
+            fullscreen = bool(self.save_manager.get_setting("fullscreen", False)) or is_android()
+        self.fullscreen = fullscreen
         try:
-            _icon = pygame.image.load(os.path.join("assets", "gfx", "app_icon.png"))
-            pygame.display.set_icon(_icon)
-        except Exception:
-            pass
-        self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), WINDOW_FLAGS)
+            pygame.display.set_icon(pygame.image.load(resource_path("assets", "gfx", "app_icon.png")))
+        except (pygame.error, FileNotFoundError):
+            logger.info("App icon not found")
+        self.window = None
+        self._create_window()
+        self.canvas = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT)).convert()
+        self.view_rect = pygame.Rect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT)
         self.clock = pygame.time.Clock()
         self.running = True
         self.dt = 0.0
         self.playtime = 0.0
+        self.autosave_timer = 0.0
+        self.toasts = []  # (text, color, time_left)
 
-        self.save_manager = SaveManager()
+        from audio.sound_manager import SoundManager
+        from localization.localization_manager import get_localization
         self.sound_manager = SoundManager()
-        
-        # Initialize localization with saved language
         self.loc = get_localization()
         saved_lang = self.save_manager.get_setting("language", None)
         if saved_lang:
-            set_language(saved_lang, self.save_manager)
-        else:
-            # First run - show language select before menu
-            self.loc.set_language("en")  # default to English for first run
+            self.loc.set_language(saved_lang)
 
+        from engine.state_machine import StateMachine
+        from ui.ui_manager import UIManager
         self.state_machine = StateMachine(self)
         self.ui_manager = UIManager(self)
+        self.apply_settings()
 
-        # Player and world (set when a game is started/loaded)
         self.player = None
         self.world_manager = None
         self.quest_system = None
+        self.pending_dialogue = None  # npc id for the dialogue screen
+        self.save_mode = "load"  # save/load screen mode
+        self.ngplus_requested = False
+        self.in_arena = False
+        self.reached_ending = None  # ending id reached by the last final-boss victory
+        self.endings_mode = "gallery"  # endings screen: "reached" or "gallery"
+        self.arena_request = None  # {"mode": "boss"|"tower", ...}
 
-        # Register states
-        self.state_machine.register(STATE_MENU, MainMenuScreen(self))
-        self.state_machine.register(STATE_GAME, GameScreen(self))
-        self.state_machine.register(STATE_PAUSE, PauseScreen(self))
-        self.state_machine.register(STATE_CHARACTER_CREATION, CharacterCreationScreen(self))
-        self.state_machine.register(STATE_INVENTORY, InventoryScreen(self))
-        self.state_machine.register(STATE_CHARACTER_SCREEN, CharacterScreen(self))
-        self.state_machine.register(STATE_SKILL_TREE, SkillTreeScreen(self))
-        self.state_machine.register(STATE_QUEST_LOG, QuestLogScreen(self))
-        self.state_machine.register(STATE_WORLD_MAP, WorldMapScreen(self))
-        self.state_machine.register(STATE_DIALOGUE, DialogueScreen(self))
-        self.state_machine.register(STATE_BOSS_SCREEN, BossScreen(self))
-        self.state_machine.register(STATE_SETTINGS, SettingsScreen(self))
-        self.state_machine.register(STATE_SAVE_LOAD, SaveLoadScreen(self))
-        self.state_machine.register(STATE_SECRET_JOURNAL, SecretJournalScreen(self))
-        self.state_machine.register(STATE_ENDINGS, EndingsScreen(self))
-        self.state_machine.register(STATE_NG_PLUS, NGPlusScreen(self))
-        self.state_machine.register("language_select", LanguageSelectScreen(self))
-
-        # First run: show language select, then menu
-        if not self.save_manager.get_setting("language", None):
-            self.state_machine.push("language_select")
+        self._register_states()
+        if not saved_lang:
+            self.state_machine.push(STATE_LANGUAGE)
         else:
             self.state_machine.push(STATE_MENU)
 
+    # ------------------------------------------------------------ window
+    def _create_window(self):
+        if self.headless:
+            self.window = pygame.display.set_mode((LOGICAL_WIDTH, LOGICAL_HEIGHT))
+        elif self.fullscreen:
+            self.window = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        else:
+            self.window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.RESIZABLE)
+        self._update_view()
+
+    def _update_view(self):
+        ww, wh = self.window.get_size()
+        scale = min(ww / LOGICAL_WIDTH, wh / LOGICAL_HEIGHT)
+        w, h = int(LOGICAL_WIDTH * scale), int(LOGICAL_HEIGHT * scale)
+        self.view_rect = pygame.Rect((ww - w) // 2, (wh - h) // 2, w, h)
+
+    def set_fullscreen(self, on):
+        self.fullscreen = bool(on)
+        self.save_manager.set_setting("fullscreen", self.fullscreen)
+        if not is_android():
+            self._create_window()
+
+    def to_logical(self, pos):
+        x = (pos[0] - self.view_rect.x) * LOGICAL_WIDTH / max(1, self.view_rect.width)
+        y = (pos[1] - self.view_rect.y) * LOGICAL_HEIGHT / max(1, self.view_rect.height)
+        return int(x), int(y)
+
+    def mouse_pos(self):
+        """Mouse position in logical canvas coordinates."""
+        return self.to_logical(pygame.mouse.get_pos())
+
+    # ------------------------------------------------------------ settings
+    def apply_settings(self):
+        self.sound_manager.apply_settings(self.save_manager)
+        quality = self.save_manager.get_setting("graphics_quality", DEFAULT_GRAPHICS_QUALITY)
+        cfg = GRAPHICS_QUALITY.get(quality, GRAPHICS_QUALITY[DEFAULT_GRAPHICS_QUALITY])
+        from engine.graphics import particle_system
+        particle_system.set_quality(cfg["particles"], cfg["max_particles"])
+        self.quality = cfg
+        self.ui_manager.clear_cache()
+
+    def touch_controls_enabled(self):
+        mode = self.save_manager.get_setting("touch_controls", "auto")
+        return mode == "on" or (mode == "auto" and is_android())
+
+    def _register_states(self):
+        from ui.screens.main_menu import MainMenuScreen
+        from ui.screens.game_screen import GameScreen
+        from ui.screens.pause_screen import PauseScreen
+        from ui.screens.boss_screen import BossScreen
+        from ui.screens.character_creation import CharacterCreationScreen
+        from ui.screens.inventory_screen import InventoryScreen
+        from ui.screens.character_screen import CharacterScreen
+        from ui.screens.skill_tree_screen import SkillTreeScreen
+        from ui.screens.quest_log_screen import QuestLogScreen
+        from ui.screens.world_map_screen import WorldMapScreen
+        from ui.screens.dialogue_screen import DialogueScreen
+        from ui.screens.settings_screen import SettingsScreen
+        from ui.screens.save_load_screen import SaveLoadScreen
+        from ui.screens.secret_journal_screen import SecretJournalScreen
+        from ui.screens.endings_screen import EndingsScreen
+        from ui.screens.ngplus_screen import NGPlusScreen
+        from ui.screens.language_select import LanguageSelectScreen
+        from ui.screens.shop_screen import ShopScreen
+        sm = self.state_machine
+        for name, cls in (
+            (STATE_MENU, MainMenuScreen), (STATE_GAME, GameScreen), (STATE_PAUSE, PauseScreen),
+            (STATE_CHARACTER_CREATION, CharacterCreationScreen), (STATE_INVENTORY, InventoryScreen),
+            (STATE_CHARACTER_SCREEN, CharacterScreen), (STATE_SKILL_TREE, SkillTreeScreen),
+            (STATE_QUEST_LOG, QuestLogScreen), (STATE_WORLD_MAP, WorldMapScreen), (STATE_DIALOGUE, DialogueScreen),
+            (STATE_BOSS_SCREEN, BossScreen), (STATE_SETTINGS, SettingsScreen), (STATE_SAVE_LOAD, SaveLoadScreen),
+            (STATE_SECRET_JOURNAL, SecretJournalScreen), (STATE_ENDINGS, EndingsScreen), (STATE_NG_PLUS, NGPlusScreen),
+            (STATE_LANGUAGE, LanguageSelectScreen), (STATE_SHOP, ShopScreen),
+        ):
+            sm.register(name, cls(self))
+
+    # ------------------------------------------------------------ loop
     def run(self):
         while self.running:
-            self.dt = self.clock.tick(FPS) / 1000.0
-            self.playtime += self.dt
-            self._handle_events()
-            self.state_machine.update(self.dt)
-            self.state_machine.draw(self.screen)
-            pygame.display.flip()
-        pygame.quit()
-        sys.exit()
+            self.dt = min(self.clock.tick(FPS) / 1000.0, 0.05)
+            self.step(self.dt)
+        self.shutdown()
 
-    def run(self):
-        while self.running:
-            self.dt = self.clock.tick(FPS) / 1000.0
-            self.playtime += self.dt
-            self._handle_events()
-            self.state_machine.update(self.dt)
-            self.state_machine.draw(self.screen)
-            pygame.display.flip()
-        pygame.quit()
-        sys.exit()
+    def step(self, dt, events=None):
+        """One frame: events, update, draw. ``events`` lets tests inject input."""
+        if self.player is not None:
+            self.playtime += dt
+        self._handle_events(pygame.event.get() if events is None else events)
+        self.state_machine.update(dt)
+        self._update_toasts(dt)
+        self._autosave_tick(dt)
+        self.render()
 
-    def _handle_events(self):
-        for event in pygame.event.get():
+    def render(self):
+        self.canvas.fill(COLOR_BG)
+        self.state_machine.draw(self.canvas)
+        self._draw_toasts(self.canvas)
+        self.window.fill((0, 0, 0))
+        if self.view_rect.size == self.canvas.get_size():
+            self.window.blit(self.canvas, self.view_rect)
+        else:
+            pygame.transform.smoothscale(self.canvas, self.view_rect.size, self.window.subsurface(self.view_rect))
+        pygame.display.flip()
+
+    def _translate(self, event):
+        if event.type in (pygame.MOUSEMOTION, pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+            data = dict(event.dict)
+            data["pos"] = self.to_logical(event.pos)
+            return pygame.event.Event(event.type, data)
+        if event.type in (pygame.FINGERDOWN, pygame.FINGERMOTION, pygame.FINGERUP):
+            ww, wh = self.window.get_size()
+            data = dict(event.dict)
+            data["pos"] = self.to_logical((event.x * ww, event.y * wh))
+            return pygame.event.Event(event.type, data)
+        return event
+
+    def _handle_events(self, events):
+        for event in events:
             if event.type == pygame.QUIT:
                 self.running = False
-            self.state_machine.handle_event(event)
+                continue
+            if event.type in (pygame.VIDEORESIZE, pygame.WINDOWSIZECHANGED):
+                self._update_view()
+                continue
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_F11:
+                self.set_fullscreen(not self.fullscreen)
+                continue
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_AC_BACK:
+                # Android back button behaves like Escape
+                event = pygame.event.Event(pygame.KEYDOWN, {"key": pygame.K_ESCAPE, "mod": 0, "unicode": "",
+                                                            "scancode": 0})
+            self.state_machine.handle_event(self._translate(event))
 
-    def change_state(self, state_name):
-        self.state_machine.change(state_name)
+    # ------------------------------------------------------------ toasts
+    def toast(self, text, color=(235, 230, 220), duration=3.0):
+        self.toasts.append([text, color, duration])
+        del self.toasts[:-6]
 
-    def push_state(self, state_name):
-        self.state_machine.push(state_name)
+    def _update_toasts(self, dt):
+        for item in self.toasts:
+            item[2] -= dt
+        self.toasts = [x for x in self.toasts if x[2] > 0]
+
+    def _draw_toasts(self, surface):
+        y = 96
+        for text, color, left in self.toasts:
+            surf = self.ui_manager.render_text(text, 18, color)
+            alpha = 255 if left > 0.5 else int(510 * left)
+            bg = pygame.Surface((surf.get_width() + 24, surf.get_height() + 10), pygame.SRCALPHA)
+            bg.fill((10, 8, 14, min(200, alpha)))
+            surf = surf.copy()
+            surf.set_alpha(alpha)
+            x = LOGICAL_WIDTH // 2 - bg.get_width() // 2
+            surface.blit(bg, (x, y))
+            surface.blit(surf, (x + 12, y + 5))
+            y += bg.get_height() + 4
+
+    # ------------------------------------------------------------ states
+    def change_state(self, name):
+        self.state_machine.change(name)
+
+    def push_state(self, name):
+        self.state_machine.push(name)
 
     def pop_state(self):
         self.state_machine.pop()
 
-    def start_new_game(self, name, class_name):
-        from characters.player import Player
-        from world.world_manager import WorldManager
-        from quests.quest_system import QuestSystem
-        import json, os
-        self.player = Player(name, class_name)
-        self.world_manager = WorldManager()
-        self.world_manager.initialize()
-        self.world_manager.travel_to("ashen_capital")
-        self.quest_system = QuestSystem(self.world_manager)
-        self.quest_system.initialize()
-        self.player.quest_system = self.quest_system
-        self.playtime = 0.0
-        # Load story content
-        self._load_story_content()
-        self.state_machine.change(STATE_GAME)
+    # ------------------------------------------------------------ game flow
+    def ngplus_profile(self):
+        return self.save_manager.get_setting("ngplus_profile", None)
 
-    def _load_story_content(self):
-        """Load routes and endings from JSON into player systems."""
-        import json, os
-        data_path = os.path.join("data")
-        # Routes
-        try:
-            with open(os.path.join(data_path, "story_routes.json"), "r", encoding="utf-8") as f:
-                routes_data = json.load(f)
-            from story.routes import Route
-            for rd in routes_data.get("routes", []):
-                route = Route(
-                    route_id=rd["route_id"],
-                    name=rd.get("name", rd["route_id"]),
-                    description=rd.get("description", ""),
-                    unlock_conditions=rd.get("unlock_conditions"),
-                    consequences=rd.get("consequences"),
-                    is_main=rd.get("is_main", False),
-                )
-                route.chapters = rd.get("chapters", [])
-                self.player.route_manager.add_route(route)
-        except Exception:
-            pass
-        # Endings
-        try:
-            with open(os.path.join(data_path, "story_endings.json"), "r", encoding="utf-8") as f:
-                endings_data = json.load(f)
-            from story.endings import Ending
-            for ed in endings_data.get("endings", []):
-                ending = Ending(
-                    ending_id=ed["ending_id"],
-                    name=ed.get("name", ed["ending_id"]),
-                    category=ed.get("category", "neutral"),
-                    description=ed.get("description", ""),
-                    unlock_conditions=ed.get("unlock_conditions"),
-                    epilogue_text=ed.get("epilogue_text"),
-                    requires_ng_plus=ed.get("requires_ng_plus", False),
-                    secret_hint=ed.get("secret_hint", ""),
-                )
-                self.player.ending_manager.add_ending(ending)
-        except Exception:
-            pass
-        # Secrets
-        try:
-            with open(os.path.join(data_path, "story_secrets.json"), "r", encoding="utf-8") as f:
-                secrets_data = json.load(f)
-            from story.secret_journal import SecretEntry
-            for sd in secrets_data.get("secrets", []):
-                entry = SecretEntry(
-                    entry_id=sd["entry_id"],
-                    title=sd.get("title", sd["entry_id"]),
-                    category=sd.get("category", "lore"),
-                    description=sd.get("description", ""),
-                    content=sd.get("content", ""),
-                    discover_condition=sd.get("discover_condition"),
-                    revealed=sd.get("revealed", False),
-                )
-                self.player.secret_journal.add_entry(entry)
-        except Exception:
-            pass
+    def start_new_game(self, name, class_name, attribute_bonus=None, ngplus=False):
+        from engine import session
+        profile = self.ngplus_profile() if ngplus else None
+        self.player, self.world_manager, self.quest_system = session.new_game(
+            name, class_name, attribute_bonus, profile)
+        self.playtime = 0.0
+        self.autosave_timer = 0.0
+        logger.info("New game: %s (%s) ng+=%s", name, class_name, bool(profile))
+        self.state_machine.change(STATE_GAME)
 
     def load_slot(self, slot):
-        result = self.save_manager.load_game(slot)
-        if not result:
-            return False
+        """Load a slot. Returns ``(ok, message_key)``."""
+        from db.save_manager import SaveCorruptedError
         from characters.player import Player
         from world.world_manager import WorldManager
         from quests.quest_system import QuestSystem
-        data = result["data"]
-        self.player = Player.from_dict(data.get("player", {}))
-        self.world_manager = WorldManager()
-        self.world_manager.initialize()
-        self.world_manager.from_dict(data.get("world", {}))
-        self.quest_system = QuestSystem.from_dict(data.get("quests", {}), self.world_manager)
-        self.player.quest_system = self.quest_system
-        self.playtime = result.get("playtime_seconds", 0)
+        from story.setup import attach_story_content
+        try:
+            result = self.save_manager.load_game(slot)
+        except SaveCorruptedError:
+            logger.exception("Corrupted save in slot %s", slot)
+            return False, "save.corrupted"
+        if not result:
+            return False, "save.empty"
+        try:
+            data = result["data"]
+            player = Player.from_dict(data.get("player", {}))
+            attach_story_content(player)
+            world = WorldManager()
+            world.initialize()
+            world.from_dict(data.get("world", {}))
+            quests = QuestSystem.from_dict(data.get("quests", {}), world)
+            player.quest_system = quests
+        except Exception:
+            logger.exception("Failed to restore save slot %s", slot)
+            return False, "save.corrupted"
+        self.player, self.world_manager, self.quest_system = player, world, quests
+        self.playtime = float(result.get("playtime_seconds", 0) or 0)
+        self.autosave_timer = 0.0
         self.state_machine.change(STATE_GAME)
-        return True
+        return True, "save.loaded"
 
     def save_slot(self, slot, save_name=None):
         if self.player is None:
             return False
+        from localization.localization_manager import t
         if save_name is None:
-            save_name = f"Сохранение {slot}"
-        self.save_manager.save_game(
-            slot, save_name, self.player, self.world_manager, self.quest_system,
-            playtime_seconds=int(self.playtime),
-        )
+            region = self.world_manager.get_current_region() if self.world_manager else None
+            where = region.display_name if region else ""
+            save_name = t("save.autosave_name") if slot == AUTOSAVE_SLOT else where
+        try:
+            self.save_manager.save_game(slot, save_name, self.player, self.world_manager, self.quest_system,
+                                        playtime_seconds=int(self.playtime))
+        except Exception:
+            logger.exception("Saving slot %s failed", slot)
+            return False
         return True
+
+    def latest_save_slot(self):
+        saves = self.save_manager.list_saves()
+        if not saves:
+            return None
+        return max(saves, key=lambda s: s.get("saved_at") or 0)["slot"]
+
+    def _autosave_tick(self, dt):
+        if self.player is None or not self.state_machine.stack:
+            return
+        if self.state_machine.stack[-1] is not self.state_machine.states.get(STATE_GAME):
+            return
+        self.autosave_timer += dt
+        if self.autosave_timer >= AUTOSAVE_INTERVAL:
+            self.autosave_timer = 0.0
+            self.autosave()
+
+    def autosave(self):
+        if self.save_slot(AUTOSAVE_SLOT):
+            from localization.localization_manager import t
+            self.toast(t("save.autosaved"), (160, 150, 140), 1.5)
+
+    def quit_to_menu(self):
+        self.player = None
+        self.world_manager = None
+        self.quest_system = None
+        self.state_machine.change(STATE_MENU)
+
+    def shutdown(self):
+        try:
+            self.save_manager.close()
+        finally:
+            pygame.quit()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=GAME_TITLE)
+    parser.add_argument("--selftest", action="store_true", help="run the automated self test and exit")
+    parser.add_argument("--screenshot", metavar="DIR", help="save screenshots during --selftest")
+    parser.add_argument("--windowed", action="store_true")
+    parser.add_argument("--fullscreen", action="store_true")
+    args, _unknown = parser.parse_known_args(argv)
+    if args.selftest:
+        from engine.selftest import prepare_environment
+        prepare_environment()
+    log_dir = setup_logging()
+    logger.info("%s %s starting (python %s, pygame %s, frozen=%s)", GAME_TITLE, VERSION,
+                sys.version.split()[0], pygame.version.ver, getattr(sys, "frozen", False))
+    if args.selftest:
+        from engine.selftest import run_selftest
+        return run_selftest(args.screenshot)
+    fullscreen = True if args.fullscreen else (False if args.windowed else None)
+    try:
+        game = Game(fullscreen=fullscreen)
+        game.run()
+    except Exception:
+        crash = os.path.join(log_dir, f"crash_{time.strftime('%Y%m%d_%H%M%S')}.txt")
+        with open(crash, "w", encoding="utf-8") as f:
+            f.write(traceback.format_exc())
+        logger.exception("Fatal error, crash report: %s", crash)
+        pygame.quit()
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    try:
-        game = Game()
-        game.run()
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        pygame.quit()
-        sys.exit(1)
+    sys.exit(main())

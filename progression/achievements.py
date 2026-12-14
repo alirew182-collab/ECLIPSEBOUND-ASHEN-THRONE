@@ -1,81 +1,112 @@
+"""Achievements with real, checkable requirements.
+
+Supported requirement keys (all must be satisfied):
+``level``, ``gold``, ``kills``, ``boss_kills``, ``tower_floors``, ``hidden_class``,
+``endings_seen``, ``playthroughs``. Unknown keys never unlock an achievement.
+"""
+
+from localization.localization_manager import loc_text
+
+DEFINITIONS = [
+    {"id": "first_steps", "name": {"en": "First Steps", "ru": "Первые шаги"},
+     "desc": {"en": "Reach level 2.", "ru": "Достигните 2 уровня."}, "req": {"level": 2}, "reward": {"gold": 50}},
+    {"id": "seasoned", "name": {"en": "Seasoned Hunter", "ru": "Опытный охотник"},
+     "desc": {"en": "Reach level 25.", "ru": "Достигните 25 уровня."}, "req": {"level": 25}, "reward": {"gold": 1000}},
+    {"id": "legendary_hero", "name": {"en": "Legendary Hero", "ru": "Легендарный герой"},
+     "desc": {"en": "Reach level 50.", "ru": "Достигните 50 уровня."}, "req": {"level": 50}, "reward": {"gold": 5000}},
+    {"id": "slayer", "name": {"en": "Slayer", "ru": "Истребитель"},
+     "desc": {"en": "Defeat 100 enemies.", "ru": "Победите 100 врагов."}, "req": {"kills": 100}, "reward": {"gold": 300}},
+    {"id": "boss_hunter", "name": {"en": "Boss Hunter", "ru": "Охотник на боссов"},
+     "desc": {"en": "Defeat 3 bosses.", "ru": "Победите 3 боссов."}, "req": {"boss_kills": 3}, "reward": {"gold": 2000}},
+    {"id": "rich", "name": {"en": "Wealthy", "ru": "Богач"},
+     "desc": {"en": "Hold 5000 gold.", "ru": "Накопите 5000 золота."}, "req": {"gold": 5000}, "reward": {}},
+    {"id": "tower_climber", "name": {"en": "Tower Climber", "ru": "Покоритель этажей"},
+     "desc": {"en": "Clear 10 floors of the Tower of Trials.", "ru": "Пройдите 10 этажей Башни Испытаний."},
+     "req": {"tower_floors": 10}, "reward": {"gold": 800}},
+    {"id": "tower_master", "name": {"en": "Master of the Tower", "ru": "Владыка Башни"},
+     "desc": {"en": "Clear all 30 floors.", "ru": "Пройдите все 30 этажей."}, "req": {"tower_floors": 30},
+     "reward": {"gold": 5000}},
+    {"id": "secret_hero", "name": {"en": "Hidden Path", "ru": "Скрытый путь"},
+     "desc": {"en": "Unlock a hidden class.", "ru": "Откройте скрытый класс."}, "req": {"hidden_class": True},
+     "reward": {}, "hidden": True},
+    {"id": "witness", "name": {"en": "Witness of the Cycle", "ru": "Свидетель цикла"},
+     "desc": {"en": "See an ending.", "ru": "Увидьте концовку."}, "req": {"endings_seen": 1}, "reward": {}},
+]
+
+
 class Achievement:
     def __init__(self, ach_id, name, description, requirement, reward=None, hidden=False):
         self.ach_id = ach_id
         self.name = name
         self.description = description
-        self.requirement = requirement  # dict of conditions
+        self.requirement = requirement
         self.reward = reward or {}
         self.hidden = hidden
         self.unlocked = False
         self.progress = 0
 
-    def check(self, player, game_stats):
-        if self.unlocked:
-            return True
-        # Check requirements
-        for key, val in self.requirement.items():
-            if key == "level":
-                if player.stats.level < val:
+    @property
+    def display_name(self):
+        return loc_text(self.name, self.ach_id)
+
+    @property
+    def text(self):
+        return loc_text(self.description, "")
+
+    @staticmethod
+    def _value(key, player, stats):
+        if key == "level":
+            return player.stats.level
+        if key == "gold":
+            return player.gold
+        return (stats or {}).get(key)
+
+    def requirements_met(self, player, game_stats):
+        if player is None:
+            return False
+        for key, need in self.requirement.items():
+            have = self._value(key, player, game_stats)
+            if have is None:
+                return False
+            if isinstance(need, bool):
+                if bool(have) != need:
                     return False
-            elif key == "gold":
-                if player.gold < val:
-                    return False
-        self.unlocked = True
+            elif have < need:
+                return False
         return True
 
-    def as_dict(self):
-        return {
-            "ach_id": self.ach_id,
-            "name": self.name,
-            "description": self.description,
-            "requirement": self.requirement,
-            "reward": self.reward,
-            "hidden": self.hidden,
-            "unlocked": self.unlocked,
-            "progress": self.progress
-        }
+    def check(self, player, game_stats):
+        """Unlock if the requirements are met. Returns True if (now) unlocked."""
+        if self.unlocked:
+            return True
+        if self.requirements_met(player, game_stats):
+            self.unlocked = True
+        return self.unlocked
 
-    @classmethod
-    def from_dict(cls, data):
-        ach = cls(
-            ach_id=data["ach_id"],
-            name=data["name"],
-            description=data["description"],
-            requirement=data["requirement"],
-            reward=data.get("reward"),
-            hidden=data.get("hidden", False)
-        )
-        ach.unlocked = data.get("unlocked", False)
-        ach.progress = data.get("progress", 0)
-        return ach
+    def as_dict(self):
+        return {"ach_id": self.ach_id, "unlocked": self.unlocked, "progress": self.progress}
 
 
 class AchievementsSystem:
     def __init__(self):
         self.achievements = {}
-        self._init_default_achievements()
-
-    def _init_default_achievements(self):
-        defaults = [
-            {"id": "first_steps", "name": "Первые шаги", "desc": "Достигните 2 уровня", "req": {"level": 2}, "hidden": False},
-            {"id": "seasoned", "name": "Опытный", "desc": "Достигните 50 уровня", "req": {"level": 50}, "hidden": False},
-            {"id": "legendary_hero", "name": "Легендарный герой", "desc": "Достигните 100 уровня", "req": {"level": 100}, "hidden": False},
-            {"id": "rich", "name": "Богач", "desc": "Накопите 10000 золота", "req": {"gold": 10000}, "hidden": False},
-            {"id": "secret_hero", "name": "Тайный герой", "desc": "Разблокируйте скрытый класс", "req": {"hidden_class": True}, "hidden": True},
-        ]
-        for d in defaults:
-            self.achievements[d["id"]] = Achievement(
-                ach_id=d["id"], name=d["name"], description=d["desc"],
-                requirement=d["req"], hidden=d.get("hidden", False)
-            )
+        for d in DEFINITIONS:
+            self.achievements[d["id"]] = Achievement(d["id"], d["name"], d["desc"], d["req"],
+                                                     d.get("reward"), d.get("hidden", False))
 
     def unlock(self, ach_id, player=None, game_stats=None):
-        if ach_id in self.achievements:
-            ach = self.achievements[ach_id]
-            if not ach.unlocked:
-                if ach.check(player, game_stats):
-                    return True
+        """Try to unlock ``ach_id``; returns True only when it becomes unlocked now."""
+        ach = self.achievements.get(ach_id)
+        if ach is None or ach.unlocked:
+            return False
+        if ach.check(player, game_stats):
+            if player is not None:
+                player.gold += ach.reward.get("gold", 0)
+            return True
         return False
+
+    def check_all(self, player, game_stats):
+        return [aid for aid in self.achievements if self.unlock(aid, player, game_stats)]
 
     def get_unlocked(self):
         return [a for a in self.achievements.values() if a.unlocked]
@@ -89,7 +120,8 @@ class AchievementsSystem:
     @classmethod
     def from_dict(cls, data):
         asys = cls()
-        for aid, adata in data.items():
-            if aid in asys.achievements:
-                asys.achievements[aid] = Achievement.from_dict(adata)
+        for aid, adata in (data or {}).items():
+            if aid in asys.achievements and isinstance(adata, dict):
+                asys.achievements[aid].unlocked = bool(adata.get("unlocked", False))
+                asys.achievements[aid].progress = adata.get("progress", 0)
         return asys

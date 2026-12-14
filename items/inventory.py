@@ -36,3 +36,9 @@ class Inventory:
 
     def __len__(self):
         return len(self.items)
+
+    def __iter__(self):
+        return iter(list(self.items))
+
+    def is_full(self):
+        return len(self.items) >= self.capacity

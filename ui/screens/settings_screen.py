@@ -1,118 +1,145 @@
+"""Settings: audio, graphics, display, controls and language. Changes apply immediately."""
+
 import pygame
+
+from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, DEFAULT_GRAPHICS_QUALITY, \
+    GRAPHICS_QUALITY, LOGICAL_WIDTH, STATE_LANGUAGE
+from engine.paths import is_android
+from localization.localization_manager import t
 from ui.screens.base_screen import BaseScreen
-from config import (
-    COLOR_BG, COLOR_PANEL, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM,
-    COLOR_BORDER, STATE_MENU, GRAPHICS_QUALITY, DEFAULT_GRAPHICS_QUALITY
-)
-from localization.localization_manager import t, set_language, get_language, get_localization
+
+QUALITIES = list(GRAPHICS_QUALITY.keys())
+TOUCH_MODES = ["auto", "on", "off"]
 
 
 class SettingsScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
-        self.selected_index = 0
-        self.font_norm = None
-        self.font_small = None
-        self.options = [
-            ("graphics", "ui.settings.graphics"),
-            ("sound", "ui.settings.sound"),
-            ("controls", "ui.settings.controls"),
-            ("language", "ui.settings.language"),
-            ("back", "ui.settings.back"),
-        ]
-        self.volume_music = 0.7
-        self.volume_sfx = 0.8
-        self.fullscreen = False
-        self.graphics_quality = DEFAULT_GRAPHICS_QUALITY
-        self.quality_levels = list(GRAPHICS_QUALITY.keys())
+        self.index = 0
+        self.show_controls = False
 
-    def on_enter(self):
-        self.font_norm = self.ui.get_font(18)
-        self.font_small = self.ui.get_font(14)
-        sm = self.game.save_manager
-        self.volume_music = sm.get_setting("volume_music", 0.7)
-        self.volume_sfx = sm.get_setting("volume_sfx", 0.8)
-        self.fullscreen = sm.get_setting("fullscreen", False)
-        self.graphics_quality = sm.get_setting("graphics_quality", DEFAULT_GRAPHICS_QUALITY)
-        if self.graphics_quality not in self.quality_levels:
-            self.graphics_quality = DEFAULT_GRAPHICS_QUALITY
+    def rows(self):
+        rows = ["volume_music", "volume_sfx", "sound_enabled", "graphics_quality"]
+        if not is_android():
+            rows.append("fullscreen")
+        rows += ["touch_controls", "language", "controls", "back"]
+        return rows
+
+    def row_rect(self, i):
+        return pygame.Rect(LOGICAL_WIDTH // 2 - 330, 110 + i * 56, 660, 48)
+
+    @property
+    def sm(self):
+        return self.save_manager
+
+    def value_text(self, key):
+        sm = self.sm
+        if key == "volume_music":
+            return f"{int(round(sm.get_setting('volume_music', 0.5) * 100))}%"
+        if key == "volume_sfx":
+            return f"{int(round(sm.get_setting('volume_sfx', 0.7) * 100))}%"
+        if key == "sound_enabled":
+            return t("common.on") if sm.get_setting("sound_enabled", True) else t("common.off")
+        if key == "graphics_quality":
+            return t(f"settings.quality_{sm.get_setting('graphics_quality', DEFAULT_GRAPHICS_QUALITY)}")
+        if key == "fullscreen":
+            return t("common.on") if self.game.fullscreen else t("common.off")
+        if key == "touch_controls":
+            return t(f"settings.touch_{sm.get_setting('touch_controls', 'auto')}")
+        if key == "language":
+            return self.game.loc.get_supported_languages().get(self.game.loc.get_language(), {}).get("native", "")
+        return ""
+
+    def change(self, key, step):
+        sm = self.sm
+        if key in ("volume_music", "volume_sfx"):
+            default = 0.5 if key == "volume_music" else 0.7
+            value = round(min(1.0, max(0.0, sm.get_setting(key, default) + 0.1 * step)), 2)
+            sm.set_setting(key, value)
+        elif key == "sound_enabled":
+            sm.set_setting(key, not sm.get_setting(key, True))
+        elif key == "graphics_quality":
+            cur = sm.get_setting(key, DEFAULT_GRAPHICS_QUALITY)
+            idx = QUALITIES.index(cur) if cur in QUALITIES else 1
+            sm.set_setting(key, QUALITIES[(idx + step) % len(QUALITIES)])
+        elif key == "fullscreen":
+            self.game.set_fullscreen(not self.game.fullscreen)
+        elif key == "touch_controls":
+            cur = sm.get_setting(key, "auto")
+            idx = TOUCH_MODES.index(cur) if cur in TOUCH_MODES else 0
+            sm.set_setting(key, TOUCH_MODES[(idx + step) % len(TOUCH_MODES)])
+        elif key == "language":
+            self.state_machine.push(STATE_LANGUAGE)
+            return
+        elif key == "controls":
+            self.show_controls = True
+            return
+        elif key == "back":
+            self.back()
+            return
+        self.game.apply_settings()
+        snd = self.game.sound_manager
+        if key == "sound_enabled" and snd.enabled and snd.current_music:
+            track, snd.current_music = snd.current_music, None
+            snd.play_music(track)
+        self.sound.play_sfx("menu_select")
 
     def handle_event(self, event):
+        if self.show_controls:
+            if event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                self.show_controls = False
+            return
+        if self.is_back(event):
+            self.back()
+            return
+        rows = self.rows()
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_UP:
-                self.selected_index = max(0, self.selected_index - 1)
-            elif event.key == pygame.K_DOWN:
-                self.selected_index = min(len(self.options) - 1, self.selected_index + 1)
-            elif event.key in (pygame.K_RETURN, pygame.K_SPACE):
-                self._select()
-            elif event.key == pygame.K_ESCAPE:
-                self.game.change_state(STATE_MENU)
-            elif event.key == pygame.K_LEFT:
-                self._adjust(-1)
-            elif event.key == pygame.K_RIGHT:
-                self._adjust(1)
-
-    def _select(self):
-        key = self.options[self.selected_index][0]
-        if key == "back":
-            self.game.change_state(STATE_MENU)
-        elif key == "graphics":
-            self._toggle_fullscreen()
-        elif key == "language":
-            self.game.push_state("language_select")
-
-    def _adjust(self, delta):
-        key = self.options[self.selected_index][0]
-        sm = self.game.save_manager
-        if key == "graphics":
-            # Cycle through quality levels
-            current_idx = self.quality_levels.index(self.graphics_quality)
-            new_idx = (current_idx + delta) % len(self.quality_levels)
-            self.graphics_quality = self.quality_levels[new_idx]
-            sm.set_setting("graphics_quality", self.graphics_quality)
-        elif key == "sound":
-            # Cycle through music/sfx volume adjustments
-            pass
-
-    def _toggle_fullscreen(self):
-        self.fullscreen = not self.fullscreen
-        flags = pygame.FULLSCREEN if self.fullscreen else pygame.RESIZABLE
-        self.game.screen = pygame.display.set_mode(
-            (self.game.screen.get_width(), self.game.screen.get_height()), flags
-        )
-        self.game.save_manager.set_setting("fullscreen", self.fullscreen)
+            if event.key in (pygame.K_UP, pygame.K_w):
+                self.index = (self.index - 1) % len(rows)
+            elif event.key in (pygame.K_DOWN, pygame.K_s):
+                self.index = (self.index + 1) % len(rows)
+            elif event.key in (pygame.K_LEFT, pygame.K_a):
+                self.change(rows[self.index], -1)
+            elif event.key in (pygame.K_RIGHT, pygame.K_d, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+                self.change(rows[self.index], 1)
+        elif event.type == pygame.MOUSEMOTION:
+            for i in range(len(rows)):
+                if self.row_rect(i).collidepoint(event.pos):
+                    self.index = i
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            for i, key in enumerate(rows):
+                rect = self.row_rect(i)
+                if rect.collidepoint(event.pos):
+                    self.index = i
+                    step = -1 if event.pos[0] < rect.x + rect.width * 0.62 and key.startswith("volume") else 1
+                    self.change(key, step)
+                    return
 
     def draw(self, surface):
-        surface.fill(COLOR_BG)
-        w, h = surface.get_size()
-        cx = w // 2
-
-        self.ui.draw_text(surface, t("ui.settings.title"), cx, 60, size=36, color=COLOR_GOLD, center=True)
-
-        y = 150
-        row_h = 50
-        for i, (key, label_key) in enumerate(self.options):
-            yy = y + i * row_h
-            hovered = i == self.selected_index
-            rect = pygame.Rect(cx - 200, yy, 400, 40)
-            if hovered:
-                pygame.draw.rect(surface, COLOR_PANEL, rect, border_radius=5)
-                pygame.draw.rect(surface, COLOR_GOLD, rect, width=2, border_radius=5)
-            self.ui.draw_text(surface, t(label_key), cx - 180, yy + 8, size=20, color=COLOR_TEXT if not hovered else COLOR_GOLD)
-
-            if key == "graphics":
-                val = f"{t('ui.settings.fullscreen', status='ON' if self.fullscreen else 'OFF')}  |  {t('ui.settings.quality', quality=self.graphics_quality.upper())}"
-                self.ui.draw_text(surface, val, cx + 20, yy + 8, size=16, color=COLOR_TEXT_DIM)
-            elif key == "sound":
-                self.ui.draw_text(surface, f"{t('ui.settings.music_volume', volume=int(self.volume_music*100))}  {t('ui.settings.volume_hint')}", cx + 20, yy + 8, size=16, color=COLOR_TEXT_DIM)
-            elif key == "controls":
-                self.ui.draw_text(surface, t("ui.settings.controls_desc"), cx + 20, yy + 8, size=16, color=COLOR_TEXT_DIM)
-            elif key == "language":
-                loc = get_localization()
-                lang_info = loc.get_supported_languages().get(get_language(), {})
-                self.ui.draw_text(surface, f"{t('ui.settings.language', language=lang_info.get('native', get_language()))}", cx + 20, yy + 8, size=16, color=COLOR_TEXT_DIM)
-
-        self.ui.draw_text(surface, t("ui.settings.controls_desc2"), cx, h - 50, size=16, color=COLOR_TEXT_DIM, center=True)
-
-    def update(self, dt):
-        pass
+        self.fill(surface)
+        self.ui.draw_title(surface, t("settings.title"), 40)
+        for i, key in enumerate(self.rows()):
+            rect = self.row_rect(i)
+            selected = i == self.index
+            pygame.draw.rect(surface, COLOR_PANEL_HOVER if selected else (30, 26, 38), rect, border_radius=8)
+            pygame.draw.rect(surface, COLOR_GOLD if selected else (60, 50, 70), rect, 2, border_radius=8)
+            self.ui.draw_text(surface, t(f"settings.{key}"), rect.x + 20, rect.y + 13, size=20,
+                              color=COLOR_GOLD if selected else COLOR_TEXT)
+            value = self.value_text(key)
+            if value:
+                arrows = key not in ("language", "controls", "back")
+                text = f"<  {value}  >" if arrows else value
+                self.ui.draw_text(surface, text, rect.right - 20, rect.y + 13, size=20, color=COLOR_TEXT, align="right")
+            if key.startswith("volume"):
+                pct = self.sm.get_setting(key, 0.5 if key == "volume_music" else 0.7)
+                self.ui.draw_bar(surface, rect.x + 260, rect.y + 20, 150, 8, pct, COLOR_GOLD)
+        self.ui.draw_hint(surface, t("settings.hint"))
+        if self.show_controls:
+            self.dim(surface, 220)
+            self.ui.draw_panel(surface, 140, 80, 1000, 560)
+            self.ui.draw_text(surface, t("settings.controls"), LOGICAL_WIDTH // 2, 110, size=28, color=COLOR_GOLD,
+                              center=True)
+            self.ui.draw_text(surface, t("settings.controls_keyboard"), 170, 150, size=17, width=440)
+            self.ui.draw_text(surface, t("settings.controls_touch"), 660, 150, size=17, width=450)
+            self.ui.draw_text(surface, t("common.press_any_key"), LOGICAL_WIDTH // 2, 610, size=15,
+                              color=COLOR_TEXT_DIM, center=True)

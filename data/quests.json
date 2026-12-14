@@ -1,0 +1,599 @@
+{
+  "quests": {
+    "q_intro": {
+      "name": {
+        "en": "Awakening",
+        "ru": "Пробуждение"
+      },
+      "description": {
+        "en": "Speak with Elder Marcus in the Ashen Capital.",
+        "ru": "Поговорите со Старейшиной Маркусом в Пепельной Столице."
+      },
+      "type": "main",
+      "level_req": 1,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "talk",
+          "target": "elder_marcus",
+          "amount": 1,
+          "description": {
+            "en": "Talk to Elder Marcus",
+            "ru": "Поговорить со Старейшиной Маркусом"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 80,
+        "gold": 50
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_forest": {
+      "name": {
+        "en": "Clearing the Road",
+        "ru": "Очистка дороги"
+      },
+      "description": {
+        "en": "Goblins block the forest road. Kill them.",
+        "ru": "Гоблины перекрыли лесную дорогу. Уничтожьте их."
+      },
+      "type": "main",
+      "level_req": 1,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "goblin",
+          "amount": 6,
+          "description": {
+            "en": "Kill goblin raiders",
+            "ru": "Убить гоблинов-налётчиков"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "gold": 120
+      },
+      "next": [
+        "q_ruins"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_ruins": {
+      "name": {
+        "en": "The Sunken Ruins",
+        "ru": "Тонущие Руины"
+      },
+      "description": {
+        "en": "Travel to the Sunken Ruins beyond the forest.",
+        "ru": "Доберитесь до Тонущих Руин за лесом."
+      },
+      "type": "main",
+      "level_req": 4,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "reach",
+          "target": "sunken_ruins",
+          "amount": 1,
+          "description": {
+            "en": "Reach the Sunken Ruins",
+            "ru": "Добраться до Тонущих Руин"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 300,
+        "gold": 150
+      },
+      "next": [
+        "q_warden"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_warden": {
+      "name": {
+        "en": "The Drowned Warden",
+        "ru": "Утопленный Страж"
+      },
+      "description": {
+        "en": "Defeat the guardian of the vault in the Sunken Ruins.",
+        "ru": "Победите стража хранилища в Тонущих Руинах."
+      },
+      "type": "main",
+      "level_req": 8,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "boss",
+          "target": "drowned_warden",
+          "amount": 1,
+          "description": {
+            "en": "Defeat the Drowned Warden",
+            "ru": "Победить Утопленного Стража"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 800,
+        "gold": 300
+      },
+      "next": [
+        "q_desert"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_desert": {
+      "name": {
+        "en": "Scar of the Sun",
+        "ru": "Шрам солнца"
+      },
+      "description": {
+        "en": "Cross the Scar Desert and reach the Iron Peaks.",
+        "ru": "Пересеките Пустыню Шрама и доберитесь до Железных Пиков."
+      },
+      "type": "main",
+      "level_req": 11,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "reach",
+          "target": "scar_desert",
+          "amount": 1,
+          "description": {
+            "en": "Enter the Scar Desert",
+            "ru": "Войти в Пустыню Шрама"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "reach",
+          "target": "iron_peak_mountains",
+          "amount": 1,
+          "description": {
+            "en": "Reach the Iron Peaks",
+            "ru": "Добраться до Железных Пиков"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1200,
+        "gold": 400
+      },
+      "next": [
+        "q_colossus"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_colossus": {
+      "name": {
+        "en": "Heart of the Forge",
+        "ru": "Сердце кузни"
+      },
+      "description": {
+        "en": "Destroy the Iron Colossus that guards the pass.",
+        "ru": "Уничтожьте Железного Колосса, охраняющего перевал."
+      },
+      "type": "main",
+      "level_req": 18,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "boss",
+          "target": "iron_colossus",
+          "amount": 1,
+          "description": {
+            "en": "Defeat the Iron Colossus",
+            "ru": "Победить Железного Колосса"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2500,
+        "gold": 800
+      },
+      "next": [
+        "q_castle"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_castle": {
+      "name": {
+        "en": "The Throne of Ash",
+        "ru": "Трон пепла"
+      },
+      "description": {
+        "en": "Enter the Black Castle and speak with the Oracle.",
+        "ru": "Войдите в Чёрный Замок и поговорите с Оракулом."
+      },
+      "type": "main",
+      "level_req": 22,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "reach",
+          "target": "black_castle",
+          "amount": 1,
+          "description": {
+            "en": "Reach the Black Castle",
+            "ru": "Добраться до Чёрного Замка"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "oracle",
+          "amount": 1,
+          "description": {
+            "en": "Speak with the Oracle",
+            "ru": "Поговорить с Оракулом"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 3000,
+        "gold": 1000
+      },
+      "next": [
+        "q_ashron"
+      ],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_ashron": {
+      "name": {
+        "en": "The Ashen King",
+        "ru": "Пепельный Король"
+      },
+      "description": {
+        "en": "Defeat Ashron and end this cycle.",
+        "ru": "Победите Ашрона и завершите этот цикл."
+      },
+      "type": "main",
+      "level_req": 26,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "boss",
+          "target": "ashron",
+          "amount": 1,
+          "description": {
+            "en": "Defeat Ashron",
+            "ru": "Победить Ашрона"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 5000,
+        "gold": 2000
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_wolves": {
+      "name": {
+        "en": "Wolf Pack",
+        "ru": "Волчья стая"
+      },
+      "description": {
+        "en": "Hunters keep vanishing on the forest road. Thin out the wolves.",
+        "ru": "На лесной дороге пропадают охотники. Проредите волчью стаю."
+      },
+      "type": "side",
+      "level_req": 2,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "wolf",
+          "amount": 8,
+          "description": {
+            "en": "Kill ash wolves",
+            "ru": "Убить пепельных волков"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 300,
+        "gold": 150
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_lira": {
+      "name": {
+        "en": "Lira's Brother",
+        "ru": "Брат Лиры"
+      },
+      "description": {
+        "en": "Find out what the Cult of the Deep did to Lira's brother.",
+        "ru": "Узнайте, что Культ Глубины сделал с братом Лиры."
+      },
+      "type": "side",
+      "level_req": 5,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "cultist",
+          "amount": 8,
+          "description": {
+            "en": "Defeat cultists of the Deep",
+            "ru": "Победить культистов Глубины"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "lira",
+          "amount": 1,
+          "description": {
+            "en": "Return to Lira",
+            "ru": "Вернуться к Лире"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1500,
+        "gold": 500
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "lira_secret_quest_done"
+        ],
+        "variables": {
+          "lira_trust": 20,
+          "trust": 10
+        }
+      },
+      "auto_accept": false
+    },
+    "q_cult": {
+      "name": {
+        "en": "Roots of the Deep",
+        "ru": "Корни Глубины"
+      },
+      "description": {
+        "en": "Wipe out the Cult of the Deep wherever it hides.",
+        "ru": "Искорените Культ Глубины, где бы он ни прятался."
+      },
+      "type": "side",
+      "level_req": 14,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "cultist",
+          "amount": 25,
+          "description": {
+            "en": "Defeat cultists of the Deep",
+            "ru": "Победить культистов Глубины"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2500,
+        "gold": 700
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "cult_eradicated"
+        ],
+        "variables": {
+          "hidden_reputation": 20
+        }
+      },
+      "auto_accept": true
+    },
+    "q_bones": {
+      "name": {
+        "en": "Restless Dead",
+        "ru": "Неупокоенные"
+      },
+      "description": {
+        "en": "The drowned dead rise from the water. Put them to rest.",
+        "ru": "Утопленники поднимаются из воды. Упокойте их."
+      },
+      "type": "side",
+      "level_req": 6,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "skeleton",
+          "amount": 10,
+          "description": {
+            "en": "Destroy drowned skeletons",
+            "ru": "Уничтожить утопленных скелетов"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 700,
+        "gold": 250
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_scorpions": {
+      "name": {
+        "en": "Desert Stingers",
+        "ru": "Жала пустыни"
+      },
+      "description": {
+        "en": "Caravans are being lost to scorpions.",
+        "ru": "Караваны гибнут от скорпионов."
+      },
+      "type": "side",
+      "level_req": 12,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "scorpion",
+          "amount": 10,
+          "description": {
+            "en": "Kill dune scorpions",
+            "ru": "Убить дюнных скорпионов"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1300,
+        "gold": 400
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_golems": {
+      "name": {
+        "en": "Cold Forges",
+        "ru": "Холодные кузни"
+      },
+      "description": {
+        "en": "Shut down the forge golems in the Iron Peaks.",
+        "ru": "Остановите кузнечных големов в Железных Пиках."
+      },
+      "type": "side",
+      "level_req": 18,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "golem",
+          "amount": 8,
+          "description": {
+            "en": "Destroy forge golems",
+            "ru": "Уничтожить кузнечных големов"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2200,
+        "gold": 600
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_level10": {
+      "name": {
+        "en": "Hunter's Rank",
+        "ru": "Ранг охотника"
+      },
+      "description": {
+        "en": "Prove your strength: reach level 10.",
+        "ru": "Докажите силу: достигните 10 уровня."
+      },
+      "type": "side",
+      "level_req": 1,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "level",
+          "target": "10",
+          "amount": 1,
+          "description": {
+            "en": "Reach level 10",
+            "ru": "Достичь 10 уровня"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 500,
+        "gold": 300
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    },
+    "q_tower": {
+      "name": {
+        "en": "Tower of Trials",
+        "ru": "Башня Испытаний"
+      },
+      "description": {
+        "en": "Climb five floors of the Tower of Trials.",
+        "ru": "Поднимитесь на пять этажей Башни Испытаний."
+      },
+      "type": "side",
+      "level_req": 3,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "tower",
+          "target": "5",
+          "amount": 1,
+          "description": {
+            "en": "Clear floor 5 of the Tower",
+            "ru": "Пройти 5-й этаж Башни"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 800,
+        "gold": 300
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": true
+    }
+  }
+}

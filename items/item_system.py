@@ -1,11 +1,9 @@
 import random
 import os
 import json
-from items.item import Item, RARITIES, ITEM_TYPES, EQUIP_SLOTS, STAT_MAP
 from items.generator import ItemGenerator
 from items.crafting import CraftingRecipe, CraftingSystem
-from items.affixes import AffixGenerator
-from config import RARETY_COLORS
+from engine.paths import resource_path
 
 
 class ItemSystem:
@@ -13,8 +11,8 @@ class ItemSystem:
 
     RARITY_ORDER = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Divine", "Ancient"]
 
-    def __init__(self, data_path="data"):
-        self.data_path = data_path
+    def __init__(self, data_path=None):
+        self.data_path = data_path or resource_path("data")
         self.generator = ItemGenerator()
         self.crafting = CraftingSystem()
         self.recipes = {}
@@ -97,11 +95,11 @@ class ItemSystem:
         materials = []
         rarity = removed.rarity
         # Always get some base material
-        materials.append(("Обломки металла", random.randint(1, 3)))
+        materials.append(("scrap_metal", random.randint(1, 3)))
         if rarity in ("Rare", "Epic"):
-            materials.append(("Чистый кристалл", random.randint(1, 2)))
+            materials.append(("pure_crystal", random.randint(1, 2)))
         if rarity in ("Legendary", "Mythic", "Divine", "Ancient"):
-            materials.append(("Искра аркана", 1))
+            materials.append(("arcane_spark", 1))
         # Gold value
         salvage_gold = int((10 + removed.level * 5) *
                            {"Common": 0.5, "Uncommon": 0.8, "Rare": 1.2, "Epic": 2,
@@ -113,16 +111,21 @@ class ItemSystem:
     def upgrade_item(self, item, player, cost_gold=None):
         """Increase item level and stats by +1. Cost scales with rarity."""
         if cost_gold is None:
-            base_cost = 50 + item.level * 25
-            mult = {"Common": 1, "Uncommon": 1.5, "Rare": 2.5, "Epic": 4, "Legendary": 7,
-                    "Mythic": 12, "Divine": 20, "Ancient": 30}.get(item.rarity, 1)
-            cost_gold = int(base_cost * mult)
+            cost_gold = self.upgrade_cost(item)
         if player.gold < cost_gold:
             return False, cost_gold
         player.gold -= cost_gold
         item.level += 1
+        affixes = item.affixes
         item.generate_stats()
-        return True, 0
+        item.affixes = affixes  # upgrading keeps the rolled affixes
+        return True, cost_gold
+
+    def upgrade_cost(self, item):
+        base_cost = 50 + item.level * 25
+        mult = {"Common": 1, "Uncommon": 1.5, "Rare": 2.5, "Epic": 4, "Legendary": 7,
+                "Mythic": 12, "Divine": 20, "Ancient": 30}.get(item.rarity, 1)
+        return int(base_cost * mult)
 
     # ---- Set bonuses ----
     def get_set_bonus(self, equipped_items):
@@ -143,13 +146,12 @@ class ItemSystem:
 
     # ---- Merchant pricing ----
     def sell_price(self, item):
-        base = 10 + item.level * 5
-        rarity_mult = {"Common": 1, "Uncommon": 2, "Rare": 4, "Epic": 8, "Legendary": 16,
-                       "Mythic": 32, "Divine": 64, "Ancient": 128}
-        return int(base * rarity_mult.get(item.rarity, 1))
+        """Gold the player receives when selling ``item`` to a merchant."""
+        return max(1, int(item.value() * 0.4))
 
     def buy_price(self, item):
-        return int(self.sell_price(item) * 1.6)
+        """Gold the player pays a merchant for ``item``."""
+        return item.value()
 
 
 # Global instance

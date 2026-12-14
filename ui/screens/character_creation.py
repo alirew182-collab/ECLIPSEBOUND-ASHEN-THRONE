@@ -1,158 +1,222 @@
 import pygame
-from ui.screens.base_screen import BaseScreen
+
 from config import (
-    COLOR_BG, COLOR_PANEL, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM,
-    COLOR_BORDER, COLOR_HEALTH, STATE_GAME, STATE_MENU,
-    BASE_CLASSES, ATTRIBUTES, MAX_LEVEL
+    ATTRIBUTES, COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH,
 )
+from engine.graphics import sprite_generator
 from localization.localization_manager import t
+from progression.class_tree import ClassSystem
+from ui.screens.base_screen import BaseScreen
+
+START_CLASSES = ["Warrior", "Knight", "Assassin", "Mage", "Necromancer", "Summoner", "Ranger"]
+BONUS_POINTS = 5
+MAX_NAME = 16
 
 
 class CharacterCreationScreen(BaseScreen):
+    """Name, starting class and 5 bonus attribute points."""
+
     def __init__(self, game):
         super().__init__(game)
-        self.name_input = ""
-        self.active_input = True
+        self.classes = ClassSystem()
+        self.reset()
+
+    def reset(self):
+        self.name = ""
         self.class_index = 0
-        self.attribute_points = 20
-        self.attributes = {a: 10 for a in ATTRIBUTES}
-        self.cursor_blink = 0.0
-        self.message = ""
-        self.font_big = None
-        self.font_norm = None
-        self.font_small = None
-        self.max_name_length = 20
+        self.focus = "name"  # name | class | attr
+        self.attr_index = 0
+        self.bonus = {a: 0 for a in ATTRIBUTES}
+        self.error = ""
+        self.ngplus = False
 
     def on_enter(self):
-        self.font_big = self.ui.get_font(40)
-        self.font_norm = self.ui.get_font(20)
-        self.font_small = self.ui.get_font(16)
-        self.message = ""
+        self.reset()
+        self.ngplus = bool(getattr(self.game, "ngplus_requested", False))
+        pygame.key.start_text_input()
 
-    def handle_event(self, event):
-        if event.type == pygame.KEYDOWN:
-            if self.active_input:
-                if event.key == pygame.K_BACKSPACE:
-                    self.name_input = self.name_input[:-1]
-                elif event.key == pygame.K_RETURN:
-                    self.active_input = False
-                elif event.key == pygame.K_TAB:
-                    self.active_input = False
-                else:
-                    ch = event.unicode
-                    if ch and len(self.name_input) < self.max_name_length:
-                        # Allow letters, numbers, spaces, and common punctuation
-                        if ch.isprintable():
-                            self.name_input += ch
-            else:
-                if event.key == pygame.K_LEFT:
-                    self.class_index = (self.class_index - 1) % len(BASE_CLASSES)
-                elif event.key == pygame.K_RIGHT:
-                    self.class_index = (self.class_index + 1) % len(BASE_CLASSES)
-                elif event.key == pygame.K_UP:
-                    self._adjust_attribute(self._focus_attr(), +1)
-                elif event.key == pygame.K_DOWN:
-                    self._adjust_attribute(self._focus_attr(), -1)
-                elif event.key == pygame.K_RETURN:
-                    self._create_character()
-                elif event.key == pygame.K_ESCAPE:
-                    self.game.change_state(STATE_MENU)
+    def on_exit(self):
+        pygame.key.stop_text_input()
 
-    def _focus_attr(self):
-        return ATTRIBUTES[min(len(self.attributes) - 1, 0)]
+    # ------------------------------------------------------------ layout
+    def class_rect(self, i):
+        return pygame.Rect(60, 200 + i * 52, 300, 46)
 
-    def _adjust_attribute(self, attr, delta):
-        if delta > 0 and self.attribute_points > 0:
-            self.attributes[attr] += 1
-            self.attribute_points -= 1
-        elif delta < 0 and self.attributes[attr] > 10:
-            self.attributes[attr] -= 1
-            self.attribute_points += 1
+    def attr_rects(self, i):
+        y = 300 + i * 46
+        return pygame.Rect(860, y, 36, 36), pygame.Rect(1150, y, 36, 36)
 
-    def _validate_name(self):
-        """Validate the name input. Returns (is_valid, error_message)."""
-        name = self.name_input.strip()
-        if not name:
-            return False, t("ui.character_creation.error_empty_name")
-        if len(name) > self.max_name_length:
-            return False, t("ui.character_creation.error_name_too_long", max=self.max_name_length)
-        return True, ""
+    name_rect = pygame.Rect(60, 112, 300, 46)
+    start_rect = pygame.Rect(LOGICAL_WIDTH - 360, 630, 300, 52)
+    back_rect = pygame.Rect(60, 630, 220, 52)
 
-    def _create_character(self):
-        is_valid, error_msg = self._validate_name()
-        if not is_valid:
-            self.message = error_msg
-            self.active_input = True
+    @property
+    def class_name(self):
+        return START_CLASSES[self.class_index]
+
+    def points_left(self):
+        return BONUS_POINTS - sum(self.bonus.values())
+
+    def _change_attr(self, attr, delta):
+        if delta > 0 and self.points_left() > 0:
+            self.bonus[attr] += 1
+        elif delta < 0 and self.bonus[attr] > 0:
+            self.bonus[attr] -= 1
+        else:
             return
-        name = self.name_input.strip()
-        class_name = BASE_CLASSES[self.class_index]
-        self.message = ""
-        self.game.start_new_game(name, class_name)
+        self.sound.play_sfx("menu_select")
 
+    def _start(self):
+        name = self.name.strip()
+        if not name:
+            self.error = t("create.error_empty")
+            self.focus = "name"
+            return
+        self.sound.play_sfx("levelup")
+        self.game.start_new_game(name, self.class_name, {k: v for k, v in self.bonus.items() if v},
+                                 ngplus=self.ngplus)
+
+    # ------------------------------------------------------------ input
+    def handle_event(self, event):
+        if event.type == pygame.TEXTINPUT and self.focus == "name":
+            if len(self.name) < MAX_NAME and event.text.isprintable():
+                self.name = (self.name + event.text)[:MAX_NAME]
+                self.error = ""
+            return
+        if event.type == pygame.KEYDOWN:
+            self._key(event)
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            self._click(event.pos)
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
+            self.back()
+
+    def _key(self, event):
+        key = event.key
+        if key == pygame.K_ESCAPE:
+            self.back()
+        elif key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+            self._start()
+        elif key == pygame.K_TAB:
+            order = ["name", "class", "attr"]
+            self.focus = order[(order.index(self.focus) + 1) % len(order)]
+        elif self.focus == "name":
+            if key == pygame.K_BACKSPACE:
+                self.name = self.name[:-1]
+            elif key == pygame.K_DOWN:
+                self.focus = "class"
+        elif self.focus == "class":
+            if key in (pygame.K_UP, pygame.K_w):
+                if self.class_index == 0:
+                    self.focus = "name"
+                else:
+                    self.class_index -= 1
+            elif key in (pygame.K_DOWN, pygame.K_s):
+                self.class_index = min(len(START_CLASSES) - 1, self.class_index + 1)
+            elif key in (pygame.K_RIGHT, pygame.K_d):
+                self.focus = "attr"
+        elif self.focus == "attr":
+            attr = ATTRIBUTES[self.attr_index]
+            if key in (pygame.K_UP, pygame.K_w):
+                self.attr_index = (self.attr_index - 1) % len(ATTRIBUTES)
+            elif key in (pygame.K_DOWN, pygame.K_s):
+                self.attr_index = (self.attr_index + 1) % len(ATTRIBUTES)
+            elif key in (pygame.K_RIGHT, pygame.K_d, pygame.K_PLUS, pygame.K_EQUALS, pygame.K_KP_PLUS):
+                self._change_attr(attr, 1)
+            elif key in (pygame.K_LEFT, pygame.K_a, pygame.K_MINUS, pygame.K_KP_MINUS):
+                if self.bonus[attr] == 0 and key in (pygame.K_LEFT, pygame.K_a):
+                    self.focus = "class"
+                else:
+                    self._change_attr(attr, -1)
+
+    def _click(self, pos):
+        if self.name_rect.collidepoint(pos):
+            self.focus = "name"
+            pygame.key.start_text_input()
+            return
+        for i in range(len(START_CLASSES)):
+            if self.class_rect(i).collidepoint(pos):
+                self.class_index = i
+                self.focus = "class"
+                self.sound.play_sfx("menu_select")
+                return
+        for i, attr in enumerate(ATTRIBUTES):
+            minus, plus = self.attr_rects(i)
+            if minus.collidepoint(pos):
+                self.attr_index, self.focus = i, "attr"
+                self._change_attr(attr, -1)
+                return
+            if plus.collidepoint(pos):
+                self.attr_index, self.focus = i, "attr"
+                self._change_attr(attr, 1)
+                return
+        if self.start_rect.collidepoint(pos):
+            self._start()
+        elif self.back_rect.collidepoint(pos):
+            self.back()
+
+    # ------------------------------------------------------------ draw
     def draw(self, surface):
-        surface.fill(COLOR_BG)
-        w, h = surface.get_size()
-        cx = w // 2
-
-        # Title
-        self.ui.draw_text(surface, t("ui.character_creation.title"), cx, 60, size=40, color=COLOR_GOLD, center=True)
-
-        # Name input
-        nx = cx - 250
-        self.ui.draw_text(surface, t("ui.character_creation.name"), nx, 140, size=24, color=COLOR_TEXT)
-        input_rect = pygame.Rect(nx, 170, 500, 44)
-        color = COLOR_GOLD if self.active_input else COLOR_PANEL
-        pygame.draw.rect(surface, COLOR_PANEL, input_rect, border_radius=4)
-        pygame.draw.rect(surface, color, input_rect, width=2, border_radius=4)
-        show_name = self.name_input
-        if self.active_input and int(self.cursor_blink * 2) % 2 == 0:
-            show_name += "_"
-        self.ui.draw_text(surface, show_name, nx + 15, 180, size=24, color=COLOR_TEXT)
-        # Character count
-        self.ui.draw_text(surface, f"{len(self.name_input)}/{self.max_name_length}", nx + 360, 148, size=14, color=COLOR_TEXT_DIM)
-
-        # Class selection
-        self.ui.draw_text(surface, t("ui.character_creation.class"), nx, 240, size=24, color=COLOR_TEXT)
-        class_name = BASE_CLASSES[self.class_index]
-        # Get localized class name
-        loc_class_name = t(f"classes.{class_name}.name", class_name)
-        cls_text = f"< {loc_class_name} >"
-        cw = self.font_norm.size(cls_text)[0]
-        crect = pygame.Rect(cx - cw // 2 - 20, 270, cw + 40, 44)
-        pygame.draw.rect(surface, COLOR_PANEL, crect, border_radius=4)
-        pygame.draw.rect(surface, COLOR_BORDER, crect, width=2, border_radius=4)
-        self.ui.draw_text(surface, cls_text, cx - cw // 2, 280, size=24, color=COLOR_GOLD, center=True)
-        # Class description
-        from characters.player import Player
-        tmp = Player("x", class_name)
-        desc = tmp.class_system.get_class(class_name).get("description", "")
-        loc_desc = t(f"classes.{class_name}.description", desc)
-        self.ui.draw_text(surface, loc_desc, cx - 300, 330, size=16, color=COLOR_TEXT_DIM)
-
-        # Attributes
-        self.ui.draw_text(surface, t("ui.character_creation.attributes", points=self.attribute_points), nx, 380, size=20, color=COLOR_GOLD)
-        ay = 415
-        for attr in ATTRIBUTES:
-            val = self.attributes[attr]
-            loc_attr = t(f"attributes.{attr}", attr)
-            line = f"{loc_attr}: {val}"
-            self.ui.draw_text(surface, line, nx, ay, size=18, color=COLOR_TEXT)
-            # +/- buttons
-            plus_rect = pygame.Rect(nx + 200, ay - 4, 24, 24)
-            minus_rect = pygame.Rect(nx + 230, ay - 4, 24, 24)
-            pygame.draw.rect(surface, COLOR_PANEL, plus_rect, border_radius=3)
-            pygame.draw.rect(surface, COLOR_GOLD, plus_rect, width=1, border_radius=3)
-            self.ui.draw_text(surface, "+", nx + 207, ay - 2, size=16, color=COLOR_GOLD)
-            pygame.draw.rect(surface, COLOR_PANEL, minus_rect, border_radius=3)
-            pygame.draw.rect(surface, COLOR_GOLD, minus_rect, width=1, border_radius=3)
-            self.ui.draw_text(surface, "-", nx + 237, ay - 2, size=16, color=COLOR_GOLD)
-            ay += 30
-
-        # Hint
-        self.ui.draw_text(surface, t("ui.character_creation.hint"), cx, h - 60, size=16, color=COLOR_TEXT_DIM, center=True)
-
-        if self.message:
-            self.ui.draw_text(surface, self.message, cx, h - 100, size=18, color=(255, 80, 80), center=True)
-
-    def update(self, dt):
-        self.cursor_blink += dt
+        self.fill(surface)
+        self.ui.draw_title(surface, t("create.title_ngplus") if self.ngplus else t("create.title"), 40)
+        mouse = self.game.mouse_pos()
+        # name
+        self.ui.draw_text(surface, t("create.name"), 60, 86, size=18, color=COLOR_TEXT_DIM)
+        focused = self.focus == "name"
+        self.ui.draw_panel(surface, *self.name_rect, color=COLOR_PANEL_HOVER if focused else (30, 26, 38))
+        caret = "|" if focused and (pygame.time.get_ticks() // 500) % 2 == 0 else ""
+        shown = self.name + caret if (self.name or focused) else t("create.name_placeholder")
+        self.ui.draw_text(surface, shown, self.name_rect.x + 12, self.name_rect.y + 11, size=22,
+                          color=COLOR_TEXT if self.name else COLOR_TEXT_DIM)
+        # classes
+        self.ui.draw_text(surface, t("create.class"), 60, 172, size=18, color=COLOR_TEXT_DIM)
+        for i, cls in enumerate(START_CLASSES):
+            rect = self.class_rect(i)
+            selected = i == self.class_index
+            self.ui.draw_button(surface, rect, t(f"classes.{cls}.name", default=cls),
+                                hovered=selected or rect.collidepoint(mouse), size=20)
+            if selected and self.focus == "class":
+                pygame.draw.rect(surface, COLOR_GOLD, rect.inflate(6, 6), width=2, border_radius=10)
+        # class card
+        cls = self.class_name
+        self.ui.draw_panel(surface, 390, 112, 420, 500)
+        sprite = sprite_generator.character_sprite(cls, size=128)
+        surface.blit(sprite, (600 - 64, 130))
+        self.ui.draw_text(surface, t(f"classes.{cls}.name", default=cls), 600, 270, size=28, color=COLOR_GOLD, center=True)
+        self.ui.draw_text(surface, t(f"classes.{cls}.description"), 410, 300, size=17, width=380)
+        self.ui.draw_text(surface, t(f"classes.{cls}.playstyle"), 410, 380, size=16, color=COLOR_TEXT_DIM, width=380)
+        role_key = "create.role_caster" if cls in ("Mage", "Necromancer", "Summoner") else (
+            "create.role_ranged" if cls == "Ranger" else "create.role_melee")
+        self.ui.draw_text(surface, t(role_key), 410, 450, size=16, color=(170, 200, 255), width=380)
+        self.ui.draw_text(surface, t("create.evolves"), 410, 500, size=15, color=COLOR_TEXT_DIM, width=380)
+        evo = {"Warrior": "Berserker / Paladin / Spellblade", "Knight": "Paladin", "Assassin": "Shadow Hunter",
+               "Mage": "Arcane Sovereign", "Necromancer": "Arcane Sovereign", "Summoner": "Arcane Sovereign",
+               "Ranger": "Shadow Hunter"}[cls]
+        names = " / ".join(t(f"classes.{c}.name", default=c) for c in evo.split(" / "))
+        self.ui.draw_text(surface, names, 410, 524, size=16, color=(210, 180, 120), width=380)
+        # attributes
+        base = (self.classes.get_class(cls) or {}).get("base_attributes", {})
+        self.ui.draw_panel(surface, 840, 112, 380, 500)
+        self.ui.draw_text(surface, t("create.attributes"), 860, 130, size=22, color=COLOR_GOLD)
+        self.ui.draw_text(surface, t("create.points_left", points=self.points_left()), 860, 166, size=18,
+                          color=(120, 230, 140) if self.points_left() else COLOR_TEXT_DIM)
+        self.ui.draw_text(surface, t("create.attr_hint"), 860, 196, size=14, color=COLOR_TEXT_DIM, width=340)
+        for i, attr in enumerate(ATTRIBUTES):
+            minus, plus = self.attr_rects(i)
+            active = self.focus == "attr" and i == self.attr_index
+            if active:
+                pygame.draw.rect(surface, COLOR_PANEL_HOVER, (852, minus.y - 4, 344, 44), border_radius=6)
+            self.ui.draw_button(surface, minus, "-", hovered=minus.collidepoint(mouse), size=22,
+                                enabled=self.bonus[attr] > 0)
+            self.ui.draw_button(surface, plus, "+", hovered=plus.collidepoint(mouse), size=22,
+                                enabled=self.points_left() > 0)
+            value = base.get(attr, 10) + self.bonus[attr]
+            label = f"{t('attributes.' + attr, default=attr)}: {value}"
+            if self.bonus[attr]:
+                label += f"  (+{self.bonus[attr]})"
+            self.ui.draw_text(surface, label, 910, minus.y + 7, size=19,
+                              color=COLOR_GOLD if active else COLOR_TEXT)
+        if self.error:
+            self.ui.draw_text(surface, self.error, LOGICAL_WIDTH // 2, 640, size=18, color=(240, 100, 90), center=True)
+        self.ui.draw_button(surface, self.back_rect, t("common.back"), hovered=self.back_rect.collidepoint(mouse), size=20)
+        self.ui.draw_button(surface, self.start_rect, t("create.start"), hovered=self.start_rect.collidepoint(mouse))
+        self.ui.draw_hint(surface, t("create.hint"))

@@ -30,7 +30,7 @@ class Equipment:
 
     def get_total_stats(self):
         total = {}
-        for slot, item in self.slots.items():
+        for _slot, item in self.slots.items():
             if item:
                 for stat, val in item.base_stats.items():
                     total[stat] = total.get(stat, 0) + val

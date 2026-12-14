@@ -2,67 +2,599 @@
   "world_regions": [
     {
       "id": "ashen_capital",
-      "name": "Пепельная Столица",
+      "name": {
+        "en": "Ashen Capital",
+        "ru": "Пепельная Столица"
+      },
       "type": "city",
-      "level_range": [1, 10],
       "biome": "urban",
-      "connections": ["ashen_forest", "ruins_of_dawn"]
+      "level_range": [
+        1,
+        3
+      ],
+      "safe": true,
+      "music": "town",
+      "connections": [
+        "ashen_forest",
+        "scar_desert"
+      ],
+      "enemies": [],
+      "description": {
+        "en": "The last free city under the eclipsed sun. Hunters gather here before every expedition.",
+        "ru": "Последний свободный город под затмённым солнцем. Здесь охотники собираются перед каждой вылазкой."
+      },
+      "npcs": [
+        {
+          "id": "elder_marcus",
+          "pos": [
+            700,
+            520
+          ]
+        },
+        {
+          "id": "merchant_elena",
+          "pos": [
+            1100,
+            560
+          ],
+          "shop": true
+        },
+        {
+          "id": "lira",
+          "pos": [
+            900,
+            800
+          ]
+        },
+        {
+          "id": "tower_keeper",
+          "pos": [
+            1500,
+            620
+          ],
+          "tower": true
+        }
+      ],
+      "map_pos": [
+        560,
+        420
+      ]
     },
     {
       "id": "ashen_forest",
-      "name": "Пепельный Лес",
+      "name": {
+        "en": "Ashen Forest",
+        "ru": "Пепельный Лес"
+      },
       "type": "forest",
-      "level_range": [5, 15],
       "biome": "forest",
-      "connections": ["ashen_capital", "sunken_ruins"]
+      "level_range": [
+        1,
+        8
+      ],
+      "music": "forest",
+      "connections": [
+        "ashen_capital",
+        "sunken_ruins"
+      ],
+      "enemies": [
+        "goblin",
+        "wolf",
+        "bandit"
+      ],
+      "description": {
+        "en": "Grey trees that never grow leaves. Goblin packs hunt the roads.",
+        "ru": "Серые деревья без листвы. По дорогам рыщут стаи гоблинов."
+      },
+      "npcs": [
+        {
+          "id": "kain",
+          "pos": [
+            400,
+            400
+          ]
+        }
+      ],
+      "map_pos": [
+        340,
+        330
+      ]
     },
     {
       "id": "sunken_ruins",
-      "name": "Тонущие Руины",
+      "name": {
+        "en": "Sunken Ruins",
+        "ru": "Тонущие Руины"
+      },
       "type": "dungeon",
-      "level_range": [10, 25],
       "biome": "ruins",
-      "connections": ["ashen_forest"]
+      "level_range": [
+        6,
+        14
+      ],
+      "music": "dungeon",
+      "connections": [
+        "ashen_forest"
+      ],
+      "enemies": [
+        "skeleton",
+        "wraith",
+        "shadow"
+      ],
+      "description": {
+        "en": "A drowned city of the First Age. Something still guards its vault.",
+        "ru": "Затопленный город Первой Эпохи. Что-то всё ещё стережёт его хранилище."
+      },
+      "npcs": [
+        {
+          "id": "nexus",
+          "pos": [
+            500,
+            1200
+          ]
+        }
+      ],
+      "boss": {
+        "id": "drowned_warden",
+        "pos": [
+          2000,
+          500
+        ]
+      },
+      "map_pos": [
+        190,
+        190
+      ]
     },
     {
       "id": "scar_desert",
-      "name": "Пустыня Шрама",
+      "name": {
+        "en": "Scar Desert",
+        "ru": "Пустыня Шрама"
+      },
       "type": "desert",
-      "level_range": [20, 40],
       "biome": "desert",
-      "connections": ["ashen_capital"]
+      "level_range": [
+        12,
+        20
+      ],
+      "music": "desert",
+      "connections": [
+        "ashen_capital",
+        "iron_peak_mountains"
+      ],
+      "enemies": [
+        "scorpion",
+        "bandit",
+        "cultist"
+      ],
+      "description": {
+        "en": "A wound left by the fall of the old sun. The Cult of the Deep hides among the dunes.",
+        "ru": "Рана, оставленная падением старого солнца. Среди дюн прячется Культ Глубины."
+      },
+      "npcs": [],
+      "map_pos": [
+        760,
+        540
+      ]
     },
     {
       "id": "iron_peak_mountains",
-      "name": "Железные Пики",
+      "name": {
+        "en": "Iron Peaks",
+        "ru": "Железные Пики"
+      },
       "type": "mountain",
-      "level_range": [35, 60],
       "biome": "mountain",
-      "connections": ["scar_desert"]
+      "level_range": [
+        18,
+        26
+      ],
+      "music": "mountain",
+      "connections": [
+        "scar_desert",
+        "black_castle"
+      ],
+      "enemies": [
+        "golem",
+        "drake",
+        "wolf"
+      ],
+      "description": {
+        "en": "Frozen forges of a vanished empire. Their last guardian still walks.",
+        "ru": "Замёрзшие кузни исчезнувшей империи. Их последний страж всё ещё бродит здесь."
+      },
+      "npcs": [],
+      "boss": {
+        "id": "iron_colossus",
+        "pos": [
+          1900,
+          400
+        ]
+      },
+      "map_pos": [
+        930,
+        330
+      ]
     },
     {
       "id": "black_castle",
-      "name": "Чёрный Замок",
+      "name": {
+        "en": "Black Castle",
+        "ru": "Чёрный Замок"
+      },
       "type": "castle",
-      "level_range": [50, 80],
-      "biome": "urban",
-      "connections": ["iron_peak_mountains"]
+      "biome": "castle",
+      "level_range": [
+        24,
+        32
+      ],
+      "music": "dungeon",
+      "connections": [
+        "iron_peak_mountains"
+      ],
+      "enemies": [
+        "knight",
+        "wraith",
+        "cultist",
+        "shadow"
+      ],
+      "description": {
+        "en": "The throne of ash. The Oracle waits at the top of the tower.",
+        "ru": "Трон пепла. На вершине башни ждёт Оракул."
+      },
+      "npcs": [
+        {
+          "id": "oracle",
+          "pos": [
+            1600,
+            700
+          ]
+        }
+      ],
+      "boss": {
+        "id": "ashron",
+        "pos": [
+          2000,
+          700
+        ],
+        "final": true
+      },
+      "map_pos": [
+        1090,
+        170
+      ],
+      "requires_flag": "colossus_defeated"
     }
   ],
-  "npcs": [
-    {
-      "id": "elder_marcus",
-      "name": "Старейшина Маркус",
-      "location": "ashen_capital",
-      "role": "trainer",
-      "dialogue": ["Добро пожаловать, охотник.", "Эклипс изменил всё...", "Ты готов к испытаниям башни?"]
+  "npcs": {
+    "elder_marcus": {
+      "name": {
+        "en": "Elder Marcus",
+        "ru": "Старейшина Маркус"
+      },
+      "role": {
+        "en": "Hunter elder",
+        "ru": "Старейшина охотников"
+      },
+      "dialogue": "d_intro_marcus",
+      "dialogue_after": "d_marcus_repeat"
     },
-    {
-      "id": "merchant_elena",
-      "name": "Торговка Елена",
-      "location": "ashen_capital",
-      "role": "merchant",
-      "dialogue": ["Лучшие товары в городе.", "У меня есть редкие руны."]
+    "merchant_elena": {
+      "name": {
+        "en": "Merchant Elena",
+        "ru": "Торговка Елена"
+      },
+      "role": {
+        "en": "Merchant",
+        "ru": "Торговец"
+      },
+      "dialogue": "d_elena"
+    },
+    "lira": {
+      "name": {
+        "en": "Lira",
+        "ru": "Лира"
+      },
+      "role": {
+        "en": "A-rank huntress",
+        "ru": "Охотница ранга A"
+      },
+      "dialogue": "d_lira_brother",
+      "dialogue_after": "d_lira_repeat"
+    },
+    "tower_keeper": {
+      "name": {
+        "en": "Keeper of the Tower",
+        "ru": "Хранитель Башни"
+      },
+      "role": {
+        "en": "Tower of Trials",
+        "ru": "Башня Испытаний"
+      },
+      "dialogue": "d_tower_keeper"
+    },
+    "kain": {
+      "name": {
+        "en": "Kain",
+        "ru": "Кайн"
+      },
+      "role": {
+        "en": "Mage of the Silent Order",
+        "ru": "Маг Ордена Молчаливых"
+      },
+      "dialogue": "d_kain_secret",
+      "dialogue_after": "d_kain_repeat"
+    },
+    "nexus": {
+      "name": {
+        "en": "Nexus",
+        "ru": "Нексус"
+      },
+      "role": {
+        "en": "The Observer",
+        "ru": "Наблюдатель"
+      },
+      "dialogue": "d_nexus_void",
+      "dialogue_after": "d_nexus_repeat"
+    },
+    "oracle": {
+      "name": {
+        "en": "The Oracle",
+        "ru": "Оракул"
+      },
+      "role": {
+        "en": "Keeper of the cycle",
+        "ru": "Хранительница цикла"
+      },
+      "dialogue": "d_oracle_final",
+      "dialogue_after": "d_oracle_repeat"
     }
-  ]
+  },
+  "enemies": {
+    "goblin": {
+      "name": {
+        "en": "Goblin Raider",
+        "ru": "Гоблин-налётчик"
+      },
+      "hp": 0.8,
+      "dmg": 0.85,
+      "speed": 120,
+      "range": 46,
+      "dtype": "physical"
+    },
+    "wolf": {
+      "name": {
+        "en": "Ash Wolf",
+        "ru": "Пепельный волк"
+      },
+      "hp": 0.7,
+      "dmg": 0.9,
+      "speed": 165,
+      "range": 44,
+      "dtype": "physical"
+    },
+    "bandit": {
+      "name": {
+        "en": "Road Bandit",
+        "ru": "Дорожный бандит"
+      },
+      "hp": 1.0,
+      "dmg": 1.0,
+      "speed": 115,
+      "range": 50,
+      "dtype": "physical"
+    },
+    "skeleton": {
+      "name": {
+        "en": "Drowned Skeleton",
+        "ru": "Утопленный скелет"
+      },
+      "hp": 1.0,
+      "dmg": 1.0,
+      "speed": 105,
+      "range": 50,
+      "dtype": "physical"
+    },
+    "wraith": {
+      "name": {
+        "en": "Grey Wraith",
+        "ru": "Серый призрак"
+      },
+      "hp": 0.8,
+      "dmg": 1.15,
+      "speed": 125,
+      "range": 140,
+      "dtype": "ice",
+      "ranged": true
+    },
+    "shadow": {
+      "name": {
+        "en": "Shadow Spawn",
+        "ru": "Порождение тени"
+      },
+      "hp": 0.9,
+      "dmg": 1.1,
+      "speed": 130,
+      "range": 52,
+      "dtype": "shadow"
+    },
+    "scorpion": {
+      "name": {
+        "en": "Dune Scorpion",
+        "ru": "Дюнный скорпион"
+      },
+      "hp": 1.1,
+      "dmg": 1.0,
+      "speed": 125,
+      "range": 50,
+      "dtype": "poison"
+    },
+    "cultist": {
+      "name": {
+        "en": "Cultist of the Deep",
+        "ru": "Культист Глубины"
+      },
+      "hp": 0.9,
+      "dmg": 1.2,
+      "speed": 110,
+      "range": 160,
+      "dtype": "fire",
+      "ranged": true
+    },
+    "golem": {
+      "name": {
+        "en": "Forge Golem",
+        "ru": "Кузнечный голем"
+      },
+      "hp": 1.6,
+      "dmg": 1.2,
+      "speed": 80,
+      "range": 56,
+      "dtype": "physical"
+    },
+    "drake": {
+      "name": {
+        "en": "Peak Drake",
+        "ru": "Горный дрейк"
+      },
+      "hp": 1.2,
+      "dmg": 1.15,
+      "speed": 140,
+      "range": 150,
+      "dtype": "fire",
+      "ranged": true
+    },
+    "knight": {
+      "name": {
+        "en": "Ash Knight",
+        "ru": "Пепельный рыцарь"
+      },
+      "hp": 1.4,
+      "dmg": 1.2,
+      "speed": 105,
+      "range": 58,
+      "dtype": "physical"
+    }
+  },
+  "bosses": {
+    "drowned_warden": {
+      "name": {
+        "en": "The Drowned Warden",
+        "ru": "Утопленный Страж"
+      },
+      "level": 12,
+      "hp_mult": 9,
+      "dmg_mult": 1.4,
+      "sprite": "skeleton",
+      "dtype": "ice",
+      "music": "boss",
+      "phases": [
+        {
+          "threshold": 0.6,
+          "name": {
+            "en": "Rising Tide",
+            "ru": "Прилив"
+          }
+        },
+        {
+          "threshold": 0.3,
+          "name": {
+            "en": "Black Water",
+            "ru": "Чёрная вода"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1500,
+        "gold": 400,
+        "variables": {
+          "knowledge": 10,
+          "ancient_truth": 15
+        },
+        "flags": [
+          "first_artefact_found"
+        ]
+      }
+    },
+    "iron_colossus": {
+      "name": {
+        "en": "The Iron Colossus",
+        "ru": "Железный Колосс"
+      },
+      "level": 22,
+      "hp_mult": 10,
+      "dmg_mult": 1.5,
+      "sprite": "golem",
+      "dtype": "physical",
+      "music": "boss",
+      "phases": [
+        {
+          "threshold": 0.6,
+          "name": {
+            "en": "Molten Core",
+            "ru": "Расплавленное ядро"
+          }
+        },
+        {
+          "threshold": 0.3,
+          "name": {
+            "en": "Last Forge",
+            "ru": "Последняя кузня"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 4000,
+        "gold": 900,
+        "variables": {
+          "ancient_truth": 15,
+          "knowledge": 10,
+          "forgotten_memories": 10
+        },
+        "flags": [
+          "colossus_defeated"
+        ]
+      }
+    },
+    "ashron": {
+      "name": {
+        "en": "Ashron, the Ashen King",
+        "ru": "Ашрон, Пепельный Король"
+      },
+      "level": 30,
+      "hp_mult": 12,
+      "dmg_mult": 1.6,
+      "sprite": "drake",
+      "dtype": "fire",
+      "music": "boss",
+      "final": true,
+      "phases": [
+        {
+          "threshold": 0.6,
+          "name": {
+            "en": "Ashron's Fury",
+            "ru": "Ярость Ашрона"
+          }
+        },
+        {
+          "threshold": 0.3,
+          "name": {
+            "en": "Final Eclipse",
+            "ru": "Последнее затмение"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 8000,
+        "gold": 2000,
+        "variables": {
+          "ancient_truth": 10
+        },
+        "flags": [
+          "ashron_defeated"
+        ]
+      }
+    }
+  }
 }

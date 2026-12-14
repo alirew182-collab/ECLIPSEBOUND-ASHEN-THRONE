@@ -1,224 +1,119 @@
+"""Damage rules shared by the real-time battlefield.
+
+All randomness goes through ``rng`` so the rules can be tested deterministically.
+"""
+
 import random
-import time
-from combat.effects import EffectSystem
+
 from combat.combo import ComboSystem
-from combat.statuses import StatusEffect, StatusManager
+
+ELEMENT_COLORS = {
+    "physical": (230, 230, 230),
+    "fire": (255, 120, 50),
+    "ice": (130, 210, 255),
+    "lightning": (210, 220, 255),
+    "poison": (140, 220, 80),
+    "shadow": (175, 110, 225),
+    "holy": (250, 230, 130),
+}
+
+# Damage-over-time / control effects applied by skills.
+STATUS_RULES = {
+    "burn": {"duration": 3.0, "dot": 0.15, "slow": 0.0},
+    "poison": {"duration": 4.0, "dot": 0.12, "slow": 0.0},
+    "shadow_blight": {"duration": 4.0, "dot": 0.14, "slow": 0.0},
+    "chill": {"duration": 2.5, "dot": 0.0, "slow": 0.4},
+}
+
+CRIT_MULTIPLIER = 1.75
+BLOCK_REDUCTION = 0.7  # normal block removes 70% of damage
+PERFECT_BLOCK_WINDOW = 0.22  # seconds after pressing block
+
+
+class HitResult:
+    __slots__ = ("damage", "crit", "missed", "blocked", "perfect", "damage_type")
+
+    def __init__(self, damage=0, crit=False, missed=False, blocked=False, perfect=False, damage_type="physical"):
+        self.damage = damage
+        self.crit = crit
+        self.missed = missed
+        self.blocked = blocked
+        self.perfect = perfect
+        self.damage_type = damage_type
+
+    def __repr__(self):
+        return (f"HitResult(damage={self.damage}, crit={self.crit}, missed={self.missed}, "
+                f"blocked={self.blocked}, perfect={self.perfect})")
+
+
+def mitigate(amount, defense):
+    """Diminishing-returns armour formula: 100 defense halves damage-ish."""
+    return amount * 100.0 / (100.0 + max(0.0, defense) * 1.5)
+
+
+def combo_multiplier(combo):
+    return 1.0 + 0.04 * min(max(combo - 1, 0), 10)
+
+
+def player_hit(player, target, skill=None, combo=1, rng=random):
+    """Damage the player deals to ``target`` (an Enemy/Boss) with a basic attack or skill."""
+    mult = skill.effective_multiplier() if skill else 1.0
+    dtype = (skill.damage_type if skill and skill.damage_type else "physical")
+    amount = player.attack_power() * mult * combo_multiplier(combo) * rng.uniform(0.9, 1.1)
+    crit = rng.random() < player.crit_chance()
+    if crit:
+        amount *= CRIT_MULTIPLIER
+    amount = mitigate(amount, getattr(target, "defense", 0))
+    return HitResult(max(1, int(amount)), crit=crit, damage_type=dtype)
+
+
+def enemy_hit(enemy, player, blocking=False, block_age=99.0, invulnerable=False, rng=random, multiplier=1.0):
+    """Damage ``enemy`` deals to the player, honouring evasion, block and i-frames."""
+    dtype = getattr(enemy, "damage_type", "physical")
+    if invulnerable:
+        return HitResult(0, missed=True, damage_type=dtype)
+    if not blocking and rng.random() < player.evade_chance():
+        return HitResult(0, missed=True, damage_type=dtype)
+    amount = enemy.damage * multiplier * rng.uniform(0.9, 1.1)
+    crit = rng.random() < 0.05
+    if crit:
+        amount *= 1.5
+    amount = mitigate(amount, player.resistance(dtype))
+    if blocking:
+        if block_age <= PERFECT_BLOCK_WINDOW:
+            return HitResult(0, crit=crit, blocked=True, perfect=True, damage_type=dtype)
+        amount *= (1.0 - BLOCK_REDUCTION)
+        return HitResult(max(1, int(amount)), crit=crit, blocked=True, damage_type=dtype)
+    return HitResult(max(1, int(amount)), crit=crit, damage_type=dtype)
+
+
+def status_tick_damage(status_id, source_damage):
+    rule = STATUS_RULES.get(status_id)
+    if not rule:
+        return 0
+    return max(1, int(source_damage * rule["dot"])) if rule["dot"] else 0
 
 
 class CombatEngine:
-    """Real-time action combat engine with dodge, block, counter, combos, crits, resistances, elemental effects."""
-
-    ELEMENTAL_TYPE = {
-        "physical": {"color": (200, 200, 200), "resist_stat": None},
-        "fire": {"color": (255, 80, 40), "resist_stat": "WIS"},
-        "ice": {"color": (120, 200, 255), "resist_stat": "WIS"},
-        "lightning": {"color": (200, 220, 255), "resist_stat": "WIS"},
-        "poison": {"color": (140, 220, 80), "resist_stat": "VIT"},
-        "shadow": {"color": (160, 100, 200), "resist_stat": "WIS"},
-        "holy": {"color": (240, 220, 120), "resist_stat": "WIS"},
-    }
+    """Thin stateful wrapper kept for tools/tests: combo tracking + a text log."""
 
     def __init__(self):
-        self.effects = EffectSystem()
-        self.statuses = StatusManager()
         self.combo = ComboSystem()
-        self.active = False
-        self.attacker = None
-        self.defender = None
         self.log = []
-        self.last_attack_time = 0.0
-        self.combo_window = 1.5  # seconds to keep combo alive
 
-    def start_combat(self, attacker, defender):
-        self.active = True
-        self.attacker = attacker
-        self.defender = defender
-        self.log = [f"Бой начат: {attacker.name} против {defender.name}"]
-        self.combo.reset()
-        self.statuses.clear(defender)
+    def player_attack(self, player, enemy, skill=None, rng=random):
+        self.combo.hit(1)
+        result = player_hit(player, enemy, skill, self.combo.count, rng=rng)
+        dead = enemy.stats.take_damage(result.damage)
+        self._log(f"{player.name} -> {enemy.name}: {result.damage}{' CRIT' if result.crit else ''}")
+        return dead, result
 
-    def end_combat(self):
-        self.active = False
-        self.attacker = None
-        self.defender = None
-        self.combo.reset()
-        self.statuses.clear(self.defender)
+    def enemy_attack(self, enemy, player, blocking=False, block_age=99.0, rng=random):
+        result = enemy_hit(enemy, player, blocking=blocking, block_age=block_age, rng=rng)
+        dead = player.stats.take_damage(result.damage) if result.damage else False
+        self._log(f"{enemy.name} -> {player.name}: {result.damage}")
+        return dead, result
 
-    # ---- Player actions ----
-    def player_attack(self, player, enemy, skill=None):
-        if not self.active:
-            self.start_combat(player, enemy)
-        now = time.time()
-        # Combo timing
-        if now - self.last_attack_time <= self.combo_window:
-            self.combo.hit(1)
-        else:
-            self.combo.reset()
-            self.combo.hit(1)
-        self.last_attack_time = now
-
-        # Base damage from stats + weapon
-        weapon_dmg = 0
-        equipped = player.equipment.slots.get("weapon")
-        if equipped:
-            weapon_dmg = equipped.get_total_stat("ATTACK")
-        base_damage = 6 + player.attributes.STR * 1.8 + weapon_dmg
-        if skill:
-            base_damage = int(base_damage * skill.get("damage_multiplier", 1.0))
-
-        # Enemy dodge check
-        enemy_dodge = self._dodge_chance(enemy)
-        if random.random() < enemy_dodge:
-            msg = f"{enemy.name} увернулся от атаки!"
-            self.log.append(msg)
-            self.combo.reset()
-            self._trim_log()
-            return False, 0, False, "dodged"
-
-        # Player block/counter by enemy? No, enemy is defender here.
-        damage, crit = self._calculate_damage(player, enemy, base_damage,
-                                              skill.get("damage_type", "physical") if skill else "physical",
-                                              skill)
-        damage = int(damage * self.combo.get_multiplier())
-        # Apply statuses from skill
-        if skill:
-            self._apply_skill_status(enemy, skill)
-        dead = self.statuses.apply_damage(enemy, damage)
-        msg = f"{player.name} наносит {damage} урона {enemy.name}"
-        if crit:
-            msg += " [КРИТ]"
-        if self.combo.count > 1:
-            msg += f" [Комбо x{self.combo.count}]"
-        self.log.append(msg)
-        self._trim_log()
-        return dead, damage, crit, "hit"
-
-    def player_dodge(self, player):
-        """Player attempts to dodge the next incoming attack. Returns dodge chance used."""
-        chance = 0.10 + player.attributes.AGI * 0.004
-        # Equipment/stats bonus
-        return random.random() < chance, chance
-
-    def player_block(self, player):
-        """Player blocks. Returns damage multiplier (0.0-1.0) and whether it was a perfect block."""
-        base = 0.25 + player.attributes.VIT * 0.003
-        equipped_shield = player.equipment.slots.get("shield")
-        if equipped_shield:
-            base += equipped_shield.get_total_stat("DEFENSE") * 0.01
-        # Roll
-        rolled = random.random()
-        if rolled < base * 0.6:
-            return 0.15, True  # perfect block
-        elif rolled < base:
-            return 0.4, False  # normal block
-        return 1.0, False  # no block
-
-    def player_counter(self, player, enemy, incoming_damage):
-        """Counterattack after a successful block. Returns damage dealt."""
-        chance = 0.10 + player.attributes.STR * 0.003
-        if random.random() < chance:
-            dmg = int(incoming_damage * 0.8 + player.attributes.STR * 1.5)
-            dead = self.statuses.apply_damage(enemy, dmg)
-            self.log.append(f"{player.name} контратакует на {dmg} урона!")
-            self._trim_log()
-            return dmg, dead
-        return 0, False
-
-    # ---- Enemy actions ----
-    def enemy_attack(self, enemy, player):
-        base_damage = 6 + enemy.level * 2.5
-        # Enemy unique attacks by type
-        dmg_type = "physical"
-        if enemy.enemy_type == "shadow":
-            dmg_type = "shadow"
-        elif enemy.enemy_type == "skeleton":
-            dmg_type = "physical"
-        elif enemy.enemy_type == "wolf":
-            dmg_type = "physical"
-        elif enemy.enemy_type == "bandit":
-            dmg_type = "physical"
-        damage, crit = self._calculate_damage(enemy, player, base_damage, dmg_type)
-        # Player dodge
-        dodged, _ = self.player_dodge(player)
-        if dodged:
-            self.log.append(f"{player.name} увернулся от атаки {enemy.name}!")
-            self._trim_log()
-            return False, 0, True, "dodged"
-        # Player block
-        mult, perfect = self.player_block(player)
-        if mult < 1.0:
-            damage = int(damage * mult)
-            block_msg = "идеальный блок" if perfect else "блок"
-            self.log.append(f"{player.name} использует {block_msg}! Урон снижен.")
-            # Counter chance
-            cdmg, cdead = self.player_counter(player, enemy, damage)
-            if cdmg > 0:
-                self.log.append(f"{player.name} контратакует на {cdmg} урона!")
-                self._trim_log()
-                if cdead:
-                    return True, damage, crit, "countered"
-                return False, damage, crit, "countered"
-            self._trim_log()
-            return False, damage, crit, "blocked"
-        dead = self.statuses.apply_damage(player, damage)
-        msg = f"{enemy.name} наносит {damage} урона {player.name}"
-        if crit:
-            msg += " [КРИТ]"
-        self.log.append(msg)
-        self._trim_log()
-        return dead, damage, crit, "hit"
-
-    # ---- Damage calculation ----
-    def _calculate_damage(self, attacker, defender, base_damage, damage_type="physical", skill=None):
-        crit = False
-        crit_chance = 0.05
-        if hasattr(attacker, 'attributes'):
-            crit_chance += attacker.attributes.LUCK * 0.002
-        # Skill/gear crit bonus
-        if skill:
-            crit_chance += skill.get("crit_bonus", 0)
-        if random.random() < crit_chance:
-            base_damage *= 2.0
-            crit = True
-        # Resistance from defender
-        resistance = 0.0
-        info = self.ELEMENTAL_TYPE.get(damage_type, self.ELEMENTAL_TYPE["physical"])
-        resist_stat = info["resist_stat"]
-        if resist_stat and hasattr(defender, 'attributes'):
-            resistance = getattr(defender.attributes, resist_stat) * 0.4
-        # Flat defense from armor
-        armor_def = 0
-        if hasattr(defender, 'equipment'):
-            armor_def = defender.equipment.get_total_stats().get("DEFENSE", 0) * 0.5
-        final_damage = max(1, int(base_damage - resistance - armor_def))
-        return final_damage, crit
-
-    def _dodge_chance(self, target):
-        chance = 0.05
-        if hasattr(target, 'attributes'):
-            chance += target.attributes.AGI * 0.003
-        return min(chance, 0.45)
-
-    def _apply_skill_status(self, target, skill):
-        dtype = skill.get("damage_type", "physical")
-        if dtype == "fire":
-            self.statuses.add(target, "burn", duration=4.0, tick_damage=5)
-        elif dtype == "ice":
-            self.statuses.add(target, "chill", duration=2.0, slow=0.5)
-        elif dtype == "poison":
-            self.statuses.add(target, "poison", duration=6.0, tick_damage=4)
-        elif dtype == "shadow":
-            self.statuses.add(target, "shadow_blight", duration=5.0, tick_damage=6)
-
-    def update(self, dt):
-        self.combo.update(dt)
-        self.effects.update(dt)
-        self.statuses.update(dt)
-        # Combo decay
-        now = time.time()
-        if now - self.last_attack_time > self.combo_window:
-            self.combo.decay(dt)
-
-    def _trim_log(self):
-        if len(self.log) > 30:
-            self.log = self.log[-30:]
+    def _log(self, line):
+        self.log.append(line)
+        del self.log[:-30]

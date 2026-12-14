@@ -2,133 +2,277 @@
   "endings": [
     {
       "ending_id": "end_true",
-      "name": "Пересоздание",
       "category": "true",
-      "description": "Герой узнаёт истинную природу мира и принимает решение о судьбе симуляции.",
+      "priority": 100,
+      "name": {
+        "en": "Re-creation",
+        "ru": "Пересоздание"
+      },
+      "description": {
+        "en": "The hero learns the true nature of the world and decides the fate of the cycle.",
+        "ru": "Герой узнаёт истинную природу мира и решает судьбу цикла."
+      },
+      "epilogue_text": {
+        "en": "{player_name} breaks the wheel. The cycle continues — but this time it is written by living hands.",
+        "ru": "{player_name} разрывает колесо. Цикл продолжается — но теперь его пишут живые руки."
+      },
+      "secret_hint": {
+        "en": "Uncover the ancient truth across playthroughs and tell the Oracle you will break the cycle.",
+        "ru": "Раскрой древнюю истину за несколько прохождений и скажи Оракулу, что разорвёшь цикл."
+      },
       "unlock_conditions": {
-        "flags": {"oracle_truth_told": true},
-        "variables": {"knowledge": 90, "ancient_truth": 80, "trust": 70},
+        "ending_flags": [
+          "end_true_unlock"
+        ],
+        "flags": {
+          "oracle_truth_told": true
+        },
+        "variables": {
+          "knowledge": 70,
+          "ancient_truth": 70
+        },
         "min_playthroughs": 2
       },
-      "epilogue_text": "Ты принимаешь решение о судьбе мира. Цикл продолжается, но иначе.",
-      "requires_ng_plus": true,
-      "secret_hint": "Найди все эха памяти и поговори с Оракулом о циклах."
-    },
-    {
-      "ending_id": "end_good",
-      "name": "Хранитель Печати",
-      "category": "good",
-      "description": "Герой укрепляет печать, Штиль отступает, мир спасён, но тайна не раскрыта.",
-      "unlock_conditions": {
-        "variables": {"knowledge": 50, "trust": 60, "world_corruption": 30},
-        "max_variables": {"world_corruption": 30}
-      },
-      "epilogue_text": "Мир спасён. Башни остаются под защитой. Ты становишься легендой.",
-      "requires_ng_plus": false,
-      "secret_hint": ""
-    },
-    {
-      "ending_id": "end_bad",
-      "name": "Раскол Федерации",
-      "category": "bad",
-      "description": "Мир не спасён. Федерация распадается, города падают под натиском Штиля.",
-      "unlock_conditions": {
-        "variables": {"moral_alignment": -30, "betrayal": 50},
-        "min_variables": {"moral_alignment": -30, "betrayal": 50}
-      },
-      "epilogue_text": "Печать ослаблена. Штиль возвращается. Ты выживаешь в одиночестве.",
-      "requires_ng_plus": false,
-      "secret_hint": ""
-    },
-    {
-      "ending_id": "end_worst",
-      "name": "Падение Пеленок",
-      "category": "worst",
-      "description": "Печать полностью уничтожена. Нижняя Сфера поглощает мир.",
-      "unlock_conditions": {
-        "variables": {"world_corruption": 80, "ancient_truth": 10},
-        "min_variables": {"world_corruption": 80},
-        "max_variables": {"ancient_truth": 10}
-      },
-      "epilogue_text": "Мир Ашар прекращает существовать. Выжившие становятся частью Нижней Сферы.",
-      "requires_ng_plus": false,
-      "secret_hint": ""
-    },
-    {
-      "ending_id": "end_false",
-      "name": "Ложный покой",
-      "category": "false",
-      "description": "Игрок думает, что мир спасён, но это только одна из wielu версий.",
-      "unlock_conditions": {
-        "min_playthroughs": 1
-      },
-      "epilogue_text": "Катастрофа отложена, не предотвращена. Штиль вернётся.",
-      "requires_ng_plus": false,
-      "secret_hint": "После этой концовки открываются новые подсказки для следующего прохождения."
-    },
-    {
-      "ending_id": "end_eradicated",
-      "name": "Искоренение Культа",
-      "category": "eradicated",
-      "description": "Культ Глубины полностью уничтожен, его лидер мёртв.",
-      "unlock_conditions": {
-        "flags": {"cult_eradicated": true},
-        "variables": {"hidden_reputation": 80}
-      },
-      "epilogue_text": "Орден устанавливает контроль. Культ больше не существует.",
-      "requires_ng_plus": false,
-      "secret_hint": ""
-    },
-    {
-      "ending_id": "end_neutral",
-      "name": "Стихийное равновесие",
-      "category": "neutral",
-      "description": "Мир не спасён и не разрушен. Хрупкое равновесие.",
-      "unlock_conditions": {
-        "variables": {"moral_alignment": 0}
-      },
-      "epilogue_text": "Штиль приостановлен на неопределённый срок. Жизнь продолжается.",
-      "requires_ng_plus": false,
-      "secret_hint": ""
+      "requires_ng_plus": true
     },
     {
       "ending_id": "end_secret_veil",
-      "name": "Голос из Пеленки",
       "category": "secret",
-      "description": "Герой покидает мир Ашар через Пеленку Исполнения.",
-      "unlock_conditions": {
-        "flags": {"all_echoes_revealed": true, "void_location_found": true},
-        "variables": {"forgotten_memories": 80}
+      "priority": 90,
+      "name": {
+        "en": "Voice from the Veil",
+        "ru": "Голос из Пеленки"
       },
-      "epilogue_text": "Ты покидаешь мир Ашар. Судьба мира неизвестна.",
-      "requires_ng_plus": false,
-      "secret_hint": "Найди все эха памяти и секретную локацию."
+      "description": {
+        "en": "The hero leaves the world of Ashar through the Veil of Fulfilment.",
+        "ru": "Герой покидает мир Ашар через Пеленку Исполнения."
+      },
+      "epilogue_text": {
+        "en": "{player_name} steps through the Veil. The world goes on without its Returned. Nobody knows if it is saved.",
+        "ru": "{player_name} уходит сквозь Пеленку. Мир живёт дальше без своего Возрождённого. Спасён ли он — неизвестно."
+      },
+      "secret_hint": {
+        "en": "Recover your forgotten memories and learn what Nexus really is.",
+        "ru": "Верни забытые воспоминания и узнай, кто такой Нексус на самом деле."
+      },
+      "unlock_conditions": {
+        "flags": {
+          "nexus_reveal": true,
+          "nexus_vision": true
+        },
+        "variables": {
+          "forgotten_memories": 60
+        },
+        "min_playthroughs": 2
+      },
+      "requires_ng_plus": true
     },
     {
       "ending_id": "end_secret_lira",
-      "name": "Память Первого Охотника",
       "category": "secret",
-      "description": "Лира продолжает охоту в новом мире, помня всё.",
-      "unlock_conditions": {
-        "flags": {"lira_secret_quest_done": true},
-        "min_playthroughs": 2
+      "priority": 85,
+      "name": {
+        "en": "Memory of the First Hunter",
+        "ru": "Память Первого Охотника"
       },
-      "epilogue_text": "Лира становится легендой нового мира.",
-      "requires_ng_plus": true,
-      "secret_hint": "Выполни все личные квесты Лиры в прохождении 2."
+      "description": {
+        "en": "Lira continues the hunt in a new world and remembers everything.",
+        "ru": "Лира продолжает охоту в новом мире, помня всё."
+      },
+      "epilogue_text": {
+        "en": "Lira carries the memory of {player_name} into the next cycle. She becomes the legend of a new world.",
+        "ru": "Лира уносит память о {player_name} в следующий цикл и становится легендой нового мира."
+      },
+      "secret_hint": {
+        "en": "Finish Lira's quest and earn her complete trust.",
+        "ru": "Выполни задание Лиры и заслужи её полное доверие."
+      },
+      "unlock_conditions": {
+        "flags": {
+          "lira_secret_quest_done": true
+        },
+        "variables": {
+          "lira_trust": 60,
+          "trust": 60
+        }
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_secret_guardian",
-      "name": "Вечный Страж",
       "category": "secret",
-      "description": "Герой остаётся в Башне как её новый Страж.",
-      "unlock_conditions": {
-        "flags": {"tower_100_floors": true},
-        "variables": {"knowledge": 60}
+      "priority": 80,
+      "name": {
+        "en": "Eternal Guardian",
+        "ru": "Вечный Страж"
       },
-      "epilogue_text": "Башня продолжает существовать. Ты становишься её вечным хранителем.",
-      "requires_ng_plus": false,
-      "secret_hint": "Пройди все 100 этажей Башни."
+      "description": {
+        "en": "The hero stays in the Tower as its new Guardian.",
+        "ru": "Герой остаётся в Башне как её новый Страж."
+      },
+      "epilogue_text": {
+        "en": "The Tower endures. {player_name} becomes its eternal keeper, and the floors remember a new name.",
+        "ru": "Башня стоит. {player_name} становится её вечным хранителем, а этажи запоминают новое имя."
+      },
+      "secret_hint": {
+        "en": "Conquer every floor of the Tower of Trials.",
+        "ru": "Пройди все этажи Башни Испытаний."
+      },
+      "unlock_conditions": {
+        "flags": {
+          "tower_conquered": true
+        },
+        "variables": {
+          "knowledge": 40
+        }
+      }
+    },
+    {
+      "ending_id": "end_eradicated",
+      "category": "eradicated",
+      "priority": 70,
+      "name": {
+        "en": "Eradication of the Cult",
+        "ru": "Искоренение Культа"
+      },
+      "description": {
+        "en": "The Cult of the Deep is destroyed and its leader is dead.",
+        "ru": "Культ Глубины полностью уничтожен, его лидер мёртв."
+      },
+      "epilogue_text": {
+        "en": "The Order takes control. The Cult no longer exists — and nobody asks what the Order will become.",
+        "ru": "Орден берёт власть. Культа больше нет — и никто не спрашивает, чем станет сам Орден."
+      },
+      "unlock_conditions": {
+        "flags": {
+          "cult_eradicated": true
+        },
+        "variables": {
+          "hidden_reputation": 40
+        }
+      }
+    },
+    {
+      "ending_id": "end_worst",
+      "category": "worst",
+      "priority": 65,
+      "name": {
+        "en": "Fall of the Veils",
+        "ru": "Падение Пеленок"
+      },
+      "description": {
+        "en": "The seal is destroyed. The Lower Sphere devours the world.",
+        "ru": "Печать уничтожена. Нижняя Сфера поглощает мир."
+      },
+      "epilogue_text": {
+        "en": "The world of Ashar ceases to exist. Its survivors become part of the Lower Sphere.",
+        "ru": "Мир Ашар перестаёт существовать. Выжившие становятся частью Нижней Сферы."
+      },
+      "unlock_conditions": {
+        "ending_flags": [
+          "end_worst_unlock"
+        ],
+        "variables": {
+          "world_corruption": 60
+        }
+      }
+    },
+    {
+      "ending_id": "end_bad",
+      "category": "bad",
+      "priority": 60,
+      "name": {
+        "en": "Schism of the Federation",
+        "ru": "Раскол Федерации"
+      },
+      "description": {
+        "en": "The world is not saved. The Federation falls apart and the cities fall.",
+        "ru": "Мир не спасён. Федерация распадается, города падают."
+      },
+      "epilogue_text": {
+        "en": "The seal is weakened. The Calm returns. {player_name} survives — alone.",
+        "ru": "Печать ослаблена. Штиль возвращается. {player_name} выживает — в одиночестве."
+      },
+      "unlock_conditions": {
+        "variables": {
+          "betrayal": 30
+        },
+        "max_variables": {
+          "moral_alignment": -20
+        }
+      }
+    },
+    {
+      "ending_id": "end_good",
+      "category": "good",
+      "priority": 50,
+      "name": {
+        "en": "Keeper of the Seal",
+        "ru": "Хранитель Печати"
+      },
+      "description": {
+        "en": "The hero strengthens the seal. The world is saved, but the mystery remains.",
+        "ru": "Герой укрепляет печать. Мир спасён, но тайна не раскрыта."
+      },
+      "epilogue_text": {
+        "en": "The world is saved. The Towers stay guarded. {player_name} becomes a legend.",
+        "ru": "Мир спасён. Башни под защитой. {player_name} становится легендой."
+      },
+      "unlock_conditions": {
+        "ending_flags": [
+          "end_good_unlock"
+        ],
+        "variables": {
+          "trust": 60
+        },
+        "max_variables": {
+          "world_corruption": 30
+        }
+      }
+    },
+    {
+      "ending_id": "end_neutral",
+      "category": "neutral",
+      "priority": 20,
+      "name": {
+        "en": "Elemental Balance",
+        "ru": "Стихийное равновесие"
+      },
+      "description": {
+        "en": "The world is neither saved nor destroyed. A fragile balance.",
+        "ru": "Мир не спасён и не разрушен. Хрупкое равновесие."
+      },
+      "epilogue_text": {
+        "en": "The Calm is postponed indefinitely. Life goes on.",
+        "ru": "Штиль отложен на неопределённый срок. Жизнь продолжается."
+      },
+      "unlock_conditions": {
+        "variables": {
+          "moral_alignment": 0
+        }
+      }
+    },
+    {
+      "ending_id": "end_false",
+      "category": "false",
+      "priority": 0,
+      "name": {
+        "en": "False Peace",
+        "ru": "Ложный покой"
+      },
+      "description": {
+        "en": "You believe the world is saved, but it is only one of many versions.",
+        "ru": "Кажется, что мир спасён, но это лишь одна из многих версий."
+      },
+      "epilogue_text": {
+        "en": "The catastrophe is postponed, not prevented. The Calm will return.",
+        "ru": "Катастрофа отложена, а не предотвращена. Штиль вернётся."
+      },
+      "secret_hint": {
+        "en": "New hints open for the next playthrough.",
+        "ru": "Для следующего прохождения откроются новые подсказки."
+      },
+      "unlock_conditions": {}
     }
   ]
 }

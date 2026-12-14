@@ -1,10 +1,12 @@
 import math
 import random
 import pygame
-from config import COLOR_GOLD, COLOR_HEALTH, COLOR_MANA, COLOR_STAMINA, COLOR_XP, COLOR_TEXT
+from config import COLOR_GOLD
 
 
 class Particle:
+    __slots__ = ("x", "y", "vx", "vy", "color", "life", "max_life", "size", "gravity")
+
     def __init__(self, x, y, vx, vy, color, life, size=3, gravity=0.0):
         self.x = x
         self.y = y
@@ -23,42 +25,50 @@ class Particle:
         self.life -= dt
         return self.life > 0
 
-    def draw(self, surface):
-        alpha = int(255 * (self.life / self.max_life))
-        size = max(1, int(self.size * (self.life / self.max_life)))
-        col = (min(255, self.color[0]), min(255, self.color[1]), min(255, self.color[2]), alpha)
-        surf = pygame.Surface((size * 2, size * 2), pygame.SRCALPHA)
-        pygame.draw.circle(surf, col, (size, size), size)
-        surface.blit(surf, (int(self.x - size), int(self.y - size)))
+    def draw(self, surface, offset=(0, 0)):
+        k = self.life / self.max_life
+        size = max(1, int(self.size * k + 0.5))
+        # Fade towards the dark background instead of allocating an alpha surface per particle.
+        col = (int(self.color[0] * k + 18 * (1 - k)), int(self.color[1] * k + 16 * (1 - k)), int(self.color[2] * k + 22 * (1 - k)))
+        pygame.draw.circle(surface, col, (int(self.x - offset[0]), int(self.y - offset[1])), size)
 
 
 class ParticleSystem:
+    """Lightweight particle system; density is scaled by the graphics quality setting."""
+
     def __init__(self):
         self.particles = []
+        self.density = 0.5
+        self.max_particles = 300
 
-    def emit(self, x, y, color, count=8, speed=60, life=0.6, size=3, gravity=0.0, spread=math.pi):
-        for _ in range(count):
-            angle = random.uniform(-spread / 2, spread / 2)
+    def set_quality(self, density, max_particles):
+        self.density = density
+        self.max_particles = max_particles
+        if len(self.particles) > max_particles:
+            self.particles = self.particles[-max_particles:]
+
+    def emit(self, x, y, color, count=8, speed=60, life=0.6, size=3, gravity=0.0, spread=math.tau, direction=0.0):
+        count = int(round(count * self.density))
+        room = self.max_particles - len(self.particles)
+        for _ in range(max(0, min(count, room))):
+            angle = direction + random.uniform(-spread / 2, spread / 2)
             sp = random.uniform(speed * 0.5, speed * 1.5)
-            vx = math.cos(angle) * sp
-            vy = math.sin(angle) * sp
-            self.particles.append(Particle(x, y, vx, vy, color, life, size, gravity))
+            self.particles.append(Particle(x, y, math.cos(angle) * sp, math.sin(angle) * sp, color, life, size, gravity))
 
     def emit_line(self, x1, y1, x2, y2, color, count=12, life=0.5, size=2):
-        for _ in range(count):
+        count = int(round(count * self.density))
+        room = self.max_particles - len(self.particles)
+        for _ in range(max(0, min(count, room))):
             t = random.random()
-            x = x1 + (x2 - x1) * t
-            y = y1 + (y2 - y1) * t
-            vx = random.uniform(-30, 30)
-            vy = random.uniform(-30, 30)
-            self.particles.append(Particle(x, y, vx, vy, color, life, size))
+            self.particles.append(Particle(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t,
+                                           random.uniform(-30, 30), random.uniform(-30, 30), color, life, size))
 
     def update(self, dt):
         self.particles = [p for p in self.particles if p.update(dt)]
 
-    def draw(self, surface):
+    def draw(self, surface, offset=(0, 0)):
         for p in self.particles:
-            p.draw(surface)
+            p.draw(surface, offset)
 
     def clear(self):
         self.particles = []
@@ -83,11 +93,11 @@ class DamageNumber:
         self.life -= dt
         return self.life > 0
 
-    def draw(self, surface, font):
+    def draw(self, surface, font, offset=(0, 0)):
         alpha = int(255 * (self.life / self.max_life))
         surf = font.render(self.text, True, self.color)
         surf.set_alpha(alpha)
-        rect = surf.get_rect(center=(int(self.x), int(self.y)))
+        rect = surf.get_rect(center=(int(self.x - offset[0]), int(self.y - offset[1])))
         surface.blit(surf, rect)
 
 
@@ -114,10 +124,54 @@ class FloatingText:
 
 
 class SpriteGenerator:
-    """Procedural sprite generator for characters, weapons, and icons (commercial-original)."""
+    """Procedural sprite generator for characters, monsters, weapons and icons.
+
+    Sprites are cached because generating them every frame is expensive.
+    """
+
+    _cache = {}
+
+    ENEMY_COLORS = {
+        "goblin": (90, 150, 70), "skeleton": (210, 205, 190), "wolf": (120, 110, 100),
+        "bandit": (150, 100, 70), "shadow": (90, 60, 140), "golem": (130, 120, 110),
+        "scorpion": (190, 140, 60), "wraith": (140, 160, 200), "cultist": (140, 30, 40),
+        "drake": (200, 70, 40), "knight": (90, 90, 110),
+    }
+
+    @classmethod
+    def enemy_sprite(cls, enemy_type, size=56, boss=False):
+        key = ("enemy", enemy_type, size, boss)
+        if key in cls._cache:
+            return cls._cache[key]
+        surf = pygame.Surface((size, size), pygame.SRCALPHA)
+        color = cls.ENEMY_COLORS.get(enemy_type, (160, 60, 60))
+        dark = tuple(max(0, c - 70) for c in color)
+        cx, _cy = size // 2, size // 2
+        if enemy_type in ("wolf", "scorpion", "drake"):
+            pygame.draw.ellipse(surf, color, (size * 0.12, size * 0.35, size * 0.76, size * 0.42))
+            pygame.draw.circle(surf, color, (int(size * 0.78), int(size * 0.38)), size // 6)
+            for lx in (0.25, 0.4, 0.6, 0.72):
+                pygame.draw.line(surf, dark, (int(size * lx), int(size * 0.7)), (int(size * lx), int(size * 0.9)), 3)
+        else:
+            pygame.draw.polygon(surf, color, [(cx, int(size * 0.18)), (int(size * 0.82), int(size * 0.88)), (int(size * 0.18), int(size * 0.88))])
+            pygame.draw.circle(surf, color, (cx, int(size * 0.3)), size // 6)
+        pygame.draw.circle(surf, (255, 60, 40) if not boss else (255, 200, 40), (cx + size // 10, int(size * 0.3)), max(2, size // 18))
+        pygame.draw.circle(surf, (255, 60, 40) if not boss else (255, 200, 40), (cx - size // 10, int(size * 0.3)), max(2, size // 18))
+        if boss:
+            pygame.draw.polygon(surf, COLOR_GOLD, [(cx - size // 5, size // 8), (cx, 0), (cx + size // 5, size // 8)])
+        cls._cache[key] = surf
+        return surf
+
+    @classmethod
+    def character_sprite(cls, class_name, size=64):
+        key = ("char", class_name, size)
+        if key in cls._cache:
+            return cls._cache[key]
+        cls._cache[key] = cls._character_sprite(class_name, size)
+        return cls._cache[key]
 
     @staticmethod
-    def character_sprite(class_name, size=64):
+    def _character_sprite(class_name, size=64):
         surf = pygame.Surface((size, size), pygame.SRCALPHA)
         cx, cy = size // 2, size // 2
         colors = {

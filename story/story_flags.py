@@ -1,6 +1,3 @@
-import json
-import os
-from config import SAVE_DIR
 
 
 class HiddenVariable:
@@ -99,20 +96,26 @@ class StoryFlags:
         self.route_flags = set()  # флаги, determining route availability
         self.ending_flags = set()  # флаги, открывающие конкретные концовки
 
+    def _ensure(self, var_id):
+        """Create a custom variable (e.g. per-character trust) on first use."""
+        v = self.variables.get(var_id)
+        if v is None:
+            default = 50 if var_id.endswith("_trust") else 0
+            v = HiddenVariable(var_id, var_id, "", 0, 100, default, True)
+            self.variables[var_id] = v
+        return v
+
     def get(self, var_id):
         v = self.variables.get(var_id)
-        return v.get() if v else 0
+        if v is None:
+            return 50 if var_id.endswith("_trust") else 0
+        return v.get()
 
     def set(self, var_id, value):
-        v = self.variables.get(var_id)
-        if v:
-            v.set(value)
+        self._ensure(var_id).set(value)
 
     def add(self, var_id, delta):
-        v = self.variables.get(var_id)
-        if v:
-            return v.add(delta)
-        return 0
+        return self._ensure(var_id).add(delta)
 
     def has_flag(self, flag_id):
         return flag_id in self.flags
@@ -153,8 +156,7 @@ class StoryFlags:
     def from_dict(cls, data):
         sf = cls()
         for vid, vdata in data.get("variables", {}).items():
-            if vid in sf.variables:
-                sf.variables[vid] = HiddenVariable.from_dict(vdata)
+            sf.variables[vid] = HiddenVariable.from_dict(vdata)
         sf.flags = set(data.get("flags", []))
         sf.route_flags = set(data.get("route_flags", []))
         sf.ending_flags = set(data.get("ending_flags", []))
@@ -163,7 +165,7 @@ class StoryFlags:
     def get_summary_for_debug(self):
         """Возвращает читаемую сводку (только для отладки/разработчика)."""
         lines = []
-        for vid, v in self.variables.items():
+        for _vid, v in self.variables.items():
             marker = "[HIDDEN]" if v.hidden else "[VISIBLE]"
             lines.append(f"{marker} {v.name}: {v.get()}/{v.max_value}")
         return "\n".join(lines)

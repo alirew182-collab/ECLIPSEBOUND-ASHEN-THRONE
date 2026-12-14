@@ -1,4 +1,3 @@
-import time
 
 
 class NPCSchedule:
@@ -30,8 +29,22 @@ class Scheduler:
             self.npcs[npc_id].set_activity(int(hour), activity)
 
     def update(self, dt):
-        # Advance game time: 1 real second = time_scale game minutes
-        pass
+        """Advance game time: 1 real second = ``time_scale`` game minutes."""
+        self.minutes = getattr(self, "minutes", 0.0) + dt * self.time_scale
+        while self.minutes >= 60:
+            self.minutes -= 60
+            self.game_hour += 1
+            if self.game_hour >= 24:
+                self.game_hour = 0
+                self.day += 1
+            for schedule in self.npcs.values():
+                schedule.update(self.game_hour)
+
+    def daylight(self):
+        """0.0 at midnight .. 1.0 at noon (used for the day/night tint)."""
+        import math
+        hour = self.game_hour + getattr(self, "minutes", 0.0) / 60.0
+        return 0.5 - 0.5 * math.cos((hour / 24.0) * math.tau)
 
     def get_npc_activity(self, npc_id, hour=None):
         h = hour if hour is not None else self.game_hour

@@ -1,41 +1,71 @@
-import os
+from world.scheduler import Scheduler
+from world.world_map import WorldMap
+
+START_REGION = "ashen_capital"
 
 
 class WorldManager:
-    def __init__(self, data_path="data"):
+    """Owns the world map (regions, travel) and the in-game clock."""
+
+    def __init__(self, data_path=None):
         self.data_path = data_path
         self.world_map = None
-        self.locations = {}
         self.scheduler = None
+        self.locations = {}
 
     def initialize(self):
-        from world.world_map import WorldMap
-        from world.scheduler import Scheduler
-        self.world_map = WorldMap(os.path.join(self.data_path, "world.json"))
+        import os
+        path = os.path.join(self.data_path, "world.json") if self.data_path else None
+        self.world_map = WorldMap(path)
         self.scheduler = Scheduler()
-        self._setup_npc_schedules()
+        self.scheduler.add_npc("elder_marcus", {6: "opening", 12: "teaching", 18: "resting", 22: "sleeping"})
+        self.scheduler.add_npc("merchant_elena", {8: "selling", 14: "selling", 20: "closing"})
 
-    def _setup_npc_schedules(self):
-        # Default schedules for NPCs
-        if self.scheduler:
-            self.scheduler.add_npc("elder_marcus", {6: "opening", 12: "teaching", 18: "resting", 22: "sleeping"})
-            self.scheduler.add_npc("merchant_elena", {8: "selling", 14: "selling", 20: "closing"})
-
+    # ------------------------------------------------------------ regions
     def get_current_region(self):
-        if self.world_map and self.world_map.current_region:
-            return self.world_map.current_region
-        return None
+        return self.world_map.current_region if self.world_map else None
 
-    def travel_to(self, region_id):
-        if self.world_map:
-            return self.world_map.set_current(region_id)
-        return None
+    def get_region(self, region_id):
+        return self.world_map.get_region(region_id) if self.world_map else None
 
+    def list_regions(self):
+        return self.world_map.list_regions() if self.world_map else []
+
+    def get_connections(self, region_id=None):
+        if not self.world_map:
+            return []
+        if region_id is None:
+            current = self.get_current_region()
+            region_id = current.id if current else None
+        return self.world_map.get_connections(region_id)
+
+    def can_travel(self, region_id):
+        current = self.get_current_region()
+        if current is None:
+            return True
+        return region_id == current.id or region_id in current.connections
+
+    def travel_to(self, region_id, force=False):
+        """Move to ``region_id``. Returns ``(region, first_visit)`` or ``(None, False)``."""
+        if not self.world_map or (not force and not self.can_travel(region_id)):
+            return None, False
+        region = self.world_map.get_region(region_id)
+        if region is None:
+            return None, False
+        first_visit = not region.visited
+        self.world_map.set_current(region_id)
+        return region, first_visit
+
+    def update(self, dt):
+        if self.scheduler:
+            self.scheduler.update(dt)
+
+    # ------------------------------------------------------------ persistence
     def as_dict(self):
         return {
             "world_map": self.world_map.as_dict() if self.world_map else {},
             "game_hour": self.scheduler.game_hour if self.scheduler else 8,
-            "day": self.scheduler.day if self.scheduler else 1
+            "day": self.scheduler.day if self.scheduler else 1,
         }
 
     def from_dict(self, data):
@@ -45,3 +75,5 @@ class WorldManager:
             self.scheduler.game_hour = data["game_hour"]
         if self.scheduler and data.get("day") is not None:
             self.scheduler.day = data["day"]
+        if self.world_map and self.world_map.current_region is None:
+            self.world_map.set_current(START_REGION)

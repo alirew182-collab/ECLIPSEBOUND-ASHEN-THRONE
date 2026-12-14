@@ -1,91 +1,1165 @@
 {
   "skills": {
-    "warrior_basic_attack": {
-      "name": "Базовая атака",
-      "class": "Warrior",
-      "type": "active",
-      "cooldown": 0.0,
-      "cost": 0,
-      "damage_type": "physical",
-      "damage_multiplier": 1.0,
-      "description": "Обычный удар оружием."
-    },
     "warrior_power_strike": {
-      "name": "Мощный удар",
+      "name": {
+        "en": "Power Strike",
+        "ru": "Мощный удар"
+      },
       "class": "Warrior",
       "type": "active",
-      "cooldown": 3.0,
+      "description": {
+        "en": "A crushing blow that staggers the target.",
+        "ru": "Сокрушительный удар, ошеломляющий цель."
+      },
+      "cooldown": 3,
       "cost": 10,
       "damage_type": "physical",
       "damage_multiplier": 1.8,
-      "description": "Сильный удар с оглушением на 1 секунду."
+      "aoe": false
     },
     "warrior_whirlwind": {
-      "name": "Вихрь лезвий",
+      "name": {
+        "en": "Whirlwind",
+        "ru": "Вихрь лезвий"
+      },
       "class": "Warrior",
       "type": "active",
-      "cooldown": 8.0,
+      "description": {
+        "en": "Spin and hit every enemy around you.",
+        "ru": "Вращение, задевающее всех врагов вокруг."
+      },
+      "cooldown": 8,
       "cost": 25,
       "damage_type": "physical",
-      "damage_multiplier": 1.2,
-      "description": "Крутится, нанося урон всем вокруг."
+      "damage_multiplier": 1.3,
+      "aoe": true
+    },
+    "passive_strength": {
+      "name": {
+        "en": "Iron Muscle",
+        "ru": "Физическая мощь"
+      },
+      "class": "Warrior",
+      "type": "passive",
+      "description": {
+        "en": "+5 STR permanently.",
+        "ru": "Постоянно +5 к силе."
+      },
+      "stats": {
+        "STR": 5
+      }
+    },
+    "warrior_execute": {
+      "name": {
+        "en": "Execution",
+        "ru": "Казнь"
+      },
+      "class": "Warrior",
+      "type": "active",
+      "description": {
+        "en": "Massive strike, best against wounded foes.",
+        "ru": "Сокрушительный удар по ослабленному врагу."
+      },
+      "cooldown": 12,
+      "cost": 35,
+      "damage_type": "physical",
+      "damage_multiplier": 3.2,
+      "aoe": false
+    },
+    "knight_shield_bash": {
+      "name": {
+        "en": "Shield Bash",
+        "ru": "Удар щитом"
+      },
+      "class": "Knight",
+      "type": "active",
+      "description": {
+        "en": "Bash the enemy with your shield.",
+        "ru": "Удар щитом, сбивающий врага с ног."
+      },
+      "cooldown": 3,
+      "cost": 10,
+      "damage_type": "physical",
+      "damage_multiplier": 1.5,
+      "aoe": false
+    },
+    "knight_bulwark": {
+      "name": {
+        "en": "Bulwark",
+        "ru": "Бастион"
+      },
+      "class": "Knight",
+      "type": "passive",
+      "description": {
+        "en": "+6 VIT permanently.",
+        "ru": "Постоянно +6 к выносливости."
+      },
+      "stats": {
+        "VIT": 6
+      }
+    },
+    "knight_holy_charge": {
+      "name": {
+        "en": "Holy Charge",
+        "ru": "Святой натиск"
+      },
+      "class": "Knight",
+      "type": "active",
+      "description": {
+        "en": "A charge wrapped in holy light.",
+        "ru": "Натиск, окутанный святым светом."
+      },
+      "cooldown": 8,
+      "cost": 25,
+      "damage_type": "holy",
+      "damage_multiplier": 2.0,
+      "aoe": false
+    },
+    "knight_judgement": {
+      "name": {
+        "en": "Judgement",
+        "ru": "Приговор"
+      },
+      "class": "Knight",
+      "type": "active",
+      "description": {
+        "en": "Holy light strikes all nearby enemies.",
+        "ru": "Святой свет поражает всех врагов рядом."
+      },
+      "cooldown": 14,
+      "cost": 40,
+      "damage_type": "holy",
+      "damage_multiplier": 2.6,
+      "aoe": true
+    },
+    "assassin_backstab": {
+      "name": {
+        "en": "Backstab",
+        "ru": "Удар в спину"
+      },
+      "class": "Assassin",
+      "type": "active",
+      "description": {
+        "en": "A lethal strike with a high critical chance.",
+        "ru": "Смертельный удар с высоким шансом крита."
+      },
+      "cooldown": 4,
+      "cost": 20,
+      "damage_type": "physical",
+      "damage_multiplier": 2.5,
+      "aoe": false
+    },
+    "passive_crit": {
+      "name": {
+        "en": "Predator Instinct",
+        "ru": "Хищный инстинкт"
+      },
+      "class": "Assassin",
+      "type": "passive",
+      "description": {
+        "en": "+6 LUCK (critical chance).",
+        "ru": "+6 к удаче (шанс крита)."
+      },
+      "stats": {
+        "LUCK": 6
+      }
+    },
+    "assassin_venom": {
+      "name": {
+        "en": "Venom Blade",
+        "ru": "Ядовитый клинок"
+      },
+      "class": "Assassin",
+      "type": "active",
+      "description": {
+        "en": "Poisons the target over time.",
+        "ru": "Отравляет цель на несколько секунд."
+      },
+      "cooldown": 6,
+      "cost": 18,
+      "damage_type": "poison",
+      "damage_multiplier": 1.3,
+      "aoe": false,
+      "status": "poison"
+    },
+    "assassin_shadow_flurry": {
+      "name": {
+        "en": "Shadow Flurry",
+        "ru": "Теневой шквал"
+      },
+      "class": "Assassin",
+      "type": "active",
+      "description": {
+        "en": "A flurry of shadow cuts around you.",
+        "ru": "Шквал теневых ударов вокруг героя."
+      },
+      "cooldown": 11,
+      "cost": 35,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.4,
+      "aoe": true
     },
     "mage_fireball": {
-      "name": "Огненный шар",
+      "name": {
+        "en": "Fireball",
+        "ru": "Огненный шар"
+      },
       "class": "Mage",
       "type": "active",
-      "cooldown": 2.0,
+      "description": {
+        "en": "Hurls a fireball that sets the target ablaze.",
+        "ru": "Огненный шар, поджигающий цель."
+      },
+      "cooldown": 2,
       "cost": 15,
       "damage_type": "fire",
-      "damage_multiplier": 1.5,
-      "description": "Медленный огненный шар с поджогом."
+      "damage_multiplier": 1.6,
+      "aoe": false,
+      "range": 320,
+      "status": "burn"
     },
     "mage_ice_shard": {
-      "name": "Ледяной осколок",
+      "name": {
+        "en": "Ice Shard",
+        "ru": "Ледяной осколок"
+      },
       "class": "Mage",
       "type": "active",
+      "description": {
+        "en": "A shard of ice that chills the target.",
+        "ru": "Осколок льда, замедляющий цель."
+      },
       "cooldown": 1.5,
       "cost": 10,
       "damage_type": "ice",
       "damage_multiplier": 1.2,
-      "description": "Осколок льда с замедлением."
+      "aoe": false,
+      "range": 340,
+      "status": "chill"
     },
-    "assassin_backstab": {
-      "name": "Удар в спину",
-      "class": "Assassin",
+    "mage_arcane_mind": {
+      "name": {
+        "en": "Arcane Mind",
+        "ru": "Арканический разум"
+      },
+      "class": "Mage",
+      "type": "passive",
+      "description": {
+        "en": "+6 INT permanently.",
+        "ru": "Постоянно +6 к интеллекту."
+      },
+      "stats": {
+        "INT": 6
+      }
+    },
+    "mage_meteor": {
+      "name": {
+        "en": "Meteor",
+        "ru": "Метеор"
+      },
+      "class": "Mage",
       "type": "active",
-      "cooldown": 4.0,
-      "cost": 20,
-      "damage_type": "physical",
+      "description": {
+        "en": "Calls a meteor down on all nearby enemies.",
+        "ru": "Метеор падает на всех врагов поблизости."
+      },
+      "cooldown": 12,
+      "cost": 45,
+      "damage_type": "fire",
+      "damage_multiplier": 2.4,
+      "aoe": true,
+      "range": 340,
+      "status": "burn"
+    },
+    "necro_bone_spear": {
+      "name": {
+        "en": "Bone Spear",
+        "ru": "Костяное копьё"
+      },
+      "class": "Necromancer",
+      "type": "active",
+      "description": {
+        "en": "A spear of bone that pierces flesh.",
+        "ru": "Костяное копьё, пронзающее плоть."
+      },
+      "cooldown": 2.5,
+      "cost": 14,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.6,
+      "aoe": false,
+      "range": 300
+    },
+    "necro_blight": {
+      "name": {
+        "en": "Blight",
+        "ru": "Порча"
+      },
+      "class": "Necromancer",
+      "type": "active",
+      "description": {
+        "en": "Shadow blight eats the target alive.",
+        "ru": "Теневая порча пожирает цель."
+      },
+      "cooldown": 6,
+      "cost": 22,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.2,
+      "aoe": false,
+      "range": 300,
+      "status": "shadow_blight"
+    },
+    "necro_dark_pact": {
+      "name": {
+        "en": "Dark Pact",
+        "ru": "Тёмный договор"
+      },
+      "class": "Necromancer",
+      "type": "passive",
+      "description": {
+        "en": "+6 WIS permanently.",
+        "ru": "Постоянно +6 к мудрости."
+      },
+      "stats": {
+        "WIS": 6
+      }
+    },
+    "necro_corpse_nova": {
+      "name": {
+        "en": "Corpse Nova",
+        "ru": "Трупная нова"
+      },
+      "class": "Necromancer",
+      "type": "active",
+      "description": {
+        "en": "An explosion of death energy around you.",
+        "ru": "Взрыв энергии смерти вокруг героя."
+      },
+      "cooldown": 12,
+      "cost": 40,
+      "damage_type": "shadow",
+      "damage_multiplier": 2.2,
+      "aoe": true
+    },
+    "summoner_spirit_bolt": {
+      "name": {
+        "en": "Spirit Bolt",
+        "ru": "Духовная стрела"
+      },
+      "class": "Summoner",
+      "type": "active",
+      "description": {
+        "en": "A bolt fired by your bound spirit.",
+        "ru": "Стрела, выпущенная связанным духом."
+      },
+      "cooldown": 2,
+      "cost": 12,
+      "damage_type": "holy",
+      "damage_multiplier": 1.5,
+      "aoe": false,
+      "range": 320
+    },
+    "summoner_storm_wisp": {
+      "name": {
+        "en": "Storm Wisp",
+        "ru": "Грозовой огонёк"
+      },
+      "class": "Summoner",
+      "type": "active",
+      "description": {
+        "en": "A wisp that shocks the target.",
+        "ru": "Огонёк, бьющий цель молнией."
+      },
+      "cooldown": 6,
+      "cost": 22,
+      "damage_type": "lightning",
+      "damage_multiplier": 1.5,
+      "aoe": false,
+      "range": 320
+    },
+    "summoner_bond": {
+      "name": {
+        "en": "Spirit Bond",
+        "ru": "Связь духов"
+      },
+      "class": "Summoner",
+      "type": "passive",
+      "description": {
+        "en": "+4 INT and +3 WIS.",
+        "ru": "+4 к интеллекту и +3 к мудрости."
+      },
+      "stats": {
+        "INT": 4,
+        "WIS": 3
+      }
+    },
+    "summoner_ancient_call": {
+      "name": {
+        "en": "Ancient Call",
+        "ru": "Зов древних"
+      },
+      "class": "Summoner",
+      "type": "active",
+      "description": {
+        "en": "Ancient spirits strike all nearby enemies.",
+        "ru": "Древние духи бьют всех врагов рядом."
+      },
+      "cooldown": 14,
+      "cost": 45,
+      "damage_type": "lightning",
       "damage_multiplier": 2.5,
-      "description": "Критический удар со спины."
+      "aoe": true,
+      "range": 320
     },
-    "passive_strength": {
-      "name": "Физическая мощь",
-      "class": "Warrior",
-      "type": "passive",
-      "stats": {"STR": 5},
-      "description": "Постоянное увеличение силы."
+    "ranger_power_shot": {
+      "name": {
+        "en": "Power Shot",
+        "ru": "Мощный выстрел"
+      },
+      "class": "Ranger",
+      "type": "active",
+      "description": {
+        "en": "A heavy arrow fired at full draw.",
+        "ru": "Тяжёлая стрела на полном натяжении."
+      },
+      "cooldown": 2.5,
+      "cost": 12,
+      "damage_type": "physical",
+      "damage_multiplier": 1.7,
+      "aoe": false,
+      "range": 360
     },
-    "passive_crit": {
-      "name": "Хищный инстинкт",
-      "class": "Assassin",
+    "ranger_poison_arrow": {
+      "name": {
+        "en": "Poison Arrow",
+        "ru": "Отравленная стрела"
+      },
+      "class": "Ranger",
+      "type": "active",
+      "description": {
+        "en": "An arrow coated in venom.",
+        "ru": "Стрела, смазанная ядом."
+      },
+      "cooldown": 5,
+      "cost": 18,
+      "damage_type": "poison",
+      "damage_multiplier": 1.3,
+      "aoe": false,
+      "range": 360,
+      "status": "poison"
+    },
+    "ranger_eagle_eye": {
+      "name": {
+        "en": "Eagle Eye",
+        "ru": "Орлиный глаз"
+      },
+      "class": "Ranger",
       "type": "passive",
-      "stats": {"CRIT": 10},
-      "description": "Увеличение шанса критического удара."
+      "description": {
+        "en": "+6 AGI permanently.",
+        "ru": "Постоянно +6 к ловкости."
+      },
+      "stats": {
+        "AGI": 6
+      }
+    },
+    "ranger_arrow_rain": {
+      "name": {
+        "en": "Arrow Rain",
+        "ru": "Дождь стрел"
+      },
+      "class": "Ranger",
+      "type": "active",
+      "description": {
+        "en": "Arrows rain on all nearby enemies.",
+        "ru": "Ливень стрел накрывает врагов поблизости."
+      },
+      "cooldown": 11,
+      "cost": 35,
+      "damage_type": "physical",
+      "damage_multiplier": 1.6,
+      "aoe": true,
+      "range": 360
+    },
+    "paladin_smite": {
+      "name": {
+        "en": "Smite",
+        "ru": "Кара"
+      },
+      "class": "Paladin",
+      "type": "active",
+      "description": {
+        "en": "Holy smite that burns the unworthy.",
+        "ru": "Святая кара для недостойных."
+      },
+      "cooldown": 3,
+      "cost": 12,
+      "damage_type": "holy",
+      "damage_multiplier": 1.7,
+      "aoe": false
+    },
+    "paladin_consecrate": {
+      "name": {
+        "en": "Consecration",
+        "ru": "Освящение"
+      },
+      "class": "Paladin",
+      "type": "active",
+      "description": {
+        "en": "Holy ground damages enemies around you.",
+        "ru": "Освящённая земля ранит врагов вокруг."
+      },
+      "cooldown": 8,
+      "cost": 26,
+      "damage_type": "holy",
+      "damage_multiplier": 1.3,
+      "aoe": true
+    },
+    "paladin_devotion": {
+      "name": {
+        "en": "Devotion",
+        "ru": "Преданность"
+      },
+      "class": "Paladin",
+      "type": "passive",
+      "description": {
+        "en": "+4 VIT and +3 WIS.",
+        "ru": "+4 к выносливости и +3 к мудрости."
+      },
+      "stats": {
+        "VIT": 4,
+        "WIS": 3
+      }
+    },
+    "paladin_radiance": {
+      "name": {
+        "en": "Radiance",
+        "ru": "Сияние"
+      },
+      "class": "Paladin",
+      "type": "active",
+      "description": {
+        "en": "A blinding beam of holy power.",
+        "ru": "Ослепляющий луч святой силы."
+      },
+      "cooldown": 14,
+      "cost": 40,
+      "damage_type": "holy",
+      "damage_multiplier": 2.8,
+      "aoe": false
+    },
+    "berserker_rend": {
+      "name": {
+        "en": "Rend",
+        "ru": "Разрыв"
+      },
+      "class": "Berserker",
+      "type": "active",
+      "description": {
+        "en": "A savage tearing blow.",
+        "ru": "Свирепый рвущий удар."
+      },
+      "cooldown": 3,
+      "cost": 10,
+      "damage_type": "physical",
+      "damage_multiplier": 1.9,
+      "aoe": false
+    },
+    "berserker_rampage": {
+      "name": {
+        "en": "Rampage",
+        "ru": "Неистовство"
+      },
+      "class": "Berserker",
+      "type": "active",
+      "description": {
+        "en": "Rage-fuelled blows hit all around you.",
+        "ru": "Яростные удары по всем вокруг."
+      },
+      "cooldown": 8,
+      "cost": 24,
+      "damage_type": "physical",
+      "damage_multiplier": 1.4,
+      "aoe": true
+    },
+    "berserker_blood_rage": {
+      "name": {
+        "en": "Blood Rage",
+        "ru": "Кровавая ярость"
+      },
+      "class": "Berserker",
+      "type": "passive",
+      "description": {
+        "en": "+6 STR permanently.",
+        "ru": "Постоянно +6 к силе."
+      },
+      "stats": {
+        "STR": 6
+      }
+    },
+    "berserker_skullsplitter": {
+      "name": {
+        "en": "Skullsplitter",
+        "ru": "Раскол черепа"
+      },
+      "class": "Berserker",
+      "type": "active",
+      "description": {
+        "en": "An overwhelming two-handed strike.",
+        "ru": "Сокрушительный удар двумя руками."
+      },
+      "cooldown": 12,
+      "cost": 35,
+      "damage_type": "physical",
+      "damage_multiplier": 3.4,
+      "aoe": false
+    },
+    "spellblade_arc_slash": {
+      "name": {
+        "en": "Arc Slash",
+        "ru": "Дуговой разрез"
+      },
+      "class": "Spellblade",
+      "type": "active",
+      "description": {
+        "en": "A blade charged with lightning.",
+        "ru": "Клинок, заряженный молнией."
+      },
+      "cooldown": 2.5,
+      "cost": 12,
+      "damage_type": "lightning",
+      "damage_multiplier": 1.6,
+      "aoe": false
+    },
+    "spellblade_frost_edge": {
+      "name": {
+        "en": "Frost Edge",
+        "ru": "Морозная грань"
+      },
+      "class": "Spellblade",
+      "type": "active",
+      "description": {
+        "en": "A freezing cut that chills the target.",
+        "ru": "Леденящий разрез, замедляющий цель."
+      },
+      "cooldown": 6,
+      "cost": 20,
+      "damage_type": "ice",
+      "damage_multiplier": 1.5,
+      "aoe": false,
+      "status": "chill"
+    },
+    "spellblade_attunement": {
+      "name": {
+        "en": "Attunement",
+        "ru": "Настройка"
+      },
+      "class": "Spellblade",
+      "type": "passive",
+      "description": {
+        "en": "+3 STR and +3 INT.",
+        "ru": "+3 к силе и +3 к интеллекту."
+      },
+      "stats": {
+        "STR": 3,
+        "INT": 3
+      }
+    },
+    "spellblade_tempest": {
+      "name": {
+        "en": "Tempest",
+        "ru": "Буря"
+      },
+      "class": "Spellblade",
+      "type": "active",
+      "description": {
+        "en": "A storm of blades around you.",
+        "ru": "Буря клинков вокруг героя."
+      },
+      "cooldown": 12,
+      "cost": 38,
+      "damage_type": "lightning",
+      "damage_multiplier": 2.1,
+      "aoe": true
+    },
+    "hunter_shadow_shot": {
+      "name": {
+        "en": "Shadow Shot",
+        "ru": "Теневой выстрел"
+      },
+      "class": "Shadow Hunter",
+      "type": "active",
+      "description": {
+        "en": "A bolt of condensed shadow.",
+        "ru": "Сгусток сгущённой тени."
+      },
+      "cooldown": 2,
+      "cost": 12,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.6,
+      "aoe": false,
+      "range": 340
+    },
+    "hunter_mark": {
+      "name": {
+        "en": "Hunter's Mark",
+        "ru": "Метка охотника"
+      },
+      "class": "Shadow Hunter",
+      "type": "active",
+      "description": {
+        "en": "Marks and blights the prey.",
+        "ru": "Метит и проклинает добычу."
+      },
+      "cooldown": 6,
+      "cost": 18,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.3,
+      "aoe": false,
+      "range": 340,
+      "status": "shadow_blight"
+    },
+    "hunter_nightstalker": {
+      "name": {
+        "en": "Nightstalker",
+        "ru": "Ночной охотник"
+      },
+      "class": "Shadow Hunter",
+      "type": "passive",
+      "description": {
+        "en": "+4 AGI and +3 LUCK.",
+        "ru": "+4 к ловкости и +3 к удаче."
+      },
+      "stats": {
+        "AGI": 4,
+        "LUCK": 3
+      }
+    },
+    "hunter_eclipse_volley": {
+      "name": {
+        "en": "Eclipse Volley",
+        "ru": "Затменный залп"
+      },
+      "class": "Shadow Hunter",
+      "type": "active",
+      "description": {
+        "en": "A volley of shadow at every enemy nearby.",
+        "ru": "Залп тени по всем врагам рядом."
+      },
+      "cooldown": 12,
+      "cost": 38,
+      "damage_type": "shadow",
+      "damage_multiplier": 2.0,
+      "aoe": true,
+      "range": 340
+    },
+    "sovereign_arcane_bolt": {
+      "name": {
+        "en": "Arcane Bolt",
+        "ru": "Арканическая стрела"
+      },
+      "class": "Arcane Sovereign",
+      "type": "active",
+      "description": {
+        "en": "Pure arcane energy.",
+        "ru": "Чистая арканическая энергия."
+      },
+      "cooldown": 1.5,
+      "cost": 12,
+      "damage_type": "lightning",
+      "damage_multiplier": 1.6,
+      "aoe": false,
+      "range": 340
+    },
+    "sovereign_gravity_well": {
+      "name": {
+        "en": "Gravity Well",
+        "ru": "Гравитационный колодец"
+      },
+      "class": "Arcane Sovereign",
+      "type": "active",
+      "description": {
+        "en": "Crushes all nearby enemies.",
+        "ru": "Сокрушает всех врагов поблизости."
+      },
+      "cooldown": 7,
+      "cost": 26,
+      "damage_type": "shadow",
+      "damage_multiplier": 1.5,
+      "aoe": true,
+      "range": 340
+    },
+    "sovereign_dominion": {
+      "name": {
+        "en": "Dominion",
+        "ru": "Владычество"
+      },
+      "class": "Arcane Sovereign",
+      "type": "passive",
+      "description": {
+        "en": "+4 INT and +4 WIS.",
+        "ru": "+4 к интеллекту и +4 к мудрости."
+      },
+      "stats": {
+        "INT": 4,
+        "WIS": 4
+      }
+    },
+    "sovereign_starfall": {
+      "name": {
+        "en": "Starfall",
+        "ru": "Звездопад"
+      },
+      "class": "Arcane Sovereign",
+      "type": "active",
+      "description": {
+        "en": "Stars fall upon your enemy.",
+        "ru": "Звёзды обрушиваются на врага."
+      },
+      "cooldown": 14,
+      "cost": 50,
+      "damage_type": "fire",
+      "damage_multiplier": 3.0,
+      "aoe": false,
+      "range": 340,
+      "status": "burn"
     }
   },
   "skill_tree": {
     "Warrior": [
-      {"id": "warrior_power_strike", "tier": 1, "prereqs": []},
-      {"id": "warrior_whirlwind", "tier": 2, "prereqs": ["warrior_power_strike"]}
+      {
+        "id": "warrior_power_strike",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "warrior_whirlwind",
+        "tier": 2,
+        "prereqs": [
+          "warrior_power_strike"
+        ]
+      },
+      {
+        "id": "passive_strength",
+        "tier": 2,
+        "prereqs": [
+          "warrior_power_strike"
+        ]
+      },
+      {
+        "id": "warrior_execute",
+        "tier": 3,
+        "prereqs": [
+          "warrior_whirlwind"
+        ]
+      }
     ],
-    "Mage": [
-      {"id": "mage_fireball", "tier": 1, "prereqs": []},
-      {"id": "mage_ice_shard", "tier": 1, "prereqs": []}
+    "Knight": [
+      {
+        "id": "knight_shield_bash",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "knight_bulwark",
+        "tier": 2,
+        "prereqs": [
+          "knight_shield_bash"
+        ]
+      },
+      {
+        "id": "knight_holy_charge",
+        "tier": 2,
+        "prereqs": [
+          "knight_shield_bash"
+        ]
+      },
+      {
+        "id": "knight_judgement",
+        "tier": 3,
+        "prereqs": [
+          "knight_holy_charge"
+        ]
+      }
     ],
     "Assassin": [
-      {"id": "assassin_backstab", "tier": 1, "prereqs": []}
+      {
+        "id": "assassin_backstab",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "passive_crit",
+        "tier": 2,
+        "prereqs": [
+          "assassin_backstab"
+        ]
+      },
+      {
+        "id": "assassin_venom",
+        "tier": 2,
+        "prereqs": [
+          "assassin_backstab"
+        ]
+      },
+      {
+        "id": "assassin_shadow_flurry",
+        "tier": 3,
+        "prereqs": [
+          "assassin_venom"
+        ]
+      }
+    ],
+    "Mage": [
+      {
+        "id": "mage_fireball",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "mage_ice_shard",
+        "tier": 2,
+        "prereqs": [
+          "mage_fireball"
+        ]
+      },
+      {
+        "id": "mage_arcane_mind",
+        "tier": 2,
+        "prereqs": [
+          "mage_fireball"
+        ]
+      },
+      {
+        "id": "mage_meteor",
+        "tier": 3,
+        "prereqs": [
+          "mage_ice_shard"
+        ]
+      }
+    ],
+    "Necromancer": [
+      {
+        "id": "necro_bone_spear",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "necro_blight",
+        "tier": 2,
+        "prereqs": [
+          "necro_bone_spear"
+        ]
+      },
+      {
+        "id": "necro_dark_pact",
+        "tier": 2,
+        "prereqs": [
+          "necro_bone_spear"
+        ]
+      },
+      {
+        "id": "necro_corpse_nova",
+        "tier": 3,
+        "prereqs": [
+          "necro_blight"
+        ]
+      }
+    ],
+    "Summoner": [
+      {
+        "id": "summoner_spirit_bolt",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "summoner_storm_wisp",
+        "tier": 2,
+        "prereqs": [
+          "summoner_spirit_bolt"
+        ]
+      },
+      {
+        "id": "summoner_bond",
+        "tier": 2,
+        "prereqs": [
+          "summoner_spirit_bolt"
+        ]
+      },
+      {
+        "id": "summoner_ancient_call",
+        "tier": 3,
+        "prereqs": [
+          "summoner_storm_wisp"
+        ]
+      }
+    ],
+    "Ranger": [
+      {
+        "id": "ranger_power_shot",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "ranger_poison_arrow",
+        "tier": 2,
+        "prereqs": [
+          "ranger_power_shot"
+        ]
+      },
+      {
+        "id": "ranger_eagle_eye",
+        "tier": 2,
+        "prereqs": [
+          "ranger_power_shot"
+        ]
+      },
+      {
+        "id": "ranger_arrow_rain",
+        "tier": 3,
+        "prereqs": [
+          "ranger_poison_arrow"
+        ]
+      }
+    ],
+    "Paladin": [
+      {
+        "id": "paladin_smite",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "paladin_consecrate",
+        "tier": 2,
+        "prereqs": [
+          "paladin_smite"
+        ]
+      },
+      {
+        "id": "paladin_devotion",
+        "tier": 2,
+        "prereqs": [
+          "paladin_smite"
+        ]
+      },
+      {
+        "id": "paladin_radiance",
+        "tier": 3,
+        "prereqs": [
+          "paladin_consecrate"
+        ]
+      }
+    ],
+    "Berserker": [
+      {
+        "id": "berserker_rend",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "berserker_rampage",
+        "tier": 2,
+        "prereqs": [
+          "berserker_rend"
+        ]
+      },
+      {
+        "id": "berserker_blood_rage",
+        "tier": 2,
+        "prereqs": [
+          "berserker_rend"
+        ]
+      },
+      {
+        "id": "berserker_skullsplitter",
+        "tier": 3,
+        "prereqs": [
+          "berserker_rampage"
+        ]
+      }
+    ],
+    "Spellblade": [
+      {
+        "id": "spellblade_arc_slash",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "spellblade_frost_edge",
+        "tier": 2,
+        "prereqs": [
+          "spellblade_arc_slash"
+        ]
+      },
+      {
+        "id": "spellblade_attunement",
+        "tier": 2,
+        "prereqs": [
+          "spellblade_arc_slash"
+        ]
+      },
+      {
+        "id": "spellblade_tempest",
+        "tier": 3,
+        "prereqs": [
+          "spellblade_frost_edge"
+        ]
+      }
+    ],
+    "Shadow Hunter": [
+      {
+        "id": "hunter_shadow_shot",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "hunter_mark",
+        "tier": 2,
+        "prereqs": [
+          "hunter_shadow_shot"
+        ]
+      },
+      {
+        "id": "hunter_nightstalker",
+        "tier": 2,
+        "prereqs": [
+          "hunter_shadow_shot"
+        ]
+      },
+      {
+        "id": "hunter_eclipse_volley",
+        "tier": 3,
+        "prereqs": [
+          "hunter_mark"
+        ]
+      }
+    ],
+    "Arcane Sovereign": [
+      {
+        "id": "sovereign_arcane_bolt",
+        "tier": 1,
+        "prereqs": []
+      },
+      {
+        "id": "sovereign_gravity_well",
+        "tier": 2,
+        "prereqs": [
+          "sovereign_arcane_bolt"
+        ]
+      },
+      {
+        "id": "sovereign_dominion",
+        "tier": 2,
+        "prereqs": [
+          "sovereign_arcane_bolt"
+        ]
+      },
+      {
+        "id": "sovereign_starfall",
+        "tier": 3,
+        "prereqs": [
+          "sovereign_gravity_well"
+        ]
+      }
     ]
   }
 }

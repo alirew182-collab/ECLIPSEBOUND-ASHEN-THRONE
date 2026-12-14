@@ -1,23 +1,46 @@
+"""Centralised localisation.
+
+* Translations are JSON files in ``localization/<code>.json`` with nested keys
+  addressed by dotted paths (``ui.menu.new_game``).
+* Missing keys fall back to English, then to the caller-supplied default,
+  then to the key itself, so the UI never crashes on a missing string.
+* ``{placeholders}`` are substituted safely: an unknown placeholder is left
+  as-is instead of raising.
+* Game data (regions, quests, NPCs...) may carry ``{"en": ..., "ru": ...}``
+  dictionaries; :func:`loc_text` picks the right variant.
+"""
+
 import json
-import os
 import logging
-from config import SAVE_DIR
+import os
+import string
+
+import pygame
+
+from engine.paths import resource_path
 
 logger = logging.getLogger(__name__)
 
 
+class _SafeDict(dict):
+    def __missing__(self, key):
+        return "{" + key + "}"
+
+
+_FORMATTER = string.Formatter()
+
+
+def safe_format(text, **kwargs):
+    if not kwargs or "{" not in text:
+        return text
+    try:
+        return _FORMATTER.vformat(text, (), _SafeDict(**kwargs))
+    except (ValueError, IndexError, AttributeError) as exc:
+        logger.warning("Bad format string %r: %s", text, exc)
+        return text
+
+
 class LocalizationManager:
-    """Централизованная система локализации игры.
-
-    Поддерживает:
-    - Загрузка переводов из JSON файлов
-    - Fallback на английский если перевод отсутствует
-    - Сохранение выбранного языка
-    - Поддержка Unicode (кириллица, CJK, арабский)
-    - Динамическое обновление интерфейса при смене языка
-    - Подстановка переменных в переводах (например, {player_name})
-    """
-
     SUPPORTED_LANGUAGES = {
         "ru": {"name": "Русский", "native": "Русский", "rtl": False, "font": "default"},
         "en": {"name": "English", "native": "English", "rtl": False, "font": "default"},
@@ -36,50 +59,80 @@ class LocalizationManager:
     }
 
     FALLBACK_LANGUAGE = "en"
+    # Content that only exists in Russian/English falls back through this chain.
+    CONTENT_FALLBACK = ("en", "ru")
 
-    def __init__(self, data_path="localization"):
-        self.data_path = data_path
+    FONT_CANDIDATES = {
+        "default": [
+            resource_path("assets", "fonts", "game.ttf"),
+            "C:/Windows/Fonts/segoeui.ttf",
+            "C:/Windows/Fonts/arial.ttf",
+            "/system/fonts/Roboto-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
+        ],
+        "cjk": [
+            resource_path("assets", "fonts", "cjk.ttf"),
+            "C:/Windows/Fonts/msyh.ttc",
+            "C:/Windows/Fonts/msgothic.ttc",
+            "C:/Windows/Fonts/malgun.ttf",
+            "C:/Windows/Fonts/simhei.ttf",
+            "/system/fonts/NotoSansCJK-Regular.ttc",
+            "/system/fonts/DroidSansFallback.ttf",
+            "/system/fonts/NotoSansSC-Regular.otf",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+            "/System/Library/Fonts/PingFang.ttc",
+        ],
+        "arabic": [
+            resource_path("assets", "fonts", "arabic.ttf"),
+            "C:/Windows/Fonts/segoeui.ttf",
+            "C:/Windows/Fonts/arial.ttf",
+            "/system/fonts/NotoNaskhArabic-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        ],
+    }
+
+    def __init__(self, data_path=None):
+        self.data_path = data_path or resource_path("localization")
         self.translations = {}
         self.current_language = self.FALLBACK_LANGUAGE
-        self.fonts = {}  # size -> pygame.font.Font
-        self.font_override = None  # optional custom font path for CJK/Arabic
+        self.fonts = {}  # (font_path, size) -> pygame.font.Font
+        self.font_override = None
+        self.missing_keys = set()
         self._load_all_translations()
         self._set_language(self.FALLBACK_LANGUAGE)
 
     def _load_all_translations(self):
-        """Загружает все файлы переводов."""
-        if not os.path.exists(self.data_path):
-            logger.warning(f"Localization path {self.data_path} does not exist")
+        if not os.path.isdir(self.data_path):
+            logger.error("Localization path %s does not exist", self.data_path)
             return
         for lang_code in self.SUPPORTED_LANGUAGES:
             filepath = os.path.join(self.data_path, f"{lang_code}.json")
-            if os.path.exists(filepath):
-                try:
-                    with open(filepath, "r", encoding="utf-8") as f:
-                        self.translations[lang_code] = json.load(f)
-                    logger.info(f"Loaded localization: {lang_code}")
-                except Exception as e:
-                    logger.error(f"Failed to load localization {lang_code}: {e}")
-            else:
-                logger.warning(f"Missing localization file: {filepath}")
+            if not os.path.exists(filepath):
+                logger.warning("Missing localization file: %s", filepath)
+                continue
+            try:
+                with open(filepath, "r", encoding="utf-8") as f:
+                    self.translations[lang_code] = json.load(f)
+            except (OSError, ValueError) as exc:
+                logger.error("Failed to load localization %s: %s", lang_code, exc)
 
     def _set_language(self, lang_code):
-        """Устанавливает текущий язык с fallback."""
         if lang_code in self.translations:
             self.current_language = lang_code
         else:
-            logger.warning(f"Language {lang_code} not available, using fallback {self.FALLBACK_LANGUAGE}")
+            logger.warning("Language %s not available, using %s", lang_code, self.FALLBACK_LANGUAGE)
             self.current_language = self.FALLBACK_LANGUAGE
 
     def set_language(self, lang_code, save_to_db=None):
-        """Устанавливает язык и опционально сохраняет в БД."""
-        old_lang = self.current_language
         self._set_language(lang_code)
-        if save_to_db and old_lang != self.current_language:
+        if save_to_db is not None:
             try:
                 save_to_db.set_setting("language", self.current_language)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Could not persist language: %s", exc)
         return self.current_language
 
     def get_language(self):
@@ -89,109 +142,84 @@ class LocalizationManager:
         return self.SUPPORTED_LANGUAGES
 
     def is_rtl(self):
-        """Возвращает True если текущий язык пишется справа налево."""
-        lang_info = self.SUPPORTED_LANGUAGES.get(self.current_language, {})
-        return lang_info.get("rtl", False)
+        return self.SUPPORTED_LANGUAGES.get(self.current_language, {}).get("rtl", False)
 
     def needs_cjk_font(self):
-        """Возвращает True если текущий язык требует CJK шрифт."""
-        lang_info = self.SUPPORTED_LANGUAGES.get(self.current_language, {})
-        return lang_info.get("font") == "cjk"
+        return self.SUPPORTED_LANGUAGES.get(self.current_language, {}).get("font") == "cjk"
 
     def needs_arabic_font(self):
-        """Возвращает True если текущий язык требует арабский шрифт."""
-        lang_info = self.SUPPORTED_LANGUAGES.get(self.current_language, {})
-        return lang_info.get("font") == "arabic"
+        return self.SUPPORTED_LANGUAGES.get(self.current_language, {}).get("font") == "arabic"
 
-    def t(self, key, **kwargs):
-        """Получает перевод по ключу с подстановкой переменных.
+    # ------------------------------------------------------------- lookup
+    def has_key(self, key, lang=None):
+        return self._get_nested(self.translations.get(lang or self.current_language, {}), key) is not None
 
-        Пример: t("menu.new_game", player_name="Ашар")
-        """
-        # Try current language
+    def t(self, key, /, default=None, **kwargs):
         text = self._get_nested(self.translations.get(self.current_language, {}), key)
         if text is None:
-            # Try fallback language
             text = self._get_nested(self.translations.get(self.FALLBACK_LANGUAGE, {}), key)
         if text is None:
-            # Return key as last resort
-            logger.warning(f"Missing translation: {key} (lang={self.current_language})")
-            text = key
+            if key not in self.missing_keys:
+                self.missing_keys.add(key)
+                logger.debug("Missing translation: %s (lang=%s)", key, self.current_language)
+            text = default if default is not None else key
+        if not isinstance(text, str):
+            text = str(text)
+        return safe_format(text, **kwargs)
 
-        # Substitute variables
-        if kwargs:
-            try:
-                text = text.format(**kwargs)
-            except (KeyError, ValueError) as e:
-                logger.warning(f"Translation format error for key '{key}': {e}")
-        return text
+    def loc_text(self, value, default=""):
+        """Resolve a data value that is either a plain string or a {lang: text} dict."""
+        if value is None:
+            return default
+        if isinstance(value, dict):
+            for lang in (self.current_language,) + self.CONTENT_FALLBACK:
+                if value.get(lang):
+                    return value[lang]
+            return next(iter(value.values()), default)
+        return str(value)
 
-    def _get_nested(self, obj, key):
-        """Получает вложенное значение по точечному ключу (например, 'menu.new_game')."""
-        parts = key.split(".")
+    @staticmethod
+    def _get_nested(obj, key):
         current = obj
-        for part in parts:
+        for part in key.split("."):
             if isinstance(current, dict) and part in current:
                 current = current[part]
             else:
                 return None
-        return current
+        return current if not isinstance(current, dict) else None
 
-    def get_font(self, size):
-        """Возвращает шрифт appropriate для текущего языка."""
-        if size in self.fonts:
-            return self.fonts[size]
-        # Try to load appropriate font
-        font_path = self._get_font_path()
+    # -------------------------------------------------------------- fonts
+    def get_font(self, size, lang=None):
+        font_path = self._get_font_path(lang)
+        cache_key = (font_path, size)
+        font = self.fonts.get(cache_key)
+        if font is not None:
+            return font
         try:
-            if font_path and os.path.exists(font_path):
-                font = pygame.font.Font(font_path, size)
-            else:
-                font = pygame.font.SysFont("segoeui", size)
-        except Exception:
-            try:
-                font = pygame.font.Font(None, size)
-            except Exception:
-                font = pygame.font.Font(pygame.font.get_default_font(), size)
-        self.fonts[size] = font
+            font = pygame.font.Font(font_path, size) if font_path else pygame.font.Font(None, int(size * 1.3))
+        except (OSError, pygame.error):
+            font = pygame.font.Font(None, int(size * 1.3))
+        self.fonts[cache_key] = font
         return font
 
-    def _get_font_path(self):
-        """Возвращает путь к шрифту для текущего языка или None."""
+    def _get_font_path(self, lang=None):
         if self.font_override:
             return self.font_override
-        lang_info = self.SUPPORTED_LANGUAGES.get(self.current_language, {})
-        font_type = lang_info.get("font", "default")
-        if font_type == "cjk":
-            # Try common CJK fonts
-            for path in [
-                "C:/Windows/Fonts/msyh.ttc",  # Microsoft YaHei
-                "C:/Windows/Fonts/simhei.ttf",  # SimHei
-                "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-                "/System/Library/Fonts/PingFang.ttc",
-            ]:
-                if os.path.exists(path):
-                    return path
-        elif font_type == "arabic":
-            for path in [
-                "C:/Windows/Fonts/arial.ttf",
-                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            ]:
-                if os.path.exists(path):
-                    return path
+        font_type = self.SUPPORTED_LANGUAGES.get(lang or self.current_language, {}).get("font", "default")
+        for path in self.FONT_CANDIDATES.get(font_type, []) + self.FONT_CANDIDATES["default"]:
+            if os.path.exists(path):
+                return path
         return None
 
     def set_custom_font(self, font_path):
-        """Устанавливает пользовательский путь к шрифту."""
         self.font_override = font_path
-        self.fonts = {}  # Clear cache
+        self.fonts = {}
 
 
-# Global instance
 _localization_manager = None
 
 
-def get_localization(data_path="localization"):
+def get_localization(data_path=None):
     global _localization_manager
     if _localization_manager is None:
         _localization_manager = LocalizationManager(data_path)
@@ -199,18 +227,16 @@ def get_localization(data_path="localization"):
 
 
 def set_language(lang_code, save_to_db=None):
-    loc = get_localization()
-    return loc.set_language(lang_code, save_to_db)
+    return get_localization().set_language(lang_code, save_to_db)
 
 
 def get_language():
-    loc = get_localization()
-    return loc.get_language()
+    return get_localization().get_language()
 
 
-def t(key, **kwargs):
-    loc = get_localization()
-    return loc.t(key, **kwargs)
+def t(key, /, default=None, **kwargs):
+    return get_localization().t(key, default, **kwargs)
 
 
-import pygame  # noqa: E402
+def loc_text(value, default=""):
+    return get_localization().loc_text(value, default)

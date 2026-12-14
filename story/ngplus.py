@@ -1,4 +1,3 @@
-import json
 import time
 
 
@@ -75,8 +74,8 @@ class NGPlusSystem:
             "route_id": route_id,
             "play_time_seconds": play_time_seconds,
             "completed_at": time.time(),
-            "final_flags": dict(story_flags.flags),
-            "final_route_flags": dict(story_flags.route_flags),
+            "final_flags": sorted(story_flags.flags),
+            "final_route_flags": sorted(story_flags.route_flags),
             "final_variables": {vid: v.get() for vid, v in story_flags.variables.items()},
         }
         self.completed_playthroughs.append(record)
@@ -89,19 +88,19 @@ class NGPlusSystem:
     def _generate_echoes(self, record):
         """Создаёт фрагменты воспоминаний на основе завершённого прохождения."""
         ending_id = record["ending_id"]
-        route_id = record["route_id"]
         echo_id = f"echo_{record['playthrough_id']}_{ending_id}"
 
         # Базовое эхо для каждого завершённого прохождения
         if echo_id not in self.memory_echoes:
             self.memory_echoes[echo_id] = MemoryEcho(
                 echo_id=echo_id,
-                title=f"Воспоминание прохождения #{record['playthrough_id']}",
-                description=f"Фрагмент воспоминания о finaisе '{ending_id}' на маршруте '{route_id}'.",
-                content=(
-                    f"В прохождении №{record['playthrough_id']} ты пришёл к finales '{ending_id}', "
-                    f"пройдя маршрут '{route_id}'. Часть этой истины остаётся с тобой."
-                ),
+                title={"en": f"Memory of cycle #{record['playthrough_id']}",
+                       "ru": f"Воспоминание цикла №{record['playthrough_id']}"},
+                description={"en": "A fragment of a previous life.", "ru": "Фрагмент прошлой жизни."},
+                content={
+                    "en": f"In cycle #{record['playthrough_id']} you reached the ending '{ending_id}'. Part of that truth stays with you.",
+                    "ru": f"В цикле №{record['playthrough_id']} ты пришёл к концовке «{ending_id}». Часть этой истины остаётся с тобой.",
+                },
                 source_playthrough=record["playthrough_id"],
                 source_ending=ending_id,
                 revealed=False,

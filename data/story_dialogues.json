@@ -3,125 +3,676 @@
     {
       "dialogue_id": "d_intro_marcus",
       "npc": "elder_marcus",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "elder_marcus", "text": "Добро пожаловать, охотник. Ты вернулся к нам.", "conditions": []},
-        {"speaker": "elder_marcus", "text": "Эклипс изменил всё... Но ты здесь. Живой.", "conditions": []},
-        {"speaker": "elder_marcus", "text": "Ты готов к испытаниям башни?", "conditions": []}
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Welcome back, hunter. Welcome back, {player_name}.",
+            "ru": "С возвращением, охотник. С возвращением, {player_name}."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The Eclipse changed everything... but you are here. Alive.",
+            "ru": "Затмение изменило всё... Но ты здесь. Живой."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Are you ready for the trials ahead?",
+            "ru": "Ты готов к испытаниям?"
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Я готов. Расскажи о базе.", "next": "d_intro_marcus_2", "conditions": []},
-        {"text": "Я не помню, как я здесь оказался.", "next": "d_intro_marcus_3", "conditions": []},
-        {"text": "Мне не нужна твоя помощь.", "next": "d_intro_marcus_4", "conditions": []}
+        {
+          "text": {
+            "en": "I am ready. Tell me what to do.",
+            "ru": "Я готов. Расскажи, что делать."
+          },
+          "next": "d_intro_marcus_2",
+          "conditions": [],
+          "result": "quest_progress:talk:elder_marcus, trust_add_5, moral_alignment_add_5"
+        },
+        {
+          "text": {
+            "en": "I don't remember how I got here.",
+            "ru": "Я не помню, как здесь оказался."
+          },
+          "next": "d_intro_marcus_3",
+          "conditions": [],
+          "result": "quest_progress:talk:elder_marcus"
+        },
+        {
+          "text": {
+            "en": "I don't need your help.",
+            "ru": "Мне не нужна твоя помощь."
+          },
+          "next": "d_intro_marcus_4",
+          "conditions": [],
+          "result": "quest_progress:talk:elder_marcus"
+        }
       ]
     },
     {
       "dialogue_id": "d_intro_marcus_2",
       "npc": "elder_marcus",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "elder_marcus", "text": "Башни Испытаний — это наша защита. Они проверяют тех, кто ищет Артефакты.", "conditions": []},
-        {"speaker": "elder_marcus", "text": "Но будь осторожен. Не все возвращаются unchanged.", "conditions": []}
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Goblins block the forest road. Clear it, then go to the Sunken Ruins — the first artefact sleeps there.",
+            "ru": "Гоблины перекрыли лесную дорогу. Очисти её, а затем иди к Тонущим Руинам — там спит первый артефакт."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Be careful. Not everyone returns the same.",
+            "ru": "Будь осторожен. Не все возвращаются прежними."
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Я пойду в Башню.", "next": null, "conditions": [], "result": "start_tower_quest"},
-        {"text": "Мне нужно подумать.", "next": null, "conditions": []}
+        {
+          "text": {
+            "en": "I'll go.",
+            "ru": "Я пойду."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "give_quest:q_forest, give_quest:q_ruins"
+        },
+        {
+          "text": {
+            "en": "I need to think.",
+            "ru": "Мне нужно подумать."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "give_quest:q_forest"
+        }
       ]
     },
     {
       "dialogue_id": "d_intro_marcus_3",
       "npc": "elder_marcus",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "elder_marcus", "text": "Ты был найден мёртвым на окраине города. Но через три дня вернулся.", "conditions": []},
-        {"speaker": "elder_marcus", "text": "Я видел такое только в старых хрониках. Возрождённые...", "conditions": ["knowledge >= 10"]},
-        {"speaker": "elder_marcus", "text": "Но не говори об этом никому. Рука Ашара ищет таких, как ты.", "conditions": []}
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "You were found dead at the edge of the city. Three days later you came back.",
+            "ru": "Тебя нашли мёртвым на окраине города. Через три дня ты вернулся."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "I have only seen this in the old chronicles. The Returned...",
+            "ru": "Я видел такое только в старых хрониках. Возрождённые..."
+          },
+          "conditions": [
+            "knowledge >= 10"
+          ]
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Tell no one. The Hand of Ashar hunts people like you.",
+            "ru": "Никому не говори. Рука Ашара охотится за такими, как ты."
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Кто такие Возрождённые?", "next": "d_intro_marcus_3b", "conditions": ["knowledge >= 10"]},
-        {"text": "Я просто хочу знать правду.", "next": null, "conditions": [], "result": "knowledge_add_5"}
+        {
+          "text": {
+            "en": "Who are the Returned?",
+            "ru": "Кто такие Возрождённые?"
+          },
+          "next": "d_intro_marcus_3b",
+          "conditions": [
+            "knowledge >= 10"
+          ]
+        },
+        {
+          "text": {
+            "en": "I just want the truth.",
+            "ru": "Я просто хочу знать правду."
+          },
+          "next": "d_intro_marcus_2",
+          "conditions": [],
+          "result": "knowledge_add_5"
+        }
       ]
     },
     {
       "dialogue_id": "d_intro_marcus_3b",
       "npc": "elder_marcus",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "elder_marcus", "text": "Те, кто умирают и возвращаются с памятью из другого цикла. Очень редко.", "conditions": []},
-        {"speaker": "elder_marcus", "text": "Они помнят вещи, которые никогда не видели. Но это безумие... или истина?", "conditions": []}
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Hunters who died and came back with memories of another life.",
+            "ru": "Охотники, которые умерли и вернулись с памятью о другой жизни."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The chronicles say they always return when the seal weakens.",
+            "ru": "Хроники говорят, что они возвращаются всякий раз, когда печать слабеет."
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Я — один из них?", "next": null, "conditions": [], "result": "knowledge_add_10, trust_add_10"},
-        {"text": "Это звучит как сказка.", "next": null, "conditions": []}
+        {
+          "text": {
+            "en": "Am I one of them?",
+            "ru": "Я — один из них?"
+          },
+          "next": "d_intro_marcus_2",
+          "conditions": [],
+          "result": "knowledge_add_10, trust_add_10, flag:marcus_secret_told"
+        },
+        {
+          "text": {
+            "en": "Sounds like a fairy tale.",
+            "ru": "Звучит как сказка."
+          },
+          "next": "d_intro_marcus_2",
+          "conditions": []
+        }
       ]
     },
     {
       "dialogue_id": "d_intro_marcus_4",
       "npc": "elder_marcus",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "elder_marcus", "text": "Как хочешь. Но помни: мир меняется, и тебе понадобятся союзники.", "conditions": []}
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Pride killed better hunters than you. But the city needs every blade.",
+            "ru": "Гордыня убила охотников и получше тебя. Но городу нужен каждый клинок."
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Ладно, помогу тебе.", "next": "d_intro_marcus_2", "conditions": [], "result": "trust_add_5"},
-        {"text": "Я ухожу.", "next": null, "conditions": [], "result": "betrayal_add_5"}
+        {
+          "text": {
+            "en": "Fine. I'll help.",
+            "ru": "Ладно, помогу."
+          },
+          "next": "d_intro_marcus_2",
+          "conditions": [],
+          "result": "trust_add_5"
+        },
+        {
+          "text": {
+            "en": "I'm leaving.",
+            "ru": "Я ухожу."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "betrayal_add_5, moral_alignment_add_-5, give_quest:q_forest"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_marcus_repeat",
+      "npc": "elder_marcus",
+      "lines": [
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The seal weakens every day, {player_name}. Keep moving.",
+            "ru": "Печать слабеет с каждым днём, {player_name}. Не останавливайся."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about the Eclipse.",
+            "ru": "Расскажи о Затмении."
+          },
+          "next": null,
+          "conditions": [
+            "!flag:marcus_lore_1"
+          ],
+          "result": "knowledge_add_3, flag:marcus_lore_1"
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_elena",
+      "npc": "merchant_elena",
+      "lines": [
+        {
+          "speaker": "merchant_elena",
+          "text": {
+            "en": "Best goods in the capital. Potions, steel, runes — if you have the coin.",
+            "ru": "Лучшие товары в столице. Зелья, сталь, руны — были бы монеты."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Show me your wares.",
+            "ru": "Покажи товары."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "open_shop"
+        },
+        {
+          "text": {
+            "en": "Not now.",
+            "ru": "Не сейчас."
+          },
+          "next": null,
+          "conditions": []
+        }
       ]
     },
     {
       "dialogue_id": "d_lira_brother",
       "npc": "lira",
-      "location": "ashen_capital",
       "lines": [
-        {"speaker": "lira", "text": "Мой брат пропал в Башне месяц назад.", "conditions": []},
-        {"speaker": "lira", "text": "Я ищу способ вернуть его. Любой ценой.", "conditions": []}
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "You're the Returned one? Then you've walked where the dead walk.",
+            "ru": "Ты тот самый Возрождённый? Значит, ты ходил там, где ходят мёртвые."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "My brother vanished in the Tower. The Cult of the Deep took him. Help me.",
+            "ru": "Мой брат пропал в Башне. Его забрал Культ Глубины. Помоги мне."
+          },
+          "conditions": []
+        }
       ],
       "choices": [
-        {"text": "Я помогу тебе.", "next": null, "conditions": [], "result": "lira_trust_add_15"},
-        {"text": "Это dangereuses. Вернись домой.", "next": null, "conditions": [], "result": "lira_trust_subtract_10"},
-        {"text": "Запретная магия может вернуть его.", "next": null, "conditions": ["knowledge >= 20"], "result": "lira_forbidden_add_10, world_corruption_add_5"}
+        {
+          "text": {
+            "en": "I'll help you.",
+            "ru": "Я помогу тебе."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "lira_trust_add_15, moral_alignment_add_10, give_quest:q_lira"
+        },
+        {
+          "text": {
+            "en": "It's too dangerous. Go home.",
+            "ru": "Это слишком опасно. Возвращайся домой."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "lira_trust_add_-10"
+        },
+        {
+          "text": {
+            "en": "Forbidden magic could bring him back...",
+            "ru": "Запретная магия может вернуть его..."
+          },
+          "next": null,
+          "conditions": [
+            "knowledge >= 20"
+          ],
+          "result": "flag:lira_forbidden_known, world_corruption_add_5, moral_alignment_add_-10, give_quest:q_lira"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_lira_repeat",
+      "npc": "lira",
+      "lines": [
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "Every cultist you cut down brings me closer to him.",
+            "ru": "Каждый убитый культист приближает меня к брату."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll keep going.",
+            "ru": "Я продолжу."
+          },
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_tower_keeper",
+      "npc": "tower_keeper",
+      "lines": [
+        {
+          "speaker": "tower_keeper",
+          "text": {
+            "en": "The Tower of Trials has thirty floors. Each one remembers who fell there.",
+            "ru": "В Башне Испытаний тридцать этажей. Каждый помнит тех, кто на нём пал."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Enter the Tower.",
+            "ru": "Войти в Башню."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "open_tower"
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "next": null,
+          "conditions": []
+        }
       ]
     },
     {
       "dialogue_id": "d_kain_secret",
       "npc": "kain",
-      "location": "ashen_forest",
       "lines": [
-        {"speaker": "kain", "text": "Башни не то, чем кажутся.", "conditions": []},
-        {"speaker": "kain", "text": "Орден Молчаливых знает больше, чем показывает.", "conditions": ["knowledge >= 30"]}
+        {
+          "speaker": "kain",
+          "text": {
+            "en": "A Returned walking the ash roads. The Silent Order would pay for a look at you.",
+            "ru": "Возрождённый бродит по пепельным дорогам. Орден Молчаливых дорого заплатил бы, чтобы взглянуть на тебя."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "kain",
+          "text": {
+            "en": "The forest hides ruins older than any kingdom. Older than the sun we have now.",
+            "ru": "Лес скрывает руины старше любого королевства. Старше нынешнего солнца."
+          },
+          "conditions": [
+            "knowledge >= 30"
+          ]
+        }
       ],
       "choices": [
-        {"text": "Ты travailleшь на Культ?", "next": null, "conditions": ["knowledge >= 50"], "result": "kain_exposed"},
-        {"text": "Расскажи больше.", "next": null, "conditions": ["knowledge >= 30"], "result": "knowledge_add_10"},
-        {"text": "Я не верю тебе.", "next": null, "conditions": []}
+        {
+          "text": {
+            "en": "You work for the Cult, don't you?",
+            "ru": "Ты работаешь на Культ, верно?"
+          },
+          "next": null,
+          "conditions": [
+            "knowledge >= 50"
+          ],
+          "result": "flag:kain_exposed, hidden_reputation_add_15, knowledge_add_5"
+        },
+        {
+          "text": {
+            "en": "Tell me more.",
+            "ru": "Расскажи больше."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "knowledge_add_10, flag:kain_met"
+        },
+        {
+          "text": {
+            "en": "I don't trust you.",
+            "ru": "Я тебе не верю."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "flag:kain_met"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_kain_repeat",
+      "npc": "kain",
+      "lines": [
+        {
+          "speaker": "kain",
+          "text": {
+            "en": "Knowledge is a blade without a handle, hunter.",
+            "ru": "Знание — клинок без рукояти, охотник."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "knowledge_add_1"
+        }
       ]
     },
     {
       "dialogue_id": "d_nexus_void",
       "npc": "nexus",
-      "location": "veil_crossing",
       "lines": [
-        {"speaker": "nexus", "text": "Я пришёл из Нижней Сферы, но не враждебен.", "conditions": []},
-        {"speaker": "nexus", "text": "Ты помнишь что-то из прошлого? Я чувствую это.", "conditions": ["forgotten_memories >= 10"]}
+        {
+          "speaker": "nexus",
+          "text": {
+            "en": "You have walked this water before. Ninety-nine times, perhaps more.",
+            "ru": "Ты уже ходил по этой воде. Девяносто девять раз, а может, больше."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "nexus",
+          "text": {
+            "en": "Your memories are seeping back. I can see them.",
+            "ru": "Твои воспоминания просачиваются обратно. Я их вижу."
+          },
+          "conditions": [
+            "forgotten_memories >= 10"
+          ]
+        }
       ],
       "choices": [
-        {"text": "Я вижу сны о Башне.", "next": null, "conditions": [], "result": "forgotten_memories_add_5"},
-        {"text": "Ты не человек, правда?", "next": null, "conditions": ["knowledge >= 40"], "result": "nexus_reveal"},
-        {"text": "Отстань от меня.", "next": null, "conditions": []}
+        {
+          "text": {
+            "en": "I dream about the Tower.",
+            "ru": "Мне снится Башня."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "forgotten_memories_add_10, flag:nexus_met"
+        },
+        {
+          "text": {
+            "en": "You're not human, are you?",
+            "ru": "Ты ведь не человек?"
+          },
+          "next": null,
+          "conditions": [
+            "knowledge >= 40"
+          ],
+          "result": "flag:nexus_reveal, knowledge_add_10, ancient_truth_add_10"
+        },
+        {
+          "text": {
+            "en": "Leave me alone.",
+            "ru": "Отстань от меня."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "flag:nexus_met"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_nexus_repeat",
+      "npc": "nexus",
+      "lines": [
+        {
+          "speaker": "nexus",
+          "text": {
+            "en": "The cycle is a wheel. You are the nail that holds it.",
+            "ru": "Цикл — это колесо. Ты — гвоздь, что держит его."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Show me more.",
+            "ru": "Покажи больше."
+          },
+          "next": null,
+          "conditions": [
+            "!flag:nexus_vision"
+          ],
+          "result": "forgotten_memories_add_10, ancient_truth_add_5, flag:nexus_vision"
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "next": null,
+          "conditions": []
+        }
       ]
     },
     {
       "dialogue_id": "d_oracle_final",
       "npc": "oracle",
-      "location": "tower_top",
       "lines": [
-        {"speaker": "oracle", "text": "Мир — цикл. Ты уже прошёл этот путь раньше.", "conditions": ["forgotten_memories >= 30"]},
-        {"speaker": "oracle", "text": "Штиль — это перезагрузка, а не конец.", "conditions": ["ancient_truth >= 50"]},
-        {"speaker": "oracle", "text": "Твой выбор определит, будет ли следующий цикл лучше этого.", "conditions": []}
+        {
+          "speaker": "oracle",
+          "text": {
+            "en": "So you have climbed again, {player_name}. As you always do.",
+            "ru": "Итак, ты снова поднялся, {player_name}. Как и всегда."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "oracle",
+          "text": {
+            "en": "Every cycle ends here. The seal, the king of ash, and a choice.",
+            "ru": "Каждый цикл заканчивается здесь. Печать, пепельный король и выбор."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "oracle",
+          "text": {
+            "en": "You remember the earlier cycles, don't you? Then you know the seal is a cage.",
+            "ru": "Ты помнишь прежние циклы, правда? Значит, ты знаешь, что печать — это клетка."
+          },
+          "conditions": [
+            "ancient_truth >= 50"
+          ]
+        }
       ],
       "choices": [
-        {"text": "Я хочу разорвать цикл.", "next": null, "conditions": ["ancient_truth >= 70"], "result": "end_true_unlock"},
-        {"text": "Я хочу укрепить печать.", "next": null, "conditions": [], "result": "end_good_unlock"},
-        {"text": "Я хочу détruire мир.", "next": null, "conditions": ["world_corruption >= 70"], "result": "end_worst_unlock"}
+        {
+          "text": {
+            "en": "I want to break the cycle.",
+            "ru": "Я хочу разорвать цикл."
+          },
+          "next": null,
+          "conditions": [
+            "ancient_truth >= 70"
+          ],
+          "result": "end_true_unlock, flag:oracle_truth_told, knowledge_add_10"
+        },
+        {
+          "text": {
+            "en": "I want to strengthen the seal.",
+            "ru": "Я хочу укрепить печать."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "end_good_unlock, moral_alignment_add_10, trust_add_10"
+        },
+        {
+          "text": {
+            "en": "Let the world burn.",
+            "ru": "Пусть мир сгорит."
+          },
+          "next": null,
+          "conditions": [
+            "world_corruption >= 40"
+          ],
+          "result": "end_worst_unlock, world_corruption_add_40, moral_alignment_add_-40"
+        },
+        {
+          "text": {
+            "en": "I choose nothing.",
+            "ru": "Я ничего не выбираю."
+          },
+          "next": null,
+          "conditions": [],
+          "result": "flag:oracle_refused"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_oracle_repeat",
+      "npc": "oracle",
+      "lines": [
+        {
+          "speaker": "oracle",
+          "text": {
+            "en": "The king of ash waits beyond the gate. Your choice is made.",
+            "ru": "Пепельный король ждёт за вратами. Твой выбор сделан."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm ready.",
+            "ru": "Я готов."
+          },
+          "next": null,
+          "conditions": []
+        }
       ]
     }
   ]

@@ -1,4 +1,3 @@
-import json
 
 
 class Ending:
@@ -20,6 +19,7 @@ class Ending:
         self.secret_hint = secret_hint or ""
         self.unlocked = False
         self.seen = False
+        self.priority = 0
 
     def check_unlock(self, story_flags, route_manager, playthrough_count=1):
         """Проверяет все условия открытия концовки."""
@@ -27,9 +27,16 @@ class Ending:
         for flag_id, required in self.unlock_conditions.get("flags", {}).items():
             if story_flags.has_flag(flag_id) != required:
                 return False
-        # Переменные
+        # Флаги концовок (выбор у Оракула и т.п.)
+        for flag_id in self.unlock_conditions.get("ending_flags", []):
+            if not story_flags.has_ending_flag(flag_id):
+                return False
+        # Переменные: минимальные и максимальные значения
         for var_id, min_val in self.unlock_conditions.get("variables", {}).items():
             if story_flags.get(var_id) < min_val:
+                return False
+        for var_id, max_val in self.unlock_conditions.get("max_variables", {}).items():
+            if story_flags.get(var_id) > max_val:
                 return False
         # Флаги маршрутов
         for flag_id, required in self.unlock_conditions.get("route_flags", {}).items():
@@ -60,6 +67,9 @@ class Ending:
             "seen": self.seen,
             "requires_ng_plus": self.requires_ng_plus,
             "secret_hint": self.secret_hint,
+            "priority": self.priority,
+            "unlock_conditions": self.unlock_conditions,
+            "epilogue_text": self.epilogue_text,
         }
 
     @classmethod
@@ -74,6 +84,7 @@ class Ending:
             requires_ng_plus=data.get("requires_ng_plus", False),
             secret_hint=data.get("secret_hint", ""),
         )
+        ending.priority = data.get("priority", 0)
         ending.unlocked = data.get("unlocked", False)
         ending.seen = data.get("seen", False)
         return ending

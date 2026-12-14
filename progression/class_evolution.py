@@ -1,156 +1,219 @@
-import random
+"""Class evolution (base -> advanced), hidden aspects and the Tower of Trials."""
+
+from localization.localization_manager import loc_text
+
+EVOLUTION_LEVEL = 20
+SECONDARY_LEVEL = 30
+TOWER_FLOORS = 30
 
 
 class ClassEvolutionSystem:
-    """Manages class evolution (base -> advanced -> hidden), secondary specializations."""
+    """Manages class evolution (base -> advanced), secondary specialisation and hidden aspects."""
 
-    # Base class -> advanced class evolution paths (level req, stat req, description)
     EVOLUTION_PATHS = {
         "Warrior": [
-            {"to": "Berserker", "level": 30, "req_stats": {"STR": 40}, "desc": "Путь ярости и разрушения."},
-            {"to": "Paladin", "level": 30, "req_stats": {"VIT": 35, "WIS": 30}, "desc": "Путь священного защитника."},
-            {"to": "Spellblade", "level": 30, "req_stats": {"STR": 30, "INT": 30}, "desc": "Путь стали и магии."},
+            {"to": "Berserker", "level": EVOLUTION_LEVEL, "req_stats": {"STR": 35},
+             "desc": {"en": "The path of fury and ruin.", "ru": "Путь ярости и разрушения."}},
+            {"to": "Paladin", "level": EVOLUTION_LEVEL, "req_stats": {"VIT": 30, "WIS": 20},
+             "desc": {"en": "The path of the holy guardian.", "ru": "Путь священного защитника."}},
+            {"to": "Spellblade", "level": EVOLUTION_LEVEL, "req_stats": {"STR": 25, "INT": 25},
+             "desc": {"en": "The path of steel and sorcery.", "ru": "Путь стали и магии."}},
         ],
         "Knight": [
-            {"to": "Paladin", "level": 30, "req_stats": {"VIT": 40, "WIS": 35}, "desc": "Священный рыцарь."},
+            {"to": "Paladin", "level": EVOLUTION_LEVEL, "req_stats": {"VIT": 30, "WIS": 22},
+             "desc": {"en": "A knight blessed by the Dawn.", "ru": "Рыцарь, благословлённый Рассветом."}},
         ],
         "Assassin": [
-            {"to": "Shadow Hunter", "level": 30, "req_stats": {"AGI": 45, "LUCK": 30}, "desc": "Охотник за тенями."},
+            {"to": "Shadow Hunter", "level": EVOLUTION_LEVEL, "req_stats": {"AGI": 35, "LUCK": 20},
+             "desc": {"en": "A hunter of shadows.", "ru": "Охотник за тенями."}},
         ],
         "Mage": [
-            {"to": "Arcane Sovereign", "level": 30, "req_stats": {"INT": 45, "WIS": 35}, "desc": "Властелин арканы."},
+            {"to": "Arcane Sovereign", "level": EVOLUTION_LEVEL, "req_stats": {"INT": 35, "WIS": 22},
+             "desc": {"en": "Ruler of the arcane.", "ru": "Властелин арканы."}},
         ],
         "Necromancer": [
-            {"to": "Arcane Sovereign", "level": 30, "req_stats": {"INT": 40, "WIS": 40}, "desc": "Маг смерти и арканы."},
+            {"to": "Arcane Sovereign", "level": EVOLUTION_LEVEL, "req_stats": {"INT": 32, "WIS": 25},
+             "desc": {"en": "Death bent to the arcane.", "ru": "Смерть, подчинённая аркане."}},
         ],
         "Summoner": [
-            {"to": "Arcane Sovereign", "level": 30, "req_stats": {"INT": 40, "WIS": 35}, "desc": "Повелитель существ."},
+            {"to": "Arcane Sovereign", "level": EVOLUTION_LEVEL, "req_stats": {"INT": 32, "WIS": 25},
+             "desc": {"en": "Master of bound spirits.", "ru": "Повелитель связанных духов."}},
         ],
         "Ranger": [
-            {"to": "Shadow Hunter", "level": 30, "req_stats": {"AGI": 40, "LUCK": 30}, "desc": "Теневой стрелок."},
+            {"to": "Shadow Hunter", "level": EVOLUTION_LEVEL, "req_stats": {"AGI": 35, "LUCK": 20},
+             "desc": {"en": "An archer of the night.", "ru": "Теневой стрелок."}},
         ],
     }
 
-    # Hidden classes (unlocked via rare conditions)
     HIDDEN_CLASSES = {
-        "Blood Reaper": {"level_req": 60, "req_stats": {"STR": 50, "VIT": 40}, "desc": "Класс крови и смерти."},
-        "Void Walker": {"level_req": 70, "req_stats": {"INT": 55, "AGI": 45}, "desc": "Ходок Пустоты."},
-        "Celestial Paladin": {"level_req": 80, "req_stats": {"STR": 45, "WIS": 55}, "desc": "Небесный воздаятель."},
-        "Arcane Archmage": {"level_req": 90, "req_stats": {"INT": 60, "WIS": 50}, "desc": "Верховный маг арканы."},
+        "Blood Reaper": {"level_req": 35, "req_stats": {"STR": 45, "VIT": 35},
+                         "name": {"en": "Blood Reaper", "ru": "Кровавый жнец"}},
+        "Void Walker": {"level_req": 40, "req_stats": {"INT": 45, "AGI": 35},
+                        "name": {"en": "Void Walker", "ru": "Странник Пустоты"}},
+        "Celestial Paladin": {"level_req": 45, "req_stats": {"STR": 40, "WIS": 45},
+                              "name": {"en": "Celestial Paladin", "ru": "Небесный паладин"}},
+        "Arcane Archmage": {"level_req": 50, "req_stats": {"INT": 55, "WIS": 45},
+                            "name": {"en": "Arcane Archmage", "ru": "Верховный архимаг"}},
+    }
+
+    CLASS_BONUSES = {
+        "Berserker": {"ATTACK": 15, "ALL_DMG": 10},
+        "Paladin": {"DEFENSE": 12, "HP": 60},
+        "Spellblade": {"ATTACK": 10, "MP": 40},
+        "Shadow Hunter": {"CRIT": 10, "ALL_DMG": 8},
+        "Arcane Sovereign": {"ALL_ATTR": 5, "MP": 60},
+        "Blood Reaper": {"LIFESTEAL": 8, "ALL_DMG": 15},
+        "Void Walker": {"AGI": 8, "ALL_DMG": 12},
+        "Celestial Paladin": {"WIS": 8, "RESIST_ALL": 10, "HP": 80},
+        "Arcane Archmage": {"INT": 10, "MP": 80},
     }
 
     def __init__(self):
         self.evolved_class = None
         self.secondary_class = None
         self.hidden_class_unlocked = []
+        self.active_hidden = None
         self.evolution_history = []
 
+    @staticmethod
+    def _stats_ok(player, req):
+        return all(player.attributes.get(k) >= v for k, v in req.items())
+
     def available_evolutions(self, base_class, player):
-        paths = self.EVOLUTION_PATHS.get(base_class, [])
-        available = []
-        for path in paths:
-            if player.stats.level >= path["level"]:
-                stats_ok = all(getattr(player.attributes, k, 0) >= v for k, v in path["req_stats"].items())
-                available.append({**path, "stats_ok": stats_ok})
-        return available
+        """All paths for ``base_class`` with flags ``level_ok`` / ``stats_ok``."""
+        if self.evolved_class:
+            return []
+        result = []
+        for path in self.EVOLUTION_PATHS.get(base_class, []):
+            result.append({**path, "level_ok": player.stats.level >= path["level"],
+                           "stats_ok": self._stats_ok(player, path["req_stats"]),
+                           "text": loc_text(path["desc"], "")})
+        return result
 
     def evolve(self, target_class, player):
-        """Evolve to an advanced class. Returns True on success."""
+        """Evolve to an advanced class. Returns ``(ok, message_key)``."""
+        if self.evolved_class:
+            return False, "evolution.already"
         paths = self.EVOLUTION_PATHS.get(player.class_name, [])
         path = next((p for p in paths if p["to"] == target_class), None)
         if not path:
-            return False, "Недопустимая эволюция для этого класса."
+            return False, "evolution.invalid"
         if player.stats.level < path["level"]:
-            return False, f"Требуется уровень {path['level']}."
-        if not all(getattr(player.attributes, k, 0) >= v for k, v in path["req_stats"].items()):
-            return False, "Недостаточно характеристик для эволюции."
+            return False, "evolution.level"
+        if not self._stats_ok(player, path["req_stats"]):
+            return False, "evolution.stats"
         old = player.class_name
         player.class_name = target_class
         self.evolved_class = target_class
         self.evolution_history.append({"from": old, "to": target_class, "level": player.stats.level})
-        return True, f"Класс эволюционировал: {old} -> {target_class}!"
+        return True, "evolution.done"
 
     def set_secondary_class(self, class_name, player):
-        """Set a secondary specialization (dual class)."""
-        allowed = ["Warrior", "Knight", "Assassin", "Mage", "Necromancer", "Summoner",
-                   "Ranger", "Paladin", "Berserker", "Spellblade", "Shadow Hunter", "Arcane Sovereign"]
-        if class_name not in allowed:
-            return False, "Недопустимая вторичная специализация."
-        if player.stats.level < 40:
-            return False, "Требуется 40 уровень для второй специализации."
+        allowed = ["Warrior", "Knight", "Assassin", "Mage", "Necromancer", "Summoner", "Ranger"]
+        if class_name not in allowed or class_name == player.base_class:
+            return False, "evolution.invalid"
+        if player.stats.level < SECONDARY_LEVEL:
+            return False, "evolution.level"
         self.secondary_class = class_name
         player.secondary_class = class_name
-        return True, f"Вторая специализация: {class_name}."
+        return True, "evolution.secondary_done"
 
     def try_unlock_hidden(self, player):
-        """Attempt to unlock a hidden class based on rare conditions."""
         unlocked = []
         for cls_id, data in self.HIDDEN_CLASSES.items():
             if cls_id in self.hidden_class_unlocked:
                 continue
-            if player.stats.level >= data["level_req"]:
-                if all(getattr(player.attributes, k, 0) >= v for k, v in data["req_stats"].items()):
-                    self.hidden_class_unlocked.append(cls_id)
-                    unlocked.append(cls_id)
+            if player.stats.level >= data["level_req"] and self._stats_ok(player, data["req_stats"]):
+                self.hidden_class_unlocked.append(cls_id)
+                unlocked.append(cls_id)
         return unlocked
 
+    def set_hidden_aspect(self, cls_id):
+        if cls_id is None or cls_id in self.hidden_class_unlocked:
+            self.active_hidden = cls_id
+            return True
+        return False
+
+    def hidden_name(self, cls_id):
+        data = self.HIDDEN_CLASSES.get(cls_id)
+        return loc_text(data["name"], cls_id) if data else str(cls_id)
+
     def get_class_bonus(self, class_name):
-        """Return passive bonus for a class (advanced/hidden)."""
-        bonuses = {
-            "Berserker": {"BERSERK_DMG": 20},
-            "Paladin": {"HOLY_DMG": 15, "DEFENSE": 10},
-            "Spellblade": {"SPELL_DMG": 15, "ATTACK": 10},
-            "Shadow Hunter": {"SHADOW_DMG": 20, "CRIT": 10},
-            "Arcane Sovereign": {"ARCANE_DMG": 25, "ALL_ATTR": 5},
-            "Blood Reaper": {"LIFESTEAL": 15, "DARK_DMG": 20},
-            "Void Walker": {"VOID_DMG": 25, "AGI": 8},
-            "Celestial Paladin": {"HOLY_DMG": 30, "WIS": 8},
-            "Arcane Archmage": {"ARCANE_DMG": 35, "INT": 10},
-        }
-        return bonuses.get(class_name, {})
+        return dict(self.CLASS_BONUSES.get(class_name, {}))
+
+    def total_bonus(self, stat):
+        total = 0
+        if self.evolved_class:
+            total += self.CLASS_BONUSES.get(self.evolved_class, {}).get(stat, 0)
+        if self.active_hidden:
+            total += self.CLASS_BONUSES.get(self.active_hidden, {}).get(stat, 0)
+        return total
 
     def as_dict(self):
         return {
             "evolved_class": self.evolved_class,
             "secondary_class": self.secondary_class,
             "hidden_class_unlocked": self.hidden_class_unlocked,
+            "active_hidden": self.active_hidden,
             "evolution_history": self.evolution_history,
         }
 
     @classmethod
     def from_dict(cls, data):
+        data = data or {}
         ces = cls()
         ces.evolved_class = data.get("evolved_class")
         ces.secondary_class = data.get("secondary_class")
-        ces.hidden_class_unlocked = data.get("hidden_class_unlocked", [])
-        ces.evolution_history = data.get("evolution_history", [])
+        ces.hidden_class_unlocked = list(data.get("hidden_class_unlocked", []))
+        ces.active_hidden = data.get("active_hidden")
+        ces.evolution_history = list(data.get("evolution_history", []))
         return ces
 
 
 class TowerSystem:
-    """Tower of Trials - escalating floors with rewards."""
+    """Tower of Trials: 30 floors of escalating waves; floor N enemies are level 3 + N."""
+
+    ENEMY_POOL = ["goblin", "wolf", "bandit", "skeleton", "wraith", "shadow", "scorpion",
+                  "cultist", "golem", "drake", "knight"]
 
     def __init__(self):
         self.current_floor = 1
-        self.max_floor_reached = 1
+        self.max_floor_reached = 0
         self.completed_floors = []
         self.floor_rewards = {}
 
-    def floor_enemy_level(self, floor):
-        return 10 + (floor - 1) * 5
+    @staticmethod
+    def floor_enemy_level(floor):
+        return 3 + floor
+
+    def floor_waves(self, floor):
+        """List of waves, each a list of enemy types; deterministic per floor."""
+        import random
+        rng = random.Random(floor * 7919)
+        waves = 2 + floor // 10
+        pool = self.ENEMY_POOL[: min(len(self.ENEMY_POOL), 3 + floor // 3)]
+        return [[rng.choice(pool) for _ in range(3 + floor // 6 + w)] for w in range(waves)]
+
+    def is_boss_floor(self, floor):
+        return floor % 10 == 0
+
+    def next_floor(self):
+        return min(TOWER_FLOORS, len(self.completed_floors) + 1)
 
     def complete_floor(self, floor, player):
         if floor in self.completed_floors:
-            return False, "Этаж уже пройден."
+            return False, {"xp": 0, "gold": 0}
         self.completed_floors.append(floor)
         self.max_floor_reached = max(self.max_floor_reached, floor)
-        self.current_floor = max(self.current_floor, floor + 1)
-        xp = 100 + floor * 50
-        gold = 50 + floor * 25
+        self.current_floor = min(TOWER_FLOORS, max(self.current_floor, floor + 1))
+        xp = 120 + floor * 60
+        gold = 50 + floor * 30
         player.add_xp(xp)
         player.gold += gold
-        reward = {"xp": xp, "gold": gold, "item": None}
+        reward = {"xp": xp, "gold": gold}
         self.floor_rewards[floor] = reward
+        if floor >= TOWER_FLOORS:
+            player.story_flags.set_flag("tower_conquered")
         return True, reward
 
     def as_dict(self):
@@ -163,9 +226,12 @@ class TowerSystem:
 
     @classmethod
     def from_dict(cls, data):
+        data = data or {}
         ts = cls()
         ts.current_floor = data.get("current_floor", 1)
-        ts.max_floor_reached = data.get("max_floor_reached", 1)
-        ts.completed_floors = data.get("completed_floors", [])
+        ts.completed_floors = list(data.get("completed_floors", []))
+        ts.max_floor_reached = data.get("max_floor_reached", max(ts.completed_floors, default=0))
+        if ts.max_floor_reached and not ts.completed_floors:
+            ts.max_floor_reached = 0  # legacy saves started at 1 without clearing anything
         ts.floor_rewards = {int(k): v for k, v in data.get("floor_rewards", {}).items()}
         return ts

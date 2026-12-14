@@ -1,6 +1,4 @@
-import random
 import time
-from story.story_flags import StoryFlags
 
 
 class MemoryEchoSystem:
@@ -80,7 +78,7 @@ class LegacySystem:
         for flag_id in self.legacy_flags:
             player.story_flags.set_flag(flag_id, True)
         # Legacy knowledge gives starting knowledge boost
-        for kn in self.legacy_knowledge:
+        for _kn in self.legacy_knowledge:
             player.story_flags.add("knowledge", 5)
 
     def as_dict(self):

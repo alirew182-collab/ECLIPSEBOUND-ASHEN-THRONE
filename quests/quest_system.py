@@ -1,79 +1,103 @@
-from quests.quest_log import QuestLog
 from quests.quest_generator import QuestGenerator
+from quests.quest_log import QuestLog
 
 
 class QuestSystem:
+    """Connects game events (kills, talks, travel, levels, bosses) with quest objectives."""
+
+    START_ACTIVE = ("q_intro",)
+
     def __init__(self, world_manager):
         self.world_manager = world_manager
         self.quest_log = None
         self.generator = QuestGenerator(world_manager)
-        self._init_main_quests()
-
-    def _init_main_quests(self):
-        # Initialize quest log once world manager is ready
-        pass
+        self.listeners = []  # callables(message_key, **kwargs)
 
     def initialize(self):
-        from quests.quest_log import QuestLog
         self.quest_log = QuestLog()
-        # Add some starting available quests
-        self._add_starting_quests()
+        for qid, qdata in self.quest_log.all_quests.items():
+            if qdata.get("auto_accept"):
+                self.quest_log.add_available(qid)
+        for qid in self.START_ACTIVE:
+            self.quest_log.add_available(qid)
+            self.quest_log.accept_quest(qid, None, force=True)
 
-    def _add_starting_quests(self):
-        start_quests = {
-            "q_intro": {
-                "name": "Пробуждение",
-                "description": "Поговорите со старейшиной Маркуса о Пеплюс и башне испытаний.",
-                "type": "main",
-                "level_req": 1,
-                "objectives": [
-                    {"id": "obj_talk", "type": "talk", "target": "elder_marcus", "amount": 1, "description": "Поговорить со старейшиной Маркусом"}
-                ],
-                "rewards": {"xp": 100, "gold": 50}
-            },
-            "q_forest": {
-                "name": "Очистка Леса",
-                "description": "Убейте 5 гоблинов в Пеппельном Лесу.",
-                "type": "side",
-                "level_req": 3,
-                "objectives": [
-                    {"id": "obj_kills", "type": "kill", "target": "гоблинов", "amount": 5, "description": "Убить гоблинов"}
-                ],
-                "rewards": {"xp": 150, "gold": 100}
-            },
-            "q_tower_entry": {
-                "name": "Вход в Башню",
-                "description": "Достигните 10 уровня и поднимитесь на 5 этажей Башни Испытаний.",
-                "type": "main",
-                "level_req": 5,
-                "objectives": [
-                    {"id": "obj_level", "type": "reach", "target": "level_10", "amount": 1, "description": "Достичь 10 уровня"},
-                ],
-                "rewards": {"xp": 300, "gold": 200}
-            },
-            "q_ruins": {
-                "name": "Тонущие Руины",
-                "description": "Исследуйте Тонущие Руины и найдите древний артефакт.",
-                "type": "main",
-                "level_req": 12,
-                "objectives": [
-                    {"id": "obj_reach", "type": "reach", "target": "sunken_ruins", "amount": 1, "description": "Посетить Тонущие Руины"}
-                ],
-                "rewards": {"xp": 400, "gold": 300}
-            },
-            "q_boss_castle": {
-                "name": "Тень Чёрного Замка",
-                "description": "Подойдите к Чёрному Замку иprepareйтесь к рейду на босса.",
-                "type": "main",
-                "level_req": 40,
-                "objectives": [
-                    {"id": "obj_reach", "type": "reach", "target": "black_castle", "amount": 1, "description": "Добраться до Чёрного Замка"}
-                ],
-                "rewards": {"xp": 1000, "gold": 800}
-            },
-        }
-        for qid, qdata in start_quests.items():
-            self.quest_log.add_available(qid, qdata)
+    def _emit(self, key, **kwargs):
+        for listener in self.listeners:
+            listener(key, **kwargs)
+
+    def give_quest(self, quest_id, player, activate=True):
+        quest = self.quest_log.add_available(quest_id)
+        if quest is None:
+            return False
+        if activate and player.stats.level >= quest.level_req:
+            self.quest_log.accept_quest(quest_id, player)
+            self._emit("quest_started", name=quest.title)
+        else:
+            self._emit("quest_available", name=quest.title)
+        return True
+
+    def accept(self, quest_id, player):
+        quest = self.quest_log.available_quests.get(quest_id)
+        if quest and self.quest_log.accept_quest(quest_id, player):
+            self._emit("quest_started", name=quest.title)
+            self.notify(player, "level", str(player.stats.level))
+            self.check_reach(player)
+            return True
+        return False
+
+    def check_reach(self, player):
+        """Re-evaluate objectives that depend on current state (region, level)."""
+        region = self.world_manager.get_current_region() if self.world_manager else None
+        if region:
+            self.notify(player, "reach", region.id)
+        for wm_region in (self.world_manager.world_map.regions.values() if self.world_manager else []):
+            if wm_region.visited:
+                self.notify(player, "reach", wm_region.id)
+        self.notify(player, "level", str(player.stats.level))
+
+    def notify(self, player, obj_type, target, amount=1):
+        """Advance every active objective matching ``obj_type``/``target``.
+
+        Returns the list of quests completed by this event.
+        """
+        if self.quest_log is None:
+            return []
+        completed = []
+        for quest in list(self.quest_log.active_quests.values()):
+            changed = False
+            for obj in quest.objectives:
+                if obj.completed or obj.obj_type != obj_type:
+                    continue
+                if obj_type == "talk" and any(not o.completed for o in quest.objectives if o.obj_type != "talk"):
+                    continue  # "report back" objectives count only after the rest is done
+                if obj_type in ("level", "tower"):
+                    try:
+                        if int(target) >= int(obj.target):
+                            changed |= obj.update(obj.amount)
+                    except ValueError:
+                        pass
+                elif obj.target == target:
+                    changed |= obj.update(amount)
+            if changed:
+                self._emit("objective_progress", name=quest.title, progress=quest.get_progress_text())
+            if quest.is_completed():
+                completed.append(quest)
+        for quest in completed:
+            self._finish(quest, player)
+        return completed
+
+    def _finish(self, quest, player):
+        if not self.quest_log.complete_quest(quest.quest_id, player):
+            return
+        effects = quest.on_complete or {}
+        for flag in effects.get("flags", []):
+            player.story_flags.set_flag(flag)
+        for var, delta in effects.get("variables", {}).items():
+            player.story_flags.add(var, delta)
+        self._emit("quest_complete", name=quest.title, xp=quest.rewards.get("xp", 0), gold=quest.rewards.get("gold", 0))
+        for next_id in quest.next:
+            self.give_quest(next_id, player, activate=True)
 
     def get_daily_quest(self, player, region_id):
         qid, qdata = self.generator.generate_daily_quest(player.stats.level, region_id)
@@ -91,6 +115,7 @@ class QuestSystem:
     @classmethod
     def from_dict(cls, data, world_manager):
         qs = cls(world_manager)
-        qs.quest_log = QuestLog.from_dict(data) if data else QuestLog()
-        qs.generator = QuestGenerator(world_manager)
+        qs.quest_log = QuestLog.from_dict(data or {})
+        if not data:
+            qs.initialize()
         return qs

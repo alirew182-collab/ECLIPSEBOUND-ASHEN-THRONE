@@ -1,10 +1,10 @@
 import json
-import os
-from config import BASE_CLASSES, MAX_LEVEL
 
 
 class ClassSystem:
-    def __init__(self, data_path="data/classes.json"):
+    def __init__(self, data_path=None):
+        from engine.paths import resource_path
+        data_path = data_path or resource_path("data", "classes.json")
         self.data_path = data_path
         self.classes = {}
         self._load()

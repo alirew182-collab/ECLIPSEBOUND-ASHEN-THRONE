@@ -1,106 +1,160 @@
+"""Skills: learn / upgrade with skill points and assign actives to the hotbar."""
+
 import pygame
-from ui.screens.base_screen import BaseScreen
-from config import (
-    COLOR_BG, COLOR_PANEL, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM,
-    COLOR_BORDER, STATE_MENU, ATTRIBUTES
-)
+
+from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH
 from localization.localization_manager import t
+from ui.screens.base_screen import BaseScreen
+from ui.ui_manager import ListView
 
 
 class SkillTreeScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
-        self.selected_index = 0
-        self.font_norm = None
-        self.font_small = None
+        self.list = ListView(40, 140, 560, 470, row_h=58)
         self.message = ""
+        self.learn_rect = pygame.Rect(660, 560, 260, 48)
+        self.slot_rects = [pygame.Rect(940 + i * 72, 560, 64, 48) for i in range(4)]
+
+    def nodes(self):
+        tree = self.player.skill_tree
+        order = {cls: i for i, cls in enumerate([self.player.base_class, self.player.class_name])}
+        return sorted(tree.nodes.values(), key=lambda n: (order.get(n.skill_class, 2), n.tier, n.skill_type != "active"))
+
+    def selected(self):
+        nodes = self.nodes()
+        return nodes[self.list.index] if 0 <= self.list.index < len(nodes) else None
 
     def on_enter(self):
-        self.font_norm = self.ui.get_font(18)
-        self.font_small = self.ui.get_font(14)
+        self.message = ""
+        self.list.index = 0
+
+    def learn(self):
+        node = self.selected()
+        if node is None:
+            return
+        tree = self.player.skill_tree
+        was_unlocked = node.unlocked
+        if tree.learn(node.skill_id, self.player):
+            self.sound.play_sfx("levelup")
+            key = "skills.upgraded" if was_unlocked else "skills.learned"
+            self.message = t(key, name=node.display_name, level=node.level)
+            self.player.auto_fill_hotbar()
+            for _kind, name in self.player.check_progression():
+                self.game.toast(name, (200, 140, 255))
+            self.player.stats.clamp()
+        elif node.unlocked and node.level >= node.max_level:
+            self.message = t("skills.max_level")
+        elif not node.unlocked and not node.can_unlock(tree.unlocked_ids()):
+            self.message = t("skills.need_prereq")
+        else:
+            self.message = t("skills.no_points")
+
+    def assign(self, slot):
+        node = self.selected()
+        if node is None or not node.unlocked or node.skill_type != "active":
+            self.message = t("skills.cannot_assign")
+            return
+        bar = list(self.player.hotbar)
+        if node.skill_id in bar:
+            bar.remove(node.skill_id)
+        while len(bar) < slot:
+            bar.append(None)
+        bar.insert(slot, node.skill_id)
+        self.player.hotbar = [sid for sid in bar if sid][:4]
+        self.message = t("skills.assigned", name=node.display_name, slot=slot + 1)
+        self.sound.play_sfx("menu_select")
 
     def handle_event(self, event):
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                self.game.pop_state()
-            elif event.key == pygame.K_UP:
-                unlocked = self.player.skill_tree.get_unlocked()
-                self.selected_index = max(0, self.selected_index - 1)
-                if self.selected_index >= len(unlocked):
-                    self.selected_index = len(unlocked) - 1
-            elif event.key == pygame.K_DOWN:
-                unlocked = self.player.skill_tree.get_unlocked()
-                self.selected_index = min(len(unlocked) - 1, self.selected_index + 1)
-            elif event.key == pygame.K_u:
-                self._upgrade_selected()
-
-    def _upgrade_selected(self):
-        unlocked = self.player.skill_tree.get_unlocked()
-        if not unlocked or self.selected_index >= len(unlocked):
+        if self.is_back(event) or (event.type == pygame.KEYDOWN and event.key == pygame.K_k):
+            self.back()
             return
-        node = unlocked[self.selected_index]
-        if self.player.skill_tree.upgrade_skill(node.skill_id, self.player):
-            self.message = t("ui.skill_tree.upgrade_success", name=node.name, level=node.level)
-        else:
-            self.message = t("ui.skill_tree.upgrade_fail")
+        if event.type == pygame.KEYDOWN:
+            if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_l, pygame.K_u):
+                self.learn()
+                return
+            if pygame.K_1 <= event.key <= pygame.K_4:
+                self.assign(event.key - pygame.K_1)
+                return
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if self.learn_rect.collidepoint(event.pos):
+                self.learn()
+                return
+            for i, rect in enumerate(self.slot_rects):
+                if rect.collidepoint(event.pos):
+                    self.assign(i)
+                    return
+        if self.list.handle_event(event, len(self.nodes())) == "activate":
+            self.learn()
 
     def draw(self, surface):
-        surface.fill(COLOR_BG)
-        w, h = surface.get_size()
-        cx = w // 2
-
-        self.ui.draw_text(surface, t("ui.skill_tree.title"), cx, 40, size=36, color=COLOR_GOLD, center=True)
-        self.ui.draw_text(surface, t("ui.skill_tree.class", class_name=self.player.class_name), cx, 80, size=18, color=COLOR_TEXT_DIM, center=True)
-
-        x = 50
-        y = 120
-        self.ui.draw_panel(surface, x, y, 420, 500)
-        self.ui.draw_text(surface, t("ui.skill_tree.unlocked_skills"), x + 15, y + 15, size=18, color=COLOR_GOLD)
-
-        unlocked = self.player.skill_tree.get_unlocked()
-        visible_start = 0
-        visible_count = 13
-        for i, node in enumerate(unlocked):
-            if i < visible_start or i >= visible_start + visible_count:
-                continue
-            yy = y + 50 + (i - visible_start) * 36
-            row_rect = pygame.Rect(x + 15, yy - 3, 390, 32)
-            if i == self.selected_index:
-                pygame.draw.rect(surface, COLOR_PANEL, row_rect, border_radius=3)
-            lvl_color = COLOR_GOLD if node.level > 0 else COLOR_TEXT
-            loc_type = t(f"ui.skill_tree.type", type=node.skill_type, level=node.level, max=node.max_level)
-            self.ui.draw_text(surface, f"{node.name} ({node.level}/{node.max_level})", x + 20, yy, size=15, color=lvl_color)
-            self.ui.draw_text(surface, f"[{node.skill_type}]", x + 300, yy, size=13, color=COLOR_TEXT_DIM)
-
-        if not unlocked:
-            self.ui.draw_text(surface, t("ui.skill_tree.no_skills"), x + 20, y + 50, size=16, color=COLOR_TEXT_DIM)
-
-        x2 = 500
-        self.ui.draw_panel(surface, x2, y, w - x2 - 40, 500)
-        self.ui.draw_text(surface, t("ui.skill_tree.description"), x2 + 15, y + 15, size=18, color=COLOR_GOLD)
-        if unlocked and self.selected_index < len(unlocked):
-            node = unlocked[self.selected_index]
-            self.ui.draw_text(surface, node.name, x2 + 25, y + 50, size=20, color=COLOR_GOLD)
-            self.ui.draw_text(surface, loc_type, x2 + 25, y + 80, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, f"{t('ui.skill_tree.damage_type', type=node.damage_type)}", x2 + 25, y + 102, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, f"{t('ui.skill_tree.damage_multiplier', multiplier=node.damage_multiplier)}", x2 + 25, y + 124, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, f"{t('ui.skill_tree.cooldown', cooldown=node.cooldown, cost=node.cost)}", x2 + 25, y + 146, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, t("ui.skill_tree.description_label"), x2 + 25, y + 174, size=15, color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, node.description, x2 + 25, y + 194, size=14, color=COLOR_TEXT)
-            if hasattr(node, 'stats') and node.stats:
-                self.ui.draw_text(surface, t("ui.skill_tree.passive_bonuses"), x2 + 25, y + 230, size=15, color=COLOR_GOLD)
-                oy = y + 254
-                for stat, val in node.stats.items():
-                    self.ui.draw_text(surface, f"+{val} {stat}", x2 + 25, oy, size=15, color=(120, 220, 120))
-                    oy += 22
-        else:
-            self.ui.draw_text(surface, t("ui.game.controls2"), x2 + 25, y + 50, size=16, color=COLOR_TEXT_DIM)
-
-        self.ui.draw_text(surface, t("ui.skill_tree.controls"), cx, h - 40, size=16, color=COLOR_TEXT_DIM, center=True)
-        self.ui.draw_text(surface, t("ui.game.skill_points", points=self.player.skill_points), cx, h - 70, size=18, color=COLOR_GOLD, center=True)
-
+        self.fill(surface)
+        p = self.player
+        self.ui.draw_title(surface, t("skills.title"), 40)
+        self.ui.draw_text(surface, t("skills.points", points=p.skill_points), 40, 106, size=18,
+                          color=(140, 230, 150) if p.skill_points else COLOR_TEXT_DIM)
+        nodes = self.nodes()
+        unlocked_ids = p.skill_tree.unlocked_ids()
+        self.ui.draw_panel(surface, 30, 130, 590, 490)
+        for i, rect in self.list.rows(len(nodes)):
+            node = nodes[i]
+            if i == self.list.index:
+                pygame.draw.rect(surface, COLOR_PANEL_HOVER, rect, border_radius=6)
+            available = node.unlocked or node.can_unlock(unlocked_ids)
+            color = COLOR_GOLD if node.unlocked else (COLOR_TEXT if available else (100, 95, 105))
+            kind = t("skills.active") if node.skill_type == "active" else t("skills.passive")
+            self.ui.draw_text(surface, node.display_name, rect.x + 12, rect.y + 6, size=19, color=color)
+            sub = f"{kind} · {t('skills.tier', tier=node.tier)}"
+            if node.unlocked:
+                sub += f" · {t('skills.level', level=node.level, max=node.max_level)}"
+            elif not available:
+                sub += f" · {t('skills.locked')}"
+            self.ui.draw_text(surface, sub, rect.x + 12, rect.y + 32, size=14, color=COLOR_TEXT_DIM)
+            if node.skill_id in p.hotbar:
+                self.ui.draw_text(surface, f"[{p.hotbar.index(node.skill_id) + 1}]", rect.right - 12, rect.y + 16,
+                                  size=18, color=COLOR_GOLD, align="right")
+        self.list.draw_scrollbar(surface, len(nodes))
+        node = self.selected()
+        self.ui.draw_panel(surface, 640, 130, 610, 410)
+        if node is not None:
+            x = 660
+            self.ui.draw_text(surface, node.display_name, x, 146, size=26, color=COLOR_GOLD)
+            self.ui.draw_text(surface, t(f"classes.{node.skill_class}.name", default=node.skill_class), x, 182, size=15,
+                              color=COLOR_TEXT_DIM)
+            self.ui.draw_text(surface, node.text, x, 212, size=17, width=570, max_lines=4)
+            y = 312
+            if node.skill_type == "active":
+                rows = [
+                    t("skills.damage", mult=f"{node.effective_multiplier():.2f}",
+                      type=t(f"element.{node.damage_type}", default=node.damage_type)),
+                    t("skills.cooldown", cd=f"{node.effective_cooldown():.1f}", cost=node.cost),
+                    t("skills.area") if node.aoe else t("skills.single"),
+                ]
+                if node.range:
+                    rows.append(t("skills.range", range=node.range))
+                if node.status:
+                    rows.append(t("skills.status", status=t(f"status.{node.status}", default=node.status)))
+            else:
+                rows = [t("skills.passive_bonus", bonus=", ".join(
+                    f"{t(f'attributes.{k}', default=k)} +{v}" for k, v in node.stats.items()))]
+            for row in rows:
+                self.ui.draw_text(surface, row, x, y, size=17, color=COLOR_TEXT)
+                y += 28
+            if node.prereqs and not node.unlocked:
+                names = ", ".join(p.skill_tree.nodes[s].display_name for s in node.prereqs if s in p.skill_tree.nodes)
+                self.ui.draw_text(surface, t("skills.requires", names=names), x, y + 6, size=15,
+                                  color=(240, 110, 100), width=570)
+        mouse = self.game.mouse_pos()
+        label = t("skills.upgrade") if node is not None and node.unlocked else t("skills.learn")
+        self.ui.draw_button(surface, self.learn_rect, label, hovered=self.learn_rect.collidepoint(mouse), size=18,
+                            enabled=p.skill_points > 0)
+        for i, rect in enumerate(self.slot_rects):
+            sid = p.hotbar[i] if i < len(p.hotbar) else None
+            self.ui.draw_button(surface, rect, str(i + 1), hovered=rect.collidepoint(mouse), size=18)
+            if sid and sid in p.skill_tree.nodes:
+                self.ui.draw_text(surface, p.skill_tree.nodes[sid].display_name[:9], rect.x, rect.bottom + 4,
+                                  size=12, color=COLOR_TEXT_DIM)
         if self.message:
-            self.ui.draw_text(surface, self.message, cx, h - 105, size=18, color=(120, 220, 120), center=True)
-
-    def update(self, dt):
-        pass
+            self.ui.draw_text(surface, self.message, LOGICAL_WIDTH // 2, 636, size=17, color=(140, 230, 150),
+                              center=True)
+        self.ui.draw_hint(surface, t("skills.hint"))
