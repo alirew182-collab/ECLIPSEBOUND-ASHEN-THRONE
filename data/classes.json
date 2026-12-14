@@ -1,0 +1,81 @@
+{
+  "classes": {
+    "Warrior": {
+      "base_attributes": {"STR": 16, "AGI": 10, "VIT": 14, "INT": 6, "WIS": 8, "LUCK": 6},
+      "attribute_growth": {"STR": 3.0, "AGI": 1.5, "VIT": 2.5, "INT": 0.8, "WIS": 1.0, "LUCK": 0.8},
+      "description": "Мастер ближнего боя, сильная физическая мощь и выносливость.",
+      "playstyle": "Агресивный近 bộ бой, 높은 урон и защита."
+    },
+    "Knight": {
+      "base_attributes": {"STR": 14, "AGI": 8, "VIT": 18, "INT": 6, "WIS": 10, "LUCK": 6},
+      "attribute_growth": {"STR": 2.5, "AGI": 1.2, "VIT": 3.0, "INT": 0.8, "WIS": 1.5, "LUCK": 0.8},
+      "description": "Рыцарь в тяжёлой броне, мастер защиты и контроля.",
+      "playstyle": "Танковый стиль, блокирование, защита союзников."
+    },
+    "Assassin": {
+      "base_attributes": {"STR": 10, "AGI": 18, "VIT": 8, "INT": 8, "WIS": 8, "LUCK": 10},
+      "attribute_growth": {"STR": 1.5, "AGI": 3.0, "VIT": 1.2, "INT": 1.0, "WIS": 1.0, "LUCK": 2.0},
+      "description": "Тень в ночи, критические удары и скрытность.",
+      "playstyle": "Высокий урон из засады, уклонения, быстрые атаки."
+    },
+    "Mage": {
+      "base_attributes": {"STR": 6, "AGI": 10, "VIT": 8, "INT": 18, "WIS": 14, "LUCK": 6},
+      "attribute_growth": {"STR": 0.8, "AGI": 1.2, "VIT": 1.2, "INT": 3.0, "WIS": 2.5, "LUCK": 1.0},
+      "description": "Маг стихий, мощная дистанционная магия.",
+      "playstyle": "Стихийные заклинания, AoE урон, дистанция."
+    },
+    "Necromancer": {
+      "base_attributes": {"STR": 8, "AGI": 10, "VIT": 10, "INT": 16, "WIS": 14, "LUCK": 6},
+      "attribute_growth": {"STR": 1.0, "AGI": 1.2, "VIT": 1.5, "INT": 2.8, "WIS": 2.5, "LUCK": 1.0},
+      "description": "Повелитель мёртвых, призывает скелетов и использует кровь.",
+      "playstyle": "Призыв нежити, поглощение жизни, яды."
+    },
+    "Summoner": {
+      "base_attributes": {"STR": 8, "AGI": 12, "VIT": 10, "INT": 16, "WIS": 12, "LUCK": 6},
+      "attribute_growth": {"STR": 1.0, "AGI": 1.5, "VIT": 1.5, "INT": 2.8, "WIS": 2.2, "LUCK": 1.0},
+      "description": "Призывает существ из иных измерений.",
+      "playstyle": "Призывники, питомцы, поддержка."
+    },
+    "Ranger": {
+      "base_attributes": {"STR": 10, "AGI": 16, "VIT": 10, "INT": 8, "WIS": 10, "LUCK": 8},
+      "attribute_growth": {"STR": 1.5, "AGI": 2.8, "VIT": 1.5, "INT": 1.0, "WIS": 1.5, "LUCK": 1.5},
+      "description": "Мастер лука, точные выстрелы и ловушки.",
+      "playstyle": "Дальний бой, ловушки, подвижность."
+    },
+    "Paladin": {
+      "base_attributes": {"STR": 14, "AGI": 8, "VIT": 16, "INT": 8, "WIS": 14, "LUCK": 6},
+      "attribute_growth": {"STR": 2.5, "AGI": 1.0, "VIT": 2.8, "INT": 1.0, "WIS": 2.5, "LUCK": 0.8},
+      "description": "Священный воин, сочетает боевую мощь и исцеление.",
+      "playstyle": "Гибрид урона и лечения, святая магия."
+    },
+    "Berserker": {
+      "base_attributes": {"STR": 18, "AGI": 12, "VIT": 12, "INT": 4, "WIS": 6, "LUCK": 8},
+      "attribute_growth": {"STR": 3.2, "AGI": 1.5, "VIT": 2.0, "INT": 0.6, "WIS": 0.8, "LUCK": 1.2},
+      "description": "Дикий воин, сила растёт с потерей здоровья.",
+      "playstyle": "Берсерк, чем ниже HP тем выше урон."
+    },
+    "Spellblade": {
+      "base_attributes": {"STR": 14, "AGI": 12, "VIT": 10, "INT": 14, "WIS": 10, "LUCK": 6},
+      "attribute_growth": {"STR": 2.2, "AGI": 1.8, "VIT": 1.5, "INT": 2.2, "WIS": 1.5, "LUCK": 1.0},
+      "description": "Маг-рыцарь, сочетает сталь и магию.",
+      "playstyle": "Чередование атак и заклинаний, зачарованное оружие."
+    },
+    "Shadow Hunter": {
+      "base_attributes": {"STR": 12, "AGI": 16, "VIT": 10, "INT": 8, "WIS": 10, "LUCK": 6},
+      "attribute_growth": {"STR": 1.8, "AGI": 2.5, "VIT": 1.5, "INT": 1.0, "WIS": 1.5, "LUCK": 1.5},
+      "description": "Охотник за тенями, тёмная магия и стрельба.",
+      "playstyle": "Теневые стрелы, проникновение, обман."
+    },
+    "Arcane Sovereign": {
+      "base_attributes": {"STR": 8, "AGI": 10, "VIT": 10, "INT": 18, "WIS": 16, "LUCK": 8},
+      "attribute_growth": {"STR": 1.0, "AGI": 1.2, "VIT": 1.2, "INT": 3.0, "WIS": 3.0, "LUCK": 1.5},
+      "description": "Властелин арканы, manipulating reality itself.",
+      "playstyle": "Высокая магия, контроль времени и пространства."
+    }
+  },
+  "xp_curve": {
+    "base_xp": 100,
+    "multiplier": 1.15,
+    "max_level": 100
+  }
+}

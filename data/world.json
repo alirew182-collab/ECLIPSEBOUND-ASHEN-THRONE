@@ -1,0 +1,68 @@
+{
+  "world_regions": [
+    {
+      "id": "ashen_capital",
+      "name": "Пепельная Столица",
+      "type": "city",
+      "level_range": [1, 10],
+      "biome": "urban",
+      "connections": ["ashen_forest", "ruins_of_dawn"]
+    },
+    {
+      "id": "ashen_forest",
+      "name": "Пепельный Лес",
+      "type": "forest",
+      "level_range": [5, 15],
+      "biome": "forest",
+      "connections": ["ashen_capital", "sunken_ruins"]
+    },
+    {
+      "id": "sunken_ruins",
+      "name": "Тонущие Руины",
+      "type": "dungeon",
+      "level_range": [10, 25],
+      "biome": "ruins",
+      "connections": ["ashen_forest"]
+    },
+    {
+      "id": "scar_desert",
+      "name": "Пустыня Шрама",
+      "type": "desert",
+      "level_range": [20, 40],
+      "biome": "desert",
+      "connections": ["ashen_capital"]
+    },
+    {
+      "id": "iron_peak_mountains",
+      "name": "Железные Пики",
+      "type": "mountain",
+      "level_range": [35, 60],
+      "biome": "mountain",
+      "connections": ["scar_desert"]
+    },
+    {
+      "id": "black_castle",
+      "name": "Чёрный Замок",
+      "type": "castle",
+      "level_range": [50, 80],
+      "biome": "urban",
+      "connections": ["iron_peak_mountains"]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "elder_marcus",
+      "name": "Старейшина Маркус",
+      "location": "ashen_capital",
+      "role": "trainer",
+      "dialogue": ["Добро пожаловать, охотник.", "Эклипс изменил всё...", "Ты готов к испытаниям башни?"]
+    },
+    {
+      "id": "merchant_elena",
+      "name": "Торговка Елена",
+      "location": "ashen_capital",
+      "role": "merchant",
+      "dialogue": ["Лучшие товары в городе.", "У меня есть редкие руны."]
+    }
+  ]
+}

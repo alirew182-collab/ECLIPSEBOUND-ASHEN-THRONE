@@ -1,0 +1,91 @@
+name: Windows Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag (e.g., v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+        cache: "pip"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pyinstaller
+
+    - name: Build Windows EXE
+      run: |
+        python -m pyinstaller --noconsole --onefile --name "Eclipsebound" --add-data "assets;assets" --add-data "data;data" --add-data "localization;localization" --icon assets/gfx/app_icon.png main.py
+
+    - name: Verify EXE exists
+      run: |
+        if not exist "dist/Eclipsebound.exe" (
+          echo "ERROR: Eclipsebound.exe not found!"
+          exit 1
+        )
+        echo "Eclipsebound.exe built successfully"
+
+    - name: Create ZIP archive
+      run: |
+        7z a Eclipsebound-Windows-x64.zip dist/Eclipsebound.exe dist/savegames README.md LICENSE release/windows/README.txt
+
+    - name: Upload Windows EXE artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: eclipsebound-windows
+        path: Eclipsebound-Windows-x64.zip
+        retention-days: 30
+
+    - name: Create Release (if tag)
+      if: startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: ${{ github.ref_name }}
+        name: "Release ${{ github.ref_name }}"
+        body: |
+          ## Eclipsebound: Ashen Throne ${{ github.ref_name }}
+          
+          ### Windows Release
+          - **File:** Eclipsebound-Windows-x64.zip
+          - **Contents:** Eclipsebound.exe + README + LICENSE
+          - **Platform:** Windows 10/11 (x64)
+          
+          ### Installation
+          1. Extract the ZIP file
+          2. Run Eclipsebound.exe
+          3. No Python installation required
+          
+          ### Checksums
+          ${{ steps.checksum.outputs.checksum }}
+        files: |
+          Eclipsebound-Windows-x64.zip
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Generate checksums
+      id: checksum
+      run: |
+        $hash = Get-FileHash -Path Eclipsebound-Windows-x64.zip -Algorithm SHA256
+        echo "checksum=SHA256: $($hash.Hash)" >> $GITHUB_OUTPUT
+        echo "SHA256: $($hash.Hash)"
+        echo "File: Eclipsebound-Windows-x64.zip"

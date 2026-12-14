@@ -1,0 +1,128 @@
+{
+  "dialogues": [
+    {
+      "dialogue_id": "d_intro_marcus",
+      "npc": "elder_marcus",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "elder_marcus", "text": "Добро пожаловать, охотник. Ты вернулся к нам.", "conditions": []},
+        {"speaker": "elder_marcus", "text": "Эклипс изменил всё... Но ты здесь. Живой.", "conditions": []},
+        {"speaker": "elder_marcus", "text": "Ты готов к испытаниям башни?", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Я готов. Расскажи о базе.", "next": "d_intro_marcus_2", "conditions": []},
+        {"text": "Я не помню, как я здесь оказался.", "next": "d_intro_marcus_3", "conditions": []},
+        {"text": "Мне не нужна твоя помощь.", "next": "d_intro_marcus_4", "conditions": []}
+      ]
+    },
+    {
+      "dialogue_id": "d_intro_marcus_2",
+      "npc": "elder_marcus",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "elder_marcus", "text": "Башни Испытаний — это наша защита. Они проверяют тех, кто ищет Артефакты.", "conditions": []},
+        {"speaker": "elder_marcus", "text": "Но будь осторожен. Не все возвращаются unchanged.", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Я пойду в Башню.", "next": null, "conditions": [], "result": "start_tower_quest"},
+        {"text": "Мне нужно подумать.", "next": null, "conditions": []}
+      ]
+    },
+    {
+      "dialogue_id": "d_intro_marcus_3",
+      "npc": "elder_marcus",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "elder_marcus", "text": "Ты был найден мёртвым на окраине города. Но через три дня вернулся.", "conditions": []},
+        {"speaker": "elder_marcus", "text": "Я видел такое только в старых хрониках. Возрождённые...", "conditions": ["knowledge >= 10"]},
+        {"speaker": "elder_marcus", "text": "Но не говори об этом никому. Рука Ашара ищет таких, как ты.", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Кто такие Возрождённые?", "next": "d_intro_marcus_3b", "conditions": ["knowledge >= 10"]},
+        {"text": "Я просто хочу знать правду.", "next": null, "conditions": [], "result": "knowledge_add_5"}
+      ]
+    },
+    {
+      "dialogue_id": "d_intro_marcus_3b",
+      "npc": "elder_marcus",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "elder_marcus", "text": "Те, кто умирают и возвращаются с памятью из другого цикла. Очень редко.", "conditions": []},
+        {"speaker": "elder_marcus", "text": "Они помнят вещи, которые никогда не видели. Но это безумие... или истина?", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Я — один из них?", "next": null, "conditions": [], "result": "knowledge_add_10, trust_add_10"},
+        {"text": "Это звучит как сказка.", "next": null, "conditions": []}
+      ]
+    },
+    {
+      "dialogue_id": "d_intro_marcus_4",
+      "npc": "elder_marcus",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "elder_marcus", "text": "Как хочешь. Но помни: мир меняется, и тебе понадобятся союзники.", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Ладно, помогу тебе.", "next": "d_intro_marcus_2", "conditions": [], "result": "trust_add_5"},
+        {"text": "Я ухожу.", "next": null, "conditions": [], "result": "betrayal_add_5"}
+      ]
+    },
+    {
+      "dialogue_id": "d_lira_brother",
+      "npc": "lira",
+      "location": "ashen_capital",
+      "lines": [
+        {"speaker": "lira", "text": "Мой брат пропал в Башне месяц назад.", "conditions": []},
+        {"speaker": "lira", "text": "Я ищу способ вернуть его. Любой ценой.", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Я помогу тебе.", "next": null, "conditions": [], "result": "lira_trust_add_15"},
+        {"text": "Это dangereuses. Вернись домой.", "next": null, "conditions": [], "result": "lira_trust_subtract_10"},
+        {"text": "Запретная магия может вернуть его.", "next": null, "conditions": ["knowledge >= 20"], "result": "lira_forbidden_add_10, world_corruption_add_5"}
+      ]
+    },
+    {
+      "dialogue_id": "d_kain_secret",
+      "npc": "kain",
+      "location": "ashen_forest",
+      "lines": [
+        {"speaker": "kain", "text": "Башни не то, чем кажутся.", "conditions": []},
+        {"speaker": "kain", "text": "Орден Молчаливых знает больше, чем показывает.", "conditions": ["knowledge >= 30"]}
+      ],
+      "choices": [
+        {"text": "Ты travailleшь на Культ?", "next": null, "conditions": ["knowledge >= 50"], "result": "kain_exposed"},
+        {"text": "Расскажи больше.", "next": null, "conditions": ["knowledge >= 30"], "result": "knowledge_add_10"},
+        {"text": "Я не верю тебе.", "next": null, "conditions": []}
+      ]
+    },
+    {
+      "dialogue_id": "d_nexus_void",
+      "npc": "nexus",
+      "location": "veil_crossing",
+      "lines": [
+        {"speaker": "nexus", "text": "Я пришёл из Нижней Сферы, но не враждебен.", "conditions": []},
+        {"speaker": "nexus", "text": "Ты помнишь что-то из прошлого? Я чувствую это.", "conditions": ["forgotten_memories >= 10"]}
+      ],
+      "choices": [
+        {"text": "Я вижу сны о Башне.", "next": null, "conditions": [], "result": "forgotten_memories_add_5"},
+        {"text": "Ты не человек, правда?", "next": null, "conditions": ["knowledge >= 40"], "result": "nexus_reveal"},
+        {"text": "Отстань от меня.", "next": null, "conditions": []}
+      ]
+    },
+    {
+      "dialogue_id": "d_oracle_final",
+      "npc": "oracle",
+      "location": "tower_top",
+      "lines": [
+        {"speaker": "oracle", "text": "Мир — цикл. Ты уже прошёл этот путь раньше.", "conditions": ["forgotten_memories >= 30"]},
+        {"speaker": "oracle", "text": "Штиль — это перезагрузка, а не конец.", "conditions": ["ancient_truth >= 50"]},
+        {"speaker": "oracle", "text": "Твой выбор определит, будет ли следующий цикл лучше этого.", "conditions": []}
+      ],
+      "choices": [
+        {"text": "Я хочу разорвать цикл.", "next": null, "conditions": ["ancient_truth >= 70"], "result": "end_true_unlock"},
+        {"text": "Я хочу укрепить печать.", "next": null, "conditions": [], "result": "end_good_unlock"},
+        {"text": "Я хочу détruire мир.", "next": null, "conditions": ["world_corruption >= 70"], "result": "end_worst_unlock"}
+      ]
+    }
+  ]
+}

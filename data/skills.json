@@ -1,0 +1,91 @@
+{
+  "skills": {
+    "warrior_basic_attack": {
+      "name": "Базовая атака",
+      "class": "Warrior",
+      "type": "active",
+      "cooldown": 0.0,
+      "cost": 0,
+      "damage_type": "physical",
+      "damage_multiplier": 1.0,
+      "description": "Обычный удар оружием."
+    },
+    "warrior_power_strike": {
+      "name": "Мощный удар",
+      "class": "Warrior",
+      "type": "active",
+      "cooldown": 3.0,
+      "cost": 10,
+      "damage_type": "physical",
+      "damage_multiplier": 1.8,
+      "description": "Сильный удар с оглушением на 1 секунду."
+    },
+    "warrior_whirlwind": {
+      "name": "Вихрь лезвий",
+      "class": "Warrior",
+      "type": "active",
+      "cooldown": 8.0,
+      "cost": 25,
+      "damage_type": "physical",
+      "damage_multiplier": 1.2,
+      "description": "Крутится, нанося урон всем вокруг."
+    },
+    "mage_fireball": {
+      "name": "Огненный шар",
+      "class": "Mage",
+      "type": "active",
+      "cooldown": 2.0,
+      "cost": 15,
+      "damage_type": "fire",
+      "damage_multiplier": 1.5,
+      "description": "Медленный огненный шар с поджогом."
+    },
+    "mage_ice_shard": {
+      "name": "Ледяной осколок",
+      "class": "Mage",
+      "type": "active",
+      "cooldown": 1.5,
+      "cost": 10,
+      "damage_type": "ice",
+      "damage_multiplier": 1.2,
+      "description": "Осколок льда с замедлением."
+    },
+    "assassin_backstab": {
+      "name": "Удар в спину",
+      "class": "Assassin",
+      "type": "active",
+      "cooldown": 4.0,
+      "cost": 20,
+      "damage_type": "physical",
+      "damage_multiplier": 2.5,
+      "description": "Критический удар со спины."
+    },
+    "passive_strength": {
+      "name": "Физическая мощь",
+      "class": "Warrior",
+      "type": "passive",
+      "stats": {"STR": 5},
+      "description": "Постоянное увеличение силы."
+    },
+    "passive_crit": {
+      "name": "Хищный инстинкт",
+      "class": "Assassin",
+      "type": "passive",
+      "stats": {"CRIT": 10},
+      "description": "Увеличение шанса критического удара."
+    }
+  },
+  "skill_tree": {
+    "Warrior": [
+      {"id": "warrior_power_strike", "tier": 1, "prereqs": []},
+      {"id": "warrior_whirlwind", "tier": 2, "prereqs": ["warrior_power_strike"]}
+    ],
+    "Mage": [
+      {"id": "mage_fireball", "tier": 1, "prereqs": []},
+      {"id": "mage_ice_shard", "tier": 1, "prereqs": []}
+    ],
+    "Assassin": [
+      {"id": "assassin_backstab", "tier": 1, "prereqs": []}
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+name: Automated Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+        cache: "pip"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest pytest-cov
+
+    - name: Run import tests
+      run: |
+        python -c "
+import main
+import config
+import engine.state_machine
+import engine.graphics
+import ui.ui_manager
+import ui.screens.main_menu
+import ui.screens.game_screen
+import ui.screens.pause_screen
+import ui.screens.boss_screen
+import ui.screens.character_creation
+import ui.screens.inventory_screen
+import ui.screens.character_screen
+import ui.screens.skill_tree_screen
+import ui.screens.quest_log_screen
+import ui.screens.world_map_screen
+import ui.screens.dialogue_screen
+import ui.screens.settings_screen
+import ui.screens.save_load_screen
+import ui.screens.secret_journal_screen
+import ui.screens.endings_screen
+import ui.screens.ngplus_screen
+import characters.player
+import characters.stats
+import characters.attributes
+import characters.entity
+import characters.enemy
+import characters.boss
+import combat.combat_engine
+import combat.effects
+import combat.statuses
+import combat.combo
+import combat.boss_combat
+import combat.boss_phases
+import items.item
+import items.inventory
+import items.equipment
+import items.generator
+import items.crafting
+import items.merchant
+import items.economy
+import items.affixes
+import items.item_system
+import progression.skills_tree
+import progression.class_tree
+import progression.class_evolution
+import progression.titles
+import progression.achievements
+import progression.awakening
+import progression.skill_synergies
+import quests.quest
+import quests.quest_log
+import quests.quest_generator
+import quests.quest_system
+import world.world_map
+import world.world_manager
+import world.scheduler
+import db.save_manager
+import audio.sound_manager
+import story.story_flags
+import story.routes
+import story.endings
+import story.ngplus
+import story.secret_journal
+import story.mechanics
+import localization.localization_manager
+print('ALL IMPORTS OK')
+"
+      shell: bash
+
+    - name: Run game initialization test
+      run: |
+        python -c "
+import main
+g = main.Game()
+assert g.state_machine is not None
+assert g.ui_manager is not None
+assert g.save_manager is not None
+assert g.sound_manager is not None
+assert g.player is None  # No player yet
+assert g.world_manager is None
+assert g.quest_system is None
+print('GAME INITIALIZATION OK')
+g.running = False
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run character creation test
+      run: |
+        python -c "
+import main
+g = main.Game()
+g.state_machine.change('character_creation')
+cc = g.state_machine.stack[-1]
+cc.name_input = 'TestHero'
+cc.class_index = 0
+cc._create_character()
+assert g.player.name == 'TestHero'
+assert g.player.class_name == 'Warrior'
+assert g.player.stats.level == 1
+print('CHARACTER CREATION OK')
+g.running = False
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run combat test
+      run: |
+        python -c "
+import main
+g = main.Game()
+g.start_new_game('CombatTest', 'Warrior')
+gs = g.state_machine.stack[-1]
+gs._spawn_enemy()
+initial_enemy_hp = gs.enemy.stats.hp
+for i in range(5):
+    gs._player_attack()
+    gs.state_machine.update(gs.dt)
+assert gs.enemy.stats.hp < initial_enemy_hp or gs.enemy.stats.hp <= 0
+print('COMBAT SYSTEM OK')
+g.running = False
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run save/load test
+      run: |
+        python -c "
+import main
+g = main.Game()
+g.start_new_game('SaveTest', 'Mage')
+gs = g.state_machine.stack[-1]
+gs._spawn_enemy()
+for i in range(3):
+    gs._player_attack()
+    gs.state_machine.update(gs.dt)
+g.save_slot(1, 'Test Save')
+assert g.save_manager.save_exists(1)
+g2 = main.Game()
+ok = g2.load_slot(1)
+assert ok == True
+assert g2.player.name == 'SaveTest'
+assert g2.player.class_name == 'Mage'
+assert g2.player.stats.level == g.player.stats.level
+print('SAVE/LOAD OK')
+g.running = False
+g2.running = False
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run story systems test
+      run: |
+        python -c "
+import main
+g = main.Game()
+g.start_new_game('StoryTest', 'Warrior')
+p = g.player
+# Test story flags
+p.story_flags.add('knowledge', 10)
+assert p.story_flags.get('knowledge') == 10
+# Test route manager
+p.route_manager.check_unlocks(p.story_flags)
+# Test ending manager
+p.ending_manager.check_unlocks(p.story_flags, p.route_manager, playthrough_count=1)
+# Test secret journal
+assert len(p.secret_journal.entries) == 10
+# Test NG+
+p.ngplus.record_playthrough(1, 'end_good', 'r1_hunter', p.story_flags, 3600)
+assert p.ngplus.playthrough_count == 1
+# Test mechanics
+p.corruption.add(10)
+assert p.corruption.corruption_level == 10
+p.ancient_knowledge.add_fragment('test')
+assert p.ancient_knowledge.count() == 1
+p.truth_discovery.discover('test_truth')
+assert p.truth_discovery.count() == 1
+print('STORY SYSTEMS OK')
+g.running = False
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run localization test
+      run: |
+        python -c "
+from localization.localization_manager import get_localization
+loc = get_localization()
+# Test English
+loc.set_language('en')
+assert loc.get_language() == 'en'
+assert loc.t('ui.menu.title') == 'ECLIPSEBOUND'
+assert loc.t('ui.menu.new_game') == 'New Game'
+# Test Russian
+loc.set_language('ru')
+assert loc.get_language() == 'ru'
+assert loc.t('ui.menu.title') == 'ECLIPSEBOUND'
+assert loc.t('ui.menu.new_game') == 'Новая игра'
+# Test Kazakh
+loc.set_language('kk')
+assert loc.get_language() == 'kk'
+# Test German
+loc.set_language('de')
+assert loc.get_language() == 'de'
+# Test French
+loc.set_language('fr')
+assert loc.get_language() == 'fr'
+# Test Spanish
+loc.set_language('es')
+assert loc.get_language() == 'es'
+# Test Portuguese
+loc.set_language('pt')
+assert loc.get_language() == 'pt'
+# Test Italian
+loc.set_language('it')
+assert loc.get_language() == 'it'
+# Test Polish
+loc.set_language('pl')
+assert loc.get_language() == 'pl'
+# Test Turkish
+loc.set_language('tr')
+assert loc.get_language() == 'tr'
+# Test Chinese
+loc.set_language('zh')
+assert loc.get_language() == 'zh'
+# Test Japanese
+loc.set_language('ja')
+assert loc.get_language() == 'ja'
+# Test Korean
+loc.set_language('ko')
+assert loc.get_language() == 'ko'
+# Test Arabic
+loc.set_language('ar')
+assert loc.get_language() == 'ar'
+assert loc.is_rtl() == True
+print('LOCALIZATION OK (14 languages)')
+" 2>&1 | grep -v "pygame\|Hello from"
+
+    - name: Run UI screens test
+      run: |
+        python -c "
+import main
+g = main.Game()
+g.start_new_game('UITest', 'Warrior')
+# Test all UI screens
+screens = [
+    'inventory', 'character', 'skill_tree', 'quest_log',
+    'world_map', 'dialogue', 'settings', 'save_load',
+    'secret_journal', 'endings', 'ngplus', 'pause', 'boss_screen'
+]
+for st in screens:
+    g.push_state(st)
+    g.pop_state()
+print('ALL UI SCREENS OK')
+g.running = False
+" 2>&1 | grep -v "pygame\|Hello from"

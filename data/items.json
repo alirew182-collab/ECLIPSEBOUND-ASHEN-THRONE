@@ -1,0 +1,35 @@
+{
+  "rarity_order": ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Divine", "Ancient"],
+  "item_types": ["sword", "dagger", "staff", "bow", "shield", "armor", "accessory", "artifact", "rune"],
+  "slots": {
+    "weapon": ["sword", "dagger", "staff", "bow"],
+    "shield": ["shield"],
+    "armor": ["armor"],
+    "accessory": ["accessory", "ring", "amulet"],
+    "artifact": ["artifact"],
+    "rune": ["rune"]
+  },
+  "affixes": {
+    "prefix": [
+      {"name": "Железный", "stats": {"STR": 2}, "rarity": "Common"},
+      {"name": "Острый", "stats": {"CRIT": 3}, "rarity": "Uncommon"},
+      {"name": "Огненный", "stats": {"FIRE_DMG": 5}, "rarity": "Rare"},
+      {"name": "Эпический", "stats": {"STR": 5, "INT": 5}, "rarity": "Epic"},
+      {"name": "Легендарный", "stats": {"STR": 10, "AGI": 10}, "rarity": "Legendary"}
+    ],
+    "suffix": [
+      {"name": "Сила", "stats": {"ATTACK": 5}, "rarity": "Common"},
+      {"name": "Защиты", "stats": {"DEFENSE": 5}, "rarity": "Uncommon"},
+      {"name": "Ускорения", "stats": {"AGI": 3}, "rarity": "Rare"},
+      {"name": "Могущества", "stats": {"ATTACK": 15, "CRIT": 5}, "rarity": "Epic"},
+      {"name": "Божественности", "stats": {"ALL_ATTR": 5}, "rarity": "Divine"}
+    ]
+  },
+  "item_sets": {
+    "Ашский набор": {
+      "pieces": ["ash_sword", "ash_armor", "ash_shield"],
+      "2pc": {"VIT": 5},
+      "3pc": {"ALL_DMG": 10}
+    }
+  }
+}

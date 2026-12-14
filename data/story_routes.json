@@ -1,0 +1,88 @@
+{
+  "routes": [
+    {
+      "route_id": "r1_hunter",
+      "name": "Путь Охотника",
+      "description": "Стандартный путь: гильдия, башни, защита печати.",
+      "is_main": true,
+      "branch_point": 1,
+      "unlock_conditions": {
+        "flags": {},
+        "variables": {}
+      },
+      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_loyal", "ch6_shtil", "ch7_finale"]
+    },
+    {
+      "route_id": "r2_shadows",
+      "name": "Путь Теней",
+      "description": "Культ Глубины, контакт с Нижней Сферой, скрытое знание.",
+      "is_main": true,
+      "branch_point": 2,
+      "unlock_conditions": {
+        "flags": {},
+        "variables": {"knowledge": 10}
+      },
+      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_refuse_veil", "ch5_lira_help", "ch6_shtil", "ch7_finale"]
+    },
+    {
+      "route_id": "r3_order",
+      "name": "Путь Порядка",
+      "description": "Рука Ашара, государственный контроль, подавление вольных охотников.",
+      "is_main": true,
+      "branch_point": 1,
+      "unlock_conditions": {
+        "flags": {},
+        "variables": {}
+      },
+      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_loyal", "ch6_shtil", "ch7_finale"]
+    },
+    {
+      "route_id": "r4_veil",
+      "name": "Путь Пеленки",
+      "description": "Межсферные переходы, контакт с иными Контурами.",
+      "is_main": true,
+      "branch_point": 3,
+      "unlock_conditions": {
+        "flags": {},
+        "variables": {"knowledge": 5}
+      },
+      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_cross_veil", "ch5_nexus", "ch6_shtil", "ch7_finale"]
+    },
+    {
+      "route_id": "r5_vengeance",
+      "name": "Путь Возмездия",
+      "description": "Тёмный путь после гибели ключевого спутника.",
+      "is_main": false,
+      "branch_point": 4,
+      "unlock_conditions": {
+        "flags": {"lira_betrayed": true},
+        "variables": {"betrayal": 30}
+      },
+      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_enemy", "ch6_shtil", "ch7_finale"]
+    },
+    {
+      "route_id": "r6_truth",
+      "name": "Путь Истины",
+      "description": "Доступен в NG+ после раскрытия Древней Истины.",
+      "is_main": false,
+      "branch_point": 5,
+      "unlock_conditions": {
+        "route_flags": {"ng_plus_2": true},
+        "variables": {"ancient_truth": 30, "forgotten_memories": 20}
+      },
+      "chapters": ["ch1_prologue_ng2", "ch2_tower_ng2", "ch3_regions_ng2", "ch4_archive", "ch5_oracle", "ch6_shtil_true", "ch7_true_finale"]
+    },
+    {
+      "route_id": "r7_void",
+      "name": "Путь Пустоты",
+      "description": "Секретный маршрут, доступен только в NG+ через скрытые условия.",
+      "is_main": false,
+      "branch_point": 6,
+      "unlock_conditions": {
+        "route_flags": {"ng_plus_3": true},
+        "variables": {"ancient_truth": 70, "forgotten_memories": 60}
+      },
+      "chapters": ["ch1_prologue_ng3", "ch2_void_tower", "ch3_void_regions", "ch4_void_ritual", "ch5_void_entity", "ch6_void_finale", "ch7_void_ending"]
+    }
+  ]
+}
