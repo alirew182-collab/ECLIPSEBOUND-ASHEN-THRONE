@@ -1,3 +1,5 @@
+> **Archive.** Plan of the recovery work from 2026-12-14. The items listed as open here were done in the commits that followed (see CHANGELOG.md). The current roadmap is [ROADMAP.md](../../ROADMAP.md).
+
 # PLAN_OF_CHANGES.md
 # Eclipsebound: Ashen Throne — План изменений
 
