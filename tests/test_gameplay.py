@@ -384,3 +384,15 @@ def test_atmosphere_every_biome():
     atm.set_biome("unknown_biome", 1.0)
     atm.update(0.1, 0, 0)
     atm.draw(surf)
+
+
+def test_returned_question_is_new_game_plus_content():
+    """'Who are the Returned?' is hidden in the first cycle and offered from the second (knowledge +5/cycle)."""
+    d = content.dialogues()["d_intro_marcus_3"]
+
+    def offered(profile):
+        player, _w, _q = session.new_game("Tester", "Warrior", ngplus_profile=profile)
+        return [c["text"]["en"] for c in director.visible_choices(player, d)]
+
+    assert "Who are the Returned?" not in offered(None)
+    assert "Who are the Returned?" in offered({"playthrough_count": 1})

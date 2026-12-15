@@ -55,7 +55,7 @@ Python 3.11+ (tested on 3.13), pygame 2.6.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 59 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 61 tests: gameplay, story routes, saves, localization, fonts
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```

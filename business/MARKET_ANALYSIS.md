@@ -1,8 +1,10 @@
 # Eclipsebound: Ashen Throne — Market Analysis
 
+> **Статус документа (проверено 2026-12-15):** игра — сборка разработки 0.9, **не готова к релизу и продаже**. Продаж, пользователей, выручки и инвесторов нет. Все цифры рынка и выручки ниже — непроверенные оценки или гипотетические сценарии, а не факты и не прогноз. Проверенное состояние: [../reports/COMMERCIAL_AUDIT.md](../reports/COMMERCIAL_AUDIT.md), [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
+
 **Document Version:** 1.0  
 **Date:** 2026-12-14  
-**Status:** Internal — Acquisition Ready  
+**Status:** Internal draft — development build, not release-ready  
 **Note:** All figures are illustrative estimates based on public industry data. Actual market conditions may vary.
 
 ---
@@ -13,19 +15,19 @@
 
 | Metric | Value | Source |
 |--------|-------|--------|
-| Global PC gaming market (2026) | ~$45 billion | Industry estimates |
-| RPG segment share | ~15–20% | Steam Spy, SteamDB |
+| Global PC gaming market (2026) | ~$45 billion | Industry estimate — unverified, no source checked |
+| RPG segment share | ~15–20% | unverified |
 | Dark Fantasy RPG niche | ~5–8% of RPG | Genre analysis |
-| Addressable market (PC) | ~$3–5 billion | Calculated |
+| Addressable market (PC) | ~$3–5 billion | derived from unverified figures |
 
 ### Secondary Market: Mobile RPG Players
 
 | Metric | Value | Source |
 |--------|-------|--------|
-| Global mobile gaming market (2026) | ~$100+ billion | Industry estimates |
-| RPG segment share | ~20% | App Annie, Sensor Tower |
+| Global mobile gaming market (2026) | ~$100+ billion | Industry estimate — unverified, no source checked |
+| RPG segment share | ~20% | unverified |
 | Premium RPG (paid, no IAP) | ~5% of mobile RPG | Category analysis |
-| Addressable market (Mobile) | ~$1–2 billion | Calculated |
+| Addressable market (Mobile) | ~$1–2 billion | derived from unverified figures |
 
 ---
 
@@ -67,7 +69,7 @@
 |------|----------|-------|--------------|---------------|
 | Dark Souls series | PC, Console | $40–$60 | Difficult combat, lore | More accessible, multilingual |
 | Elden Ring | PC, Console | $60 | Open world, high production | Lower price, narrative depth |
-| Salt and Sanctuary | PC, Console | $18 | 2D soulslike | 3D feel, more content |
+| Salt and Sanctuary | PC, Console | $18 | 2D soulslike | hand-drawn art, more content |
 | Blasphemous | PC, Console | $25 | 2D, pixel art | More classes, NG+ system |
 | Hollow Knight | PC, Console | $15 | Metroidvania, hand-drawn | More combat depth, NG+ |
 
@@ -104,7 +106,7 @@
 
 ### Strengths
 - Original, fully documented IP
-- Complete, tested codebase
+- Playable codebase with an automated test suite
 - 14-language localization
 - Multiple narrative routes and endings
 - NG+ with Memory Echoes (unique mechanic)
@@ -117,7 +119,7 @@
 - No voice acting
 - Single-player only (no multiplayer)
 - No established brand recognition
-- Small development team (solo/autonomous)
+- Solo developer working with AI tools
 
 ### Opportunities
 - Growing indie RPG market

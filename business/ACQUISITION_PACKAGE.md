@@ -1,5 +1,7 @@
 # Eclipsebound: Ashen Throne — Acquisition Package
 
+> **Статус документа (проверено 2026-12-15):** игра — сборка разработки 0.9, **не готова к релизу и продаже**. Продаж, пользователей, выручки и инвесторов нет. Все цифры рынка и выручки ниже — непроверенные оценки или гипотетические сценарии, а не факты и не прогноз. Проверенное состояние: [../reports/COMMERCIAL_AUDIT.md](../reports/COMMERCIAL_AUDIT.md), [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
+
 **Document Version:** 1.0  
 **Date:** 2026-12-14  
 **Status:** Internal — For Potential Acquirers
@@ -8,7 +10,7 @@
 
 ## What Is Being Offered
 
-The autonomous development studio offers the complete Eclipsebound: Ashen Throne intellectual property and all associated technical assets for acquisition.
+The project owner offers the complete Eclipsebound: Ashen Throne intellectual property and all associated technical assets for acquisition.
 
 ---
 

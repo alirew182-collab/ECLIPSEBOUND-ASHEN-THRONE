@@ -1,8 +1,10 @@
 # Eclipsebound: Ashen Throne — Monetization Strategy
 
+> **Статус документа (проверено 2026-12-15):** игра — сборка разработки 0.9, **не готова к релизу и продаже**. Продаж, пользователей, выручки и инвесторов нет. Все цифры рынка и выручки ниже — непроверенные оценки или гипотетические сценарии, а не факты и не прогноз. Проверенное состояние: [../reports/COMMERCIAL_AUDIT.md](../reports/COMMERCIAL_AUDIT.md), [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
+
 **Document Version:** 1.0  
 **Date:** 2026-12-14  
-**Status:** Internal — Acquisition Ready  
+**Status:** Internal draft — development build, not release-ready  
 **Note:** All figures are illustrative estimates, not guaranteed projections.
 
 ---
@@ -57,6 +59,8 @@
 ---
 
 ## Revenue Projections (Illustrative Only)
+
+> **Гипотетические сценарии.** Это арифметика «если продастся N копий», а не прогноз. Реальных продаж нет. Не учтены налоги, возвраты, региональные цены, взнос Steam Direct ($100) и Google Play ($25).
 
 | Scenario | Units (Year 1) | Price | Gross Revenue | Platform Fee (30%) | Net Revenue |
 |----------|---------------|-------|---------------|-------------------|-------------|

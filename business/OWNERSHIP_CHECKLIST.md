@@ -1,8 +1,10 @@
 # Eclipsebound: Ashen Throne — Ownership Checklist
 
+> **Статус документа (проверено 2026-12-15):** игра — сборка разработки 0.9, **не готова к релизу и продаже**. Продаж, пользователей, выручки и инвесторов нет. Все цифры рынка и выручки ниже — непроверенные оценки или гипотетические сценарии, а не факты и не прогноз. Проверенное состояние: [../reports/COMMERCIAL_AUDIT.md](../reports/COMMERCIAL_AUDIT.md), [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
+
 **Document Version:** 1.0  
 **Date:** 2026-12-14  
-**Status:** Internal — Acquisition Ready
+**Status:** Internal draft — development build, not release-ready
 
 ---
 
@@ -10,17 +12,17 @@
 
 | Asset | Owner | Source | Documentation | Verified |
 |-------|-------|--------|---------------|----------|
-| Game Title "Eclipsebound: Ashen Throne" | Autonomous Studio | Original creation | Brand assets | ✅ |
-| World of Ashar (cosmology, history) | Autonomous Studio | WORLD_BIBLE.md | WORLD_BIBLE.md | ✅ |
-| All Characters (classes, NPCs, companions) | Autonomous Studio | CHARACTER_DATABASE.md | CHARACTER_DATABASE.md | ✅ |
-| Main Storyline and Quests | Autonomous Studio | STORY_BIBLE.md, QUEST_DATABASE.md | STORY_BIBLE.md | ✅ |
-| All Endings (10+) | Autonomous Studio | ENDINGS_DATABASE.md | ENDINGS_DATABASE.md | ✅ |
-| New Game+ System | Autonomous Studio | NEW_GAME_PLUS_DESIGN.md | NEW_GAME_PLUS_DESIGN.md | ✅ |
-| Source Code (all Python modules) | Autonomous Studio | Original development | LICENSE (MIT) | ✅ |
-| Graphics (sprites, icons, logo, background) | Autonomous Studio | engine/graphics.py, tools/generate_assets.py | Procedural generation | ✅ |
-| Audio (SFX, music) | Autonomous Studio | audio/sound_manager.py | Procedural synthesis | ✅ |
-| Localization (14 languages) | Autonomous Studio | localization/ | localization_manager.py | ✅ |
-| Documentation (all markdown) | Autonomous Studio | Original writing | LICENSE (MIT) | ✅ |
+| Game Title "Eclipsebound: Ashen Throne" | Project owner | Original creation | Brand assets | ✅ |
+| World of Ashar (cosmology, history) | Project owner | WORLD_BIBLE.md | WORLD_BIBLE.md | ✅ |
+| All Characters (classes, NPCs, companions) | Project owner | CHARACTER_DATABASE.md | CHARACTER_DATABASE.md | ✅ |
+| Main Storyline and Quests | Project owner | STORY_BIBLE.md, QUEST_DATABASE.md | STORY_BIBLE.md | ✅ |
+| All Endings (10+) | Project owner | ENDINGS_DATABASE.md | ENDINGS_DATABASE.md | ✅ |
+| New Game+ System | Project owner | NEW_GAME_PLUS_DESIGN.md | NEW_GAME_PLUS_DESIGN.md | ✅ |
+| Source Code (all Python modules) | Project owner | Original development | LICENSE (MIT) | ✅ |
+| Graphics (sprites, icons, logo, background) | Project owner | engine/graphics.py, tools/generate_assets.py | Procedural generation | ✅ |
+| Audio (SFX, music) | Project owner | audio/sound_manager.py | Procedural synthesis | ✅ |
+| Localization (14 languages) | Project owner | localization/ | localization_manager.py | ✅ |
+| Documentation (all markdown) | Project owner | Original writing | LICENSE (MIT) | ✅ |
 
 ---
 
@@ -56,12 +58,12 @@
 
 | Work Type | Copyright Owner | Year | Registration |
 |-----------|-----------------|------|--------------|
-| Source Code | Autonomous Studio | 2026 | Not registered (copyright exists upon creation) |
-| Story and Lore | Autonomous Studio | 2026 | Not registered |
-| Characters | Autonomous Studio | 2026 | Not registered |
-| Graphics | Autonomous Studio | 2026 | Not registered |
-| Audio | Autonomous Studio | 2026 | Not registered |
-| Documentation | Autonomous Studio | 2026 | Not registered |
+| Source Code | Project owner | 2026 | Not registered (copyright exists upon creation) |
+| Story and Lore | Project owner | 2026 | Not registered |
+| Characters | Project owner | 2026 | Not registered |
+| Graphics | Project owner | 2026 | Not registered |
+| Audio | Project owner | 2026 | Not registered |
+| Documentation | Project owner | 2026 | Not registered |
 
 **Note:** Copyright exists automatically upon creation in most jurisdictions. Registration provides additional legal benefits but is not required for ownership.
 

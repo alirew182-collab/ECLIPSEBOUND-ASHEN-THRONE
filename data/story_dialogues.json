@@ -270,7 +270,7 @@
             "ar": "لم أرَ هذا إلا في السجلات القديمة. العائدون…"
           },
           "conditions": [
-            "knowledge >= 10"
+            "knowledge >= 5"
           ],
           "emotion": "surprised"
         },
@@ -316,7 +316,7 @@
           },
           "next": "d_intro_marcus_3b",
           "conditions": [
-            "knowledge >= 10"
+            "knowledge >= 5"
           ]
         },
         {
