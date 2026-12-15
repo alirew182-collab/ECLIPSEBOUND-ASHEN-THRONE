@@ -237,7 +237,10 @@ class SelfTest:
             self.frames(5)
             arena.boss.stats.hp = 1
             arena.field._damage_enemy(fe, None)
-            self.frames(200)
+            self.frames(70)
+            assert arena.state == "won" and arena.result, arena.state
+            self.shot("boss_victory")
+            self.frames(1, _key(pygame.K_RETURN))
             assert "drowned_warden" in self.game.player.bosses_defeated
             assert self.top() is gs, self.top().state_name
             return f"phase reached {arena.boss.phase}, flags ok={self.game.player.story_flags.has_flag('first_artefact_found')}"
@@ -266,7 +269,8 @@ class SelfTest:
             fe = next(e for e in arena.field.enemies if e.enemy is arena.boss)
             arena.boss.stats.hp = 1
             arena.field._damage_enemy(fe, None)
-            self.frames(200)
+            self.frames(70)
+            self.frames(1, _key(pygame.K_RETURN))
             assert self.top().state_name == "endings", self.top().state_name
             self.frames(1, _key(pygame.K_RETURN))
             self.frames(30)

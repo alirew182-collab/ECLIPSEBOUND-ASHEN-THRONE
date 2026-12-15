@@ -546,5 +546,20 @@
   "hidden_reputation": "Reputação oculta",
   "forgotten_memories": "Memórias esquecidas",
   "ancient_truth": "Verdade antiga"
+ },
+ "result": {
+  "time": "Tempo",
+  "damage_taken": "Dano recebido",
+  "best_combo": "Melhor combo",
+  "potions_used": "Poções usadas",
+  "gold": "Ouro",
+  "level": "Nível",
+  "boss_left": "Vida restante do chefe",
+  "phase_reached": "Fase alcançada",
+  "gold_lost": "Ouro perdido",
+  "continue": "Enter / toque: continuar",
+  "hint_points": "Você tem pontos não gastos: herói (C) e habilidades (K).",
+  "hint_potion": "Você não bebeu nenhuma poção: H cura.",
+  "hint_gear": "Equipamento da loja e da Torre aumenta seu dano."
  }
 }

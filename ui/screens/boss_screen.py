@@ -18,6 +18,7 @@ from ui.ui_manager import MenuList
 from world.field import Battlefield
 
 ARENA_W, ARENA_H = LOGICAL_WIDTH, LOGICAL_HEIGHT
+RESULT_LOCK = 0.8  # seconds before the result screen accepts input, so a held attack key does not skip it
 
 
 class BossScreen(BaseScreen):
@@ -64,6 +65,10 @@ class BossScreen(BaseScreen):
         self.view.set_field(self.field, biome)
         self.state = "fight"
         self.timer = 0.0
+        self.reward_notes = []
+        self.stats = {"time": 0.0, "damage": 0, "combo": 0, "potions": self.player.potions,
+                      "gold": self.player.gold, "level": self.player.stats.level}
+        self.result = None
 
     def _setup_boss(self, boss_id):
         region = self.world_manager.get_current_region()
@@ -103,7 +108,7 @@ class BossScreen(BaseScreen):
     # ------------------------------------------------------------ results
     def _boss_won(self):
         self.state = "won"
-        self.timer = 3.0
+        self.timer = RESULT_LOCK
         if self.boss.is_final:
             ending = director.choose_ending(self.player)
             profile = session.finish_playthrough(self.player, ending, self.game.playtime)
@@ -128,6 +133,61 @@ class BossScreen(BaseScreen):
             self.state = "floor_done"
             self.menu.set_items([(t("arena.next_floor", floor=self.floor + 1), "next"), (t("arena.leave"), "leave")])
 
+    def _build_result(self):
+        """Rows of real numbers from this fight, plus one hint after a defeat."""
+        st, p = self.stats, self.player
+        minutes, seconds = divmod(int(st["time"]), 60)
+        rows = [(t("result.time"), f"{minutes}:{seconds:02d}"),
+                (t("result.damage_taken"), str(st["damage"])),
+                (t("result.best_combo"), str(st["combo"])),
+                (t("result.potions_used"), str(max(0, st["potions"] - p.potions)))]
+        hint = None
+        if self.state != "won":
+            if self.boss is not None:
+                left = self.boss.stats.hp / max(1, self.boss.stats.max_hp())
+                rows.append((t("result.boss_left"), f"{int(left * 100)}%"))
+                rows.append((t("result.phase_reached"), str(self.boss.phase)))
+            rows.append((t("result.gold_lost"), str(int(p.gold * 0.10))))  # the same 10% on_player_death takes
+            if p.skill_points or p.attribute_points:
+                hint = t("result.hint_points")
+            elif st["potions"] > 0 and st["potions"] == p.potions:
+                hint = t("result.hint_potion")
+            else:
+                hint = t("result.hint_gear")
+        return {"rows": rows, "hint": hint, "notes": self.reward_notes[:6] if self.state == "won" else []}
+
+    def _draw_result(self, surface):
+        won = self.state == "won"
+        self.dim(surface, 150 if won else 175)
+        accent = COLOR_GOLD if won else (214, 74, 64)
+        notes = self.result["notes"]
+        panel = pygame.Rect(0, 0, 520, 140 + 38 * len(self.result["rows"]) + (54 if self.result["hint"] else 0)
+                            + (16 + 28 * len(notes) if notes else 0))
+        panel.center = (LOGICAL_WIDTH // 2, LOGICAL_HEIGHT // 2 + 10)
+        self.ui.draw_panel(surface, panel.x, panel.y, panel.w, panel.h, alpha=235)
+        pygame.draw.rect(surface, accent, (panel.x, panel.y, panel.w, 4))
+        title = t("arena.victory") if won else t("hud.you_died")
+        self.ui.draw_text(surface, title, panel.centerx, panel.y + 46, size=42, color=accent, center=True)
+        if self.boss is not None:
+            self.ui.draw_text(surface, self.boss.display_name, panel.centerx, panel.y + 84, size=16,
+                              color=COLOR_TEXT_DIM, center=True)
+        y = panel.y + 112
+        for label, value in self.result["rows"]:
+            self.ui.draw_text(surface, label, panel.x + 40, y, size=19, color=COLOR_TEXT_DIM)
+            self.ui.draw_text(surface, value, panel.right - 40, y, size=19, color=COLOR_TEXT, align="right")
+            pygame.draw.line(surface, (60, 50, 70), (panel.x + 40, y + 30), (panel.right - 40, y + 30), 1)
+            y += 38
+        y += 10 if notes else 0
+        for text, color in notes:
+            self.ui.draw_text(surface, text, panel.x + 40, y, size=17, color=color, width=panel.w - 80, max_lines=1)
+            y += 28
+        if self.result["hint"]:
+            self.ui.draw_text(surface, self.result["hint"], panel.x + 40, y + 10, size=16, color=(230, 200, 140),
+                              width=panel.w - 80, max_lines=2)
+        if self.timer <= 0:
+            self.ui.draw_text(surface, t("result.continue"), panel.centerx, panel.bottom + 26, size=15,
+                              color=COLOR_TEXT_DIM, center=True, shadow=True)
+
     def leave(self):
         self.state_machine.pop()
 
@@ -144,6 +204,13 @@ class BossScreen(BaseScreen):
                 self.leave()
                 return
             self.menu.handle_event(event, self._menu_select)
+            return
+        if self.state in ("won", "dead"):
+            confirm = (event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE,
+                                                                       pygame.K_ESCAPE, pygame.K_KP_ENTER)) or \
+                event.type in (pygame.MOUSEBUTTONDOWN, pygame.FINGERDOWN)
+            if confirm and self.timer <= 0 and self.result is not None:
+                self._finish()
             return
         if self.state != "fight":
             return
@@ -166,7 +233,12 @@ class BossScreen(BaseScreen):
             self.input.apply(self.field)
         else:
             self.field.set_move(0, 0)
+        hp_before = self.player.stats.hp
         self.field.update(dt)
+        if self.state == "fight":
+            self.stats["time"] += dt
+            self.stats["damage"] += max(0, hp_before - self.player.stats.hp)
+            self.stats["combo"] = max(self.stats["combo"], self.field.combo)
         for ev in self.view.consume(self.field.drain_events()):
             self._event(ev)
         self.view.update(dt)
@@ -174,18 +246,23 @@ class BossScreen(BaseScreen):
             if not self._next_wave():
                 self._floor_cleared()
         if self.state in ("won", "dead"):
-            self.timer -= dt
-            if self.timer <= 0:
-                self._finish()
+            self.timer = max(0.0, self.timer - dt)
+            if self.result is None:
+                self.result = self._build_result()
 
     def _event(self, ev):
         kind = ev[0]
         if kind == "kill":
             enemy = ev[1]
-            for text, color in session.grant_kill(self.player, self.quest_system, enemy, self.rng):
-                self.game.toast(text, color, 3.0)
+            notes = session.grant_kill(self.player, self.quest_system, enemy, self.rng)
             if enemy is self.boss and self.state == "fight":
+                # rewards go into the result panel; as notifications they covered it
+                defeated = t("notify.boss_defeated", name=enemy.display_name)
+                self.reward_notes = [(text, color) for text, color in notes if text != defeated]
                 self._boss_won()
+            else:
+                for text, color in notes:
+                    self.game.toast(text, color, 3.0)
         elif kind == "boss_phase":
             boss = ev[1]
             self.banner, self.banner_timer = boss.phase_name() or t("arena.phase", phase=boss.phase), 2.0
@@ -198,7 +275,7 @@ class BossScreen(BaseScreen):
                 self.field.add_enemy(add, ev[1].x + dx, ev[1].y + 60)
         elif kind == "player_dead" and self.state == "fight":
             self.state = "dead"
-            self.timer = 2.5
+            self.timer = RESULT_LOCK
         elif kind == "message":
             self.game.toast(t(ev[1], **ev[2]), COLOR_TEXT_DIM, 1.2)
 
@@ -239,17 +316,11 @@ class BossScreen(BaseScreen):
                                          total=len(self.waves), left=left),
                               LOGICAL_WIDTH // 2, 18, size=18, color=COLOR_TEXT, center=True, shadow=True)
         self.input.draw(self.ui, surface, self.player, self.field)
-        if self.banner_timer > 0 and self.banner:
+        if self.banner_timer > 0 and self.banner and self.state == "fight":
             self.ui.draw_text(surface, self.banner, LOGICAL_WIDTH // 2, 200, size=40, color=(255, 210, 120),
                               center=True, shadow=True)
-        if self.state == "won":
-            self.dim(surface, 120)
-            self.ui.draw_text(surface, t("arena.victory"), LOGICAL_WIDTH // 2, LOGICAL_HEIGHT // 2 - 30, size=56,
-                              color=COLOR_GOLD, center=True, shadow=True)
-        elif self.state == "dead":
-            self.dim(surface, 160)
-            self.ui.draw_text(surface, t("hud.you_died"), LOGICAL_WIDTH // 2, LOGICAL_HEIGHT // 2 - 30, size=56,
-                              color=(220, 60, 60), center=True, shadow=True)
+        if self.state in ("won", "dead") and self.result is not None:
+            self._draw_result(surface)
         elif self.state in ("floor_done", "tower_done"):
             self.dim(surface, 150)
             key = "arena.tower_complete" if self.state == "tower_done" else "arena.floor_cleared"

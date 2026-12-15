@@ -457,5 +457,18 @@
   "hidden_reputation": "影の名声",
   "forgotten_memories": "忘れられた記憶",
   "ancient_truth": "太古の真実"
+ },
+ "result": {
+  "time": "時間",
+  "damage_taken": "受けたダメージ",
+  "best_combo": "最大コンボ",
+  "potions_used": "使ったポーション",
+  "boss_left": "ボスの残りHP",
+  "phase_reached": "到達フェーズ",
+  "gold_lost": "失ったゴールド",
+  "continue": "Enter / タップ：続ける",
+  "hint_points": "未使用のポイントがあります：英雄 (C) とスキル (K)。",
+  "hint_potion": "ポーションを飲んでいません：H で回復。",
+  "hint_gear": "店と塔の装備で与ダメージが上がります。"
  }
 }

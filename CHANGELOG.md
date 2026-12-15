@@ -18,6 +18,8 @@ First build that can be played start to finish and is checked by automated tests
 - Weather per region on two parallax depths and a vignette tinted per biome.
 - Skill icons drawn from what each skill does (damage type, how it hits, heavy skills marked).
 - Main menu over the painted Black Castle with its ember weather.
+- Boss result panel: fight time, damage taken, best combo, potions, rewards; after a defeat the
+  boss health left, the phase reached, the gold lost and one hint based on what happened.
 - 14 languages for UI and all story text; right-to-left Arabic; a font per script.
 - Hero name in any script, validated and used in dialogue and endings.
 - Windows build pipeline: tests, PyInstaller, then a self test of the finished EXE.
@@ -31,6 +33,7 @@ First build that can be played start to finish and is checked by automated tests
 - Notifications covered open menus; they now wait for the screen they belong to.
 - Arabic letters were not joined and ran left to right; Korean and Japanese showed empty boxes.
 - Elder Marcus greeted the hero twice in one line.
+- Dialogue scenes always showed the capital background: they read a region attribute that does not exist.
 - Russian story text used the word "Пеленка" (swaddling cloth) for the Veil.
 
 ### Known limits

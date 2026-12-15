@@ -546,5 +546,20 @@
   "hidden_reputation": "隐秘声望",
   "forgotten_memories": "遗忘的记忆",
   "ancient_truth": "远古真相"
+ },
+ "result": {
+  "time": "时间",
+  "damage_taken": "承受伤害",
+  "best_combo": "最高连击",
+  "potions_used": "使用药水",
+  "gold": "金币",
+  "level": "等级",
+  "boss_left": "首领剩余生命",
+  "phase_reached": "到达阶段",
+  "gold_lost": "损失金币",
+  "continue": "Enter / 轻触：继续",
+  "hint_points": "你还有未分配的点数：英雄 (C) 和技能 (K)。",
+  "hint_potion": "你没有喝药水：H 可以治疗。",
+  "hint_gear": "商店和高塔的装备能提高伤害。"
  }
 }

@@ -457,5 +457,18 @@
   "hidden_reputation": "Réputation cachée",
   "forgotten_memories": "Souvenirs oubliés",
   "ancient_truth": "Vérité ancienne"
+ },
+ "result": {
+  "time": "Temps",
+  "damage_taken": "Dégâts subis",
+  "best_combo": "Meilleur combo",
+  "potions_used": "Potions bues",
+  "boss_left": "Vie restante du boss",
+  "phase_reached": "Phase atteinte",
+  "gold_lost": "Or perdu",
+  "continue": "Entrée / toucher : continuer",
+  "hint_points": "Points non dépensés : héros (C) et compétences (K).",
+  "hint_potion": "Vous n'avez bu aucune potion : H soigne.",
+  "hint_gear": "L'équipement de la boutique et de la Tour augmente vos dégâts."
  }
 }

@@ -278,7 +278,7 @@ class DialogueScreen(BaseScreen):
 
     # ------------------------------------------------------------ draw
     def _region(self):
-        return getattr(self.world_manager, "current_region", None)
+        return self.world_manager.get_current_region() if self.world_manager else None
 
     def draw(self, surface):
         region = self._region()

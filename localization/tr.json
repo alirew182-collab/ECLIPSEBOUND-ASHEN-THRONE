@@ -546,5 +546,20 @@
   "hidden_reputation": "Gizli itibar",
   "forgotten_memories": "Unutulmuş anılar",
   "ancient_truth": "Kadim gerçek"
+ },
+ "result": {
+  "time": "Süre",
+  "damage_taken": "Alınan hasar",
+  "best_combo": "En iyi kombo",
+  "potions_used": "İçilen iksir",
+  "gold": "Altın",
+  "level": "Seviye",
+  "boss_left": "Boss'un kalan canı",
+  "phase_reached": "Ulaşılan aşama",
+  "gold_lost": "Kaybedilen altın",
+  "continue": "Enter / dokun: devam",
+  "hint_points": "Harcanmamış puanların var: kahraman (C) ve yetenekler (K).",
+  "hint_potion": "Hiç iksir içmedin: H iyileştirir.",
+  "hint_gear": "Dükkân ve Kule'den gelen ekipman hasarını artırır."
  }
 }

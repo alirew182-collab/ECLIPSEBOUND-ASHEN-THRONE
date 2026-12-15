@@ -16,6 +16,8 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
 | ![choices](docs/screenshots/dialogue_choices.jpg) | ![consequence](docs/screenshots/dialogue_consequence.jpg) |
 | **Real-time combat** | **Boss fight with phases** |
 | ![combat](docs/screenshots/combat.jpg) | ![boss](docs/screenshots/boss.jpg) |
+| **Boss result** | **Skill tree** |
+| ![victory](docs/screenshots/boss_victory.jpg) | ![skills](docs/screenshots/skill_tree.jpg) |
 | **Character creation** | **World map** |
 | ![creation](docs/screenshots/character_creation.jpg) | ![map](docs/screenshots/world_map.jpg) |
 | **Arabic (right-to-left)** | **Japanese** |
@@ -65,7 +67,7 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 64 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 65 tests: gameplay, story routes, saves, localization, fonts
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```

@@ -546,5 +546,20 @@
   "hidden_reputation": "Ukryta reputacja",
   "forgotten_memories": "Zapomniane wspomnienia",
   "ancient_truth": "Pradawna prawda"
+ },
+ "result": {
+  "time": "Czas",
+  "damage_taken": "Otrzymane obrażenia",
+  "best_combo": "Najlepsze combo",
+  "potions_used": "Wypite mikstury",
+  "gold": "Złoto",
+  "level": "Poziom",
+  "boss_left": "Pozostałe zdrowie bossa",
+  "phase_reached": "Osiągnięta faza",
+  "gold_lost": "Utracone złoto",
+  "continue": "Enter / dotknij: dalej",
+  "hint_points": "Masz nierozdane punkty: bohater (C) i umiejętności (K).",
+  "hint_potion": "Nie wypiłeś żadnej mikstury: H leczy.",
+  "hint_gear": "Ekwipunek ze sklepu i Wieży zwiększa obrażenia."
  }
 }

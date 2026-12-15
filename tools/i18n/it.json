@@ -457,5 +457,18 @@
   "hidden_reputation": "Reputazione nascosta",
   "forgotten_memories": "Ricordi dimenticati",
   "ancient_truth": "Verità antica"
+ },
+ "result": {
+  "time": "Tempo",
+  "damage_taken": "Danni subiti",
+  "best_combo": "Combo migliore",
+  "potions_used": "Pozioni bevute",
+  "boss_left": "Vita rimasta al boss",
+  "phase_reached": "Fase raggiunta",
+  "gold_lost": "Oro perso",
+  "continue": "Invio / tocca: continua",
+  "hint_points": "Hai punti da spendere: eroe (C) e abilità (K).",
+  "hint_potion": "Non hai bevuto pozioni: H cura.",
+  "hint_gear": "L'equipaggiamento del negozio e della Torre aumenta i danni."
  }
 }

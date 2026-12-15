@@ -466,3 +466,15 @@ def test_choice_consequences_are_reported():
                 m = director._VAR_RE.match(token.strip())
                 if m and m.group(1) not in ("quest",):
                     assert m.group(1) in director.CONSEQUENCE_VARS, m.group(1)
+
+
+def test_dialogue_uses_the_current_region_background():
+    from ui.screens.dialogue_screen import DialogueScreen
+
+    class World:
+        def get_current_region(self):
+            return "forest-region"
+
+    screen = DialogueScreen.__new__(DialogueScreen)
+    screen.game = type("G", (), {"world_manager": World()})()
+    assert screen._region() == "forest-region"

@@ -714,5 +714,20 @@
   "hidden_reputation": "Hidden reputation",
   "forgotten_memories": "Forgotten memories",
   "ancient_truth": "Ancient truth"
+ },
+ "result": {
+  "time": "Time",
+  "damage_taken": "Damage taken",
+  "best_combo": "Best combo",
+  "potions_used": "Potions used",
+  "gold": "Gold",
+  "level": "Level",
+  "boss_left": "Boss health left",
+  "phase_reached": "Phase reached",
+  "gold_lost": "Gold lost",
+  "continue": "Enter / tap: continue",
+  "hint_points": "You have unspent points: hero (C) and skills (K).",
+  "hint_potion": "You did not drink a potion: H heals.",
+  "hint_gear": "Gear from the shop and the Tower raises your damage."
  }
 }

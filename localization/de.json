@@ -546,5 +546,20 @@
   "hidden_reputation": "Verborgener Ruf",
   "forgotten_memories": "Vergessene Erinnerungen",
   "ancient_truth": "Uralte Wahrheit"
+ },
+ "result": {
+  "time": "Zeit",
+  "damage_taken": "Erlittener Schaden",
+  "best_combo": "Beste Kombo",
+  "potions_used": "Getrunkene Tränke",
+  "gold": "Gold",
+  "level": "Stufe",
+  "boss_left": "Verbleibende Boss-Lebenspunkte",
+  "phase_reached": "Erreichte Phase",
+  "gold_lost": "Verlorenes Gold",
+  "continue": "Enter / Tippen: weiter",
+  "hint_points": "Du hast unverteilte Punkte: Held (C) und Fertigkeiten (K).",
+  "hint_potion": "Du hast keinen Trank getrunken: H heilt.",
+  "hint_gear": "Ausrüstung aus dem Laden und dem Turm erhöht deinen Schaden."
  }
 }

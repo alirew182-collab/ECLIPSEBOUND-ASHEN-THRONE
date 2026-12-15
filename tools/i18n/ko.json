@@ -457,5 +457,18 @@
   "hidden_reputation": "숨겨진 평판",
   "forgotten_memories": "잊힌 기억",
   "ancient_truth": "태고의 진실"
+ },
+ "result": {
+  "time": "시간",
+  "damage_taken": "받은 피해",
+  "best_combo": "최고 콤보",
+  "potions_used": "사용한 물약",
+  "boss_left": "보스 남은 체력",
+  "phase_reached": "도달한 페이즈",
+  "gold_lost": "잃은 골드",
+  "continue": "Enter / 터치: 계속",
+  "hint_points": "분배하지 않은 포인트가 있습니다: 영웅 (C), 스킬 (K).",
+  "hint_potion": "물약을 마시지 않았습니다: H로 회복합니다.",
+  "hint_gear": "상점과 탑의 장비가 피해량을 높입니다."
  }
 }

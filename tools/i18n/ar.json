@@ -457,5 +457,18 @@
   "hidden_reputation": "السمعة الخفية",
   "forgotten_memories": "الذكريات المنسية",
   "ancient_truth": "الحقيقة القديمة"
+ },
+ "result": {
+  "time": "الوقت",
+  "damage_taken": "الضرر المتلقى",
+  "best_combo": "أفضل سلسلة",
+  "potions_used": "الجرعات المستخدمة",
+  "boss_left": "صحة الزعيم المتبقية",
+  "phase_reached": "المرحلة التي بلغتها",
+  "gold_lost": "الذهب المفقود",
+  "continue": "Enter / لمسة: متابعة",
+  "hint_points": "لديك نقاط غير موزعة: البطل (C) والمهارات (K).",
+  "hint_potion": "لم تشرب أي جرعة: H للشفاء.",
+  "hint_gear": "معدات المتجر والبرج ترفع ضررك."
  }
 }
