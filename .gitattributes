@@ -1,0 +1,13 @@
+# Normalize line endings: LF in the repository, CRLF only for Windows batch files.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.ico binary
+*.db binary
