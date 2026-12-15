@@ -38,7 +38,7 @@
     },
     {
       "route_id": "r4_veil",
-      "name": "Путь Пеленки",
+      "name": "Путь Завесы",
       "description": "Межсферные переходы, контакт с иными Контурами.",
       "is_main": true,
       "branch_point": 3,

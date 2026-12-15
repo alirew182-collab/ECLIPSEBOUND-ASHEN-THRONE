@@ -89,7 +89,7 @@
       "priority": 90,
       "name": {
         "en": "Voice from the Veil",
-        "ru": "Голос из Пеленки",
+        "ru": "Голос из-за Завесы",
         "kk": "Перде арғы дауыс",
         "de": "Stimme aus dem Schleier",
         "fr": "Voix du Voile",
@@ -105,7 +105,7 @@
       },
       "description": {
         "en": "The hero leaves the world of Ashar through the Veil of Fulfilment.",
-        "ru": "Герой покидает мир Ашар через Пеленку Исполнения.",
+        "ru": "Герой покидает мир Ашар через Завесу Свершения.",
         "kk": "Батыр Ашар әлемін Кемелдік пердесі арқылы тастап кетеді.",
         "de": "Der Held verlässt die Welt von Ashar durch den Schleier der Erfüllung.",
         "fr": "Le héros quitte le monde d'Ashar par le Voile de l'Accomplissement.",
@@ -121,7 +121,7 @@
       },
       "epilogue_text": {
         "en": "{player_name} steps through the Veil. The world goes on without its Returned. Nobody knows if it is saved.",
-        "ru": "{player_name} уходит сквозь Пеленку. Мир живёт дальше без своего Возрождённого. Спасён ли он — неизвестно.",
+        "ru": "{player_name} уходит сквозь Завесу. Мир живёт дальше без своего Возрождённого. Спасён ли он — неизвестно.",
         "kk": "{player_name} Пердеден өтеді. Әлем өзінің Оралғанынсыз өмір сүре береді. Оның құтқарылғанын ешкім білмейді.",
         "de": "{player_name} tritt durch den Schleier. Die Welt geht ohne ihren Wiedergekehrten weiter. Niemand weiß, ob sie gerettet ist.",
         "fr": "{player_name} franchit le Voile. Le monde continue sans son Revenu. Nul ne sait s'il est sauvé.",
@@ -386,7 +386,7 @@
       "priority": 65,
       "name": {
         "en": "Fall of the Veils",
-        "ru": "Падение Пеленок",
+        "ru": "Падение Завес",
         "kk": "Перделердің құлауы",
         "de": "Fall der Schleier",
         "fr": "Chute des Voiles",
