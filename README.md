@@ -44,21 +44,41 @@ that change hidden story variables and lead to one of several endings. New Game+
   inked chart with the regions as medallions.
   Older saves get a stable look made from the hero's name.
 - **Six regions:** Ashen Capital, Ashen Forest, Sunken Ruins, Scar Desert, Iron Peaks and the Black Castle.
-  There are 7 NPCs, 16 quests (8 main, 8 side) and a 30-floor Tower of Trials.
+  16 quests (8 main, 8 side), 29 named characters and 89 dialogues.
+- **The Tower of Trials** has 100 floors in 10 strata ([TOWER_STRUCTURE.md](TOWER_STRUCTURE.md)). Killing every enemy
+  never clears a floor on its own: waves come with a rule (no potions, no techniques, no dashing, techniques only,
+  don't get hit), and other floors are rune orders, a liar riddle, finding a traitor among residents, dark floors
+  with lanterns, survival by wards, warded duels, master's trials and stratum guardians that can sometimes be talked
+  down. Every fifth floor is a haven with a pass phrase, masters and people living their own lives; 21 floors hide a
+  secret with an unstated condition.
+- **No fixed classes for the Tower:** 12 disciplines, 22 techniques taught by 10 masters or found in relics and 10
+  fusion recipes (4 of them hidden), plus the older class skills. A technique grows through 9 mastery stages: use in
+  fights raises it to stage 4, a master's exercises to 6, a hidden bonus reveals its hidden property, later stages
+  need conditions and later cycles. Incompatible pairs backfire ([ABILITY_SYSTEM.md](ABILITY_SYSTEM.md)).
+- **Training minigames** with masters: energy control, sword rhythm, reaction and dodge, rune circuits, meditation
+  and turn-based tactics, each with variants and a hidden bonus; keyboard, mouse and touch
+  ([MASTERS_AND_TRAINING.md](MASTERS_AND_TRAINING.md)).
+- **People remember:** trust, respect, rivalry, debt and affection, plus a memory of what the hero did. Rankers
+  with ranks, exams, titles, contracts and a hidden ledger; 10 factions; 12 world events that happen while the hero
+  climbs ([FACTIONS_AND_RANKERS.md](FACTIONS_AND_RANKERS.md)). 28 relics, 6 of them carried into the next cycle.
+- **Romance (non-explicit, all adults):** five women with their own scenes. Each has her own view on the hero having
+  others: one will leave, one will accept, one accepts if she trusts him. Depending on choices the hero ends alone,
+  with one partner, married, with two wives or a larger household. Hiding a relationship gets found out.
 - **Visual-novel scenes:** region background, character portrait with an emotion per line,
   typewriter text with a speed setting, skip, auto mode, history log and choice cards.
   After a choice the screen names the story variables it moved and which way (gold: the hero gains
   standing or insight; red: the world gets darker). Works with keyboard, mouse and touch.
-- **Story:** 16 dialogues and 10 secret-journal entries. Choices change hidden variables
-  (trust, knowledge, corruption …). There are 8 main endings plus neutral and "false peace". All 8 main endings
-  are reachable through real choices, as tested in `tests/test_gameplay.py`. The True and Veil endings need a
-  second cycle (NG+).
+- **Story:** choices change hidden variables (trust, knowledge, corruption …). Six normal endings, a secret one
+  (Lira) and the True ending, which needs all six normal endings and the Knot untied on floor 100. The epilogue
+  is shown in pages: the ending, then a page for each thing this run settled (who lived, who left, who stayed with
+  the hero) ([ENDINGS_AND_NG_PLUS.md](ENDINGS_AND_NG_PLUS.md)).
 - **Progression:** 12 classes (7 starting classes that evolve into 5 more), 48 skills, attributes,
   items with rarities, shop, inventory and equipment.
 - **Hero name:** any script (Cyrillic, Kazakh, CJK, Arabic …). It is validated, saved, and used in dialogue
   and endings.
-- **14 languages:** ru, en, kk, de, fr, es, pt, it, pl, tr, zh, ja, ko, ar. Both the UI and all story text
-  are translated. Arabic is right-to-left with joined letters, and each language uses a font that covers it.
+- **14 languages:** ru, en, kk, de, fr, es, pt, it, pl, tr, zh, ja, ko, ar. The 0.10 content is translated
+  into all of them; the Tower content added in 0.11 exists in Russian and English only, other languages show it in
+  English until it is translated. Arabic is right-to-left with joined letters, and each language uses a font that covers it.
   Translations beyond ru/en were made with AI help and still need native-speaker review.
 - **Saves:** SQLite slots with an autosave and an automatic backup of the previous save.
 - **Field atmosphere:** painted backdrops with parallax, weather per region (ash, leaves, sand, snow,
@@ -89,9 +109,9 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 89 tests: gameplay, side-view physics, story routes, saves, localization, post-processing
+python -m pytest -q                         # 301 tests: gameplay, Tower floors and puzzles, minigames, mastery, relationships, story graph, saves, localization
 python native/build.py --test                # 5 Rust unit tests and the library build
-python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
+python main.py --selftest --screenshot shots  # plays through every screen, 16 steps
 ruff check .
 ```
 
@@ -101,6 +121,12 @@ ruff check .
 |---|---|---|
 | Windows x64 | `build_windows.bat`: tests → PyInstaller → self test of the EXE | **built and tested** (frozen self test 15/15) |
 | Android | GitHub Actions workflow "Android build (experimental)": builds `libeclipse_fx.so` with cargo-ndk, then the APK with buildozer | **not built yet**: needs the repository on GitHub; no NDK/JDK/WSL on the dev PC; never run on a device |
+
+**Android through Termux (no APK):** install Termux and Termux:X11 from F-Droid or their GitHub releases, copy
+`tools/termux/install.sh` to the phone and run `bash install.sh` in Termux. It downloads the game from this public
+repository (no account needed) or installs a zip you copied (`bash install.sh game.zip`; make one with
+`git archive --format=zip -o eclipsebound.zip HEAD`). Then start the game with `eclipsebound`.
+The script has not been run on a phone yet.
 
 Saves are stored in `%APPDATA%\Eclipsebound` on Windows and in private app storage on Android.
 
@@ -153,6 +179,7 @@ business/            product and ownership documents
 - Art: portraits and backgrounds are AI-generated (see [ASSET_LICENSES.md](ASSET_LICENSES.md)); several characters
   have only 1–4 emotions, the others fall back to the neutral face. Field characters are code-drawn figures,
   not hand-drawn sprite sheets; a human artist would raise the quality most here.
+- Masters and other new Tower characters reuse the existing portraits until their own are drawn.
 - The side-view levels are generated from a seed per region (ground steps and ledges); there are no hand-made
   rooms, secrets or traps yet.
 - Translations other than Russian and English were made with AI help and are not reviewed by native speakers.

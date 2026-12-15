@@ -2,7 +2,7 @@ import pygame
 
 # Game title
 GAME_TITLE = "Eclipsebound: Ashen Throne"
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 SAVE_VERSION = "1.1.0"
 
 # Display settings

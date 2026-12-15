@@ -4,6 +4,33 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.11.0] - 2026-12-15
+
+### Added
+- Tower of Trials: 100 floors in 10 strata, 11 kinds of floor challenge, havens with pass phrases and masters,
+  stratum guardians with phases and parleys, 21 hidden floor secrets, floor events and 20 memory scenes.
+- Training: 6 minigames (energy, rhythm, dodge, rune circuit, meditation, tactics) with variants and hidden bonuses,
+  playable with keyboard, mouse and touch. Masters screen, Arts screen (9 mastery stages, hidden properties,
+  evolution, fusion and backlash) and Codex (people, factions, public and hidden ranking, contracts, relics, world).
+- Relationships with memory, romance with three stances and five outcomes, rankers, contracts, titles,
+  factions, a world timeline, 28 relics (6 carried between cycles).
+- Epilogue codas by fate and romance, shown page by page. Termux installer (`tools/termux/install.sh`).
+- Design docs generated from data: TOWER_STRUCTURE, ABILITY_SYSTEM, MASTERS_AND_TRAINING, FACTIONS_AND_RANKERS,
+  SECRET_ITEMS, ENDINGS_AND_NG_PLUS, CHARACTER_DATABASE_TOWER, STORY_TEST_REPORT.
+- 213 new tests (301 in total); a self-test step that plays a minigame with key presses.
+
+### Changed
+- The True ending also needs the Knot untied on floor 100.
+- Tower waves use the stratum's creatures and stay at most 4 waves of up to 10 enemies.
+
+### Fixed
+- Energy control gave its hidden bonus to a player who never pressed a key.
+- In reaction/dodge standing still avoided most blows; blows now aim at the hero's lane.
+- A guardian killed in the arena did not end its floor in some cases (death was read from the wrong flag).
+- The wave line on Tower floors showed "enemies left:" with no number.
+
+Save format stays 1.1.0: saves without relationships, ranking or factions load with empty ones.
+
 ## [0.10.0] - 2026-12-15
 
 ### Added
