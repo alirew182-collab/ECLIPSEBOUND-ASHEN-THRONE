@@ -81,6 +81,7 @@ class FieldView:
         self.biome = "forest"
         self.cam_x = self.cam_y = 0.0
         self.shake = 0.0
+        self.hitstop = 0.0
         self.fx = []  # [kind, x, y, radius, color, life, max_life]
         self.numbers = []
         self.anim_time = 0.0
@@ -119,6 +120,8 @@ class FieldView:
                 self.numbers.append(DamageNumber(x, y, text, color, life=1.0 if not crit else 1.3))
                 if not on_player:
                     particle_system.emit(x, y + 10, color, count=10 if crit else 5, speed=110, life=0.4, size=3)
+                if crit and not on_player:
+                    self.hitstop = max(self.hitstop, 0.055)
                 if shake_ok and (crit or on_player):
                     self.shake = max(self.shake, 0.18 if on_player else 0.1)
             elif kind == "miss":

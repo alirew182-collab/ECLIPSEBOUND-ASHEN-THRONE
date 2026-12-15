@@ -362,3 +362,25 @@ def test_true_ending_locked_in_first_cycle():
            director.visible_choices(r.player, content.dialogues()["d_oracle_final"])):
         r.talk("d_oracle_final", "I want to break the cycle")
     assert r.ending() != "end_true"
+
+
+def test_atmosphere_every_biome():
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    import pygame
+
+    from engine.atmosphere import BIOME_WEATHER, Atmosphere
+    pygame.init()
+    surf = pygame.Surface((1280, 720))
+    for biome in BIOME_WEATHER:
+        atm = Atmosphere()
+        atm.set_biome(biome, 1.0)
+        full = len(atm.flakes)
+        for i in range(30):
+            atm.update(1 / 60, i * 3.0, i * 2.0)  # camera moving -> parallax drift
+        atm.draw(surf)
+        assert all(-12 <= f.x <= 1292 and -12 <= f.y <= 732 for f in atm.flakes), biome
+        atm.set_biome(biome, 0.25)
+        assert len(atm.flakes) < full  # low quality -> fewer particles
+    atm.set_biome("unknown_biome", 1.0)
+    atm.update(0.1, 0, 0)
+    atm.draw(surf)

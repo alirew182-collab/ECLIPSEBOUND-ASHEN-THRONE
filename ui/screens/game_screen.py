@@ -12,6 +12,7 @@ from config import (
     STATE_WORLD_MAP,
 )
 from engine import session
+from engine.atmosphere import Atmosphere
 from engine.graphics import particle_system
 from localization.localization_manager import loc_text, t
 from story import content
@@ -33,6 +34,7 @@ class GameScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
         self.view = FieldView(game)
+        self.atmosphere = Atmosphere()
         self.input = FieldInput(game)
         self.field = None
         self.region = None
@@ -139,6 +141,8 @@ class GameScreen(BaseScreen):
         generate_obstacles(field, hash(region.id) & 0xFFFFFF, 16 if region.safe else 34, safe_points)
         self.field = field
         self.view.set_field(field, region.biome)
+        self.atmosphere.set_biome(region.biome, self.game.quality.get("particles", 0.5)
+                                  if self.game.quality.get("ambient", True) else 0.0)
         self.spawn_timer = 0.0
         if not region.safe:
             for _ in range(self.target_enemies()):
@@ -276,6 +280,11 @@ class GameScreen(BaseScreen):
             if self.dead_timer <= 0:
                 self._respawn()
             return
+        self.atmosphere.update(dt, self.view.cam_x, self.view.cam_y)
+        if self.view.hitstop > 0:  # brief freeze on critical hits gives impact
+            self.view.hitstop -= dt
+            self.view.update(dt)
+            return
         self.input.apply(self.field)
         self.field.update(dt)
         for ev in self.view.consume(self.field.drain_events()):
@@ -347,6 +356,7 @@ class GameScreen(BaseScreen):
         if self.field is None:
             return
         self.view.draw(surface, self.npcs, self.gates, self.lair)
+        self.atmosphere.draw(surface)
         if self.game.quality.get("ambient", True):
             daylight = self.world_manager.scheduler.daylight() if self.world_manager.scheduler else 1.0
             alpha = int(120 * (1.0 - daylight))
