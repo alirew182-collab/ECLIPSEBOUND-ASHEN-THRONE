@@ -1,116 +1,44 @@
-name: Android Build
+name: Android build (experimental)
 
+# The APK is built with buildozer / python-for-android and the pygame recipe.
+# It has NOT been verified on a device yet - treat artifacts as test builds only.
 on:
-  push:
-    tags:
-      - "v*"
-  pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Version tag (e.g., v1.0.0)"
-        required: true
-        default: "v1.0.0"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    
+  apk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.13"
-        cache: "pip"
-
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-
-    - name: Install Buildozer dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y \
-          python3-pip \
-          build-essential \
-          git \
-          python3 \
-          python3-dev \
-          ffmpeg \
-          libsdl2-dev \
-          libsdl2-image-dev \
-          libsdl2-mixer-dev \
-          libsdl2-ttf-dev \
-          libportmidi-dev \
-          libswscale-dev \
-          libavformat-dev \
-          libavcodec-dev \
-          zlib1g-dev \
-          libgstreamer1.0-dev \
-          gstreamer1.0-plugins-base \
-          gstreamer1.0-plugins-good \
-          pkg-config
-
-    - name: Install Buildozer
-      run: |
-        pip install buildozer
-
-    - name: Build Android APK (debug)
-      run: |
-        buildozer android debug || echo "Buildozer build completed (may require Android SDK/NDK setup)"
-
-    - name: Check for APK artifacts
-      id: check_apk
-      run: |
-        if ls bin/*.apk 1> /dev/null 2>&1; then
-          echo "APK found!"
-          echo "apk_path=$(ls bin/*.apk | head -1)" >> $GITHUB_OUTPUT
-        else
-          echo "No APK found (Buildozer requires Android SDK/NDK setup)"
-          echo "apk_path=" >> $GITHUB_OUTPUT
-        fi
-
-    - name: Upload Android APK artifact
-      if: steps.check_apk.outputs.apk_path != ''
-      uses: actions/upload-artifact@v4
-      with:
-        name: eclipsebound-android
-        path: ${{ steps.check_apk.outputs.apk_path }}
-        retention-days: 30
-
-    - name: Create Release (if tag and APK exists)
-      if: startsWith(github.ref, 'refs/tags/v') && steps.check_apk.outputs.apk_path != ''
-      uses: softprops/action-gh-release@v2
-      with:
-        tag_name: ${{ github.ref_name }}
-        name: "Release ${{ github.ref_name }}"
-        body: |
-          ## Eclipsebound: Ashen Throne ${{ github.ref_name }}
-          
-          ### Android Release
-          - **File:** RPG-Android.apk
-          - **Platform:** Android API 24+
-          - **Architecture:** ARM64, ARMv7
-          
-          ### Installation
-          1. Transfer APK to Android device
-          2. Enable "Install from Unknown Sources"
-          3. Open APK and tap Install
-          
-          ### Checksums
-          ${{ steps.checksum.outputs.checksum }}
-        files: |
-          ${{ steps.check_apk.outputs.apk_path }}
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Generate checksums (if APK exists)
-      id: checksum
-      if: steps.check_apk.outputs.apk_path != ''
-      run: |
-        echo "checksum=$(sha256sum ${{ steps.check_apk.outputs.apk_path }})" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git zip unzip autoconf automake libtool \
+            pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
+      - name: Buildozer
+        run: pip install "buildozer==1.5.0" "cython<3"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.buildozer
+          key: buildozer-${{ hashFiles('buildozer.spec') }}
+      - name: Build debug APK
+        run: yes | buildozer -v android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eclipsebound-android-debug-UNVERIFIED
+          path: bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
