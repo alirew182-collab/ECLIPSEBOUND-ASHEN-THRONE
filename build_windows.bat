@@ -21,7 +21,10 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [3/4] Building the EXE...
+echo [3/4] Building the Rust post-processing library (optional) and the EXE...
+python native\build.py
+if errorlevel 1 echo WARNING: Rust is not installed; the EXE uses the pygame-only post-processing.
+
 python -m PyInstaller --noconfirm --distpath builds\windows --workpath build\pyi eclipsebound.spec
 if errorlevel 1 (
     echo ERROR: PyInstaller failed.

@@ -1,11 +1,16 @@
 # -*- mode: python ; coding: utf-8 -*-
 # Build: python -m PyInstaller --noconfirm eclipsebound.spec   (see build_windows.bat)
+import os
+
+# The Rust post-processing library, when native/build.py has built it; the game runs without it.
+NATIVE = [(os.path.join('native', 'bin', 'eclipse_fx.dll'), os.path.join('native', 'bin'))]
+NATIVE = [entry for entry in NATIVE if os.path.exists(entry[0])]
 
 
 a = Analysis(
     ['main.py'],
     pathex=[],
-    binaries=[],
+    binaries=NATIVE,
     datas=[('assets', 'assets'), ('data', 'data'), ('localization', 'localization')],
     hiddenimports=['arabic_reshaper'],
     hookspath=[],

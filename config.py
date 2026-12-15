@@ -15,19 +15,19 @@ LOGICAL_WIDTH = 1280
 LOGICAL_HEIGHT = 720
 
 # Colors (Dark Fantasy premium theme)
-COLOR_BG = (18, 16, 22)
-COLOR_PANEL = (30, 26, 38)
-COLOR_PANEL_HOVER = (42, 36, 54)
-COLOR_GOLD = (212, 175, 55)
-COLOR_GOLD_DARK = (160, 130, 40)
-COLOR_TEXT = (235, 230, 220)
-COLOR_TEXT_DIM = (160, 150, 140)
+COLOR_BG = (14, 12, 18)
+COLOR_PANEL = (26, 21, 30)
+COLOR_PANEL_HOVER = (48, 34, 42)
+COLOR_GOLD = (222, 184, 104)
+COLOR_GOLD_DARK = (150, 116, 62)
+COLOR_TEXT = (238, 230, 216)
+COLOR_TEXT_DIM = (158, 146, 134)
 COLOR_ACCENT = (120, 90, 160)
-COLOR_BORDER = (60, 50, 70)
-COLOR_HEALTH = (220, 60, 60)
-COLOR_MANA = (60, 120, 220)
-COLOR_STAMINA = (120, 200, 80)
-COLOR_XP = (200, 100, 255)
+COLOR_BORDER = (82, 66, 70)
+COLOR_HEALTH = (204, 52, 64)
+COLOR_MANA = (66, 122, 220)
+COLOR_STAMINA = (118, 186, 98)
+COLOR_XP = (180, 122, 240)
 COLOR_UI_SHADOW = (0, 0, 0, 120)
 
 # Rarity colors
@@ -82,10 +82,12 @@ AUTOSAVE_INTERVAL = 180.0
 
 # Graphics quality settings
 GRAPHICS_QUALITY = {
-    "low": {"particles": 0.25, "max_particles": 120, "screen_shake": False, "ambient": False},
-    "medium": {"particles": 0.5, "max_particles": 300, "screen_shake": True, "ambient": True},
-    "high": {"particles": 0.8, "max_particles": 600, "screen_shake": True, "ambient": True},
-    "ultra": {"particles": 1.0, "max_particles": 1200, "screen_shake": True, "ambient": True},
+    # postfx: "off", "grade" (colour grade and vignette) or "full" (plus bloom); see engine/postfx.py
+    "low": {"particles": 0.25, "max_particles": 120, "screen_shake": False, "ambient": False, "postfx": "off"},
+    "medium": {"particles": 0.5, "max_particles": 300, "screen_shake": True, "ambient": True, "postfx": "grade"},
+    "high": {"particles": 0.8, "max_particles": 600, "screen_shake": True, "ambient": True, "postfx": "full"},
+    "ultra": {"particles": 1.0, "max_particles": 1200, "screen_shake": True, "ambient": True, "postfx": "full",
+              "grain": True},
 }
 DEFAULT_GRAPHICS_QUALITY = "medium"
 RARETY_COLORS = RARITY_COLORS  # backward-compatible alias

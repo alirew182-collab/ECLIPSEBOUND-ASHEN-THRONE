@@ -10,6 +10,8 @@ import pygame
 
 from config import COLOR_GOLD, COLOR_HEALTH, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH
 from engine import art, avatar, monsters
+from engine.postfx import get_postfx
+
 from engine.graphics import particle_system
 from ui.field_view import FieldView
 from world.side_field import PLAYER_HALF
@@ -122,7 +124,7 @@ class SideView(FieldView):
     def set_region(self, region_id, biome):
         self.region_id = region_id
         self.biome = biome
-        art.background(region_id, biome, (1600, 900))  # load and scale now, not in the middle of play
+        self._far()  # load, scale and soften now, not in the middle of play
         _ground_texture(biome)
 
     def prewarm(self, player, npc_ids=(), enemy_kinds=(), boss_kinds=()):
@@ -229,8 +231,21 @@ class SideView(FieldView):
         for n in self.numbers:
             n.draw(surface, font, offset)
 
+    def _far(self):
+        """The painted backdrop slightly out of focus, so the sharp foreground reads as nearer."""
+        key = ("far", self.region_id, self.biome)
+        far = _layer_cache.get(key)
+        if far is None:
+            far = art.background(self.region_id, self.biome, (1600, 900))
+            if art.has_painted_background(self.region_id):
+                far = get_postfx().blurred(far.convert(), scale=2, radius=1)
+            for old in [k for k in _layer_cache if k[0] == "far"]:
+                del _layer_cache[old]
+            _layer_cache[key] = far
+        return far
+
     def _draw_backdrop(self, surface, ox, oy):
-        far = art.background(self.region_id, self.biome, (1600, 900))
+        far = self._far()
         fx = -(ox * 0.05) % max(1, far.get_width() - LOGICAL_WIDTH)
         surface.blit(far, (-fx, -60 - oy * 0.05))
         if art.has_painted_background(self.region_id):

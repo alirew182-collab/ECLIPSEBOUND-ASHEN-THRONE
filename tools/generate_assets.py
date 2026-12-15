@@ -47,25 +47,61 @@ os.makedirs("assets/gfx", exist_ok=True)
 pygame.image.save(surf, "assets/gfx/app_icon.png")
 
 # ---- Logo (wide) ----
-w, h = 900, 220
-logo = make_surface((w, h))
-logo.fill((0, 0, 0, 0))
-# Eclipse symbol left
-lx = 110
+# A black-sun sigil (dark disc, gilt ring, corona and eight thin rays) and the name set in
+# Cormorant SC (OFL, assets/fonts/title.ttf) with wide letter spacing.
+LOGO_GOLD = (222, 184, 104)
+LOGO_PALE = (240, 214, 160)
+title_font = pygame.font.Font("assets/fonts/title.ttf", 96)
+sub_font = pygame.font.Font("assets/fonts/title.ttf", 34)
+lx, lr = 104, 62
+title_w = sum(title_font.size(ch)[0] for ch in "ECLIPSEBOUND") + 4 * 11
+w, h = lx + lr + 52 + title_w + 12, 220
 ly = h // 2
-lr = 70
-pygame.draw.circle(logo, (40, 34, 50), (lx, ly), lr)
-pygame.draw.circle(logo, BG, (lx - int(lr * 0.35), ly), int(lr * 0.9))
-pygame.draw.circle(logo, GOLD, (lx, ly), lr, width=5)
-# Title text
-font_big = pygame.font.SysFont("segoeui", 90, bold=True)
-font_sub = pygame.font.SysFont("segoeui", 34, bold=True)
-title = font_big.render("ECLIPSEBOUND", True, GOLD)
-logo.blit(title, (lx + lr + 40, 30))
-sub = font_sub.render("Ashen Throne", True, (200, 170, 100))
-logo.blit(sub, (lx + lr + 40, title.get_height() + 45))
-# Gold underline
-pygame.draw.line(logo, GOLD, (lx + lr + 40, title.get_height() + 90), (lx + lr + 40 + title.get_width(), title.get_height() + 90), 4)
+logo = make_surface((w, h))
+glow = make_surface((w, h))
+for i in range(26):  # corona: warm light leaking around the disc
+    pygame.draw.circle(glow, (*LOGO_GOLD, max(0, 30 - i)), (lx, ly), lr + 4 + i * 2, width=3)
+for k in range(8):  # rays: long thin lozenges
+    import math
+    a = math.pi / 8 + k * math.pi / 4
+    length = lr + (44 if k % 2 == 0 else 26)
+    tip = (lx + math.cos(a) * length, ly + math.sin(a) * length)
+    base = (lx + math.cos(a) * (lr + 4), ly + math.sin(a) * (lr + 4))
+    side = (math.cos(a + math.pi / 2) * 3, math.sin(a + math.pi / 2) * 3)
+    mid = ((tip[0] + base[0]) / 2, (tip[1] + base[1]) / 2)
+    pygame.draw.polygon(glow, (*LOGO_GOLD, 150), [base, (mid[0] + side[0], mid[1] + side[1]), tip,
+                                                    (mid[0] - side[0], mid[1] - side[1])])
+logo.blit(glow, (0, 0))
+pygame.draw.circle(logo, (10, 8, 14), (lx, ly), lr)
+pygame.draw.circle(logo, LOGO_GOLD, (lx, ly), lr, width=3)
+pygame.draw.circle(logo, (*LOGO_GOLD, 120), (lx, ly), lr - 9, width=1)
+pygame.draw.arc(logo, LOGO_PALE, (lx - lr - 3, ly - lr - 3, 2 * lr + 6, 2 * lr + 6), 3.3, 4.6, 3)
+
+
+
+def spaced(font, text, color, spacing):
+    glyphs = [font.render(ch, True, color) for ch in text]
+    width = sum(g.get_width() for g in glyphs) + spacing * (len(glyphs) - 1)
+    out = make_surface((width, max(g.get_height() for g in glyphs)))
+    x = 0
+    for g in glyphs:
+        out.blit(g, (x, 0))
+        x += g.get_width() + spacing
+    return out
+
+
+tx = lx + lr + 52
+title = spaced(title_font, "ECLIPSEBOUND", LOGO_GOLD, 4)
+shadow = spaced(title_font, "ECLIPSEBOUND", (0, 0, 0), 4)
+shadow.set_alpha(150)
+logo.blit(shadow, (tx + 3, 18))
+logo.blit(title, (tx, 15))
+rule_y = 15 + title.get_height() - 6
+sub = spaced(sub_font, "ASHEN THRONE", LOGO_PALE, 7)
+sx = tx + (title.get_width() - sub.get_width()) // 2
+for x0, x1 in ((tx, sx - 18), (sx + sub.get_width() + 18, tx + title.get_width())):
+    pygame.draw.line(logo, (*LOGO_GOLD, 170), (x0, rule_y + sub.get_height() // 2), (x1, rule_y + sub.get_height() // 2), 1)
+logo.blit(sub, (sx, rule_y))
 pygame.image.save(logo, "assets/gfx/logo.png")
 
 # ---- Main menu background ----

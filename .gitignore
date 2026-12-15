@@ -281,3 +281,7 @@ savegames/
 
 # local build output (build_windows.bat)
 builds/
+
+# Native post-processing library (built by native/build.py)
+native/bin/
+native/eclipse_fx/target/

@@ -380,6 +380,7 @@ class GameScreen(BaseScreen):
                 shade = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
                 shade.fill((10, 12, 40, alpha))
                 surface.blit(shade, (0, 0))
+        self.grade(surface, self.region.id if self.region else "menu")
         touch = self.game.touch_controls_enabled()
         place = self.region.display_name if self.region else ""
         if place and scheduler:

@@ -116,6 +116,7 @@ class MainMenuScreen(BaseScreen):
             self._prepare_art()
         surface.blit(self.art, (0, 0))
         self.atmosphere.draw(surface)
+        self.grade(surface, "black_castle")
         surface.blit(self.shade, (0, 0))
         if self.logo is not None:
             surface.blit(self.logo, (MENU_X - 10, 56))

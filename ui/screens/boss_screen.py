@@ -301,6 +301,7 @@ class BossScreen(BaseScreen):
         if self.field is None:
             return
         self.view.draw(surface)
+        self.grade(surface, "tower" if self.boss is None else getattr(self.view, "region_id", None) or "black_castle")
         touch = self.game.touch_controls_enabled()
         title = self.boss.display_name if self.boss else t("arena.floor", floor=self.floor, total=TOWER_FLOORS)
         draw_hud(self.ui, surface, self.player, self.field, title, "", show_keys=not touch)

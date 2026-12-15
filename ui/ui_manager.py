@@ -18,6 +18,7 @@ class UIManager:
         self.game = game
         self.loc = get_localization()
         self._text_cache = OrderedDict()
+        self._shape_cache = {}
 
     # ------------------------------------------------------------ fonts/text
     def get_font(self, size):
@@ -26,11 +27,16 @@ class UIManager:
     def clear_cache(self):
         self._text_cache.clear()
 
-    def render_text(self, text, size=24, color=COLOR_TEXT):
-        key = (text, size, color, self.loc.current_language)
+    def font_for(self, text, size, display=False):
+        if display:
+            return self.loc.display_font_for_text(text, size)
+        return self.loc.font_for_text(text, size)
+
+    def render_text(self, text, size=24, color=COLOR_TEXT, display=False):
+        key = (text, size, color, self.loc.current_language, display)
         surf = self._text_cache.get(key)
         if surf is None:
-            surf = self.loc.font_for_text(text, size).render(visual(text), True, color)
+            surf = self.font_for(text, size, display).render(visual(text), True, color)
             self._text_cache[key] = surf
             if len(self._text_cache) > TEXT_CACHE_SIZE:
                 self._text_cache.popitem(last=False)
@@ -38,8 +44,8 @@ class UIManager:
             self._text_cache.move_to_end(key)
         return surf
 
-    def wrap_text(self, text, size, width):
-        font = self.get_font(size)
+    def wrap_text(self, text, size, width, display=False):
+        font = self.font_for(str(text), size, display)
         lines = []
         for paragraph in str(text).split("\n"):
             words = paragraph.split(" ")
@@ -66,19 +72,21 @@ class UIManager:
         return lines
 
     def draw_text(self, surface, text, x, y, size=24, color=COLOR_TEXT, font_name=None, center=False,
-                  width=None, align="left", shadow=False, max_lines=None):
-        """Draw text. With ``width`` the text is word-wrapped; returns the bounding rect."""
+                  width=None, align="left", shadow=False, max_lines=None, display=False):
+        """Draw text. With ``width`` the text is word-wrapped; returns the bounding rect.
+
+        ``display`` uses the serif title font (Latin and Cyrillic languages)."""
         text = "" if text is None else str(text)
-        lines = self.wrap_text(text, size, width) if width else [text]
+        lines = self.wrap_text(text, size, width, display) if width else [text]
         if max_lines and len(lines) > max_lines:
             lines = lines[:max_lines]
             lines[-1] = lines[-1].rstrip() + "…"
-        line_h = self.get_font(size).get_linesize()
+        line_h = self.font_for(text, size, display).get_linesize() if display else self.get_font(size).get_linesize()
         total_h = line_h * len(lines)
         start_y = y - total_h // 2 if center else y
         bounds = None
         for i, line in enumerate(lines):
-            surf = self.render_text(line, size, color)
+            surf = self.render_text(line, size, color, display)
             rect = surf.get_rect()
             ly = start_y + i * line_h
             if center:
@@ -90,56 +98,105 @@ class UIManager:
             else:
                 rect.topleft = (x, ly)
             if shadow:
-                surface.blit(self.render_text(line, size, (0, 0, 0)), rect.move(2, 2))
+                surface.blit(self.render_text(line, size, (0, 0, 0), display), rect.move(2, 2))
             surface.blit(surf, rect)
             bounds = rect if bounds is None else bounds.union(rect)
         return bounds or pygame.Rect(x, y, 0, 0)
 
-    def text_width(self, text, size):
+    def text_width(self, text, size, display=False):
         text = str(text)
-        return self.loc.font_for_text(text, size).size(visual(text))[0]
+        return self.font_for(text, size, display).size(visual(text))[0]
 
     # --------------------------------------------------------------- shapes
+    # The house style: plates with cut corners, a thin gilt inner line and small lozenge studs,
+    # like engraved iron fittings. Rendered once per size and colour, then blitted.
+    def _plate(self, w, h, color, alpha, border, cut, glow=False):
+        key = ("plate", w, h, color, alpha, border, cut, glow)
+        surf = self._shape_cache.get(key)
+        if surf is not None:
+            return surf
+        surf = pygame.Surface((w, h), pygame.SRCALPHA)
+        a = 255 if alpha is None else alpha
+        top = tuple(min(255, c + 10) for c in color)
+        bottom = tuple(max(0, c - 6) for c in color)
+        for y in range(h):  # soft vertical gradient: light falls from above
+            k = y / max(1, h - 1)
+            pygame.draw.line(surf, (*(int(top[i] + (bottom[i] - top[i]) * k) for i in range(3)), a), (0, y), (w, y))
+        mask = pygame.Surface((w, h), pygame.SRCALPHA)
+        pygame.draw.polygon(mask, (255, 255, 255, 255), _chamfer(pygame.Rect(0, 0, w, h), cut))
+        surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+        if glow:
+            for i in range(6):
+                pygame.draw.polygon(surf, (*COLOR_GOLD, 26 - i * 4), _chamfer(pygame.Rect(i, i, w - 2 * i, h - 2 * i), max(1, cut - i)), 1)
+        if border:
+            edge = COLOR_GOLD if glow else COLOR_BORDER
+            pygame.draw.polygon(surf, (*edge, 255), _chamfer(pygame.Rect(0, 0, w, h), cut), 1)
+            if w > 40 and h > 24:
+                inner = pygame.Rect(4, 4, w - 8, h - 8)
+                pygame.draw.polygon(surf, (*COLOR_GOLD_DARK, 70 if not glow else 120), _chamfer(inner, max(1, cut - 3)), 1)
+                pygame.draw.line(surf, (255, 240, 210, 22), (cut + 4, 5), (w - cut - 5, 5))
+            if w > 120 and h > 60:
+                for cx, cy in ((cut // 2 + 1, cut // 2 + 1), (w - cut // 2 - 2, cut // 2 + 1),
+                               (cut // 2 + 1, h - cut // 2 - 2), (w - cut // 2 - 2, h - cut // 2 - 2)):
+                    _lozenge(surf, cx, cy, 3, (*COLOR_GOLD_DARK, 220))
+        if len(self._shape_cache) > 160:
+            self._shape_cache.pop(next(iter(self._shape_cache)))
+        self._shape_cache[key] = surf
+        return surf
+
     def draw_panel(self, surface, x, y, w, h, border=True, alpha=None, color=COLOR_PANEL):
         panel = pygame.Rect(x, y, w, h)
-        if alpha is not None:
-            s = pygame.Surface((w, h), pygame.SRCALPHA)
-            pygame.draw.rect(s, (*color, alpha), s.get_rect(), border_radius=8)
-            surface.blit(s, panel.topleft)
-        else:
-            pygame.draw.rect(surface, color, panel, border_radius=8)
-        if border:
-            pygame.draw.rect(surface, COLOR_BORDER, panel, width=2, border_radius=8)
+        if w <= 0 or h <= 0:
+            return panel
+        cut = 10 if min(w, h) >= 60 else 5
+        surface.blit(self._plate(w, h, tuple(color[:3]), 232 if alpha is None else alpha, border, cut), panel.topleft)
         return panel
 
     def draw_button(self, surface, rect, text, hovered=False, size=24, enabled=True):
+        rect = pygame.Rect(rect)
         if not enabled:
-            bg, fg = (26, 24, 30), (90, 85, 95)
+            color, fg = (22, 20, 26), (92, 86, 96)
         elif hovered:
-            bg, fg = COLOR_PANEL_HOVER, COLOR_GOLD
+            color, fg = COLOR_PANEL_HOVER, COLOR_GOLD
         else:
-            bg, fg = COLOR_PANEL, COLOR_TEXT
-        pygame.draw.rect(surface, bg, rect, border_radius=8)
-        pygame.draw.rect(surface, COLOR_GOLD if hovered and enabled else COLOR_BORDER, rect, width=2, border_radius=8)
-        if hovered and enabled:
-            pygame.draw.line(surface, COLOR_GOLD_DARK, (rect.x + 12, rect.bottom - 6), (rect.right - 12, rect.bottom - 6), 2)
-        self.draw_text(surface, text, rect.centerx, rect.centery, size=size, color=fg, center=True)
+            color, fg = COLOR_PANEL, COLOR_TEXT
+        surface.blit(self._plate(rect.w, rect.h, color, 236, True, 7, glow=hovered and enabled), rect.topleft)
+        if hovered and enabled and rect.w > 90:
+            for cx in (rect.x + 15, rect.right - 16):
+                _lozenge(surface, cx, rect.centery, 4, COLOR_GOLD)
+        self.draw_text(surface, text, rect.centerx, rect.centery, size=size, color=fg, center=True, display=True)
         return rect
 
-    def draw_bar(self, surface, x, y, w, h, pct, color, bg=(40, 32, 40), label=None, label_size=14):
+    def draw_bar(self, surface, x, y, w, h, pct, color, bg=(22, 16, 22), label=None, label_size=14):
+        """Slanted gauge: dark trough, coloured fill with a lighter top band, crisp black edge."""
         pct = max(0.0, min(1.0, pct))
-        pygame.draw.rect(surface, bg, (x, y, w, h), border_radius=h // 2)
+        slant = min(6, h // 2)
+        pygame.draw.polygon(surface, bg, _slanted(x, y, w, h, slant))
         if pct > 0:
-            pygame.draw.rect(surface, color, (x, y, max(h, int(w * pct)), h), border_radius=h // 2)
-        pygame.draw.rect(surface, (0, 0, 0), (x, y, w, h), width=1, border_radius=h // 2)
+            fw = max(slant + 2, int(w * pct))
+            pygame.draw.polygon(surface, color, _slanted(x, y, fw, h, slant))
+            hi = tuple(min(255, c + 55) for c in color)
+            band = max(1, h // 3)
+            pygame.draw.polygon(surface, hi, [(x + slant, y + 1), (x + fw - 1, y + 1),
+                                              (x + fw - 1 - band * slant // h, y + band), (x + slant - band * slant // h, y + band)])
+        pygame.draw.polygon(surface, (6, 4, 8), _slanted(x, y, w, h, slant), 1)
         if label:
             self.draw_text(surface, label, x + w // 2, y + h // 2, size=label_size, color=COLOR_TEXT, center=True, shadow=True)
 
     def draw_title(self, surface, text, y=40):
         w = surface.get_width()
-        self.draw_text(surface, text, w // 2, y, size=36, color=COLOR_GOLD, center=True, shadow=True)
-        tw = min(self.text_width(text, 36) + 80, w - 80)
-        pygame.draw.line(surface, COLOR_GOLD_DARK, (w // 2 - tw // 2, y + 26), (w // 2 + tw // 2, y + 26), 2)
+        size = 38
+        self.draw_text(surface, text, w // 2, y, size=size, color=COLOR_GOLD, center=True, shadow=True, display=True)
+        half = min(self.text_width(text, size, display=True) // 2 + 22, w // 2 - 160)
+        cy = y + 2
+        for side in (-1, 1):
+            x0 = w // 2 + side * half
+            _lozenge(surface, x0, cy, 5, COLOR_GOLD)
+            for i in range(14):  # rule that fades away from the title
+                a = int(200 * (1 - i / 14))
+                seg = pygame.Surface((10, 1), pygame.SRCALPHA)
+                seg.fill((*COLOR_GOLD_DARK, a))
+                surface.blit(seg, (x0 + side * (10 + i * 10) - (10 if side < 0 else 0), cy))
 
     def draw_hint(self, surface, text):
         w, h = surface.get_size()
@@ -147,6 +204,20 @@ class UIManager:
 
     def t(self, key, default=None, **kwargs):
         return t(key, default, **kwargs)
+
+
+def _chamfer(rect, cut):
+    """Rectangle with its four corners cut off at 45 degrees."""
+    x, y, r, b = rect.x, rect.y, rect.right - 1, rect.bottom - 1
+    return [(x + cut, y), (r - cut, y), (r, y + cut), (r, b - cut), (r - cut, b), (x + cut, b), (x, b - cut), (x, y + cut)]
+
+
+def _slanted(x, y, w, h, slant):
+    return [(x + slant, y), (x + w, y), (x + w - slant, y + h - 1), (x, y + h - 1)]
+
+
+def _lozenge(surface, cx, cy, r, color):
+    pygame.draw.polygon(surface, color, [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)])
 
 
 class MenuList:

@@ -9,7 +9,7 @@ import math
 
 import pygame
 
-from config import COLOR_GOLD, COLOR_GOLD_DARK, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, \
+from config import COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, \
     STATE_BOSS_SCREEN, STATE_SHOP
 from engine import art, session
 from localization.localization_manager import loc_text, safe_format, t
@@ -287,6 +287,7 @@ class DialogueScreen(BaseScreen):
                                     surface.get_size()), (0, 0))
         self._vignette(surface)
         self._draw_portrait(surface)
+        self.grade(surface, "dialogue")
         self._draw_text_box(surface)
         if self.showing_choices:
             self._draw_choices(surface)
@@ -338,23 +339,21 @@ class DialogueScreen(BaseScreen):
         surface.blit(img, (x, y))
 
     def _draw_text_box(self, surface):
-        box = pygame.Surface(TEXT_BOX.size, pygame.SRCALPHA)
-        pygame.draw.rect(box, (14, 10, 22, 225), box.get_rect(), border_radius=14)
-        pygame.draw.rect(box, (*COLOR_GOLD_DARK, 255), box.get_rect(), 2, border_radius=14)
-        pygame.draw.line(box, (*COLOR_GOLD, 120), (24, 6), (TEXT_BOX.width - 24, 6), 1)
-        surface.blit(box, TEXT_BOX.topleft)
+        self.ui.draw_panel(surface, *TEXT_BOX, alpha=226, color=(16, 12, 22))
         # name plate
         name = self.speaker_name()
         role = loc_text((content.npc_data(self.line_speaker()) or {}).get("role"), "")
         plate = NAME_PLATE.copy()
-        name_w = self.ui.text_width(name, 24)
+        name_w = self.ui.text_width(name, 24, display=True)
         role_w = self.ui.text_width(role, 16) + 18 if role else 0
         plate.width = max(220, name_w + role_w + 60)
         color = art.CHARACTER_COLORS.get(self.line_speaker(), COLOR_GOLD)
-        pygame.draw.rect(surface, (24, 18, 34), plate, border_radius=10)
-        pygame.draw.rect(surface, color, plate, 2, border_radius=10)
-        pygame.draw.rect(surface, color, (plate.x, plate.y + 8, 6, plate.height - 16), border_radius=3)
-        self.ui.draw_text(surface, name, plate.x + 22, plate.y + 8, size=24, color=COLOR_GOLD)
+        self.ui.draw_panel(surface, *plate, alpha=245, color=(26, 19, 32))
+        pygame.draw.polygon(surface, color, [(plate.x + 8, plate.y + 6), (plate.x + 13, plate.y + 6),
+                                             (plate.x + 13, plate.bottom - 7), (plate.x + 8, plate.bottom - 7)])
+        name_h = self.ui.font_for(name, 24, display=True).get_linesize()
+        self.ui.draw_text(surface, name, plate.x + 22, plate.centery - name_h // 2, size=24, color=COLOR_GOLD,
+                          display=True)
         if role:  # inside the plate: outside it the text landed on the portrait and was hard to read
             self.ui.draw_text(surface, role, plate.x + 22 + name_w + 18, plate.y + 14, size=16, color=COLOR_TEXT_DIM)
         # text
@@ -364,8 +363,7 @@ class DialogueScreen(BaseScreen):
         # buttons
         for name_key, rect in self.button_rects().items():
             active = (name_key == "auto" and self.auto) or (name_key == "skip" and self.skip_held)
-            pygame.draw.rect(surface, (60, 44, 70) if active else (26, 20, 34), rect, border_radius=6)
-            pygame.draw.rect(surface, COLOR_GOLD if active else (80, 66, 90), rect, 1, border_radius=6)
+            self.ui.draw_panel(surface, *rect, alpha=235, color=(58, 40, 52) if active else (24, 19, 28))
             self.ui.draw_text(surface, t(f"dialogue.{name_key}"), rect.centerx, rect.centery, size=15,
                               color=COLOR_GOLD if active else COLOR_TEXT_DIM, center=True)
         # continue indicator
@@ -380,11 +378,8 @@ class DialogueScreen(BaseScreen):
         for i, choice in enumerate(self.choices):
             rect = self.choice_rect(i)
             selected = i == self.choice_index
-            card = pygame.Surface(rect.size, pygame.SRCALPHA)
-            pygame.draw.rect(card, (52, 36, 64, 235) if selected else (18, 14, 28, 220), card.get_rect(),
-                             border_radius=10)
-            surface.blit(card, rect.topleft)
-            pygame.draw.rect(surface, COLOR_GOLD if selected else (90, 74, 100), rect, 2, border_radius=10)
+            surface.blit(self.ui._plate(rect.w, rect.h, (52, 36, 48) if selected else (20, 16, 26),
+                                        236, True, 8, glow=selected), rect.topleft)
             if selected:
                 pygame.draw.polygon(surface, COLOR_GOLD, [(rect.x - 18, rect.centery - 8), (rect.x - 6, rect.centery),
                                                           (rect.x - 18, rect.centery + 8)])

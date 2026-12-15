@@ -49,7 +49,18 @@ class BaseScreen:
         surface.blit(shade, (0, 0))
 
     def fill(self, surface):
-        surface.fill(COLOR_BG)
+        """Menu background: the current region's painting, blurred and darkened."""
+        backdrop = self.game.menu_backdrop() if hasattr(self.game, "menu_backdrop") else None
+        if backdrop is None:
+            surface.fill(COLOR_BG)
+        else:
+            surface.blit(backdrop, (0, 0))
+
+    def grade(self, surface, mood):
+        """Colour grade the scene drawn so far (call before the HUD and text boxes)."""
+        postfx = getattr(self.game, "postfx", None)
+        if postfx is not None:
+            postfx.apply(surface, mood)
 
     def on_enter(self):
         pass

@@ -274,6 +274,21 @@ class LocalizationManager:
                     return self.get_font_by_path(path, size)
         return self.get_font(size)
 
+    DISPLAY_FONT = resource_path("assets", "fonts", "title.ttf")
+    DISPLAY_SCALE = 1.18  # Cormorant has a small x-height: draw it a bit larger than body text
+
+    def display_font_for_text(self, text, size):
+        """Serif small-caps font for titles, names and buttons in Latin and Cyrillic languages.
+
+        Other scripts (and text the display font cannot draw) use the normal text font."""
+        lang_font = self.SUPPORTED_LANGUAGES.get(self.current_language, {}).get("font", "default")
+        path = self.DISPLAY_FONT
+        if self.font_override or lang_font != "default" or not os.path.exists(path):
+            return self.font_for_text(text, size)
+        if not all(ord(ch) < 128 for ch in text) and not self._font_covers(path, text):
+            return self.font_for_text(text, size)
+        return self.get_font_by_path(path, int(round(size * self.DISPLAY_SCALE)))
+
     def missing_glyphs(self, text, lang=None):
         """Characters of ``text`` the font of ``lang`` cannot draw (used by tests/selftest)."""
         path = self._get_font_path(lang)

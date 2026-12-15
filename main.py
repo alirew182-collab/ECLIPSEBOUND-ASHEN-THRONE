@@ -147,7 +147,29 @@ class Game:
         from engine.graphics import particle_system
         particle_system.set_quality(cfg["particles"], cfg["max_particles"])
         self.quality = cfg
+        from engine.postfx import get_postfx
+        self.postfx = get_postfx()
+        self.postfx.configure(cfg.get("postfx", "grade"), cfg.get("grain", False))
+        self._backdrops = {}
         self.ui_manager.clear_cache()
+
+    def menu_backdrop(self):
+        """Blurred, darkened painting of the current region: the background of every menu."""
+        region = self.world_manager.get_current_region() if self.player is not None and self.world_manager else None
+        key = region.id if region else "black_castle"
+        backdrops = getattr(self, "_backdrops", None)
+        if backdrops is None:
+            backdrops = self._backdrops = {}
+        surf = backdrops.get(key)
+        if surf is None:
+            from engine import art
+            base = art.background(key, region.biome if region else "castle", (LOGICAL_WIDTH, LOGICAL_HEIGHT))
+            surf = self.postfx.blurred(base.convert(), scale=4, radius=4)
+            surf.fill((92, 86, 98), special_flags=pygame.BLEND_RGB_MULT)
+            self.postfx.apply(surf, "menu")
+            backdrops.clear()
+            backdrops[key] = surf
+        return surf
 
     def touch_controls_enabled(self):
         mode = self.save_manager.get_setting("touch_controls", "auto")
