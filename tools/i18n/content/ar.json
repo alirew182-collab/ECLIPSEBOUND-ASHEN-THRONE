@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "بين الأفلاك يقع مكان لم تلمسه أي دورة قط. هناك يمكنك لقاء الكائن الذي يراقب كل جولة.",
  "story_secrets/secrets/9/title": "الصياد الأول",
  "story_secrets/secrets/9/description": "كان الصياد الأول النموذج الأول للعائدين.",
- "story_secrets/secrets/9/content": "قبلنا كان هناك الأول. وضع أساس الدورة، ويعيش إرثه من خلال ليرا."
+ "story_secrets/secrets/9/content": "قبلنا كان هناك الأول. وضع أساس الدورة، ويعيش إرثه من خلال ليرا.",
+ "story_routes/routes/r1_hunter/name": "طريق الصياد",
+ "story_routes/routes/r1_hunter/description": "تخدم النقابة: تطهّر الأرض، وتحرس الختم، ولا تسأل كثيرًا.",
+ "story_routes/routes/r2_shadows/name": "طريق الظلال",
+ "story_routes/routes/r2_shadows/description": "لاحظتك طائفة الأعماق. ما تتعلمه منهم كانت النقابة ستحرقه.",
+ "story_routes/routes/r3_order/name": "طريق النظام",
+ "story_routes/routes/r3_order/description": "ماركوس يثق بك، ومن خلاله يد آشار. النظام أولًا، ثم الصيادون الأحرار.",
+ "story_routes/routes/r4_veil/name": "طريق الحجاب",
+ "story_routes/routes/r4_veil/description": "أراك نيكسوس الدروز بين الأفلاك. أنت تتذكر أشياء لم تحدث هنا قط.",
+ "story_routes/routes/r5_vengeance/name": "طريق الانتقام",
+ "story_routes/routes/r5_vengeance/description": "لقد رفضت العرّافة. كل من يقف الآن بينك وبين العرش مجرد عائق.",
+ "story_routes/routes/r6_truth/name": "طريق الحقيقة",
+ "story_routes/routes/r6_truth/description": "دورة ثانية. شظايا الحقيقة القديمة تتلاءم أخيرًا.",
+ "story_routes/routes/r7_void/name": "طريق الفراغ",
+ "story_routes/routes/r7_void/description": "دورة ثالثة. ما وراء الكسوف لا عرش، بل ما يتذكرك فقط."
 }

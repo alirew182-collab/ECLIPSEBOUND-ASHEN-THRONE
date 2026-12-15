@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Between the spheres lies a place no cycle has ever touched. There you can meet the being that watches every playthrough.",
  "story_secrets/secrets/9/title": "The First Hunter",
  "story_secrets/secrets/9/description": "The first hunter was the prototype of the Returned.",
- "story_secrets/secrets/9/content": "Before us there was the first. He laid the foundation of the cycle, and his legacy lives on through Lira."
+ "story_secrets/secrets/9/content": "Before us there was the first. He laid the foundation of the cycle, and his legacy lives on through Lira.",
+ "story_routes/routes/r1_hunter/name": "Hunter's Path",
+ "story_routes/routes/r1_hunter/description": "You serve the Guild: clear the land, hold the seal, ask few questions.",
+ "story_routes/routes/r2_shadows/name": "Path of Shadows",
+ "story_routes/routes/r2_shadows/description": "The cult of the Depth has noticed you. What you learn from them, the Guild would burn.",
+ "story_routes/routes/r3_order/name": "Path of Order",
+ "story_routes/routes/r3_order/description": "Marcus trusts you, and through him the Hand of Ashar. Order first, free hunters second.",
+ "story_routes/routes/r4_veil/name": "Path of the Veil",
+ "story_routes/routes/r4_veil/description": "Nexus showed you the seams between spheres. You remember things that never happened here.",
+ "story_routes/routes/r5_vengeance/name": "Path of Vengeance",
+ "story_routes/routes/r5_vengeance/description": "You turned the Oracle away. Whoever stands between you and the throne is now simply in the way.",
+ "story_routes/routes/r6_truth/name": "Path of Truth",
+ "story_routes/routes/r6_truth/description": "A second cycle. The fragments of the Ancient Truth finally fit together.",
+ "story_routes/routes/r7_void/name": "Path of the Void",
+ "story_routes/routes/r7_void/description": "A third cycle. Beyond the eclipse there is no throne, only what remembers you."
 }

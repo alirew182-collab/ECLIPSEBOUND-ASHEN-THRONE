@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "在诸领域之间，有一处从未被任何轮回触及的地方。在那里，你能遇见注视着每一周目的存在。",
  "story_secrets/secrets/9/title": "初代猎人",
  "story_secrets/secrets/9/description": "初代猎人是归来者的原型。",
- "story_secrets/secrets/9/content": "在我们之前，曾有第一人。他奠定了轮回的根基，他的遗志通过莉拉延续下去。"
+ "story_secrets/secrets/9/content": "在我们之前，曾有第一人。他奠定了轮回的根基，他的遗志通过莉拉延续下去。",
+ "story_routes/routes/r1_hunter/name": "猎人之路",
+ "story_routes/routes/r1_hunter/description": "你为公会效力：清剿大地，守住封印，少问问题。",
+ "story_routes/routes/r2_shadows/name": "暗影之路",
+ "story_routes/routes/r2_shadows/description": "深渊教团注意到了你。你从他们那里学到的东西，公会会付之一炬。",
+ "story_routes/routes/r3_order/name": "秩序之路",
+ "story_routes/routes/r3_order/description": "马库斯信任你，阿夏之手也因他而信任你。秩序在先，自由猎人在后。",
+ "story_routes/routes/r4_veil/name": "帷幕之路",
+ "story_routes/routes/r4_veil/description": "奈克萨斯让你看见了天球之间的缝隙。你记得这里从未发生过的事。",
+ "story_routes/routes/r5_vengeance/name": "复仇之路",
+ "story_routes/routes/r5_vengeance/description": "你拒绝了神谕者。如今挡在你与王座之间的人，都只是绊脚石。",
+ "story_routes/routes/r6_truth/name": "真相之路",
+ "story_routes/routes/r6_truth/description": "第二次轮回。远古真相的碎片终于拼合在一起。",
+ "story_routes/routes/r7_void/name": "虚空之路",
+ "story_routes/routes/r7_void/description": "第三次轮回。日蚀之外没有王座，只有记得你的东西。"
 }

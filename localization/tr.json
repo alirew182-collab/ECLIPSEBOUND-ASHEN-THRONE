@@ -156,7 +156,8 @@
   "combo": "{count} VURUŞ KOMBO",
   "controls": "WASD hareket · Boşluk/sol tık saldırı · 1-4 yetenek · Shift atılma · Ctrl/sağ tık blok · H iksir · E konuş · I C K Q M J menüler · Esc duraklat",
   "you_died": "Düştün",
-  "respawn": "Başkentte yeniden doğmak için bir tuşa bas"
+  "respawn": "Başkentte yeniden doğmak için bir tuşa bas",
+  "clock": "{day}. gün, {time}"
  },
  "combat": {
   "miss": "Iska",
@@ -197,7 +198,8 @@
   "synergy": "Yetenek sinerjisi etkin: {name}",
   "relation_up": "{name} bunu unutmayacak.",
   "relation_down": "{name} bundan hoşlanmadı.",
-  "choice_recorded": "Seçiminin sonuçları olacak…"
+  "choice_recorded": "Seçiminin sonuçları olacak…",
+  "path_opened": "Yeni yol: {name}"
  },
  "save": {
   "title_save": "Oyunu kaydet",
@@ -427,7 +429,13 @@
   "cat_world": "Dünya",
   "cat_secret": "Sır",
   "cat_ending": "Son",
-  "hint": "Tab — sayfa · ↑↓ seç · Esc — geri"
+  "hint": "Tab — sayfa · ↑↓ seç · Esc — geri",
+  "tab_paths": "Yollar",
+  "path_current": "Şu anki yolun",
+  "path_open": "Açık bir yol",
+  "path_done": "Sonuna kadar yürüdüğün yol",
+  "path_locked": "Henüz kapalı. Seçimlerin ve öğrendiklerin açacak.",
+  "path_cycle": "En erken {n}. döngüde açılır."
  },
  "ngplus": {
   "title": "Yeni oyun+",
@@ -564,5 +572,21 @@
   "hint_points": "Harcanmamış puanların var: kahraman (C) ve yetenekler (K).",
   "hint_potion": "Hiç iksir içmedin: H iyileştirir.",
   "hint_gear": "Dükkân ve Kule'den gelen ekipman hasarını artırır."
+ },
+ "npc_activity": {
+  "opening": "salonu açıyor",
+  "teaching": "ders veriyor",
+  "resting": "dinleniyor",
+  "sleeping": "uyuyor",
+  "selling": "ticaret yapıyor",
+  "closing": "dükkânı kapatıyor",
+  "training": "antrenmanda",
+  "studying": "çalışıyor",
+  "on_watch": "nöbette",
+  "guarding": "kuleyi koruyor",
+  "praying": "dua ediyor",
+  "hiding": "saklanıyor",
+  "dreaming": "rüya görüyor",
+  "waiting": "bekliyor"
  }
 }

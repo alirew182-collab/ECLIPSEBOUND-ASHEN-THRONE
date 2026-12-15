@@ -49,7 +49,8 @@
   "combo": "{count} コンボ",
   "controls": "WASD 移動 · Space/左クリック 攻撃 · 1-4 スキル · Shift ダッシュ · Ctrl/右クリック ガード · H ポーション · E 会話 · I C K Q M J メニュー · Esc ポーズ",
   "you_died": "力尽きた",
-  "respawn": "いずれかのキーで王都にて復活"
+  "respawn": "いずれかのキーで王都にて復活",
+  "clock": "{day}日目 {time}"
  },
  "combat": {
   "miss": "ミス",
@@ -90,7 +91,8 @@
   "synergy": "スキルシナジー発動：{name}",
   "relation_up": "{name} はこのことを覚えているだろう。",
   "relation_down": "{name} は不満そうだ。",
-  "choice_recorded": "その選択は運命を変える…"
+  "choice_recorded": "その選択は運命を変える…",
+  "path_opened": "新たな道：{name}"
  },
  "save": {
   "title_save": "セーブ",
@@ -320,7 +322,13 @@
   "cat_world": "世界",
   "cat_secret": "秘密",
   "cat_ending": "結末",
-  "hint": "Tab — ページ · ↑↓ 選択 · Esc — 戻る"
+  "hint": "Tab — ページ · ↑↓ 選択 · Esc — 戻る",
+  "tab_paths": "道",
+  "path_current": "今歩んでいる道",
+  "path_open": "開かれた道",
+  "path_done": "最後まで歩んだ道",
+  "path_locked": "まだ閉ざされている。お前の選択と知ったことが開く。",
+  "path_cycle": "早くとも {n} 度目の円環で開く。"
  },
  "endings": {
   "title": "エンディング",
@@ -525,5 +533,21 @@
    "description": "力そのものを従える秘術の主。",
    "playstyle": "遠距離の秘術弾、重力井戸、降り注ぐ星。"
   }
+ },
+ "npc_activity": {
+  "opening": "広間を開けている",
+  "teaching": "教えている",
+  "resting": "休んでいる",
+  "sleeping": "眠っている",
+  "selling": "商い中",
+  "closing": "店じまい中",
+  "training": "鍛錬中",
+  "studying": "調べ物中",
+  "on_watch": "見張り中",
+  "guarding": "塔を守っている",
+  "praying": "祈っている",
+  "hiding": "身を潜めている",
+  "dreaming": "夢を見ている",
+  "waiting": "待っている"
  }
 }

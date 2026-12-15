@@ -110,8 +110,7 @@ def grant_kill(player, quest_system, enemy, rng=random):
     if player.stats.level > level_before:
         notes.append((t("notify.level_up", level=player.stats.level), GREEN))
     notes.extend(progression_notes(player))
-    for entry in director.refresh_secrets(player):
-        notes.append((t("notify.secret", name=_loc(entry.title)), PURPLE))
+    notes.extend(director.story_notes(player))
     return notes
 
 
@@ -163,8 +162,7 @@ def enter_region(player, world_manager, quest_system, region_id, force=False):
         director.on_region_first_visit(player, region.id)
     if quest_system:
         quest_system.check_reach(player)
-    for entry in director.refresh_secrets(player):
-        notes.append((t("notify.secret", name=_loc(entry.title)), PURPLE))
+    notes.extend(director.story_notes(player))
     return region, notes
 
 
@@ -202,8 +200,12 @@ def finish_playthrough(player, ending, playtime_seconds):
     ending.unlock()
     if ending.ending_id in ("end_true", "secret_veil"):
         player.ngplus.add_persistent_flag("cycle_remembered")
-    player.ngplus.record_playthrough(player.ngplus.playthrough_count + 1, ending.ending_id,
-                                     player.route_manager.active_route or "r1_hunter",
+    director.refresh_routes(player)
+    route_id = player.route_manager.active_route or "r1_hunter"
+    player.route_manager.complete_route(route_id)
+    player.ngplus.unlocked_routes_across_playthroughs.update(
+        rid for rid, r in player.route_manager.routes.items() if r.unlocked)
+    player.ngplus.record_playthrough(player.ngplus.playthrough_count + 1, ending.ending_id, route_id,
                                      player.story_flags, int(playtime_seconds))
     player.check_progression()
     return player.ngplus.as_dict()

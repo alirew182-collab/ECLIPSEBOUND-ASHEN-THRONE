@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Entre les sphères se trouve un lieu qu'aucun cycle n'a jamais touché. Vous pourrez y rencontrer l'être qui observe chaque partie.",
  "story_secrets/secrets/9/title": "Le Premier Chasseur",
  "story_secrets/secrets/9/description": "Le premier chasseur fut le prototype des Revenus.",
- "story_secrets/secrets/9/content": "Avant nous, il y eut le premier. Il posa les fondations du cycle, et son héritage perdure à travers Lira."
+ "story_secrets/secrets/9/content": "Avant nous, il y eut le premier. Il posa les fondations du cycle, et son héritage perdure à travers Lira.",
+ "story_routes/routes/r1_hunter/name": "Voie du Chasseur",
+ "story_routes/routes/r1_hunter/description": "Vous servez la Guilde : vous nettoyez les terres, gardez le sceau et posez peu de questions.",
+ "story_routes/routes/r2_shadows/name": "Voie des Ombres",
+ "story_routes/routes/r2_shadows/description": "Le culte des Profondeurs vous a remarqué. Ce que vous apprenez d'eux, la Guilde le brûlerait.",
+ "story_routes/routes/r3_order/name": "Voie de l'Ordre",
+ "story_routes/routes/r3_order/description": "Marcus vous fait confiance, et à travers lui la Main d'Ashar. L'ordre d'abord, les chasseurs libres ensuite.",
+ "story_routes/routes/r4_veil/name": "Voie du Voile",
+ "story_routes/routes/r4_veil/description": "Nexus vous a montré les coutures entre les sphères. Vous vous souvenez de choses qui ne sont jamais arrivées ici.",
+ "story_routes/routes/r5_vengeance/name": "Voie de la Vengeance",
+ "story_routes/routes/r5_vengeance/description": "Vous avez repoussé l'Oracle. Quiconque se dresse entre vous et le trône n'est plus qu'un obstacle.",
+ "story_routes/routes/r6_truth/name": "Voie de la Vérité",
+ "story_routes/routes/r6_truth/description": "Un second cycle. Les fragments de la Vérité ancienne s'assemblent enfin.",
+ "story_routes/routes/r7_void/name": "Voie du Néant",
+ "story_routes/routes/r7_void/description": "Un troisième cycle. Au-delà de l'éclipse, il n'y a pas de trône, seulement ce qui se souvient de vous."
 }

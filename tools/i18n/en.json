@@ -49,7 +49,8 @@
   "combo": "{count} HIT COMBO",
   "controls": "WASD move · Space/LMB attack · 1-4 skills · Shift dash · Ctrl/RMB block · H potion · E talk · I C K Q M J menus · Esc pause",
   "you_died": "You have fallen",
-  "respawn": "Press any key to rise again in the capital"
+  "respawn": "Press any key to rise again in the capital",
+  "clock": "Day {day}, {time}"
  },
  "combat": {
   "miss": "Miss",
@@ -90,7 +91,8 @@
   "synergy": "Skill synergy active: {name}",
   "relation_up": "{name} will remember this.",
   "relation_down": "{name} did not like that.",
-  "choice_recorded": "Your choice has consequences…"
+  "choice_recorded": "Your choice has consequences…",
+  "path_opened": "New path: {name}"
  },
  "save": {
   "title_save": "Save Game",
@@ -320,7 +322,13 @@
   "cat_world": "World",
   "cat_secret": "Secret",
   "cat_ending": "Ending",
-  "hint": "Tab — switch page · ↑↓ choose · Esc — back"
+  "hint": "Tab — switch page · ↑↓ choose · Esc — back",
+  "tab_paths": "Paths",
+  "path_current": "Your current path",
+  "path_open": "An open path",
+  "path_done": "A path you walked to the end",
+  "path_locked": "Not yet open. Your choices and what you learn decide this.",
+  "path_cycle": "Opens no earlier than cycle {n}."
  },
  "endings": {
   "title": "Endings",
@@ -525,5 +533,21 @@
    "description": "Master of arcana who bends force itself.",
    "playstyle": "Ranged arcane bolts, a gravity well over an area, falling stars."
   }
+ },
+ "npc_activity": {
+  "opening": "opening the hall",
+  "teaching": "teaching",
+  "resting": "resting",
+  "sleeping": "asleep",
+  "selling": "trading",
+  "closing": "closing up",
+  "training": "training",
+  "studying": "studying",
+  "on_watch": "on watch",
+  "guarding": "guarding the tower",
+  "praying": "praying",
+  "hiding": "in hiding",
+  "dreaming": "dreaming",
+  "waiting": "waiting"
  }
 }

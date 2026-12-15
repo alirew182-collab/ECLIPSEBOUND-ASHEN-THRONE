@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
-FILES = ["world", "quests", "skills", "story_dialogues", "story_endings", "story_secrets"]
+FILES = ["world", "quests", "skills", "story_dialogues", "story_endings", "story_secrets", "story_routes"]
 TARGETS = ["kk", "de", "fr", "es", "pt", "it", "pl", "tr", "zh", "ja", "ko", "ar"]
 
 
@@ -47,7 +47,7 @@ def _walk(node, path, out):
             # Prefer a stable id over the list index when the element has one.
             ident = None
             if isinstance(value, dict):
-                for k in ("dialogue_id", "id", "ending_id", "secret_id", "quest_id"):
+                for k in ("dialogue_id", "id", "ending_id", "secret_id", "quest_id", "route_id"):
                     if isinstance(value.get(k), str):
                         ident = value[k]
                         break

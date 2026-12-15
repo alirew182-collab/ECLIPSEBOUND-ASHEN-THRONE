@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Entre as esferas existe um lugar que nenhum ciclo jamais tocou. Lá você pode encontrar o ser que observa cada jogada.",
  "story_secrets/secrets/9/title": "O Primeiro Caçador",
  "story_secrets/secrets/9/description": "O primeiro caçador foi o protótipo dos Retornados.",
- "story_secrets/secrets/9/content": "Antes de nós houve o primeiro. Ele lançou a base do ciclo, e seu legado vive por meio de Lira."
+ "story_secrets/secrets/9/content": "Antes de nós houve o primeiro. Ele lançou a base do ciclo, e seu legado vive por meio de Lira.",
+ "story_routes/routes/r1_hunter/name": "Caminho do Caçador",
+ "story_routes/routes/r1_hunter/description": "Você serve à Guilda: limpa as terras, guarda o selo e faz poucas perguntas.",
+ "story_routes/routes/r2_shadows/name": "Caminho das Sombras",
+ "story_routes/routes/r2_shadows/description": "O culto da Profundeza notou você. O que você aprende com eles, a Guilda queimaria.",
+ "story_routes/routes/r3_order/name": "Caminho da Ordem",
+ "story_routes/routes/r3_order/description": "Marcus confia em você, e por meio dele a Mão de Ashar. Primeiro a ordem, depois os caçadores livres.",
+ "story_routes/routes/r4_veil/name": "Caminho do Véu",
+ "story_routes/routes/r4_veil/description": "Nexus mostrou a você as costuras entre as esferas. Você se lembra de coisas que nunca aconteceram aqui.",
+ "story_routes/routes/r5_vengeance/name": "Caminho da Vingança",
+ "story_routes/routes/r5_vengeance/description": "Você rejeitou o Oráculo. Quem estiver entre você e o trono agora só atrapalha.",
+ "story_routes/routes/r6_truth/name": "Caminho da Verdade",
+ "story_routes/routes/r6_truth/description": "Um segundo ciclo. Os fragmentos da Verdade Antiga enfim se encaixam.",
+ "story_routes/routes/r7_void/name": "Caminho do Vazio",
+ "story_routes/routes/r7_void/description": "Um terceiro ciclo. Além do eclipse não há trono, só aquilo que se lembra de você."
 }

@@ -162,6 +162,20 @@ def refresh_secrets(player):
     return revealed
 
 
+def refresh_routes(player):
+    """Open story paths whose conditions are now met. Returns the newly opened routes."""
+    return player.route_manager.check_unlocks(player.story_flags, player.ngplus.playthrough_count + 1)
+
+
+def story_notes(player):
+    """Secrets revealed and paths opened since the last check, as (text, colour) notifications."""
+    from localization.localization_manager import t
+    notes = [(t("notify.secret", name=loc_text(e.title)), (200, 140, 255)) for e in refresh_secrets(player)]
+    notes += [(t("notify.path_opened", name=loc_text(r.name)), (240, 200, 120)) for r in refresh_routes(player)
+              if r.route_id != "r1_hunter"]
+    return notes
+
+
 def choose_ending(player):
     """Return the highest-priority ending whose conditions are met."""
     playthrough = player.ngplus.playthrough_count + 1

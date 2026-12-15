@@ -49,7 +49,8 @@
   "combo": "{count} 콤보",
   "controls": "WASD 이동 · Space/좌클릭 공격 · 1-4 스킬 · Shift 대시 · Ctrl/우클릭 방어 · H 물약 · E 대화 · I C K Q M J 메뉴 · Esc 일시정지",
   "you_died": "쓰러졌다",
-  "respawn": "아무 키나 눌러 왕도에서 부활"
+  "respawn": "아무 키나 눌러 왕도에서 부활",
+  "clock": "{day}일째 {time}"
  },
  "combat": {
   "miss": "빗나감",
@@ -90,7 +91,8 @@
   "synergy": "스킬 시너지 발동: {name}",
   "relation_up": "{name}은(는) 이 일을 기억할 것이다.",
   "relation_down": "{name}은(는) 마음에 들지 않은 듯하다.",
-  "choice_recorded": "당신의 선택은 대가를 부른다…"
+  "choice_recorded": "당신의 선택은 대가를 부른다…",
+  "path_opened": "새로운 길: {name}"
  },
  "save": {
   "title_save": "저장하기",
@@ -320,7 +322,13 @@
   "cat_world": "세계",
   "cat_secret": "비밀",
   "cat_ending": "엔딩",
-  "hint": "Tab — 페이지 · ↑↓ 선택 · Esc — 뒤로"
+  "hint": "Tab — 페이지 · ↑↓ 선택 · Esc — 뒤로",
+  "tab_paths": "길",
+  "path_current": "지금 걷는 길",
+  "path_open": "열린 길",
+  "path_done": "끝까지 걸은 길",
+  "path_locked": "아직 닫혀 있다. 당신의 선택과 알게 된 것이 열 것이다.",
+  "path_cycle": "빨라도 {n}번째 순환에서 열린다."
  },
  "endings": {
   "title": "엔딩",
@@ -525,5 +533,21 @@
    "description": "힘 그 자체를 굴복시키는 비전의 주인.",
    "playstyle": "원거리 비전 탄, 중력 우물, 떨어지는 별."
   }
+ },
+ "npc_activity": {
+  "opening": "홀을 여는 중",
+  "teaching": "가르치는 중",
+  "resting": "쉬는 중",
+  "sleeping": "잠든 중",
+  "selling": "장사 중",
+  "closing": "가게 정리 중",
+  "training": "훈련 중",
+  "studying": "연구 중",
+  "on_watch": "경계 중",
+  "guarding": "탑을 지키는 중",
+  "praying": "기도 중",
+  "hiding": "숨어 있음",
+  "dreaming": "꿈꾸는 중",
+  "waiting": "기다리는 중"
  }
 }

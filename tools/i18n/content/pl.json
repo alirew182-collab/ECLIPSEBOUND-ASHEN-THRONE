@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Między sferami leży miejsce, którego żaden cykl nigdy nie dotknął. Tam możesz spotkać istotę, która obserwuje każde podejście.",
  "story_secrets/secrets/9/title": "Pierwszy Łowca",
  "story_secrets/secrets/9/description": "Pierwszy łowca był pierwowzorem Powracających.",
- "story_secrets/secrets/9/content": "Przed nami był pierwszy. Położył fundament pod cykl, a jego dziedzictwo żyje dzięki Lirze."
+ "story_secrets/secrets/9/content": "Przed nami był pierwszy. Położył fundament pod cykl, a jego dziedzictwo żyje dzięki Lirze.",
+ "story_routes/routes/r1_hunter/name": "Ścieżka Łowcy",
+ "story_routes/routes/r1_hunter/description": "Służysz Gildii: oczyszczasz ziemie, strzeżesz pieczęci i nie zadajesz pytań.",
+ "story_routes/routes/r2_shadows/name": "Ścieżka Cieni",
+ "story_routes/routes/r2_shadows/description": "Kult Głębi cię zauważył. To, czego się od nich uczysz, Gildia by spaliła.",
+ "story_routes/routes/r3_order/name": "Ścieżka Porządku",
+ "story_routes/routes/r3_order/description": "Marcus ci ufa, a przez niego Ręka Ashara. Najpierw porządek, potem wolni łowcy.",
+ "story_routes/routes/r4_veil/name": "Ścieżka Zasłony",
+ "story_routes/routes/r4_veil/description": "Nexus pokazał ci szwy między sferami. Pamiętasz rzeczy, które nigdy się tu nie wydarzyły.",
+ "story_routes/routes/r5_vengeance/name": "Ścieżka Zemsty",
+ "story_routes/routes/r5_vengeance/description": "Odrzuciłeś Wyrocznię. Kto stoi między tobą a tronem, po prostu zawadza.",
+ "story_routes/routes/r6_truth/name": "Ścieżka Prawdy",
+ "story_routes/routes/r6_truth/description": "Drugi cykl. Okruchy Pradawnej Prawdy wreszcie do siebie pasują.",
+ "story_routes/routes/r7_void/name": "Ścieżka Pustki",
+ "story_routes/routes/r7_void/description": "Trzeci cykl. Za zaćmieniem nie ma tronu, jest tylko to, co cię pamięta."
 }

@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Сфералардың арасында ешбір цикл қол тигізбеген орын бар. Онда әр ойынды бақылайтын жаратылыспен кездесуге болады.",
  "story_secrets/secrets/9/title": "Алғашқы аңшы",
  "story_secrets/secrets/9/description": "Алғашқы аңшы Оралғандардың алғашқы үлгісі болған.",
- "story_secrets/secrets/9/content": "Бізден бұрын алғашқысы болған. Ол циклдің негізін қалады, ал оның мұрасы Лира арқылы жалғасып келеді."
+ "story_secrets/secrets/9/content": "Бізден бұрын алғашқысы болған. Ол циклдің негізін қалады, ал оның мұрасы Лира арқылы жалғасып келеді.",
+ "story_routes/routes/r1_hunter/name": "Аңшы жолы",
+ "story_routes/routes/r1_hunter/description": "Сіз Гильдияға қызмет етесіз: жерді тазартасыз, мөрді ұстайсыз, артық сұрақ қоймайсыз.",
+ "story_routes/routes/r2_shadows/name": "Көлеңкелер жолы",
+ "story_routes/routes/r2_shadows/description": "Тереңдік культі сізді байқады. Олардан білгеніңізді Гильдия өртеп жіберер еді.",
+ "story_routes/routes/r3_order/name": "Тәртіп жолы",
+ "story_routes/routes/r3_order/description": "Маркус сізге сенеді, ол арқылы Ашар қолы да. Алдымен тәртіп, содан кейін еркін аңшылар.",
+ "story_routes/routes/r4_veil/name": "Перде жолы",
+ "story_routes/routes/r4_veil/description": "Нексус сізге сфералар арасындағы тігістерді көрсетті. Сіз мұнда болмаған нәрселерді есте сақтайсыз.",
+ "story_routes/routes/r5_vengeance/name": "Кек жолы",
+ "story_routes/routes/r5_vengeance/description": "Сіз Әулиеден бас тарттыңыз. Енді сіз бен тақтың арасындағы кез келген адам жай ғана кедергі.",
+ "story_routes/routes/r6_truth/name": "Ақиқат жолы",
+ "story_routes/routes/r6_truth/description": "Екінші цикл. Ежелгі Ақиқаттың сынықтары ақыры бір-біріне сәйкес келеді.",
+ "story_routes/routes/r7_void/name": "Бослық жолы",
+ "story_routes/routes/r7_void/description": "Үшінші цикл. Тұтылудың арғы жағында тақ жоқ, тек сізді есте сақтайтын нәрсе бар."
 }

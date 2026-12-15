@@ -4,6 +4,18 @@ from world.world_map import WorldMap
 START_REGION = "ashen_capital"
 
 
+# What each NPC is doing by hour of the day (shown under their name in the field).
+NPC_SCHEDULES = {
+    "elder_marcus": {6: "opening", 12: "teaching", 18: "resting", 22: "sleeping"},
+    "merchant_elena": {8: "selling", 20: "closing", 23: "sleeping"},
+    "lira": {5: "training", 13: "studying", 21: "on_watch"},
+    "tower_keeper": {0: "on_watch", 9: "guarding"},
+    "kain": {0: "praying", 7: "hiding", 19: "praying"},
+    "nexus": {0: "dreaming"},
+    "oracle": {0: "waiting"},
+}
+
+
 class WorldManager:
     """Owns the world map (regions, travel) and the in-game clock."""
 
@@ -18,8 +30,8 @@ class WorldManager:
         path = os.path.join(self.data_path, "world.json") if self.data_path else None
         self.world_map = WorldMap(path)
         self.scheduler = Scheduler()
-        self.scheduler.add_npc("elder_marcus", {6: "opening", 12: "teaching", 18: "resting", 22: "sleeping"})
-        self.scheduler.add_npc("merchant_elena", {8: "selling", 14: "selling", 20: "closing"})
+        for npc_id, schedule in NPC_SCHEDULES.items():
+            self.scheduler.add_npc(npc_id, schedule)
 
     # ------------------------------------------------------------ regions
     def get_current_region(self):

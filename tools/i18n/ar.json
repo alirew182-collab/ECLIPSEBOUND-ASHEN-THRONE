@@ -49,7 +49,8 @@
   "combo": "سلسلة ×{count}",
   "controls": "WASD حركة · مسافة/نقر أيسر هجوم · 1-4 مهارات · Shift اندفاع · Ctrl/نقر أيمن صد · H جرعة · E تحدث · I C K Q M J القوائم · Esc إيقاف مؤقت",
   "you_died": "لقد سقطت",
-  "respawn": "اضغط أي مفتاح لتنهض من جديد في العاصمة"
+  "respawn": "اضغط أي مفتاح لتنهض من جديد في العاصمة",
+  "clock": "اليوم {day}، {time}"
  },
  "combat": {
   "miss": "إخفاق",
@@ -90,7 +91,8 @@
   "synergy": "تآزر مهارات نشط: {name}",
   "relation_up": "سيتذكر {name} هذا.",
   "relation_down": "لم يعجب ذلك {name}.",
-  "choice_recorded": "لاختيارك عواقب…"
+  "choice_recorded": "لاختيارك عواقب…",
+  "path_opened": "طريق جديد: {name}"
  },
  "save": {
   "title_save": "حفظ اللعبة",
@@ -320,7 +322,13 @@
   "cat_world": "العالم",
   "cat_secret": "سر",
   "cat_ending": "نهاية",
-  "hint": "Tab — صفحة · ↑↓ اختيار · Esc — رجوع"
+  "hint": "Tab — صفحة · ↑↓ اختيار · Esc — رجوع",
+  "tab_paths": "الطرق",
+  "path_current": "طريقك الحالي",
+  "path_open": "طريق مفتوح",
+  "path_done": "طريق سلكته حتى النهاية",
+  "path_locked": "ما زال مغلقًا. ستفتحه اختياراتك وما تعرفه.",
+  "path_cycle": "لا يُفتح قبل الدورة {n}."
  },
  "endings": {
   "title": "النهايات",
@@ -525,5 +533,21 @@
    "description": "سيد الأسرار الذي يطوّع القوة نفسها.",
    "playstyle": "سهام سرية من بعيد، بئر جاذبية، نجوم تتساقط."
   }
+ },
+ "npc_activity": {
+  "opening": "فتح القاعة",
+  "teaching": "تعليم",
+  "resting": "استراحة",
+  "sleeping": "نوم",
+  "selling": "بيع وشراء",
+  "closing": "إغلاق المتجر",
+  "training": "تدريب",
+  "studying": "دراسة",
+  "on_watch": "حراسة",
+  "guarding": "حراسة البرج",
+  "praying": "صلاة",
+  "hiding": "اختباء",
+  "dreaming": "أحلام",
+  "waiting": "انتظار"
  }
 }

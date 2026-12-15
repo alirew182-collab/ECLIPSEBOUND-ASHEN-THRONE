@@ -14,6 +14,8 @@ def attach_story_content(player):
     _attach_routes(player)
     _attach_endings(player)
     _attach_secrets(player)
+    # Silent check: opens the starting path in a new game and migrates saves made before paths were tracked.
+    player.route_manager.check_unlocks(player.story_flags, player.ngplus.playthrough_count + 1)
 
 
 def _attach_routes(player):

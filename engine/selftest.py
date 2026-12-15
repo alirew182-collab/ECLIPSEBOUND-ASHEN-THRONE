@@ -189,7 +189,14 @@ class SelfTest:
                 self.frames(1, _key(pygame.K_ESCAPE))
                 opened.append(name)
             assert self.top().state_name == STATE_GAME, self.top().state_name
-            return ", ".join(opened)
+            self.game.state_machine.push("secret_journal")
+            self.frames(1, _key(pygame.K_TAB))
+            self.frames(1, _key(pygame.K_TAB))
+            assert self.top().tab == "paths" and self.top().entries(), "journal paths tab is empty"
+            self.frames(2)
+            self.shot("journal_paths")
+            self.frames(1, _key(pygame.K_ESCAPE))
+            return ", ".join(opened) + ", journal paths"
 
         def level_and_skills():
             p = self.game.player

@@ -156,7 +156,8 @@
   "combo": "{count}er-KOMBO",
   "controls": "WASD bewegen · Leertaste/LMT Angriff · 1-4 Fertigkeiten · Shift Sprint · Strg/RMT Block · H Trank · E reden · I C K Q M J Menüs · Esc Pause",
   "you_died": "Du bist gefallen",
-  "respawn": "Beliebige Taste, um in der Hauptstadt wieder aufzuerstehen"
+  "respawn": "Beliebige Taste, um in der Hauptstadt wieder aufzuerstehen",
+  "clock": "Tag {day}, {time}"
  },
  "combat": {
   "miss": "Verfehlt",
@@ -197,7 +198,8 @@
   "synergy": "Fertigkeitssynergie aktiv: {name}",
   "relation_up": "{name} wird sich daran erinnern.",
   "relation_down": "{name} gefiel das nicht.",
-  "choice_recorded": "Deine Wahl hat Folgen…"
+  "choice_recorded": "Deine Wahl hat Folgen…",
+  "path_opened": "Neuer Pfad: {name}"
  },
  "save": {
   "title_save": "Spiel speichern",
@@ -427,7 +429,13 @@
   "cat_world": "Welt",
   "cat_secret": "Geheimnis",
   "cat_ending": "Ende",
-  "hint": "Tab — Seite · ↑↓ wählen · Esc — zurück"
+  "hint": "Tab — Seite · ↑↓ wählen · Esc — zurück",
+  "tab_paths": "Pfade",
+  "path_current": "Dein aktueller Pfad",
+  "path_open": "Ein offener Pfad",
+  "path_done": "Ein Pfad, den du zu Ende gegangen bist",
+  "path_locked": "Noch verschlossen. Deine Entscheidungen und dein Wissen öffnen ihn.",
+  "path_cycle": "Öffnet sich frühestens im Zyklus {n}."
  },
  "ngplus": {
   "title": "Neues Spiel+",
@@ -564,5 +572,21 @@
   "hint_points": "Du hast unverteilte Punkte: Held (C) und Fertigkeiten (K).",
   "hint_potion": "Du hast keinen Trank getrunken: H heilt.",
   "hint_gear": "Ausrüstung aus dem Laden und dem Turm erhöht deinen Schaden."
+ },
+ "npc_activity": {
+  "opening": "öffnet die Halle",
+  "teaching": "unterrichtet",
+  "resting": "ruht",
+  "sleeping": "schläft",
+  "selling": "handelt",
+  "closing": "schließt den Laden",
+  "training": "trainiert",
+  "studying": "studiert",
+  "on_watch": "hält Wache",
+  "guarding": "bewacht den Turm",
+  "praying": "betet",
+  "hiding": "versteckt sich",
+  "dreaming": "träumt",
+  "waiting": "wartet"
  }
 }

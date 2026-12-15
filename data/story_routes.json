@@ -2,87 +2,305 @@
   "routes": [
     {
       "route_id": "r1_hunter",
-      "name": "Путь Охотника",
-      "description": "Стандартный путь: гильдия, башни, защита печати.",
+      "name": {
+        "en": "Hunter's Path",
+        "ru": "Путь Охотника",
+        "kk": "Аңшы жолы",
+        "de": "Pfad des Jägers",
+        "fr": "Voie du Chasseur",
+        "es": "Senda del Cazador",
+        "pt": "Caminho do Caçador",
+        "it": "Via del Cacciatore",
+        "pl": "Ścieżka Łowcy",
+        "tr": "Avcının Yolu",
+        "zh": "猎人之路",
+        "ja": "狩人の道",
+        "ko": "사냥꾼의 길",
+        "ar": "طريق الصياد"
+      },
+      "description": {
+        "en": "You serve the Guild: clear the land, hold the seal, ask few questions.",
+        "ru": "Вы служите Гильдии: зачищаете земли, держите печать и не задаёте лишних вопросов.",
+        "kk": "Сіз Гильдияға қызмет етесіз: жерді тазартасыз, мөрді ұстайсыз, артық сұрақ қоймайсыз.",
+        "de": "Du dienst der Gilde: Du säuberst das Land, hältst das Siegel und stellst wenig Fragen.",
+        "fr": "Vous servez la Guilde : vous nettoyez les terres, gardez le sceau et posez peu de questions.",
+        "es": "Sirves al Gremio: limpias las tierras, guardas el sello y no haces preguntas.",
+        "pt": "Você serve à Guilda: limpa as terras, guarda o selo e faz poucas perguntas.",
+        "it": "Servi la Gilda: ripulisci le terre, custodisci il sigillo e fai poche domande.",
+        "pl": "Służysz Gildii: oczyszczasz ziemie, strzeżesz pieczęci i nie zadajesz pytań.",
+        "tr": "Loncaya hizmet ediyorsun: toprakları temizliyor, mührü koruyor, az soru soruyorsun.",
+        "zh": "你为公会效力：清剿大地，守住封印，少问问题。",
+        "ja": "お前はギルドに仕える。土地を清め、封印を守り、余計な問いは持たない。",
+        "ko": "당신은 길드를 섬긴다. 땅을 정화하고, 봉인을 지키며, 묻지 않는다.",
+        "ar": "تخدم النقابة: تطهّر الأرض، وتحرس الختم، ولا تسأل كثيرًا."
+      },
       "is_main": true,
       "branch_point": 1,
-      "unlock_conditions": {
-        "flags": {},
-        "variables": {}
-      },
-      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_loyal", "ch6_shtil", "ch7_finale"]
+      "unlock_conditions": {}
     },
     {
       "route_id": "r2_shadows",
-      "name": "Путь Теней",
-      "description": "Культ Глубины, контакт с Нижней Сферой, скрытое знание.",
+      "name": {
+        "en": "Path of Shadows",
+        "ru": "Путь Теней",
+        "kk": "Көлеңкелер жолы",
+        "de": "Pfad der Schatten",
+        "fr": "Voie des Ombres",
+        "es": "Senda de las Sombras",
+        "pt": "Caminho das Sombras",
+        "it": "Via delle Ombre",
+        "pl": "Ścieżka Cieni",
+        "tr": "Gölgelerin Yolu",
+        "zh": "暗影之路",
+        "ja": "影の道",
+        "ko": "그림자의 길",
+        "ar": "طريق الظلال"
+      },
+      "description": {
+        "en": "The cult of the Depth has noticed you. What you learn from them, the Guild would burn.",
+        "ru": "Культ Глубины вас заметил. То, что вы узнаёте от них, Гильдия сожгла бы.",
+        "kk": "Тереңдік культі сізді байқады. Олардан білгеніңізді Гильдия өртеп жіберер еді.",
+        "de": "Der Kult der Tiefe hat dich bemerkt. Was du von ihm lernst, würde die Gilde verbrennen.",
+        "fr": "Le culte des Profondeurs vous a remarqué. Ce que vous apprenez d'eux, la Guilde le brûlerait.",
+        "es": "El culto de la Profundidad se ha fijado en ti. Lo que aprendes de ellos, el Gremio lo quemaría.",
+        "pt": "O culto da Profundeza notou você. O que você aprende com eles, a Guilda queimaria.",
+        "it": "Il culto dell'Abisso ti ha notato. Ciò che impari da loro, la Gilda lo brucerebbe.",
+        "pl": "Kult Głębi cię zauważył. To, czego się od nich uczysz, Gildia by spaliła.",
+        "tr": "Derinlik tarikatı seni fark etti. Onlardan öğrendiklerini Lonca yakardı.",
+        "zh": "深渊教团注意到了你。你从他们那里学到的东西，公会会付之一炬。",
+        "ja": "深淵の教団がお前に目をつけた。彼らから学ぶことは、ギルドなら焼き捨てるものだ。",
+        "ko": "심연의 교단이 당신을 주목했다. 그들에게서 배운 것을 길드는 불태울 것이다.",
+        "ar": "لاحظتك طائفة الأعماق. ما تتعلمه منهم كانت النقابة ستحرقه."
+      },
       "is_main": true,
       "branch_point": 2,
       "unlock_conditions": {
-        "flags": {},
-        "variables": {"knowledge": 10}
-      },
-      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_refuse_veil", "ch5_lira_help", "ch6_shtil", "ch7_finale"]
+        "variables": {
+          "knowledge": 10,
+          "hidden_reputation": 10
+        }
+      }
     },
     {
       "route_id": "r3_order",
-      "name": "Путь Порядка",
-      "description": "Рука Ашара, государственный контроль, подавление вольных охотников.",
-      "is_main": true,
-      "branch_point": 1,
-      "unlock_conditions": {
-        "flags": {},
-        "variables": {}
+      "name": {
+        "en": "Path of Order",
+        "ru": "Путь Порядка",
+        "kk": "Тәртіп жолы",
+        "de": "Pfad der Ordnung",
+        "fr": "Voie de l'Ordre",
+        "es": "Senda del Orden",
+        "pt": "Caminho da Ordem",
+        "it": "Via dell'Ordine",
+        "pl": "Ścieżka Porządku",
+        "tr": "Düzenin Yolu",
+        "zh": "秩序之路",
+        "ja": "秩序の道",
+        "ko": "질서의 길",
+        "ar": "طريق النظام"
       },
-      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_loyal", "ch6_shtil", "ch7_finale"]
+      "description": {
+        "en": "Marcus trusts you, and through him the Hand of Ashar. Order first, free hunters second.",
+        "ru": "Маркус вам доверяет, а через него и Рука Ашара. Сначала порядок, потом вольные охотники.",
+        "kk": "Маркус сізге сенеді, ол арқылы Ашар қолы да. Алдымен тәртіп, содан кейін еркін аңшылар.",
+        "de": "Marcus vertraut dir, und durch ihn die Hand von Ashar. Erst die Ordnung, dann die freien Jäger.",
+        "fr": "Marcus vous fait confiance, et à travers lui la Main d'Ashar. L'ordre d'abord, les chasseurs libres ensuite.",
+        "es": "Marcus confía en ti, y a través de él la Mano de Ashar. Primero el orden, después los cazadores libres.",
+        "pt": "Marcus confia em você, e por meio dele a Mão de Ashar. Primeiro a ordem, depois os caçadores livres.",
+        "it": "Marcus si fida di te, e attraverso di lui la Mano di Ashar. Prima l'ordine, poi i cacciatori liberi.",
+        "pl": "Marcus ci ufa, a przez niego Ręka Ashara. Najpierw porządek, potem wolni łowcy.",
+        "tr": "Marcus sana güveniyor, onun aracılığıyla Ashar'ın Eli de. Önce düzen, sonra özgür avcılar.",
+        "zh": "马库斯信任你，阿夏之手也因他而信任你。秩序在先，自由猎人在后。",
+        "ja": "マーカスはお前を信頼し、彼を通じてアシャルの手も。まず秩序、自由な狩人はその次だ。",
+        "ko": "마커스가 당신을 믿고, 그를 통해 아샤르의 손도 믿는다. 질서가 먼저, 자유 사냥꾼은 그다음이다.",
+        "ar": "ماركوس يثق بك، ومن خلاله يد آشار. النظام أولًا، ثم الصيادون الأحرار."
+      },
+      "is_main": true,
+      "branch_point": 2,
+      "unlock_conditions": {
+        "variables": {
+          "trust": 15,
+          "moral_alignment": 5
+        }
+      }
     },
     {
       "route_id": "r4_veil",
-      "name": "Путь Завесы",
-      "description": "Межсферные переходы, контакт с иными Контурами.",
+      "name": {
+        "en": "Path of the Veil",
+        "ru": "Путь Завесы",
+        "kk": "Перде жолы",
+        "de": "Pfad des Schleiers",
+        "fr": "Voie du Voile",
+        "es": "Senda del Velo",
+        "pt": "Caminho do Véu",
+        "it": "Via del Velo",
+        "pl": "Ścieżka Zasłony",
+        "tr": "Peçenin Yolu",
+        "zh": "帷幕之路",
+        "ja": "帳の道",
+        "ko": "장막의 길",
+        "ar": "طريق الحجاب"
+      },
+      "description": {
+        "en": "Nexus showed you the seams between spheres. You remember things that never happened here.",
+        "ru": "Нексус показал вам швы между сферами. Вы помните то, чего здесь не было.",
+        "kk": "Нексус сізге сфералар арасындағы тігістерді көрсетті. Сіз мұнда болмаған нәрселерді есте сақтайсыз.",
+        "de": "Nexus hat dir die Nähte zwischen den Sphären gezeigt. Du erinnerst dich an Dinge, die hier nie geschahen.",
+        "fr": "Nexus vous a montré les coutures entre les sphères. Vous vous souvenez de choses qui ne sont jamais arrivées ici.",
+        "es": "Nexus te mostró las costuras entre las esferas. Recuerdas cosas que aquí nunca pasaron.",
+        "pt": "Nexus mostrou a você as costuras entre as esferas. Você se lembra de coisas que nunca aconteceram aqui.",
+        "it": "Nexus ti ha mostrato le cuciture tra le sfere. Ricordi cose che qui non sono mai accadute.",
+        "pl": "Nexus pokazał ci szwy między sferami. Pamiętasz rzeczy, które nigdy się tu nie wydarzyły.",
+        "tr": "Nexus sana küreler arasındaki dikişleri gösterdi. Burada hiç yaşanmamış şeyleri hatırlıyorsun.",
+        "zh": "奈克萨斯让你看见了天球之间的缝隙。你记得这里从未发生过的事。",
+        "ja": "ネクサスは天球の継ぎ目をお前に見せた。お前はここで起きなかったことを覚えている。",
+        "ko": "넥서스가 구체들 사이의 이음매를 보여 주었다. 당신은 이곳에서 일어난 적 없는 일을 기억한다.",
+        "ar": "أراك نيكسوس الدروز بين الأفلاك. أنت تتذكر أشياء لم تحدث هنا قط."
+      },
       "is_main": true,
       "branch_point": 3,
       "unlock_conditions": {
-        "flags": {},
-        "variables": {"knowledge": 5}
-      },
-      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_cross_veil", "ch5_nexus", "ch6_shtil", "ch7_finale"]
+        "flags": {
+          "nexus_met": true
+        },
+        "variables": {
+          "forgotten_memories": 10
+        }
+      }
     },
     {
       "route_id": "r5_vengeance",
-      "name": "Путь Возмездия",
-      "description": "Тёмный путь после гибели ключевого спутника.",
+      "name": {
+        "en": "Path of Vengeance",
+        "ru": "Путь Возмездия",
+        "kk": "Кек жолы",
+        "de": "Pfad der Vergeltung",
+        "fr": "Voie de la Vengeance",
+        "es": "Senda de la Venganza",
+        "pt": "Caminho da Vingança",
+        "it": "Via della Vendetta",
+        "pl": "Ścieżka Zemsty",
+        "tr": "İntikamın Yolu",
+        "zh": "复仇之路",
+        "ja": "復讐の道",
+        "ko": "복수의 길",
+        "ar": "طريق الانتقام"
+      },
+      "description": {
+        "en": "You turned the Oracle away. Whoever stands between you and the throne is now simply in the way.",
+        "ru": "Вы отвергли Оракула. Теперь любой между вами и троном просто стоит на пути.",
+        "kk": "Сіз Әулиеден бас тарттыңыз. Енді сіз бен тақтың арасындағы кез келген адам жай ғана кедергі.",
+        "de": "Du hast das Orakel abgewiesen. Wer jetzt zwischen dir und dem Thron steht, steht dir einfach im Weg.",
+        "fr": "Vous avez repoussé l'Oracle. Quiconque se dresse entre vous et le trône n'est plus qu'un obstacle.",
+        "es": "Rechazaste al Oráculo. Quien se interponga entre tú y el trono ahora solo estorba.",
+        "pt": "Você rejeitou o Oráculo. Quem estiver entre você e o trono agora só atrapalha.",
+        "it": "Hai respinto l'Oracolo. Chi sta tra te e il trono ora è solo d'intralcio.",
+        "pl": "Odrzuciłeś Wyrocznię. Kto stoi między tobą a tronem, po prostu zawadza.",
+        "tr": "Kâhin'i geri çevirdin. Artık seninle taht arasında duran herkes sadece bir engel.",
+        "zh": "你拒绝了神谕者。如今挡在你与王座之间的人，都只是绊脚石。",
+        "ja": "お前は神託者を拒んだ。今やお前と玉座の間に立つ者は、ただの障害だ。",
+        "ko": "당신은 신탁자를 거절했다. 이제 당신과 왕좌 사이에 선 자는 그저 걸림돌일 뿐이다.",
+        "ar": "لقد رفضت العرّافة. كل من يقف الآن بينك وبين العرش مجرد عائق."
+      },
       "is_main": false,
       "branch_point": 4,
       "unlock_conditions": {
-        "flags": {"lira_betrayed": true},
-        "variables": {"betrayal": 30}
-      },
-      "chapters": ["ch1_prologue", "ch2_tower", "ch3_regions", "ch4_regions_alt", "ch5_lira_enemy", "ch6_shtil", "ch7_finale"]
+        "variables": {
+          "betrayal": 30
+        }
+      }
     },
     {
       "route_id": "r6_truth",
-      "name": "Путь Истины",
-      "description": "Доступен в NG+ после раскрытия Древней Истины.",
+      "name": {
+        "en": "Path of Truth",
+        "ru": "Путь Истины",
+        "kk": "Ақиқат жолы",
+        "de": "Pfad der Wahrheit",
+        "fr": "Voie de la Vérité",
+        "es": "Senda de la Verdad",
+        "pt": "Caminho da Verdade",
+        "it": "Via della Verità",
+        "pl": "Ścieżka Prawdy",
+        "tr": "Hakikatin Yolu",
+        "zh": "真相之路",
+        "ja": "真実の道",
+        "ko": "진실의 길",
+        "ar": "طريق الحقيقة"
+      },
+      "description": {
+        "en": "A second cycle. The fragments of the Ancient Truth finally fit together.",
+        "ru": "Второй цикл. Осколки Древней Истины наконец складываются.",
+        "kk": "Екінші цикл. Ежелгі Ақиқаттың сынықтары ақыры бір-біріне сәйкес келеді.",
+        "de": "Ein zweiter Zyklus. Die Bruchstücke der Uralten Wahrheit fügen sich endlich zusammen.",
+        "fr": "Un second cycle. Les fragments de la Vérité ancienne s'assemblent enfin.",
+        "es": "Un segundo ciclo. Los fragmentos de la Verdad Antigua por fin encajan.",
+        "pt": "Um segundo ciclo. Os fragmentos da Verdade Antiga enfim se encaixam.",
+        "it": "Un secondo ciclo. I frammenti della Verità Antica finalmente combaciano.",
+        "pl": "Drugi cykl. Okruchy Pradawnej Prawdy wreszcie do siebie pasują.",
+        "tr": "İkinci döngü. Kadim Hakikat'in parçaları sonunda birbirine oturuyor.",
+        "zh": "第二次轮回。远古真相的碎片终于拼合在一起。",
+        "ja": "二度目の円環。古の真実の欠片が、ようやく噛み合う。",
+        "ko": "두 번째 순환. 고대 진실의 파편들이 마침내 맞아떨어진다.",
+        "ar": "دورة ثانية. شظايا الحقيقة القديمة تتلاءم أخيرًا."
+      },
       "is_main": false,
       "branch_point": 5,
       "unlock_conditions": {
-        "route_flags": {"ng_plus_2": true},
-        "variables": {"ancient_truth": 30, "forgotten_memories": 20}
-      },
-      "chapters": ["ch1_prologue_ng2", "ch2_tower_ng2", "ch3_regions_ng2", "ch4_archive", "ch5_oracle", "ch6_shtil_true", "ch7_true_finale"]
+        "variables": {
+          "ancient_truth": 30,
+          "forgotten_memories": 20
+        },
+        "min_playthroughs": 2
+      }
     },
     {
       "route_id": "r7_void",
-      "name": "Путь Пустоты",
-      "description": "Секретный маршрут, доступен только в NG+ через скрытые условия.",
+      "name": {
+        "en": "Path of the Void",
+        "ru": "Путь Пустоты",
+        "kk": "Бослық жолы",
+        "de": "Pfad der Leere",
+        "fr": "Voie du Néant",
+        "es": "Senda del Vacío",
+        "pt": "Caminho do Vazio",
+        "it": "Via del Vuoto",
+        "pl": "Ścieżka Pustki",
+        "tr": "Boşluğun Yolu",
+        "zh": "虚空之路",
+        "ja": "虚無の道",
+        "ko": "공허의 길",
+        "ar": "طريق الفراغ"
+      },
+      "description": {
+        "en": "A third cycle. Beyond the eclipse there is no throne, only what remembers you.",
+        "ru": "Третий цикл. За затмением нет трона, есть только то, что вас помнит.",
+        "kk": "Үшінші цикл. Тұтылудың арғы жағында тақ жоқ, тек сізді есте сақтайтын нәрсе бар.",
+        "de": "Ein dritter Zyklus. Hinter der Finsternis gibt es keinen Thron, nur das, was sich an dich erinnert.",
+        "fr": "Un troisième cycle. Au-delà de l'éclipse, il n'y a pas de trône, seulement ce qui se souvient de vous.",
+        "es": "Un tercer ciclo. Más allá del eclipse no hay trono, solo lo que te recuerda.",
+        "pt": "Um terceiro ciclo. Além do eclipse não há trono, só aquilo que se lembra de você.",
+        "it": "Un terzo ciclo. Oltre l'eclissi non c'è trono, solo ciò che si ricorda di te.",
+        "pl": "Trzeci cykl. Za zaćmieniem nie ma tronu, jest tylko to, co cię pamięta.",
+        "tr": "Üçüncü döngü. Tutulmanın ötesinde taht yok, yalnızca seni hatırlayan şey var.",
+        "zh": "第三次轮回。日蚀之外没有王座，只有记得你的东西。",
+        "ja": "三度目の円環。蝕の向こうに玉座はない。お前を覚えているものがあるだけだ。",
+        "ko": "세 번째 순환. 일식 너머에 왕좌는 없다. 당신을 기억하는 것만이 있을 뿐이다.",
+        "ar": "دورة ثالثة. ما وراء الكسوف لا عرش، بل ما يتذكرك فقط."
+      },
       "is_main": false,
       "branch_point": 6,
       "unlock_conditions": {
-        "route_flags": {"ng_plus_3": true},
-        "variables": {"ancient_truth": 70, "forgotten_memories": 60}
-      },
-      "chapters": ["ch1_prologue_ng3", "ch2_void_tower", "ch3_void_regions", "ch4_void_ritual", "ch5_void_entity", "ch6_void_finale", "ch7_void_ending"]
+        "flags": {
+          "nexus_vision": true
+        },
+        "variables": {
+          "ancient_truth": 40,
+          "forgotten_memories": 30
+        },
+        "min_playthroughs": 3
+      }
     }
   ]
 }

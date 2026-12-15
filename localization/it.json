@@ -156,7 +156,8 @@
   "combo": "COMBO ×{count}",
   "controls": "WASD muovi · Spazio/clic sx attacca · 1-4 abilità · Maiusc scatto · Ctrl/clic dx para · H pozione · E parla · I C K Q M J menu · Esc pausa",
   "you_died": "Sei caduto",
-  "respawn": "Premi un tasto per risorgere nella capitale"
+  "respawn": "Premi un tasto per risorgere nella capitale",
+  "clock": "Giorno {day}, {time}"
  },
  "combat": {
   "miss": "Mancato",
@@ -197,7 +198,8 @@
   "synergy": "Sinergia attiva: {name}",
   "relation_up": "{name} se ne ricorderà.",
   "relation_down": "A {name} non è piaciuto.",
-  "choice_recorded": "La tua scelta avrà delle conseguenze…"
+  "choice_recorded": "La tua scelta avrà delle conseguenze…",
+  "path_opened": "Nuova via: {name}"
  },
  "save": {
   "title_save": "Salva partita",
@@ -427,7 +429,13 @@
   "cat_world": "Mondo",
   "cat_secret": "Segreto",
   "cat_ending": "Finale",
-  "hint": "Tab — pagina · ↑↓ scegli · Esc — indietro"
+  "hint": "Tab — pagina · ↑↓ scegli · Esc — indietro",
+  "tab_paths": "Vie",
+  "path_current": "La tua via attuale",
+  "path_open": "Una via aperta",
+  "path_done": "Una via percorsa fino in fondo",
+  "path_locked": "Ancora chiusa. La apriranno le tue scelte e ciò che scopri.",
+  "path_cycle": "Si apre non prima del ciclo {n}."
  },
  "ngplus": {
   "title": "Nuova partita+",
@@ -564,5 +572,21 @@
   "hint_points": "Hai punti da spendere: eroe (C) e abilità (K).",
   "hint_potion": "Non hai bevuto pozioni: H cura.",
   "hint_gear": "L'equipaggiamento del negozio e della Torre aumenta i danni."
+ },
+ "npc_activity": {
+  "opening": "apre la sala",
+  "teaching": "insegna",
+  "resting": "riposa",
+  "sleeping": "dorme",
+  "selling": "commercia",
+  "closing": "chiude bottega",
+  "training": "si allena",
+  "studying": "studia",
+  "on_watch": "di guardia",
+  "guarding": "sorveglia la torre",
+  "praying": "prega",
+  "hiding": "nascosto",
+  "dreaming": "sogna",
+  "waiting": "attende"
  }
 }

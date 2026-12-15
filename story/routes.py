@@ -15,15 +15,15 @@ class Route:
         self.branch_point = None  # глава, в которой маршрут ответвляется
         self.chapters = []  # список ID глав маршрута
 
-    def check_unlock(self, story_flags):
-        """Проверяет, разблокирован ли маршрут текущими флагами и переменными."""
+    def check_unlock(self, story_flags, playthrough=1):
+        """True when the flags, variables and cycle number in unlock_conditions are all met."""
         for flag_id, required in self.unlock_conditions.get("flags", {}).items():
             if story_flags.has_flag(flag_id) != required:
                 return False
         for var_id, min_val in self.unlock_conditions.get("variables", {}).items():
             if story_flags.get(var_id) < min_val:
                 return False
-        return True
+        return playthrough >= self.unlock_conditions.get("min_playthroughs", 1)
 
     def unlock(self):
         self.unlocked = True
@@ -74,14 +74,23 @@ class RouteManager:
     def get_route(self, route_id):
         return self.routes.get(route_id)
 
-    def check_unlocks(self, story_flags):
-        """Проверяет все маршруты и разблокирует доступные."""
-        newly_unlocked = []
-        for route in self.routes.values():
-            if not route.unlocked and route.check_unlock(story_flags):
-                route.unlock()
-                newly_unlocked.append(route.route_id)
-        return newly_unlocked
+    def check_unlocks(self, story_flags, playthrough=1):
+        """Unlock every route whose conditions are met; the latest branch becomes the active path.
+
+        Returns the newly unlocked routes in branch order.
+        """
+        newly = [r for r in self.routes.values() if not r.unlocked and r.check_unlock(story_flags, playthrough)]
+        newly.sort(key=lambda r: r.branch_point or 0)
+        for route in newly:
+            route.unlock()
+            story_flags.set_route_flag(f"route_{route.route_id}")
+            if route.branch_point and route.branch_point >= self._active_branch():
+                self.set_active(route.route_id)
+        return newly
+
+    def _active_branch(self):
+        route = self.routes.get(self.active_route)
+        return (route.branch_point or 0) if route else 0
 
     def set_active(self, route_id):
         self.active_route = route_id

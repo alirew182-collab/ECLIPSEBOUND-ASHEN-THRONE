@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Zwischen den Sphären liegt ein Ort, den noch kein Zyklus berührt hat. Dort kannst du dem Wesen begegnen, das jeden Durchgang beobachtet.",
  "story_secrets/secrets/9/title": "Der Erste Jäger",
  "story_secrets/secrets/9/description": "Der erste Jäger war das Urbild der Wiedergekehrten.",
- "story_secrets/secrets/9/content": "Vor uns gab es den Ersten. Er legte das Fundament des Zyklus, und sein Vermächtnis lebt durch Lira weiter."
+ "story_secrets/secrets/9/content": "Vor uns gab es den Ersten. Er legte das Fundament des Zyklus, und sein Vermächtnis lebt durch Lira weiter.",
+ "story_routes/routes/r1_hunter/name": "Pfad des Jägers",
+ "story_routes/routes/r1_hunter/description": "Du dienst der Gilde: Du säuberst das Land, hältst das Siegel und stellst wenig Fragen.",
+ "story_routes/routes/r2_shadows/name": "Pfad der Schatten",
+ "story_routes/routes/r2_shadows/description": "Der Kult der Tiefe hat dich bemerkt. Was du von ihm lernst, würde die Gilde verbrennen.",
+ "story_routes/routes/r3_order/name": "Pfad der Ordnung",
+ "story_routes/routes/r3_order/description": "Marcus vertraut dir, und durch ihn die Hand von Ashar. Erst die Ordnung, dann die freien Jäger.",
+ "story_routes/routes/r4_veil/name": "Pfad des Schleiers",
+ "story_routes/routes/r4_veil/description": "Nexus hat dir die Nähte zwischen den Sphären gezeigt. Du erinnerst dich an Dinge, die hier nie geschahen.",
+ "story_routes/routes/r5_vengeance/name": "Pfad der Vergeltung",
+ "story_routes/routes/r5_vengeance/description": "Du hast das Orakel abgewiesen. Wer jetzt zwischen dir und dem Thron steht, steht dir einfach im Weg.",
+ "story_routes/routes/r6_truth/name": "Pfad der Wahrheit",
+ "story_routes/routes/r6_truth/description": "Ein zweiter Zyklus. Die Bruchstücke der Uralten Wahrheit fügen sich endlich zusammen.",
+ "story_routes/routes/r7_void/name": "Pfad der Leere",
+ "story_routes/routes/r7_void/description": "Ein dritter Zyklus. Hinter der Finsternis gibt es keinen Thron, nur das, was sich an dich erinnert."
 }

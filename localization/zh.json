@@ -156,7 +156,8 @@
   "combo": "{count} 连击",
   "controls": "WASD 移动 · 空格/左键 攻击 · 1-4 技能 · Shift 冲刺 · Ctrl/右键 格挡 · H 药水 · E 交谈 · I C K Q M J 菜单 · Esc 暂停",
   "you_died": "你倒下了",
-  "respawn": "按任意键在王都复活"
+  "respawn": "按任意键在王都复活",
+  "clock": "第 {day} 天 {time}"
  },
  "combat": {
   "miss": "未命中",
@@ -197,7 +198,8 @@
   "synergy": "技能协同生效：{name}",
   "relation_up": "{name} 会记住这件事。",
   "relation_down": "{name} 对此不太满意。",
-  "choice_recorded": "你的选择将带来后果……"
+  "choice_recorded": "你的选择将带来后果……",
+  "path_opened": "新的道路：{name}"
  },
  "save": {
   "title_save": "保存游戏",
@@ -427,7 +429,13 @@
   "cat_world": "世界",
   "cat_secret": "秘密",
   "cat_ending": "结局",
-  "hint": "Tab — 翻页 · ↑↓ 选择 · Esc — 返回"
+  "hint": "Tab — 翻页 · ↑↓ 选择 · Esc — 返回",
+  "tab_paths": "道路",
+  "path_current": "你当前的道路",
+  "path_open": "已开启的道路",
+  "path_done": "已走到尽头的道路",
+  "path_locked": "尚未开启。你的选择与所知将决定它。",
+  "path_cycle": "最早在第 {n} 次轮回开启。"
  },
  "ngplus": {
   "title": "新游戏+",
@@ -564,5 +572,21 @@
   "hint_points": "你还有未分配的点数：英雄 (C) 和技能 (K)。",
   "hint_potion": "你没有喝药水：H 可以治疗。",
   "hint_gear": "商店和高塔的装备能提高伤害。"
+ },
+ "npc_activity": {
+  "opening": "正在开放大厅",
+  "teaching": "授课中",
+  "resting": "休息中",
+  "sleeping": "睡着了",
+  "selling": "营业中",
+  "closing": "收摊中",
+  "training": "训练中",
+  "studying": "研读中",
+  "on_watch": "值守中",
+  "guarding": "守卫高塔",
+  "praying": "祈祷中",
+  "hiding": "藏身中",
+  "dreaming": "沉睡做梦",
+  "waiting": "等待中"
  }
 }

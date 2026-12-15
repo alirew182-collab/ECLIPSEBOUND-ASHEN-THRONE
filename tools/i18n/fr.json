@@ -49,7 +49,8 @@
   "combo": "COMBO ×{count}",
   "controls": "ZQSD/WASD déplacer · Espace/clic G attaquer · 1-4 compétences · Maj ruée · Ctrl/clic D parer · H potion · E parler · I C K Q M J menus · Échap pause",
   "you_died": "Vous êtes tombé",
-  "respawn": "Appuyez sur une touche pour renaître dans la capitale"
+  "respawn": "Appuyez sur une touche pour renaître dans la capitale",
+  "clock": "Jour {day}, {time}"
  },
  "combat": {
   "miss": "Raté",
@@ -90,7 +91,8 @@
   "synergy": "Synergie active : {name}",
   "relation_up": "{name} s'en souviendra.",
   "relation_down": "{name} n'a pas apprécié.",
-  "choice_recorded": "Votre choix aura des conséquences…"
+  "choice_recorded": "Votre choix aura des conséquences…",
+  "path_opened": "Nouvelle voie : {name}"
  },
  "save": {
   "title_save": "Sauvegarder",
@@ -320,7 +322,13 @@
   "cat_world": "Monde",
   "cat_secret": "Secret",
   "cat_ending": "Fin",
-  "hint": "Tab — page · ↑↓ choisir · Échap — retour"
+  "hint": "Tab — page · ↑↓ choisir · Échap — retour",
+  "tab_paths": "Voies",
+  "path_current": "Votre voie actuelle",
+  "path_open": "Une voie ouverte",
+  "path_done": "Une voie parcourue jusqu'au bout",
+  "path_locked": "Encore fermée. Vos choix et ce que vous apprenez l'ouvriront.",
+  "path_cycle": "S'ouvre au plus tôt au cycle {n}."
  },
  "endings": {
   "title": "Fins",
@@ -525,5 +533,21 @@
    "description": "Maître des arcanes qui plie la force elle-même.",
    "playstyle": "Traits arcaniques à distance, puits de gravité, chute d'étoiles."
   }
+ },
+ "npc_activity": {
+  "opening": "ouvre la salle",
+  "teaching": "enseigne",
+  "resting": "se repose",
+  "sleeping": "dort",
+  "selling": "commerce",
+  "closing": "ferme boutique",
+  "training": "s'entraîne",
+  "studying": "étudie",
+  "on_watch": "de garde",
+  "guarding": "garde la tour",
+  "praying": "prie",
+  "hiding": "se cache",
+  "dreaming": "rêve",
+  "waiting": "attend"
  }
 }

@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Tra le sfere si trova un luogo che nessun ciclo ha mai toccato. Lì puoi incontrare l'essere che osserva ogni partita.",
  "story_secrets/secrets/9/title": "Il Primo Cacciatore",
  "story_secrets/secrets/9/description": "Il primo cacciatore fu il prototipo dei Ritornati.",
- "story_secrets/secrets/9/content": "Prima di noi ci fu il primo. Pose le fondamenta del ciclo, e la sua eredità vive attraverso Lira."
+ "story_secrets/secrets/9/content": "Prima di noi ci fu il primo. Pose le fondamenta del ciclo, e la sua eredità vive attraverso Lira.",
+ "story_routes/routes/r1_hunter/name": "Via del Cacciatore",
+ "story_routes/routes/r1_hunter/description": "Servi la Gilda: ripulisci le terre, custodisci il sigillo e fai poche domande.",
+ "story_routes/routes/r2_shadows/name": "Via delle Ombre",
+ "story_routes/routes/r2_shadows/description": "Il culto dell'Abisso ti ha notato. Ciò che impari da loro, la Gilda lo brucerebbe.",
+ "story_routes/routes/r3_order/name": "Via dell'Ordine",
+ "story_routes/routes/r3_order/description": "Marcus si fida di te, e attraverso di lui la Mano di Ashar. Prima l'ordine, poi i cacciatori liberi.",
+ "story_routes/routes/r4_veil/name": "Via del Velo",
+ "story_routes/routes/r4_veil/description": "Nexus ti ha mostrato le cuciture tra le sfere. Ricordi cose che qui non sono mai accadute.",
+ "story_routes/routes/r5_vengeance/name": "Via della Vendetta",
+ "story_routes/routes/r5_vengeance/description": "Hai respinto l'Oracolo. Chi sta tra te e il trono ora è solo d'intralcio.",
+ "story_routes/routes/r6_truth/name": "Via della Verità",
+ "story_routes/routes/r6_truth/description": "Un secondo ciclo. I frammenti della Verità Antica finalmente combaciano.",
+ "story_routes/routes/r7_void/name": "Via del Vuoto",
+ "story_routes/routes/r7_void/description": "Un terzo ciclo. Oltre l'eclissi non c'è trono, solo ciò che si ricorda di te."
 }

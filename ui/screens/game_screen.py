@@ -357,6 +357,10 @@ class GameScreen(BaseScreen):
             self._refresh_labels()
         if self.field is None:
             return
+        scheduler = self.world_manager.scheduler
+        for npc in self.npcs:
+            activity = scheduler.get_npc_activity(npc["id"]) if scheduler else "idle"
+            npc["activity"] = "" if activity == "idle" else t(f"npc_activity.{activity}", default="")
         self.view.draw(surface, self.npcs, self.gates, self.lair)
         self.atmosphere.draw(surface)
         if self.game.quality.get("ambient", True):
@@ -367,8 +371,11 @@ class GameScreen(BaseScreen):
                 shade.fill((10, 12, 40, alpha))
                 surface.blit(shade, (0, 0))
         touch = self.game.touch_controls_enabled()
-        draw_hud(self.ui, surface, self.player, self.field, self.region.display_name if self.region else "",
-                 self._quest_line(), show_keys=not touch)
+        place = self.region.display_name if self.region else ""
+        if place and scheduler:
+            day, hour, minute = scheduler.clock()
+            place = f"{place}  ·  {t('hud.clock', day=day, time=f'{hour:02d}:{minute:02d}')}"
+        draw_hud(self.ui, surface, self.player, self.field, place, self._quest_line(), show_keys=not touch)
         if not touch:
             draw_minimap(surface, self.field, self.npcs, self.gates, self.lair)
         if self.prompt:

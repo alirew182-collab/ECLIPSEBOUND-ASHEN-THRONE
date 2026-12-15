@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Entre las esferas hay un lugar que ningún ciclo ha tocado jamás. Allí puedes encontrar al ser que observa cada partida.",
  "story_secrets/secrets/9/title": "El Primer Cazador",
  "story_secrets/secrets/9/description": "El primer cazador fue el prototipo de los Retornados.",
- "story_secrets/secrets/9/content": "Antes de nosotros existió el primero. Sentó las bases del ciclo, y su legado sigue vivo a través de Lira."
+ "story_secrets/secrets/9/content": "Antes de nosotros existió el primero. Sentó las bases del ciclo, y su legado sigue vivo a través de Lira.",
+ "story_routes/routes/r1_hunter/name": "Senda del Cazador",
+ "story_routes/routes/r1_hunter/description": "Sirves al Gremio: limpias las tierras, guardas el sello y no haces preguntas.",
+ "story_routes/routes/r2_shadows/name": "Senda de las Sombras",
+ "story_routes/routes/r2_shadows/description": "El culto de la Profundidad se ha fijado en ti. Lo que aprendes de ellos, el Gremio lo quemaría.",
+ "story_routes/routes/r3_order/name": "Senda del Orden",
+ "story_routes/routes/r3_order/description": "Marcus confía en ti, y a través de él la Mano de Ashar. Primero el orden, después los cazadores libres.",
+ "story_routes/routes/r4_veil/name": "Senda del Velo",
+ "story_routes/routes/r4_veil/description": "Nexus te mostró las costuras entre las esferas. Recuerdas cosas que aquí nunca pasaron.",
+ "story_routes/routes/r5_vengeance/name": "Senda de la Venganza",
+ "story_routes/routes/r5_vengeance/description": "Rechazaste al Oráculo. Quien se interponga entre tú y el trono ahora solo estorba.",
+ "story_routes/routes/r6_truth/name": "Senda de la Verdad",
+ "story_routes/routes/r6_truth/description": "Un segundo ciclo. Los fragmentos de la Verdad Antigua por fin encajan.",
+ "story_routes/routes/r7_void/name": "Senda del Vacío",
+ "story_routes/routes/r7_void/description": "Un tercer ciclo. Más allá del eclipse no hay trono, solo lo que te recuerda."
 }

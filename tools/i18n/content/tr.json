@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "Küreler arasında hiçbir döngünün dokunmadığı bir yer vardır. Orada her oyunu izleyen varlıkla karşılaşabilirsin.",
  "story_secrets/secrets/9/title": "İlk Avcı",
  "story_secrets/secrets/9/description": "İlk avcı, Dönenlerin ilk örneğiydi.",
- "story_secrets/secrets/9/content": "Bizden önce ilki vardı. Döngünün temelini attı ve mirası Lira aracılığıyla yaşıyor."
+ "story_secrets/secrets/9/content": "Bizden önce ilki vardı. Döngünün temelini attı ve mirası Lira aracılığıyla yaşıyor.",
+ "story_routes/routes/r1_hunter/name": "Avcının Yolu",
+ "story_routes/routes/r1_hunter/description": "Loncaya hizmet ediyorsun: toprakları temizliyor, mührü koruyor, az soru soruyorsun.",
+ "story_routes/routes/r2_shadows/name": "Gölgelerin Yolu",
+ "story_routes/routes/r2_shadows/description": "Derinlik tarikatı seni fark etti. Onlardan öğrendiklerini Lonca yakardı.",
+ "story_routes/routes/r3_order/name": "Düzenin Yolu",
+ "story_routes/routes/r3_order/description": "Marcus sana güveniyor, onun aracılığıyla Ashar'ın Eli de. Önce düzen, sonra özgür avcılar.",
+ "story_routes/routes/r4_veil/name": "Peçenin Yolu",
+ "story_routes/routes/r4_veil/description": "Nexus sana küreler arasındaki dikişleri gösterdi. Burada hiç yaşanmamış şeyleri hatırlıyorsun.",
+ "story_routes/routes/r5_vengeance/name": "İntikamın Yolu",
+ "story_routes/routes/r5_vengeance/description": "Kâhin'i geri çevirdin. Artık seninle taht arasında duran herkes sadece bir engel.",
+ "story_routes/routes/r6_truth/name": "Hakikatin Yolu",
+ "story_routes/routes/r6_truth/description": "İkinci döngü. Kadim Hakikat'in parçaları sonunda birbirine oturuyor.",
+ "story_routes/routes/r7_void/name": "Boşluğun Yolu",
+ "story_routes/routes/r7_void/description": "Üçüncü döngü. Tutulmanın ötesinde taht yok, yalnızca seni hatırlayan şey var."
 }

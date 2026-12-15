@@ -261,6 +261,9 @@ class FieldView:
         pygame.draw.circle(surface, (236, 208, 176), (x, y - 20), 11)
         pygame.draw.circle(surface, (30, 24, 34), (x, y), 18, 2)
         self.ui.draw_text(surface, npc["label"], x, y - 52, size=16, color=(170, 220, 255), center=True, shadow=True)
+        if npc.get("activity"):
+            self.ui.draw_text(surface, npc["activity"], x, y + 26, size=13, color=(190, 180, 170), center=True,
+                              shadow=True)
         if npc.get("marker"):
             bob = int(math.sin(self.anim_time * 4) * 3)
             self.ui.draw_text(surface, npc["marker"], x, y - 76 + bob, size=24, color=COLOR_GOLD, center=True, shadow=True)

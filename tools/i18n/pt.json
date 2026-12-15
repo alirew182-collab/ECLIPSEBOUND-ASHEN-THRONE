@@ -49,7 +49,8 @@
   "combo": "COMBO ×{count}",
   "controls": "WASD mover · Espaço/botão esq. atacar · 1-4 habilidades · Shift investida · Ctrl/botão dir. bloquear · H poção · E falar · I C K Q M J menus · Esc pausa",
   "you_died": "Você caiu",
-  "respawn": "Pressione qualquer tecla para renascer na capital"
+  "respawn": "Pressione qualquer tecla para renascer na capital",
+  "clock": "Dia {day}, {time}"
  },
  "combat": {
   "miss": "Errou",
@@ -90,7 +91,8 @@
   "synergy": "Sinergia ativa: {name}",
   "relation_up": "{name} vai se lembrar disso.",
   "relation_down": "{name} não gostou disso.",
-  "choice_recorded": "Sua escolha terá consequências…"
+  "choice_recorded": "Sua escolha terá consequências…",
+  "path_opened": "Novo caminho: {name}"
  },
  "save": {
   "title_save": "Salvar jogo",
@@ -320,7 +322,13 @@
   "cat_world": "Mundo",
   "cat_secret": "Segredo",
   "cat_ending": "Final",
-  "hint": "Tab — página · ↑↓ escolher · Esc — voltar"
+  "hint": "Tab — página · ↑↓ escolher · Esc — voltar",
+  "tab_paths": "Caminhos",
+  "path_current": "Seu caminho atual",
+  "path_open": "Um caminho aberto",
+  "path_done": "Um caminho percorrido até o fim",
+  "path_locked": "Ainda fechado. Suas escolhas e o que você aprender vão abri-lo.",
+  "path_cycle": "Abre no mínimo no ciclo {n}."
  },
  "endings": {
   "title": "Finais",
@@ -525,5 +533,21 @@
    "description": "Mestre do arcano que dobra a própria força.",
    "playstyle": "Raios arcanos à distância, um poço de gravidade, estrelas cadentes."
   }
+ },
+ "npc_activity": {
+  "opening": "abrindo o salão",
+  "teaching": "ensinando",
+  "resting": "descansando",
+  "sleeping": "dormindo",
+  "selling": "negociando",
+  "closing": "fechando a loja",
+  "training": "treinando",
+  "studying": "estudando",
+  "on_watch": "de vigia",
+  "guarding": "guardando a torre",
+  "praying": "rezando",
+  "hiding": "escondido",
+  "dreaming": "sonhando",
+  "waiting": "esperando"
  }
 }

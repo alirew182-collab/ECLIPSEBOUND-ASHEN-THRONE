@@ -318,5 +318,19 @@
  "story_secrets/secrets/8/content": "界と界のはざまに、どの円環も触れたことのない場所がある。そこでは、すべての周回を見守る存在に出会えるだろう。",
  "story_secrets/secrets/9/title": "最初の狩人",
  "story_secrets/secrets/9/description": "最初の狩人は帰還者の原型だった。",
- "story_secrets/secrets/9/content": "我々より前に、最初の一人がいた。彼は円環の礎を築き、その遺志はリラを通して生き続けている。"
+ "story_secrets/secrets/9/content": "我々より前に、最初の一人がいた。彼は円環の礎を築き、その遺志はリラを通して生き続けている。",
+ "story_routes/routes/r1_hunter/name": "狩人の道",
+ "story_routes/routes/r1_hunter/description": "お前はギルドに仕える。土地を清め、封印を守り、余計な問いは持たない。",
+ "story_routes/routes/r2_shadows/name": "影の道",
+ "story_routes/routes/r2_shadows/description": "深淵の教団がお前に目をつけた。彼らから学ぶことは、ギルドなら焼き捨てるものだ。",
+ "story_routes/routes/r3_order/name": "秩序の道",
+ "story_routes/routes/r3_order/description": "マーカスはお前を信頼し、彼を通じてアシャルの手も。まず秩序、自由な狩人はその次だ。",
+ "story_routes/routes/r4_veil/name": "帳の道",
+ "story_routes/routes/r4_veil/description": "ネクサスは天球の継ぎ目をお前に見せた。お前はここで起きなかったことを覚えている。",
+ "story_routes/routes/r5_vengeance/name": "復讐の道",
+ "story_routes/routes/r5_vengeance/description": "お前は神託者を拒んだ。今やお前と玉座の間に立つ者は、ただの障害だ。",
+ "story_routes/routes/r6_truth/name": "真実の道",
+ "story_routes/routes/r6_truth/description": "二度目の円環。古の真実の欠片が、ようやく噛み合う。",
+ "story_routes/routes/r7_void/name": "虚無の道",
+ "story_routes/routes/r7_void/description": "三度目の円環。蝕の向こうに玉座はない。お前を覚えているものがあるだけだ。"
 }

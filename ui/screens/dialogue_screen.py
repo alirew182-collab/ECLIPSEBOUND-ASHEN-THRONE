@@ -164,8 +164,8 @@ class DialogueScreen(BaseScreen):
             self.player.story_flags.set_flag(f"talked_{self.npc_id}")
             if self.quest_system:
                 self.quest_system.notify(self.player, "talk", self.npc_id)
-        for entry in director.refresh_secrets(self.player):
-            self.game.toast(t("notify.secret", name=loc_text(entry.title)), (200, 140, 255), 3.5)
+        for text, color in director.story_notes(self.player):
+            self.game.toast(text, color, 3.5)
         for text, color in session.progression_notes(self.player):
             self.game.toast(text, color, 3.0)
         if "open_shop" in self.actions:

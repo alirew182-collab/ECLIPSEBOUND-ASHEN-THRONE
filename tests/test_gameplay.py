@@ -562,3 +562,58 @@ def test_day_night_cycle():
     s.game_hour, s.minutes = 23, 59.0
     s.update(1.0)
     assert s.game_hour == 0 and s.day == 2
+
+
+def test_story_paths_open_from_choices_and_are_recorded():
+    player, _, _ = session.new_game("Tester", "Warrior")
+    routes = player.route_manager
+    assert routes.active_route == "r1_hunter" and routes.routes["r1_hunter"].unlocked
+    assert director.story_notes(player) == []
+    player.story_flags.add("knowledge", 10)
+    player.story_flags.add("hidden_reputation", 10)
+    notes = director.story_notes(player)
+    from localization.localization_manager import loc_text, t
+    assert (t("notify.path_opened", name=loc_text(routes.routes["r2_shadows"].name)), (240, 200, 120)) in notes
+    assert routes.active_route == "r2_shadows" and player.story_flags.has_route_flag("route_r2_shadows")
+    player.story_flags.add("betrayal", 30)
+    director.refresh_routes(player)
+    assert routes.active_route == "r5_vengeance"
+    player.story_flags.add("ancient_truth", 40)
+    player.story_flags.add("forgotten_memories", 30)
+    director.refresh_routes(player)
+    assert not routes.routes["r6_truth"].unlocked  # needs a second cycle
+    ending = director.choose_ending(player)
+    profile = session.finish_playthrough(player, ending, 60)
+    assert profile["completed_playthroughs"][-1]["route_id"] == "r5_vengeance"
+    assert routes.routes["r5_vengeance"].completed
+    player.ngplus.playthrough_count = 1
+    director.refresh_routes(player)
+    assert routes.routes["r6_truth"].unlocked
+
+
+def test_old_save_without_paths_gets_the_starting_path():
+    from characters.player import Player
+
+    player, _, _ = session.new_game("Tester", "Warrior")
+    data = player.as_dict()
+    data.pop("route_manager", None)
+    restored = Player.from_dict(data)
+    from story.setup import attach_story_content
+    attach_story_content(restored)
+    assert restored.route_manager.active_route == "r1_hunter"
+
+
+def test_npc_schedules_follow_the_clock():
+    from world.world_manager import NPC_SCHEDULES, WorldManager
+
+    wm = WorldManager(data_path=os.path.join(ROOT, "data"))
+    wm.initialize()
+    s = wm.scheduler
+    assert set(NPC_SCHEDULES) <= set(s.npcs)
+    assert s.get_npc_activity("merchant_elena", 13) == "selling"  # not only at the exact hour it starts
+    assert s.get_npc_activity("merchant_elena", 21) == "closing"
+    assert s.get_npc_activity("merchant_elena", 3) == "sleeping"  # wraps past midnight
+    assert s.get_npc_activity("elder_marcus", 2) == "sleeping"
+    s.game_hour, s.minutes = 7, 59.5
+    s.update(1.0)
+    assert s.clock() == (1, 8, 0)

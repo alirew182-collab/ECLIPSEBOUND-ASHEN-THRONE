@@ -10,7 +10,11 @@ class NPCSchedule:
         self.schedule[hour] = activity
 
     def get_activity(self, hour):
-        return self.schedule.get(hour, "idle")
+        """The activity that started most recently at or before ``hour`` (wrapping past midnight)."""
+        if not self.schedule:
+            return "idle"
+        started = [h for h in self.schedule if h <= hour]
+        return self.schedule[max(started) if started else max(self.schedule)]
 
     def update(self, hour):
         self.current_activity = self.get_activity(hour)
@@ -45,6 +49,10 @@ class Scheduler:
         import math
         hour = self.game_hour + getattr(self, "minutes", 0.0) / 60.0
         return 0.5 - 0.5 * math.cos((hour / 24.0) * math.tau)
+
+    def clock(self):
+        """Current game time as (day, hour, minute)."""
+        return self.day, self.game_hour, int(getattr(self, "minutes", 0.0))
 
     def get_npc_activity(self, npc_id, hour=None):
         h = hour if hour is not None else self.game_hour

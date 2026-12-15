@@ -156,7 +156,8 @@
   "combo": "COMBO ×{count}",
   "controls": "WASD ruch · Spacja/LPM atak · 1-4 umiejętności · Shift zryw · Ctrl/PPM blok · H mikstura · E rozmowa · I C K Q M J menu · Esc pauza",
   "you_died": "Poległeś",
-  "respawn": "Naciśnij dowolny klawisz, aby powstać w stolicy"
+  "respawn": "Naciśnij dowolny klawisz, aby powstać w stolicy",
+  "clock": "Dzień {day}, {time}"
  },
  "combat": {
   "miss": "Pudło",
@@ -197,7 +198,8 @@
   "synergy": "Aktywna synergia: {name}",
   "relation_up": "{name} zapamięta to.",
   "relation_down": "{name} się to nie spodobało.",
-  "choice_recorded": "Twój wybór będzie miał konsekwencje…"
+  "choice_recorded": "Twój wybór będzie miał konsekwencje…",
+  "path_opened": "Nowa ścieżka: {name}"
  },
  "save": {
   "title_save": "Zapisz grę",
@@ -427,7 +429,13 @@
   "cat_world": "Świat",
   "cat_secret": "Sekret",
   "cat_ending": "Zakończenie",
-  "hint": "Tab — strona · ↑↓ wybór · Esc — wstecz"
+  "hint": "Tab — strona · ↑↓ wybór · Esc — wstecz",
+  "tab_paths": "Ścieżki",
+  "path_current": "Twoja obecna ścieżka",
+  "path_open": "Otwarta ścieżka",
+  "path_done": "Ścieżka przebyta do końca",
+  "path_locked": "Jeszcze zamknięta. Otworzą ją twoje wybory i to, czego się dowiesz.",
+  "path_cycle": "Otworzy się najwcześniej w cyklu {n}."
  },
  "ngplus": {
   "title": "Nowa gra+",
@@ -564,5 +572,21 @@
   "hint_points": "Masz nierozdane punkty: bohater (C) i umiejętności (K).",
   "hint_potion": "Nie wypiłeś żadnej mikstury: H leczy.",
   "hint_gear": "Ekwipunek ze sklepu i Wieży zwiększa obrażenia."
+ },
+ "npc_activity": {
+  "opening": "otwiera salę",
+  "teaching": "naucza",
+  "resting": "odpoczywa",
+  "sleeping": "śpi",
+  "selling": "handluje",
+  "closing": "zamyka kram",
+  "training": "trenuje",
+  "studying": "studiuje",
+  "on_watch": "na warcie",
+  "guarding": "strzeże wieży",
+  "praying": "modli się",
+  "hiding": "ukrywa się",
+  "dreaming": "śni",
+  "waiting": "czeka"
  }
 }
