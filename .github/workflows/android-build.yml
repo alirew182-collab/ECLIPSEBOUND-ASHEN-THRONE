@@ -51,11 +51,20 @@ jobs:
       - name: Show the end of the build log (failures only)
         if: failure()
         run: |
-          # Annotations are readable without signing in, unlike the raw log.
-          grep -nE "Error|error:|ERROR|Exception|Traceback|failed|No such" buildozer.log | tail -n 40 > tail.txt || true
-          tail -n 60 buildozer.log >> tail.txt
-          msg=$(sed -e 's/%/%25/g' -e 's/\r//g' tail.txt | awk '{printf "%s%%0A", $0}')
-          echo "::error title=buildozer log tail::${msg}"
+          # Annotations are readable without signing in, unlike the raw log. Each one holds ~4 KB,
+          # so strip colour codes and the harmless SyntaxErrors from byte-compiling CPython's own
+          # test files, then send the real errors and the tail as several annotations.
+          sed -e 's/\x1b\[[0-9;]*m//g' -e 's/\r//g' -e 's/^\[DEBUG\]:[[:space:]]*//' buildozer.log > clean.log
+          grep -vE "SyntaxError|^\s*$" clean.log > useful.log || true
+          grep -nE "FAILURE|What went wrong|error:|ERROR|Exception|Traceback|failed|No such" useful.log | tail -n 25 > errors.txt || true
+          tail -n 120 useful.log > tail.txt
+          note() {  # $1 title, $2 file
+            msg=$(sed -e 's/%/%25/g' "$2" | cut -c1-120 | awk '{printf "%s%%0A", $0}')
+            echo "::error title=$1::${msg}"
+          }
+          note "buildozer errors" errors.txt
+          split -l 30 tail.txt part_
+          for f in part_*; do note "buildozer log tail ($f)" "$f"; done
       - uses: actions/upload-artifact@v4
         with:
           name: eclipsebound-android-debug-UNVERIFIED
