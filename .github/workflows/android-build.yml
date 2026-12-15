@@ -46,8 +46,13 @@ jobs:
           key: buildozer-${{ hashFiles('buildozer.spec') }}
       - name: Build debug APK
         run: |
-          set -o pipefail
+          # `yes` dies of SIGPIPE when buildozer exits, so pipefail would fail a good build:
+          # judge buildozer's own exit code and the APK it leaves in bin/.
+          set +o pipefail
           yes | buildozer -v android debug 2>&1 | tee buildozer.log
+          status=${PIPESTATUS[1]}
+          ls -l bin/*.apk || { echo "no APK in bin/"; exit 1; }
+          exit "$status"
       - name: Show the end of the build log (failures only)
         if: failure()
         run: |
