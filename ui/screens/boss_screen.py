@@ -78,6 +78,7 @@ class BossScreen(BaseScreen):
         self._new_field(region.biome if region else "castle")
         self.boss = session.create_boss(self.player, boss_id)
         self.field.add_enemy(self.boss, ARENA_W * 0.72)
+        self.view.prewarm(self.player, (), region.enemies if region else (), [self.boss.enemy_type])
         self.banner, self.banner_timer = self.boss.display_name, 2.5
         self.sound.play_music("boss")
 
@@ -86,6 +87,7 @@ class BossScreen(BaseScreen):
         self._new_field("tower")
         self.boss = None
         self.waves = self.player.tower.floor_waves(self.floor)
+        self.view.prewarm(self.player, (), sorted({etype for wave in self.waves for etype in wave}))
         self.wave_index = -1
         self._next_wave()
         self.banner, self.banner_timer = t("arena.floor", floor=self.floor, total=TOWER_FLOORS), 2.0

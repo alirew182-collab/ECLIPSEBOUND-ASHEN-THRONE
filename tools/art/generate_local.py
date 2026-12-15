@@ -50,7 +50,7 @@ CHARACTERS = {
     "lira": (2202, "1girl, solo, young woman, short hair, dark red hair, red eyes, scar on cheek, leather armor, "
              "red scarf, bow \\(weapon\\), quiver", ["surprised", "sad", "confident"]),
     "tower_keeper": (4404, "1other, solo, full armor, helmet, no face, dark purple armor, plate armor, glowing visor, "
-                     "purple light, cape", []),
+                     "purple light, cape", ["serious"]),
     "kain": (5505, "1boy, solo, adult male, black hair, short hair, blue eyes, thin smile, blue robe, silver trim, "
              "scholar, holding book, closed book", ["confident", "serious"]),
     "nexus": (6606, "1other, solo, androgynous, pale skin, white hair, medium hair, glowing eyes, aqua eyes, grey robe, "

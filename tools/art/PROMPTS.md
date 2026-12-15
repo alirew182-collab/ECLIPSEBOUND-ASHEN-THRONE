@@ -23,7 +23,7 @@ surprised, happy, confident, scared, angry. A missing emotion falls back to the 
 | elder_marcus | neutral, angry, happy, sad, scared, serious, surprised | old man, long white beard, grey hooded robe, gold trim, wooden staff |
 | lira | neutral, confident, sad, surprised | young woman, short dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow, quiver |
 | merchant_elena | neutral, happy | woman, braided brown hair, green coat with pouches, ledger |
-| tower_keeper | neutral | armored knight, closed helmet, violet glowing visor, dark plate armor |
+| tower_keeper | neutral, serious | armored knight, closed helmet, violet glowing visor, dark plate armor |
 | kain | neutral, confident, serious | young man, black hair, blue scholar robe with silver clasps, holding a book |
 | nexus | neutral, surprised | androgynous, white hair, glowing cyan eyes, grey robe, geometric glowing lines |
 | oracle | neutral, sad, serious | old woman, long white hair, blindfold, worn golden robe, sun pendant |

@@ -2,23 +2,24 @@
 
 An original dark-fantasy action RPG with an anime-style presentation, written in Python with pygame.
 You play a *Returned*, a hunter who died and came back with memories of earlier cycles of the world.
-Real-time combat on the field, visual-novel dialogue scenes, and choices that change hidden story
-variables and lead to one of several endings. New Game+ ("Memory Echoes") carries knowledge into the next cycle.
+Side-scrolling action with platforms, double jumps and dashes, visual-novel dialogue scenes, and choices
+that change hidden story variables and lead to one of several endings. New Game+ ("Memory Echoes") carries knowledge into the next cycle.
 
 > **Status: development build (0.9).** The game can be played start to finish and passes its
-> automated tests. Most art is still a procedural placeholder. Only Elder Marcus and one background are
-> painted so far (see [Visual audit](reports/VISUAL_AUDIT.md)). Not a stable release.
+> automated tests. All 7 story characters have painted portraits and all 6 regions have painted backgrounds.
+> Characters and monsters on the field are drawn in code (animated paper-doll figures), not hand-drawn sprites
+> (see [Visual audit](reports/VISUAL_AUDIT.md)). Not a stable release.
 
 | Main menu | Visual-novel dialogue |
 |---|---|
 | ![menu](docs/screenshots/main_menu.jpg) | ![dialogue](docs/screenshots/dialogue.jpg) |
 | **Choices** | **What the choice changed** |
 | ![choices](docs/screenshots/dialogue_choices.jpg) | ![consequence](docs/screenshots/dialogue_consequence.jpg) |
-| **Real-time combat** | **Boss fight with phases** |
+| **Side-view combat** | **Boss fight with phases** |
 | ![combat](docs/screenshots/combat.jpg) | ![boss](docs/screenshots/boss.jpg) |
 | **Boss result** | **Skill tree** |
 | ![victory](docs/screenshots/boss_victory.jpg) | ![skills](docs/screenshots/skill_tree.jpg) |
-| **Character creation** | **World map** |
+| **Character creation: appearance** | **World map** |
 | ![creation](docs/screenshots/character_creation.jpg) | ![map](docs/screenshots/world_map.jpg) |
 | **Arabic (right-to-left)** | **Japanese** |
 | ![ar](docs/screenshots/lang_ar.jpg) | ![ja](docs/screenshots/lang_ja.jpg) |
@@ -27,8 +28,17 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
 
 ## What is in the game (verified by tests)
 
-- **Field and combat:** move, attack, 4 skill slots, dash with invulnerability, block and
-  perfect block, potions, critical hits, status effects, enemy waves per region, boss lairs with phases.
+- **Side-view action:** every region is a side-scrolling level with ground steps and ledges you can jump
+  onto and drop through. Jump, double jump, a dash that rolls through enemies with invulnerability, attack,
+  4 skill slots, block and perfect block, potions, critical hits, status effects. Walking enemies chase you
+  along the ground and hop up steps, wraiths, shadows and drakes fly, bosses have phases and ground strikes.
+  Gates to the neighbouring regions stand at the ends of each level.
+- **Characters on the field** are animated figures drawn in code (idle, run, jump, fall, attack, cast, dash,
+  block, hurt) with outlines and an anime look. NPCs and human enemies have their own looks; wolves, scorpions,
+  golems, drakes, wraiths and shadows have their own bodies and animations.
+- **Hero appearance editor** on the creation screen: build, skin, hairstyle, hair colour, eyes and outfit
+  colour, or a random look. It is saved with the game and shown on the field, in the HUD and on the hero screen.
+  Older saves get a stable look made from the hero's name.
 - **Six regions:** Ashen Capital, Ashen Forest, Sunken Ruins, Scar Desert, Iron Peaks and the Black Castle.
   There are 7 NPCs, 16 quests (8 main, 8 side) and a 30-floor Tower of Trials.
 - **Visual-novel scenes:** region background, character portrait with an emotion per line,
@@ -47,8 +57,8 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
   are translated. Arabic is right-to-left with joined letters, and each language uses a font that covers it.
   Translations beyond ru/en were made with AI help and still need native-speaker review.
 - **Saves:** SQLite slots with an autosave and an automatic backup of the previous save.
-- **Field atmosphere:** weather per region (ash, leaves, sand, snow, embers, motes) on two parallax
-  depths, a tinted vignette per biome, a day/night cycle (one game day is 24 real minutes; the field
+- **Field atmosphere:** painted backdrops with parallax, weather per region (ash, leaves, sand, snow,
+  embers, motes) on two parallax depths, a tinted vignette per biome, a day/night cycle (one game day is 24 real minutes; the field
   darkens toward midnight), a short hit-stop on critical hits.
 - **Skill icons** are drawn from what the skill does: the emblem shows the damage type, the outer mark
   shows how it hits (projectile, burst, area, sweep), badges show the status it leaves and any stun,
@@ -70,7 +80,7 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 69 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 80 tests: gameplay, side-view physics, story routes, saves, localization
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```
@@ -88,7 +98,9 @@ Saves are stored in `%APPDATA%\Eclipsebound` on Windows and in private app stora
 
 | Action | Keyboard / mouse | Touch |
 |---|---|---|
-| Move | WASD / arrows | stick: touch anywhere in the left 45% of the screen |
+| Move | A/D, ← → | stick: touch anywhere in the left 45% of the screen |
+| Jump (again in the air) | W / ↑ | JUMP, or push the stick up |
+| Drop through a ledge | S + W | stick down + JUMP |
 | Attack | Space / left mouse | ATK |
 | Skills | 1-4 | 1-4 |
 | Dash | Shift | DASH |
@@ -127,8 +139,11 @@ business/            product and ownership documents
 
 ## Known limits
 
-- Art: only Elder Marcus has a painted portrait set; other characters and most regions use procedural
-  art. Generation is paused because the free GPU quota on Hugging Face is used up.
+- Art: portraits and backgrounds are AI-generated (see [ASSET_LICENSES.md](ASSET_LICENSES.md)); several characters
+  have only 1–4 emotions, the others fall back to the neutral face. Field characters are code-drawn figures,
+  not hand-drawn sprite sheets; a human artist would raise the quality most here.
+- The side-view levels are generated from a seed per region (ground steps and ledges); there are no hand-made
+  rooms, secrets or traps yet.
 - Translations other than Russian and English were made with AI help and are not reviewed by native speakers.
 - The Android build has never been run on a device.
 - Balance was checked by simulation, not by playtesters (see [Gameplay audit](reports/GAMEPLAY_AUDIT.md)).

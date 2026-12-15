@@ -194,5 +194,12 @@
     "seed": "4404",
     "prompt": "1other, solo, full armor, helmet, no face, dark purple armor, plate armor, glowing visor, purple light, cape, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
     "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/tower_keeper_serious": {
+    "file": "assets/art/portrait/tower_keeper_serious.png",
+    "model": "animagine-xl-4.0",
+    "seed": "4404",
+    "prompt": "img2img from neutral, strength 0.5: 1other, solo, full armor, helmet, no face, dark purple armor, plate armor, glowing visor, purple light, cape, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
   }
 }

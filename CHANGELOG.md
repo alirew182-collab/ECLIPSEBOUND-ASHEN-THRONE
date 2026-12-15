@@ -1,14 +1,28 @@
 # Changelog
 
 Version numbers follow [Semantic Versioning](https://semver.org/). The game is pre-release (0.x).
-Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load.
+Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
+(story paths, hero appearance) are optional and filled in when an older save is loaded.
 
 ## [0.9.0] - 2026-12-15
 
 First build that can be played start to finish and is checked by automated tests.
 
 ### Added
-- Real-time field combat: attack, 4 skill slots, dash with invulnerability, block and perfect block,
+- Side-view action: each region is a side-scrolling level with ground steps and one-way ledges; jump,
+  double jump, drop through ledges, a rolling dash with invulnerability, camera that looks ahead. Walking
+  enemies follow you along the ground and hop up steps; wraiths, shadows and drakes fly; boss ground strikes
+  rise as pillars. Boss and tower arenas are side-view too. Touch screens get a JUMP button.
+- Animated characters drawn in code instead of circles: the hero, all 7 NPCs and human enemies as outlined
+  anime-style figures with 9 animation states; wolves, scorpions, golems, drakes, wraiths and shadows with
+  their own bodies. Slash smears, dash afterimages, landing dust, double-jump ring.
+- Hero appearance editor on the creation screen (build, skin, hairstyle, hair colour, eyes, outfit colour,
+  random look), saved with the game and shown on the field, in the HUD and on the hero screen.
+- Painted portraits for all 7 story characters (23 in total) and backgrounds for 5 more regions, generated
+  locally with Animagine XL 4.0 (free, open model). Each character keeps one seed so the face stays the same.
+- Story paths: 7 paths open from choices and flags (some only in later cycles); the journal has a Paths tab.
+- NPC daily schedules with a game clock in the HUD; NPCs show what they are doing.
+- Real-time combat: attack, 4 skill slots, dash with invulnerability, block and perfect block,
   potions, critical hits with a short hit-stop, enemy waves per region, boss lairs with phases.
 - Story director driven by data: 16 dialogues, 16 quests, 10 secret-journal entries, hidden variables,
   8 main endings plus neutral and "false peace", New Game+ ("Memory Echoes").
@@ -44,9 +58,12 @@ First build that can be played start to finish and is checked by automated tests
 - The character creation button "Begin the Journey" is now "Rise": the hero is one of the Returned.
 - Dialogue scenes always showed the capital background: they read a region attribute that does not exist.
 - Russian story text used the word "Пеленка" (swaddling cloth) for the Veil.
+- NPC schedules only matched the exact hour an activity started; the rest of the day showed nothing.
+- Self-test screenshots were taken during the 0.3 s cross-fade and showed two screens at once.
 
 ### Known limits
-- Only Elder Marcus and one background are painted; the rest of the art is procedural.
+- Portraits and backgrounds are AI-generated; field characters are code-drawn, not hand-drawn sprite sheets.
+- Side-view levels are generated from a seed; no hand-made rooms or secrets yet.
 - Translations other than Russian and English need native-speaker review.
 - The Android build has never run on a device.
 

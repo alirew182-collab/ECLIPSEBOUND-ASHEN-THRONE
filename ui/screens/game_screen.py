@@ -148,6 +148,8 @@ class GameScreen(BaseScreen):
         self.field = field
         self.view.set_region(region.id, region.biome)
         self.view.set_field(field, region.biome)
+        bosses = [self.lair["sprite"]] if self.lair and not self.lair["cleared"] else []
+        self.view.prewarm(self.player, [n["id"] for n in self.npcs], region.enemies or [], bosses)
         self.atmosphere.set_biome(region.biome, self.game.quality.get("particles", 0.5)
                                   if self.game.quality.get("ambient", True) else 0.0)
         self.spawn_timer = 0.0

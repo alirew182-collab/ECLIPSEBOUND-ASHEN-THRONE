@@ -3,6 +3,7 @@ monsters, swing trails and impact effects. The rules live in ``world.side_field`
 
 import math
 import random
+import time
 import zlib
 
 import pygame
@@ -116,10 +117,39 @@ class SideView(FieldView):
         self._attack_total = 0.18
         self._last_attack = 0.0
         self.trail = []  # dash afterimages: [x, y, surface, life]
+        self.warm = []  # animation frames still to draw ahead of time (a few per frame)
 
     def set_region(self, region_id, biome):
         self.region_id = region_id
         self.biome = biome
+        art.background(region_id, biome, (1600, 900))  # load and scale now, not in the middle of play
+        _ground_texture(biome)
+
+    def prewarm(self, player, npc_ids=(), enemy_kinds=(), boss_kinds=()):
+        """Queue every animation frame the region will show, so none is drawn for the first time
+        in the middle of a fight (each costs about 0.5 ms; ``update`` spends at most 4 ms per frame)."""
+        look = avatar.hero_look(getattr(player, "appearance", None), player.class_name)
+        jobs = []
+        for state in ("idle", "run", "jump", "fall", "attack", "cast", "dash", "block", "hurt"):
+            frames = 6 if state in ("attack", "cast") else 8
+            for i in range(frames):
+                for right in (True, False):
+                    jobs.append((avatar.render, (look, HERO_HEIGHT, state, (i + 0.5) / frames, right)))
+        for npc_id in npc_ids:
+            for i in range(8):
+                for right in (True, False):
+                    jobs.append((avatar.render, (avatar.preset(npc_id), HERO_HEIGHT, "idle", (i + 0.5) / 8, right)))
+        for kind, boss in [(k, False) for k in enemy_kinds] + [(k, True) for k in boss_kinds]:
+            for state in ("walk", "idle", "windup", "attack", "hurt"):
+                for i in range(8):
+                    for right in (True, False):
+                        jobs.append((self._warm_enemy, (kind, state, (i + 0.5) / 8, right, boss)))
+        self.warm = jobs
+
+    def _warm_enemy(self, kind, state, phase, right, boss):
+        radius = 44 if boss else 21  # the radii FieldEnemy gives bosses and ordinary enemies
+        height = int(radius * (4.6 if kind in monsters.HUMANOIDS else 3.2))
+        self._enemy_surface(kind, height, state, phase, right, boss)
 
     def snap_camera(self):
         f = self.field
@@ -135,6 +165,11 @@ class SideView(FieldView):
 
     def update(self, dt):
         f = self.field
+        if self.warm:
+            deadline = time.perf_counter() + 0.004
+            while self.warm and time.perf_counter() < deadline:
+                func, args = self.warm.pop()
+                func(*args)
         tx, ty = self._target()
         self.cam_x += (tx - self.cam_x) * min(1.0, dt * 5)
         self.cam_y += (ty - self.cam_y) * min(1.0, dt * 4)

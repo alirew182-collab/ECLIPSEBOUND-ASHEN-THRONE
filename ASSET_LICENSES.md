@@ -20,7 +20,7 @@ the rest were generated on the developer's own GPU with `tools/art/generate_loca
 
 | Files | Model | Model license |
 |---|---|---|
-| all 22 portraits in `portrait/` (Marcus 7, Lira 4, Kain 3, Oracle 3, Elena 2, Nexus 2, Tower Keeper 1) | Animagine XL 4.0, run locally | CreativeML Open RAIL++-M |
+| all 23 portraits in `portrait/` (Marcus 7, Lira 4, Kain 3, Oracle 3, Elena 2, Nexus 2, Tower Keeper 2) | Animagine XL 4.0, run locally | CreativeML Open RAIL++-M |
 | `bg/ashen_capital`, `ashen_forest`, `sunken_ruins`, `scar_desert`, `iron_peaks` | Animagine XL 4.0, run locally | CreativeML Open RAIL++-M |
 | `bg/black_castle.jpg` | Z-Image-Turbo (Hugging Face Space) | Apache-2.0 |
 
