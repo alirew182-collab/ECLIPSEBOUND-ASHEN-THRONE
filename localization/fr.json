@@ -103,7 +103,10 @@
   "cat_neutral": "Neutre",
   "cat_secret": "Secrète",
   "cat_eradicated": "Éradication",
-  "hint": "↑↓ choisir · Échap — retour"
+  "hint": "↑↓ choisir · Échap — retour",
+  "seen_count": "Fins principales vues : {count}/{total}",
+  "true_locked": "S'ouvre après toutes les fins principales",
+  "back_to_oracle": "Retour à l'Oracle (autre fin)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D déplacer · W sauter · Espace/clic G attaquer · 1-4 compétences · Maj ruée · Ctrl/clic D parer · H potion · E parler · I C K Q M J menus · Échap pause",
   "you_died": "Vous êtes tombé",
   "respawn": "Appuyez sur une touche pour renaître dans la capitale",
-  "clock": "Jour {day}, {time}"
+  "clock": "Jour {day}, {time}",
+  "goal_via": "→ par {region}"
  },
  "combat": {
   "miss": "Raté",
@@ -217,7 +221,8 @@
   "relation_up": "{name} s'en souviendra.",
   "relation_down": "{name} n'a pas apprécié.",
   "choice_recorded": "Votre choix aura des conséquences…",
-  "path_opened": "Nouvelle voie : {name}"
+  "path_opened": "Nouvelle voie : {name}",
+  "tower_memory": "Étage {floor} : un souvenir d'un cycle passé revient."
  },
  "save": {
   "title_save": "Sauvegarder",
@@ -409,7 +414,8 @@
   "not_connected": "Aucune route n'y mène d'ici",
   "sealed_hint": "Scellé — vainquez d'abord le Colosse de fer",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ choisir une région · Entrée — voyager · Échap — retour"
+  "hint": "↑↓ choisir une région · Entrée — voyager · Échap — retour",
+  "tower_gate": "Tour des Épreuves"
  },
  "dialogue": {
   "continue": "▼ Cliquez ou Entrée",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Historique",
   "log_title": "Historique du dialogue",
-  "hint": "Entrée/clic — suite · Ctrl — passer le texte lu · A — auto · L — historique · Échap — fermer"
+  "hint": "Entrée/clic — suite · Ctrl — passer le texte lu · A — auto · L — historique · Échap — fermer",
+  "locked": "Verrouillé : {hint}"
  },
  "shop": {
   "title": "Marchande",

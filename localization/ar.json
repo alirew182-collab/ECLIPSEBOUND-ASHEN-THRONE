@@ -103,7 +103,10 @@
   "cat_neutral": "المحايدة",
   "cat_secret": "السرية",
   "cat_eradicated": "الإبادة",
-  "hint": "↑↓ اختيار · Esc — رجوع"
+  "hint": "↑↓ اختيار · Esc — رجوع",
+  "seen_count": "النهايات الرئيسية المشاهدة: {count}/{total}",
+  "true_locked": "يُفتح بعد كل النهايات الرئيسية",
+  "back_to_oracle": "العودة إلى العرّافة (نهاية أخرى)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D حركة · W قفز · مسافة/نقر أيسر هجوم · 1-4 مهارات · Shift اندفاع · Ctrl/نقر أيمن صد · H جرعة · E تحدث · I C K Q M J القوائم · Esc إيقاف مؤقت",
   "you_died": "لقد سقطت",
   "respawn": "اضغط أي مفتاح لتنهض من جديد في العاصمة",
-  "clock": "اليوم {day}، {time}"
+  "clock": "اليوم {day}، {time}",
+  "goal_via": "← عبر: {region}"
  },
  "combat": {
   "miss": "إخفاق",
@@ -217,7 +221,8 @@
   "relation_up": "سيتذكر {name} هذا.",
   "relation_down": "لم يعجب ذلك {name}.",
   "choice_recorded": "لاختيارك عواقب…",
-  "path_opened": "طريق جديد: {name}"
+  "path_opened": "طريق جديد: {name}",
+  "tower_memory": "الطابق {floor}: عادت ذكرى من دورة سابقة."
  },
  "save": {
   "title_save": "حفظ اللعبة",
@@ -409,7 +414,8 @@
   "not_connected": "لا طريق يؤدي إلى هناك من هنا",
   "sealed_hint": "مختوم — اهزم العملاق الحديدي أولًا",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ اختر منطقة · Enter — سفر · Esc — رجوع"
+  "hint": "↑↓ اختر منطقة · Enter — سفر · Esc — رجوع",
+  "tower_gate": "برج الاختبارات"
  },
  "dialogue": {
   "continue": "▼ انقر أو اضغط Enter",
@@ -417,7 +423,8 @@
   "auto": "تلقائي",
   "log": "السجل",
   "log_title": "سجل الحوار",
-  "hint": "Enter/نقرة — التالي · Ctrl — تخطي المقروء · A — تلقائي · L — السجل · Esc — إغلاق"
+  "hint": "Enter/نقرة — التالي · Ctrl — تخطي المقروء · A — تلقائي · L — السجل · Esc — إغلاق",
+  "locked": "مغلق: {hint}"
  },
  "shop": {
   "title": "التاجرة",

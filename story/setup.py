@@ -33,6 +33,9 @@ def _attach_routes(player):
 
 def _attach_endings(player):
     manager = player.ending_manager
+    known = {ed["ending_id"] for ed in content.load("story_endings").get("endings", [])}
+    for gone in [eid for eid in manager.endings if eid not in known]:  # endings removed in 0.11
+        del manager.endings[gone]
     for ed in content.load("story_endings").get("endings", []):
         old = manager.endings.get(ed["ending_id"])
         ending = Ending(ed["ending_id"], ed.get("name", ed["ending_id"]), ed.get("category", "neutral"),
@@ -46,6 +49,9 @@ def _attach_endings(player):
 
 def _attach_secrets(player):
     journal = player.secret_journal
+    known = {sd["entry_id"] for sd in content.load("story_secrets").get("secrets", [])}
+    for gone in [eid for eid in journal.entries if eid not in known]:
+        del journal.entries[gone]
     for sd in content.load("story_secrets").get("secrets", []):
         old = journal.entries.get(sd["entry_id"])
         entry = SecretEntry(sd["entry_id"], sd.get("title", sd["entry_id"]), sd.get("category", "lore"),

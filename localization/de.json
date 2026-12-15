@@ -103,7 +103,10 @@
   "cat_neutral": "Neutrales",
   "cat_secret": "Geheimes",
   "cat_eradicated": "Ausgelöscht",
-  "hint": "↑↓ wählen · Esc — zurück"
+  "hint": "↑↓ wählen · Esc — zurück",
+  "seen_count": "Gesehene Hauptenden: {count}/{total}",
+  "true_locked": "Öffnet sich nach allen Hauptenden",
+  "back_to_oracle": "Zurück zum Orakel (anderes Ende)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D bewegen · W springen · Leertaste/LMT Angriff · 1-4 Fertigkeiten · Shift Sprint · Strg/RMT Block · H Trank · E reden · I C K Q M J Menüs · Esc Pause",
   "you_died": "Du bist gefallen",
   "respawn": "Beliebige Taste, um in der Hauptstadt wieder aufzuerstehen",
-  "clock": "Tag {day}, {time}"
+  "clock": "Tag {day}, {time}",
+  "goal_via": "→ über {region}"
  },
  "combat": {
   "miss": "Verfehlt",
@@ -217,7 +221,8 @@
   "relation_up": "{name} wird sich daran erinnern.",
   "relation_down": "{name} gefiel das nicht.",
   "choice_recorded": "Deine Wahl hat Folgen…",
-  "path_opened": "Neuer Pfad: {name}"
+  "path_opened": "Neuer Pfad: {name}",
+  "tower_memory": "Ebene {floor}: Eine Erinnerung an einen früheren Zyklus kehrt zurück."
  },
  "save": {
   "title_save": "Spiel speichern",
@@ -409,7 +414,8 @@
   "not_connected": "Von hier führt kein Weg dorthin",
   "sealed_hint": "Versiegelt — besiege zuerst den Eisernen Koloss",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ Region wählen · Enter — reisen · Esc — zurück"
+  "hint": "↑↓ Region wählen · Enter — reisen · Esc — zurück",
+  "tower_gate": "Turm der Prüfungen"
  },
  "dialogue": {
   "continue": "▼ Klicken oder Enter",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Verlauf",
   "log_title": "Dialogverlauf",
-  "hint": "Enter/Klick — weiter · Strg — Gelesenes überspringen · A — Auto · L — Verlauf · Esc — schließen"
+  "hint": "Enter/Klick — weiter · Strg — Gelesenes überspringen · A — Auto · L — Verlauf · Esc — schließen",
+  "locked": "Gesperrt: {hint}"
  },
  "shop": {
   "title": "Händlerin",

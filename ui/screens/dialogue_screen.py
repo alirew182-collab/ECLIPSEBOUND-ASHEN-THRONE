@@ -145,6 +145,9 @@ class DialogueScreen(BaseScreen):
         if not (0 <= index < len(self.choices)):
             return
         choice = self.choices[index]
+        if choice.get("_locked"):
+            self.sound.play_sfx("error")
+            return
         self.sound.play_sfx("menu_select")
         self._remember(self.speaker_name(), self.current_line())
         self._remember(self.player.name, self._text(choice.get("text")))
@@ -383,6 +386,13 @@ class DialogueScreen(BaseScreen):
             if selected:
                 pygame.draw.polygon(surface, COLOR_GOLD, [(rect.x - 18, rect.centery - 8), (rect.x - 6, rect.centery),
                                                           (rect.x - 18, rect.centery + 8)])
+            if choice.get("_locked"):
+                ending = next((e for e in content.load("story_endings").get("endings", [])
+                               if e["ending_id"] == choice.get("locked_ending")), {})
+                self.ui.draw_text(surface, t("dialogue.locked", hint=self._text(ending.get("secret_hint"))),
+                                  rect.x + 18, rect.y + 16, size=15, color=(150, 140, 135), width=rect.width - 36,
+                                  max_lines=1)
+                continue
             self.ui.draw_text(surface, f"{i + 1}. {self._text(choice.get('text'))}", rect.x + 18, rect.y + 14,
                               size=19, color=COLOR_GOLD if selected else COLOR_TEXT, width=rect.width - 36,
                               max_lines=1)

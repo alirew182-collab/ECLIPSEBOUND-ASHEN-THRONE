@@ -53,115 +53,28 @@
         "ar": "{player_name} يحطّم العجلة. تستمر الدورة — لكنها هذه المرة تُكتب بأيدٍ حيّة."
       },
       "secret_hint": {
-        "en": "Uncover the ancient truth across playthroughs and tell the Oracle you will break the cycle.",
-        "ru": "Раскрой древнюю истину за несколько прохождений и скажи Оракулу, что разорвёшь цикл.",
-        "kk": "Бірнеше ойын бойы көне шындықты ашып, Әулиеге циклді бұзатыныңызды айтыңыз.",
-        "de": "Enthülle über mehrere Durchgänge die uralte Wahrheit und sage dem Orakel, dass du den Zyklus brechen wirst.",
-        "fr": "Dévoilez la vérité ancienne au fil des parties et dites à l'Oracle que vous briserez le cycle.",
-        "es": "Desvela la verdad ancestral a lo largo de varias partidas y dile al Oráculo que romperás el ciclo.",
-        "pt": "Revele a verdade antiga ao longo das jogadas e diga ao Oráculo que você vai quebrar o ciclo.",
-        "it": "Svela l'antica verità nel corso delle partite e di' all'Oracolo che spezzerai il ciclo.",
-        "pl": "Odkryj pradawną prawdę w kolejnych podejściach i powiedz Wyroczni, że przerwiesz cykl.",
-        "tr": "Oyunlar boyunca kadim gerçeği ortaya çıkar ve Kâhin'e döngüyü kıracağını söyle.",
-        "zh": "在多周目中揭开远古的真相，并告诉神谕者你将打破轮回。",
-        "ja": "周回を重ねて古の真実を解き明かし、神託者に円環を断ち切ると告げよう。",
-        "ko": "여러 회차에 걸쳐 고대의 진실을 밝혀내고, 신탁자에게 순환을 끊겠다고 말하라.",
-        "ar": "اكشف الحقيقة القديمة عبر عدة جولات وأخبر العرّافة أنك ستكسر الدورة."
+        "en": "See the six other endings, then return to the Oracle.",
+        "ru": "Увидьте остальные шесть концовок и вернитесь к Оракулу.",
+        "kk": "Қалған алты соңды көріп, Әулиеге қайта оралыңыз.",
+        "de": "Sieh die sechs anderen Enden und kehre dann zum Orakel zurück.",
+        "fr": "Voyez les six autres fins, puis revenez à l'Oracle.",
+        "es": "Ve los otros seis finales y vuelve al Oráculo.",
+        "pt": "Veja os outros seis finais e volte ao Oráculo.",
+        "it": "Vedi gli altri sei finali, poi torna dall'Oracolo.",
+        "pl": "Zobacz pozostałe sześć zakończeń i wróć do Wyroczni.",
+        "tr": "Diğer altı sonu gör, sonra Kâhin'e dön.",
+        "zh": "看过其余六个结局后，再回到神谕者面前。",
+        "ja": "他の六つの結末を見届け、神託者のもとへ戻る。",
+        "ko": "나머지 여섯 결말을 본 뒤 신탁자에게 돌아간다.",
+        "ar": "شاهد النهايات الست الأخرى، ثم عد إلى العرّافة."
       },
       "unlock_conditions": {
         "ending_flags": [
           "end_true_unlock"
         ],
-        "flags": {
-          "oracle_truth_told": true
-        },
-        "variables": {
-          "knowledge": 70,
-          "ancient_truth": 70
-        },
-        "min_playthroughs": 2
+        "endings_seen": 6
       },
-      "requires_ng_plus": true
-    },
-    {
-      "ending_id": "end_secret_veil",
-      "category": "secret",
-      "priority": 90,
-      "name": {
-        "en": "Voice from the Veil",
-        "ru": "Голос из-за Завесы",
-        "kk": "Перде арғы дауыс",
-        "de": "Stimme aus dem Schleier",
-        "fr": "Voix du Voile",
-        "es": "Voz desde el Velo",
-        "pt": "Voz do Véu",
-        "it": "Voce dal Velo",
-        "pl": "Głos zza Zasłony",
-        "tr": "Peçenin ardından ses",
-        "zh": "帷幕彼端之声",
-        "ja": "帳の彼方の声",
-        "ko": "장막 너머의 목소리",
-        "ar": "صوت من وراء الحجاب"
-      },
-      "description": {
-        "en": "The hero leaves the world of Ashar through the Veil of Fulfilment.",
-        "ru": "Герой покидает мир Ашар через Завесу Свершения.",
-        "kk": "Батыр Ашар әлемін Кемелдік пердесі арқылы тастап кетеді.",
-        "de": "Der Held verlässt die Welt von Ashar durch den Schleier der Erfüllung.",
-        "fr": "Le héros quitte le monde d'Ashar par le Voile de l'Accomplissement.",
-        "es": "El héroe abandona el mundo de Ashar a través del Velo de la Plenitud.",
-        "pt": "O herói deixa o mundo de Ashar pelo Véu da Plenitude.",
-        "it": "L'eroe lascia il mondo di Ashar attraverso il Velo del Compimento.",
-        "pl": "Bohater opuszcza świat Ashar przez Zasłonę Spełnienia.",
-        "tr": "Kahraman Ashar dünyasını Tamamlanış Peçesi'nden geçerek terk eder.",
-        "zh": "英雄穿过圆满之幕，离开了阿夏的世界。",
-        "ja": "英雄は成就の帳を越え、アシャルの世界を去る。",
-        "ko": "영웅은 성취의 장막을 지나 아샤르의 세계를 떠난다.",
-        "ar": "يغادر البطل عالم آشار عبر حجاب الاكتمال."
-      },
-      "epilogue_text": {
-        "en": "{player_name} steps through the Veil. The world goes on without its Returned. Nobody knows if it is saved.",
-        "ru": "{player_name} уходит сквозь Завесу. Мир живёт дальше без своего Возрождённого. Спасён ли он — неизвестно.",
-        "kk": "{player_name} Пердеден өтеді. Әлем өзінің Оралғанынсыз өмір сүре береді. Оның құтқарылғанын ешкім білмейді.",
-        "de": "{player_name} tritt durch den Schleier. Die Welt geht ohne ihren Wiedergekehrten weiter. Niemand weiß, ob sie gerettet ist.",
-        "fr": "{player_name} franchit le Voile. Le monde continue sans son Revenu. Nul ne sait s'il est sauvé.",
-        "es": "{player_name} cruza el Velo. El mundo sigue sin su Retornado. Nadie sabe si está a salvo.",
-        "pt": "{player_name} atravessa o Véu. O mundo segue sem seu Retornado. Ninguém sabe se ele foi salvo.",
-        "it": "{player_name} attraversa il Velo. Il mondo va avanti senza il suo Ritornato. Nessuno sa se sia salvo.",
-        "pl": "{player_name} przechodzi przez Zasłonę. Świat trwa bez swojego Powracającego. Nikt nie wie, czy jest ocalony.",
-        "tr": "{player_name} Peçe'den geçer. Dünya Dönen'i olmadan devam eder. Kurtulup kurtulmadığını kimse bilmez.",
-        "zh": "{player_name} 走过帷幕。世界在失去它的归来者之后继续前行。没人知道它是否得救。",
-        "ja": "{player_name} は帳を越えた。世界は帰還者を失ったまま続いていく。救われたのかどうか、誰も知らない。",
-        "ko": "{player_name}은(는) 장막을 넘는다. 세계는 귀환자 없이 계속된다. 세계가 구원받았는지는 아무도 모른다.",
-        "ar": "{player_name} يعبر الحجاب. يمضي العالم دون عائده. لا أحد يعلم إن كان قد نجا."
-      },
-      "secret_hint": {
-        "en": "Recover your forgotten memories and learn what Nexus really is.",
-        "ru": "Верни забытые воспоминания и узнай, кто такой Нексус на самом деле.",
-        "kk": "Ұмытылған естеліктеріңізді қайтарып, Нексустың шын мәнінде кім екенін біліңіз.",
-        "de": "Hole deine vergessenen Erinnerungen zurück und finde heraus, was Nexus wirklich ist.",
-        "fr": "Retrouvez vos souvenirs oubliés et découvrez ce qu'est vraiment Nexus.",
-        "es": "Recupera tus recuerdos olvidados y descubre qué es Nexus en realidad.",
-        "pt": "Recupere suas memórias esquecidas e descubra o que Nexus realmente é.",
-        "it": "Recupera i tuoi ricordi perduti e scopri cosa sia davvero Nexus.",
-        "pl": "Odzyskaj zapomniane wspomnienia i dowiedz się, czym naprawdę jest Nexus.",
-        "tr": "Unutulmuş anılarını geri kazan ve Nexus'un gerçekte ne olduğunu öğren.",
-        "zh": "找回被遗忘的记忆，弄清奈克萨斯的真正身份。",
-        "ja": "忘れられた記憶を取り戻し、ネクサスの正体を知ろう。",
-        "ko": "잊힌 기억을 되찾고 넥서스의 정체를 알아내라.",
-        "ar": "استعد ذكرياتك المنسية واكتشف حقيقة نيكسوس."
-      },
-      "unlock_conditions": {
-        "flags": {
-          "nexus_reveal": true,
-          "nexus_vision": true
-        },
-        "variables": {
-          "forgotten_memories": 60
-        },
-        "min_playthroughs": 2
-      },
-      "requires_ng_plus": true
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_secret_lira",
@@ -216,108 +129,27 @@
         "ar": "تحمل ليرا ذكرى {player_name} إلى الدورة التالية. وتصبح أسطورة عالم جديد."
       },
       "secret_hint": {
-        "en": "Finish Lira's quest and earn her complete trust.",
-        "ru": "Выполни задание Лиры и заслужи её полное доверие.",
-        "kk": "Лираның тапсырмасын аяқтап, оның толық сеніміне ие болыңыз.",
-        "de": "Schließe Liras Quest ab und gewinne ihr volles Vertrauen.",
-        "fr": "Terminez la quête de Lira et gagnez sa pleine confiance.",
-        "es": "Completa la misión de Lira y gánate toda su confianza.",
-        "pt": "Conclua a missão de Lira e conquiste toda a confiança dela.",
-        "it": "Completa la missione di Lira e conquista la sua piena fiducia.",
-        "pl": "Ukończ zadanie Liry i zdobądź jej pełne zaufanie.",
-        "tr": "Lira'nın görevini tamamla ve onun tam güvenini kazan.",
-        "zh": "完成莉拉的任务，赢得她全部的信任。",
-        "ja": "リラのクエストを達成し、彼女の信頼を完全に得よう。",
-        "ko": "리라의 퀘스트를 완료하고 그녀의 완전한 신뢰를 얻어라.",
-        "ar": "أكمل مهمة ليرا واكسب ثقتها الكاملة."
+        "en": "Finish \"Lira's Brother\" before the Black Castle, then choose Lira at the Oracle.",
+        "ru": "Завершите «Брат Лиры» до Чёрного замка, затем выберите Лиру у Оракула.",
+        "kk": "Қара қамалға дейін «Лираның ағасы» тапсырмасын аяқтап, Әулиенің алдында Лираны таңдаңыз.",
+        "de": "Schließe „Liras Bruder“ vor der Schwarzen Burg ab und wähle dann Lira beim Orakel.",
+        "fr": "Terminez « Le frère de Lira » avant le Château Noir, puis choisissez Lira chez l'Oracle.",
+        "es": "Completa «El hermano de Lira» antes del Castillo Negro y elige a Lira ante el Oráculo.",
+        "pt": "Conclua \"O irmão de Lira\" antes do Castelo Negro e escolha Lira no Oráculo.",
+        "it": "Completa «Il fratello di Lira» prima del Castello Nero, poi scegli Lira dall'Oracolo.",
+        "pl": "Ukończ „Brat Liry” przed Czarnym Zamkiem, a potem wybierz Lirę u Wyroczni.",
+        "tr": "Kara Kale'den önce \"Lira'nın kardeşi\"ni bitir, sonra Kâhin'de Lira'yı seç.",
+        "zh": "在前往黑色城堡前完成「莉拉的哥哥」，然后在神谕者面前选择莉拉。",
+        "ja": "黒の城の前に「リラの兄」を終え、神託者の前でリラを選ぶ。",
+        "ko": "검은 성에 가기 전에 「리라의 오빠」를 끝내고 신탁자 앞에서 리라를 선택한다.",
+        "ar": "أكمل «شقيق ليرا» قبل القلعة السوداء، ثم اختر ليرا عند العرّافة."
       },
       "unlock_conditions": {
-        "flags": {
-          "lira_secret_quest_done": true
-        },
-        "variables": {
-          "lira_trust": 60,
-          "trust": 60
-        }
+        "ending_flags": [
+          "end_secret_lira_unlock"
+        ]
       },
       "requires_ng_plus": false
-    },
-    {
-      "ending_id": "end_secret_guardian",
-      "category": "secret",
-      "priority": 80,
-      "name": {
-        "en": "Eternal Guardian",
-        "ru": "Вечный Страж",
-        "kk": "Мәңгілік күзетші",
-        "de": "Ewiger Wächter",
-        "fr": "Gardien éternel",
-        "es": "Guardián eterno",
-        "pt": "Guardião eterno",
-        "it": "Guardiano eterno",
-        "pl": "Wieczny Strażnik",
-        "tr": "Ebedî Muhafız",
-        "zh": "永恒守护者",
-        "ja": "永遠の守護者",
-        "ko": "영원한 수호자",
-        "ar": "الحارس الأبدي"
-      },
-      "description": {
-        "en": "The hero stays in the Tower as its new Guardian.",
-        "ru": "Герой остаётся в Башне как её новый Страж.",
-        "kk": "Батыр Мұнарада оның жаңа Күзетшісі болып қалады.",
-        "de": "Der Held bleibt als neuer Wächter im Turm.",
-        "fr": "Le héros reste dans la Tour comme son nouveau Gardien.",
-        "es": "El héroe se queda en la Torre como su nuevo Guardián.",
-        "pt": "O herói permanece na Torre como seu novo Guardião.",
-        "it": "L'eroe resta nella Torre come suo nuovo Guardiano.",
-        "pl": "Bohater zostaje w Wieży jako jej nowy Strażnik.",
-        "tr": "Kahraman Kule'nin yeni Muhafızı olarak orada kalır.",
-        "zh": "英雄留在塔中，成为新的守护者。",
-        "ja": "英雄は新たな守護者として塔に留まる。",
-        "ko": "영웅은 탑의 새로운 수호자로 남는다.",
-        "ar": "يبقى البطل في البرج حارسًا جديدًا له."
-      },
-      "epilogue_text": {
-        "en": "The Tower endures. {player_name} becomes its eternal keeper, and the floors remember a new name.",
-        "ru": "Башня стоит. {player_name} становится её вечным хранителем, а этажи запоминают новое имя.",
-        "kk": "Мұнара тұрады. {player_name} оның мәңгілік сақтаушысына айналады, ал қабаттар жаңа есімді есте сақтайды.",
-        "de": "Der Turm besteht fort. {player_name} wird sein ewiger Hüter, und die Ebenen erinnern sich an einen neuen Namen.",
-        "fr": "La Tour perdure. {player_name} devient son gardien éternel, et les étages se souviennent d'un nouveau nom.",
-        "es": "La Torre perdura. {player_name} se convierte en su guardián eterno, y los pisos recuerdan un nombre nuevo.",
-        "pt": "A Torre resiste. {player_name} se torna seu guardião eterno, e os andares se lembram de um novo nome.",
-        "it": "La Torre resiste. {player_name} diventa il suo custode eterno, e i piani ricordano un nuovo nome.",
-        "pl": "Wieża trwa. {player_name} zostaje jej wiecznym strażnikiem, a piętra zapamiętują nowe imię.",
-        "tr": "Kule ayakta kalır. {player_name} onun ebedî bekçisi olur ve katlar yeni bir adı hatırlar.",
-        "zh": "高塔屹立不倒。{player_name} 成为它永恒的守护者，每一层都记住了一个新的名字。",
-        "ja": "塔は在り続ける。{player_name} はその永遠の番人となり、各階は新たな名を刻む。",
-        "ko": "탑은 굳건히 서 있다. {player_name}은(는) 탑의 영원한 파수꾼이 되고, 각 층은 새로운 이름을 기억한다.",
-        "ar": "يصمد البرج. يصبح {player_name} حارسه الأبدي، وتتذكر الطوابق اسمًا جديدًا."
-      },
-      "secret_hint": {
-        "en": "Conquer every floor of the Tower of Trials.",
-        "ru": "Пройди все этажи Башни Испытаний.",
-        "kk": "Сынақтар мұнарасының әр қабатын бағындырыңыз.",
-        "de": "Bezwinge jede Ebene des Turms der Prüfungen.",
-        "fr": "Conquérez chaque étage de la Tour des Épreuves.",
-        "es": "Conquista todos los pisos de la Torre de las Pruebas.",
-        "pt": "Conquiste todos os andares da Torre das Provações.",
-        "it": "Conquista ogni piano della Torre delle Prove.",
-        "pl": "Zdobądź każde piętro Wieży Prób.",
-        "tr": "Sınavlar Kulesi'nin her katını fethet.",
-        "zh": "征服试炼之塔的每一层。",
-        "ja": "試練の塔の全階層を制覇しよう。",
-        "ko": "시련의 탑의 모든 층을 정복하라.",
-        "ar": "اغزُ كل طابق من برج الاختبارات."
-      },
-      "unlock_conditions": {
-        "flags": {
-          "tower_conquered": true
-        },
-        "variables": {
-          "knowledge": 40
-        }
-      }
     },
     {
       "ending_id": "end_eradicated",
@@ -372,13 +204,27 @@
         "ar": "تتولى الرهبنة السيطرة. لم تعد الطائفة موجودة — ولا أحد يسأل عمّا ستصير إليه الرهبنة."
       },
       "unlock_conditions": {
-        "flags": {
-          "cult_eradicated": true
-        },
-        "variables": {
-          "hidden_reputation": 40
-        }
-      }
+        "ending_flags": [
+          "end_eradicated_unlock"
+        ]
+      },
+      "secret_hint": {
+        "en": "Finish \"Roots of the Deep\" before the Black Castle, then choose it at the Oracle.",
+        "ru": "Завершите «Корни Глубины» до Чёрного замка, затем выберите это у Оракула.",
+        "kk": "Қара қамалға дейін «Тереңдіктің тамыры» тапсырмасын аяқтап, Әулиенің алдында соны таңдаңыз.",
+        "de": "Schließe „Wurzeln der Tiefe“ vor der Schwarzen Burg ab und wähle es dann beim Orakel.",
+        "fr": "Terminez « Racines des Profondeurs » avant le Château Noir, puis choisissez-le chez l'Oracle.",
+        "es": "Completa «Raíces de lo Profundo» antes del Castillo Negro y elígelo ante el Oráculo.",
+        "pt": "Conclua \"Raízes das Profundezas\" antes do Castelo Negro e escolha isso no Oráculo.",
+        "it": "Completa «Radici dell'Abisso» prima del Castello Nero, poi sceglilo dall'Oracolo.",
+        "pl": "Ukończ „Korzenie Głębin” przed Czarnym Zamkiem, a potem wybierz to u Wyroczni.",
+        "tr": "Kara Kale'den önce \"Derinliğin kökleri\"ni bitir, sonra Kâhin'de bunu seç.",
+        "zh": "在前往黑色城堡前完成「深渊之根」，然后在神谕者面前选择它。",
+        "ja": "黒の城の前に「深淵の根」を終え、神託者の前でそれを選ぶ。",
+        "ko": "검은 성에 가기 전에 「심연의 뿌리」를 끝내고 신탁자 앞에서 그것을 선택한다.",
+        "ar": "أكمل «جذور الأعماق» قبل القلعة السوداء، ثم اختره عند العرّافة."
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_worst",
@@ -435,11 +281,25 @@
       "unlock_conditions": {
         "ending_flags": [
           "end_worst_unlock"
-        ],
-        "variables": {
-          "world_corruption": 60
-        }
-      }
+        ]
+      },
+      "secret_hint": {
+        "en": "At the Oracle, let the world burn.",
+        "ru": "У Оракула позвольте миру сгореть.",
+        "kk": "Әулиенің алдында әлемнің өртенуіне жол беріңіз.",
+        "de": "Lass beim Orakel die Welt brennen.",
+        "fr": "Chez l'Oracle, laissez le monde brûler.",
+        "es": "Ante el Oráculo, deja que el mundo arda.",
+        "pt": "No Oráculo, deixe o mundo queimar.",
+        "it": "Dall'Oracolo, lascia bruciare il mondo.",
+        "pl": "U Wyroczni pozwól światu spłonąć.",
+        "tr": "Kâhin'de dünyanın yanmasına izin ver.",
+        "zh": "在神谕者面前任由世界燃烧。",
+        "ja": "神託者の前で、世界を燃やすに任せる。",
+        "ko": "신탁자 앞에서 세상이 불타도록 둔다.",
+        "ar": "عند العرّافة، دع العالم يحترق."
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_bad",
@@ -494,13 +354,27 @@
         "ar": "الختم ضعيف. السكون يعود. {player_name} ينجو — وحيدًا."
       },
       "unlock_conditions": {
-        "variables": {
-          "betrayal": 30
-        },
-        "max_variables": {
-          "moral_alignment": -20
-        }
-      }
+        "ending_flags": [
+          "end_bad_unlock"
+        ]
+      },
+      "secret_hint": {
+        "en": "At the Oracle, refuse to choose.",
+        "ru": "У Оракула откажитесь выбирать.",
+        "kk": "Әулиенің алдында таңдаудан бас тартыңыз.",
+        "de": "Verweigere beim Orakel die Wahl.",
+        "fr": "Chez l'Oracle, refusez de choisir.",
+        "es": "Ante el Oráculo, niégate a elegir.",
+        "pt": "No Oráculo, recuse-se a escolher.",
+        "it": "Dall'Oracolo, rifiuta di scegliere.",
+        "pl": "U Wyroczni odmów wyboru.",
+        "tr": "Kâhin'de seçim yapmayı reddet.",
+        "zh": "在神谕者面前拒绝选择。",
+        "ja": "神託者の前で、選ぶことを拒む。",
+        "ko": "신탁자 앞에서 선택을 거부한다.",
+        "ar": "عند العرّافة، ارفض الاختيار."
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_good",
@@ -557,14 +431,25 @@
       "unlock_conditions": {
         "ending_flags": [
           "end_good_unlock"
-        ],
-        "variables": {
-          "trust": 60
-        },
-        "max_variables": {
-          "world_corruption": 30
-        }
-      }
+        ]
+      },
+      "secret_hint": {
+        "en": "At the Oracle, choose to seal Ashron again.",
+        "ru": "У Оракула выберите снова запечатать Ашрона.",
+        "kk": "Әулиенің алдында Ашронды қайта мөрлеуді таңдаңыз.",
+        "de": "Wähle beim Orakel, Ashron erneut zu versiegeln.",
+        "fr": "Chez l'Oracle, choisissez de sceller Ashron à nouveau.",
+        "es": "Ante el Oráculo, elige volver a sellar a Ashron.",
+        "pt": "No Oráculo, escolha selar Ashron de novo.",
+        "it": "Dall'Oracolo, scegli di sigillare di nuovo Ashron.",
+        "pl": "U Wyroczni wybierz ponowne zapieczętowanie Ashrona.",
+        "tr": "Kâhin'de Ashron'u yeniden mühürlemeyi seç.",
+        "zh": "在神谕者面前选择再次封印阿什隆。",
+        "ja": "神託者の前で、アシュロンを再び封じることを選ぶ。",
+        "ko": "신탁자 앞에서 아쉬론을 다시 봉인하기를 선택한다.",
+        "ar": "عند العرّافة، اختر ختم آشرون من جديد."
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_neutral",
@@ -619,10 +504,27 @@
         "ar": "أُجّل السكون إلى أجل غير مسمى. الحياة تستمر."
       },
       "unlock_conditions": {
-        "variables": {
-          "moral_alignment": 0
-        }
-      }
+        "ending_flags": [
+          "end_neutral_unlock"
+        ]
+      },
+      "secret_hint": {
+        "en": "At the Oracle, return the Hearts to the elements.",
+        "ru": "У Оракула верните Сердца стихиям.",
+        "kk": "Әулиенің алдында Жүректерді стихияларға қайтарыңыз.",
+        "de": "Gib beim Orakel die Herzen den Elementen zurück.",
+        "fr": "Chez l'Oracle, rendez les Cœurs aux éléments.",
+        "es": "Ante el Oráculo, devuelve los Corazones a los elementos.",
+        "pt": "No Oráculo, devolva os Corações aos elementos.",
+        "it": "Dall'Oracolo, restituisci i Cuori agli elementi.",
+        "pl": "U Wyroczni oddaj Serca żywiołom.",
+        "tr": "Kâhin'de Kalpleri elementlere geri ver.",
+        "zh": "在神谕者面前把心脏还给元素。",
+        "ja": "神託者の前で、心臓を元素に還す。",
+        "ko": "신탁자 앞에서 심장을 원소에게 돌려준다.",
+        "ar": "عند العرّافة، أعد القلبين إلى العناصر."
+      },
+      "requires_ng_plus": false
     },
     {
       "ending_id": "end_false",
@@ -677,22 +579,15 @@
         "ar": "أُجّلت الكارثة ولم تُمنع. سيعود السكون."
       },
       "secret_hint": {
-        "en": "New hints open for the next playthrough.",
-        "ru": "Для следующего прохождения откроются новые подсказки.",
-        "kk": "Келесі ойын үшін жаңа кеңестер ашылады.",
-        "de": "Für den nächsten Durchgang öffnen sich neue Hinweise.",
-        "fr": "De nouveaux indices s'ouvrent pour la prochaine partie.",
-        "es": "Se abren nuevas pistas para la próxima partida.",
-        "pt": "Novas pistas se abrem para a próxima jogada.",
-        "it": "Si aprono nuovi indizi per la prossima partita.",
-        "pl": "Na następne podejście otwierają się nowe wskazówki.",
-        "tr": "Bir sonraki oyun için yeni ipuçları açılıyor.",
-        "zh": "下一周目将开放新的线索。",
-        "ja": "次の周回で新たなヒントが解放される。",
-        "ko": "다음 회차에 새로운 단서가 열린다.",
-        "ar": "تُفتح تلميحات جديدة للجولة التالية."
+        "en": "At the Oracle, ask her to let you forget.",
+        "ru": "У Оракула попросите позволить вам забыть."
       },
-      "unlock_conditions": {}
+      "unlock_conditions": {
+        "ending_flags": [
+          "end_false_unlock"
+        ]
+      },
+      "requires_ng_plus": false
     }
   ]
 }

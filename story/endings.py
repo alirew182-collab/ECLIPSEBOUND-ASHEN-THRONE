@@ -1,5 +1,28 @@
 
 
+TRUE_ENDING = "end_true"
+# Endings seen in any playthrough on this device (from the NG+ profile); set by the game.
+_seen = set()
+
+
+def set_seen(ending_ids):
+    _seen.clear()
+    _seen.update(e for e in ending_ids if e)
+
+
+def normal_ending_ids():
+    from story import content
+    return [e["ending_id"] for e in content.load("story_endings").get("endings", []) if e["ending_id"] != TRUE_ENDING]
+
+
+def seen_normal():
+    return _seen.intersection(normal_ending_ids())
+
+
+def all_normal_seen():
+    return len(seen_normal()) >= len(normal_ending_ids())
+
+
 class Ending:
     """Одна концовка с условиями открытия и описанием."""
 
@@ -42,6 +65,9 @@ class Ending:
         for flag_id, required in self.unlock_conditions.get("route_flags", {}).items():
             if story_flags.has_route_flag(flag_id) != required:
                 return False
+        need = self.unlock_conditions.get("endings_seen")
+        if need and len(seen_normal()) < need:
+            return False
         # Количество прохождений
         min_playthroughs = self.unlock_conditions.get("min_playthroughs", 1)
         if playthrough_count < min_playthroughs:

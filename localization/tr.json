@@ -103,7 +103,10 @@
   "cat_neutral": "Tarafsız",
   "cat_secret": "Gizli",
   "cat_eradicated": "Yok oluş",
-  "hint": "↑↓ seç · Esc — geri"
+  "hint": "↑↓ seç · Esc — geri",
+  "seen_count": "Görülen ana sonlar: {count}/{total}",
+  "true_locked": "Tüm ana sonlardan sonra açılır",
+  "back_to_oracle": "Kâhin'e dön (başka son)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D hareket · W zıpla · Boşluk/sol tık saldırı · 1-4 yetenek · Shift atılma · Ctrl/sağ tık blok · H iksir · E konuş · I C K Q M J menüler · Esc duraklat",
   "you_died": "Düştün",
   "respawn": "Başkentte yeniden doğmak için bir tuşa bas",
-  "clock": "{day}. gün, {time}"
+  "clock": "{day}. gün, {time}",
+  "goal_via": "→ {region} üzerinden"
  },
  "combat": {
   "miss": "Iska",
@@ -217,7 +221,8 @@
   "relation_up": "{name} bunu unutmayacak.",
   "relation_down": "{name} bundan hoşlanmadı.",
   "choice_recorded": "Seçiminin sonuçları olacak…",
-  "path_opened": "Yeni yol: {name}"
+  "path_opened": "Yeni yol: {name}",
+  "tower_memory": "Kat {floor}: geçmiş bir döngünün anısı geri geldi."
  },
  "save": {
   "title_save": "Oyunu kaydet",
@@ -409,7 +414,8 @@
   "not_connected": "Buradan oraya yol yok",
   "sealed_hint": "Mühürlü — önce Demir Dev'i yen",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ bölge seç · Enter — yolculuk · Esc — geri"
+  "hint": "↑↓ bölge seç · Enter — yolculuk · Esc — geri",
+  "tower_gate": "Sınavlar Kulesi"
  },
  "dialogue": {
   "continue": "▼ Tıkla veya Enter'a bas",
@@ -417,7 +423,8 @@
   "auto": "Otomatik",
   "log": "Kayıt",
   "log_title": "Konuşma geçmişi",
-  "hint": "Enter/tık — ileri · Ctrl — okunanı atla · A — otomatik · L — geçmiş · Esc — kapat"
+  "hint": "Enter/tık — ileri · Ctrl — okunanı atla · A — otomatik · L — geçmiş · Esc — kapat",
+  "locked": "Kilitli: {hint}"
  },
  "shop": {
   "title": "Tüccar",

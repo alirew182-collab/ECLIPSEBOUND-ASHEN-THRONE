@@ -6,7 +6,7 @@ import shutil
 import sqlite3
 import time
 
-from config import MAX_SAVE_SLOTS, SAVE_VERSION
+from config import CHECKPOINT_SLOT, MAX_SAVE_SLOTS, SAVE_VERSION
 from engine import paths
 
 logger = logging.getLogger(__name__)
@@ -96,7 +96,8 @@ class SaveManager:
         """Return a list of save slot summaries."""
         cursor = self.conn.execute(
             "SELECT slot, save_name, character_name, character_class, level, "
-            "current_region, playtime_seconds, saved_at FROM saves ORDER BY slot"
+            "current_region, playtime_seconds, saved_at FROM saves WHERE slot <= ? ORDER BY slot",
+            (MAX_SAVE_SLOTS,),
         )
         saves = []
         for row in cursor.fetchall():
@@ -118,7 +119,7 @@ class SaveManager:
 
     def save_game(self, slot, save_name, player, world_manager, quest_system, playtime_seconds=0):
         """Save the full game state to a slot."""
-        if not (0 <= slot <= MAX_SAVE_SLOTS):
+        if not (0 <= slot <= MAX_SAVE_SLOTS or slot == CHECKPOINT_SLOT):
             raise ValueError(f"Invalid save slot: {slot}")
         data = {
             "player": player.as_dict(),

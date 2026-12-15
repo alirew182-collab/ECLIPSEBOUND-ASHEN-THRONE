@@ -103,7 +103,10 @@
   "cat_neutral": "中立结局",
   "cat_secret": "隐藏结局",
   "cat_eradicated": "根除结局",
-  "hint": "↑↓ 选择 · Esc — 返回"
+  "hint": "↑↓ 选择 · Esc — 返回",
+  "seen_count": "已见主要结局：{count}/{total}",
+  "true_locked": "看完所有主要结局后开启",
+  "back_to_oracle": "回到神谕者面前（其他结局）"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D 移动 · W 跳跃 · 空格/左键 攻击 · 1-4 技能 · Shift 冲刺 · Ctrl/右键 格挡 · H 药水 · E 交谈 · I C K Q M J 菜单 · Esc 暂停",
   "you_died": "你倒下了",
   "respawn": "按任意键在王都复活",
-  "clock": "第 {day} 天 {time}"
+  "clock": "第 {day} 天 {time}",
+  "goal_via": "→ 途经：{region}"
  },
  "combat": {
   "miss": "未命中",
@@ -217,7 +221,8 @@
   "relation_up": "{name} 会记住这件事。",
   "relation_down": "{name} 对此不太满意。",
   "choice_recorded": "你的选择将带来后果……",
-  "path_opened": "新的道路：{name}"
+  "path_opened": "新的道路：{name}",
+  "tower_memory": "第{floor}层：一段前世轮回的记忆回来了。"
  },
  "save": {
   "title_save": "保存游戏",
@@ -409,7 +414,8 @@
   "not_connected": "从这里没有路通往那里",
   "sealed_hint": "已封印 — 先击败钢铁巨像",
   "gate": "{name}（{min}–{max}）",
-  "hint": "↑↓ 选择区域 · 回车 — 前往 · Esc — 返回"
+  "hint": "↑↓ 选择区域 · 回车 — 前往 · Esc — 返回",
+  "tower_gate": "试炼之塔"
  },
  "dialogue": {
   "continue": "▼ 点击或按回车",
@@ -417,7 +423,8 @@
   "auto": "自动",
   "log": "记录",
   "log_title": "对话记录",
-  "hint": "回车/点击 — 下一句 · Ctrl — 跳过已读 · A — 自动 · L — 记录 · Esc — 关闭"
+  "hint": "回车/点击 — 下一句 · Ctrl — 跳过已读 · A — 自动 · L — 记录 · Esc — 关闭",
+  "locked": "未解锁：{hint}"
  },
  "shop": {
   "title": "商人",

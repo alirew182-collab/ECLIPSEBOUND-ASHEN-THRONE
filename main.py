@@ -59,6 +59,7 @@ class Game:
         self.headless = headless
         from db.save_manager import SaveManager
         self.save_manager = SaveManager()
+        self.refresh_seen_endings()
         if fullscreen is None:
             fullscreen = bool(self.save_manager.get_setting("fullscreen", False)) or is_android()
         self.fullscreen = fullscreen
@@ -323,6 +324,12 @@ class Game:
     # ------------------------------------------------------------ game flow
     def ngplus_profile(self):
         return self.save_manager.get_setting("ngplus_profile", None)
+
+    def refresh_seen_endings(self):
+        """Tell the story which endings this device has seen (the true ending needs all six)."""
+        from story import endings
+        profile = self.ngplus_profile() or {}
+        endings.set_seen(r.get("ending_id") for r in profile.get("completed_playthroughs", []))
 
     def start_new_game(self, name, class_name, attribute_bonus=None, ngplus=False, appearance=None):
         from engine import session

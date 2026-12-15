@@ -103,7 +103,10 @@
   "cat_neutral": "Neutrale",
   "cat_secret": "Segreto",
   "cat_eradicated": "Sradicamento",
-  "hint": "↑↓ scegli · Esc — indietro"
+  "hint": "↑↓ scegli · Esc — indietro",
+  "seen_count": "Finali principali visti: {count}/{total}",
+  "true_locked": "Si apre dopo tutti i finali principali",
+  "back_to_oracle": "Torna dall'Oracolo (altro finale)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D muovi · W salta · Spazio/clic sx attacca · 1-4 abilità · Maiusc scatto · Ctrl/clic dx para · H pozione · E parla · I C K Q M J menu · Esc pausa",
   "you_died": "Sei caduto",
   "respawn": "Premi un tasto per risorgere nella capitale",
-  "clock": "Giorno {day}, {time}"
+  "clock": "Giorno {day}, {time}",
+  "goal_via": "→ via {region}"
  },
  "combat": {
   "miss": "Mancato",
@@ -217,7 +221,8 @@
   "relation_up": "{name} se ne ricorderà.",
   "relation_down": "A {name} non è piaciuto.",
   "choice_recorded": "La tua scelta avrà delle conseguenze…",
-  "path_opened": "Nuova via: {name}"
+  "path_opened": "Nuova via: {name}",
+  "tower_memory": "Piano {floor}: torna un ricordo di un ciclo passato."
  },
  "save": {
   "title_save": "Salva partita",
@@ -409,7 +414,8 @@
   "not_connected": "Nessuna strada porta lì da qui",
   "sealed_hint": "Sigillato — sconfiggi prima il Colosso di Ferro",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ scegli regione · Invio — viaggia · Esc — indietro"
+  "hint": "↑↓ scegli regione · Invio — viaggia · Esc — indietro",
+  "tower_gate": "Torre delle Prove"
  },
  "dialogue": {
   "continue": "▼ Clicca o premi Invio",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Registro",
   "log_title": "Cronologia del dialogo",
-  "hint": "Invio/clic — avanti · Ctrl — salta il già letto · A — auto · L — cronologia · Esc — chiudi"
+  "hint": "Invio/clic — avanti · Ctrl — salta il già letto · A — auto · L — cronologia · Esc — chiudi",
+  "locked": "Bloccato: {hint}"
  },
  "shop": {
   "title": "Mercante",

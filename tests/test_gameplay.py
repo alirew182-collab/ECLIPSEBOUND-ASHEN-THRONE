@@ -113,35 +113,56 @@ def test_choice_results_apply():
     assert player.story_flags.has_flag("test_flag")
 
 
-ENDING_SETUPS = {
-    "end_true": ({"oracle_truth_told"}, {"knowledge": 70, "ancient_truth": 70}, ["end_true_unlock"], 1),
-    "end_secret_veil": ({"nexus_reveal", "nexus_vision"}, {"forgotten_memories": 60}, [], 1),
-    "end_secret_lira": ({"lira_secret_quest_done"}, {"lira_trust": 60, "trust": 60}, [], 0),
-    "end_secret_guardian": ({"tower_conquered"}, {"knowledge": 40}, [], 0),
-    "end_eradicated": ({"cult_eradicated"}, {"hidden_reputation": 40}, [], 0),
-    "end_worst": (set(), {"world_corruption": 60}, ["end_worst_unlock"], 0),
-    "end_bad": (set(), {"betrayal": 30, "moral_alignment": -25}, [], 0),
-    "end_good": (set(), {"trust": 60}, ["end_good_unlock"], 0),
-}
+def _oracle_choices(player):
+    return director.visible_choices(player, content.dialogues()["d_oracle_final"])
 
 
-@pytest.mark.parametrize("ending_id", sorted(ENDING_SETUPS))
-def test_every_ending_is_reachable(ending_id):
-    flags, variables, ending_flags, previous_runs = ENDING_SETUPS[ending_id]
+def _pick_ending(player, ending_id):
+    """Choose the Oracle option that leads to ``ending_id`` (it must be unlocked)."""
+    choice = next(c for c in _oracle_choices(player) if f"{ending_id}_unlock" in (c.get("result") or ""))
+    assert not choice.get("_locked"), f"{ending_id} is locked"
+    director.apply_result(player, choice["result"], player.quest_system)
+    return director.choose_ending(player).ending_id
+
+
+@pytest.mark.parametrize("ending_id", ["end_good", "end_neutral", "end_bad", "end_worst", "end_false"])
+def test_open_endings_are_chosen_at_the_oracle(ending_id):
     player, _, _ = session.new_game("Tester", "Warrior")
-    player.ngplus.playthrough_count = previous_runs
-    for f in flags:
-        player.story_flags.set_flag(f)
-    for var, value in variables.items():
-        player.story_flags.add(var, value - player.story_flags.get(var))
-    for ef in ending_flags:
-        player.story_flags.set_ending_flag(ef)
-    assert director.choose_ending(player).ending_id == ending_id
+    assert _pick_ending(player, ending_id) == ending_id
+
+
+@pytest.mark.parametrize("ending_id, quest", [("end_eradicated", "q_cult"), ("end_secret_lira", "q_lira")])
+def test_quest_endings_need_their_quest(ending_id, quest):
+    player, _, quests = session.new_game("Tester", "Warrior")
+    locked = next(c for c in _oracle_choices(player) if f"{ending_id}_unlock" in (c.get("result") or ""))
+    assert locked.get("_locked")
+    run = Run()
+    run.player, run.quests = player, quests
+    player.stats.level = 20  # side quests have a recommended level
+    if quest == "q_lira":
+        run.talk("d_lira_brother", "I'll help you")
+    run.quest(quest)
+    assert _pick_ending(player, ending_id) == ending_id
+
+
+def test_true_ending_needs_every_main_ending():
+    from story import endings
+    player, _, _ = session.new_game("Tester", "Warrior")
+    endings.set_seen([])
+    true_choice = next(c for c in _oracle_choices(player) if "end_true_unlock" in (c.get("result") or ""))
+    assert true_choice.get("_locked")
+    player.story_flags.set_ending_flag("end_true_unlock")  # a forged flag alone is not enough
+    assert director.choose_ending(player).ending_id != "end_true"
+    endings.set_seen(endings.normal_ending_ids())
+    try:
+        assert _pick_ending(player, "end_true") == "end_true"
+    finally:
+        endings.set_seen([])
 
 
 def test_default_ending_exists():
     player, _, _ = session.new_game("Tester", "Warrior")
-    assert director.choose_ending(player).ending_id in ("end_neutral", "end_false")
+    assert director.choose_ending(player).ending_id in ("end_good", "end_bad")
 
 
 # ------------------------------------------------------------------ saves
@@ -218,7 +239,7 @@ class Run:
         d = content.dialogues()[dialogue_id]
         for wanted in choices:
             offered = director.visible_choices(self.player, d)
-            pick = [c for c in offered if c["text"]["en"].startswith(wanted)]
+            pick = [c for c in offered if c["text"]["en"].startswith(wanted) and not c.get("_locked")]
             assert pick, f"{dialogue_id}: '{wanted}' not offered; offered {[c['text']['en'] for c in offered]}"
             director.apply_result(self.player, pick[0].get("result"), self.quests)
             d = content.dialogues().get(pick[0].get("next")) if pick[0].get("next") else d
@@ -281,9 +302,6 @@ def test_route_worst_ending():
     r = Run()
     r.talk("d_intro_marcus", "I don't need your help", "I'm leaving")
     r.main_story()
-    r.talk("d_kain_secret", "Tell me more")  # knowledge for Lira's forbidden option
-    assert r.player.story_flags.get("knowledge") >= 20
-    r.talk("d_lira_brother", "Forbidden magic")
     r.talk("d_oracle_final", "Let the world burn")
     assert r.ending() == "end_worst"
 
@@ -296,72 +314,64 @@ def test_route_bad_ending():
     assert r.ending() == "end_bad"
 
 
-def test_route_lira_ending():
+def test_route_neutral_and_false_endings():
+    for text, expected in (("Return the Hearts", "end_neutral"), ("Let me forget", "end_false")):
+        r = Run()
+        r.talk("d_intro_marcus", "I am ready", "I'll go")
+        r.main_story()
+        r.talk("d_oracle_final", text)
+        assert r.ending() == expected
+
+
+def test_route_lira_ending_through_the_tower():
     r = Run()
     r.talk("d_intro_marcus", "I am ready", "I'll go")
     r.talk("d_lira_brother", "I'll help you")
-    r.kill("cultist", 33)  # q_lira (8) + q_cult (25)
-    r.quest("q_lira", "q_cult", "q_wolves", "q_bones")
+    r.player.stats.level = 5
+    for floor in range(1, 6):
+        r.player.tower.complete_floor(floor, r.player)
+        r.quests.notify(r.player, "tower", str(len(r.player.tower.completed_floors)))
+    r.quests.notify(r.player, "talk", "lira")
+    assert "q_lira" in r.quests.quest_log.completed_quests
     r.main_story()
-    r.talk("d_oracle_final", "I want to strengthen the seal")
-    assert r.ending() == "end_secret_lira"  # outranks the good ending
+    r.talk("d_oracle_final", "Give the Hearts to Lira")
+    assert r.ending() == "end_secret_lira"
 
 
 def test_route_eradicated_ending():
     r = Run()
     r.talk("d_intro_marcus", "I am ready", "I'll go")
     r.main_story()
-    r.talk("d_kain_secret", "Tell me more")
+    r.player.stats.level = max(r.player.stats.level, 14)
     r.kill("cultist", 25)
     r.quest("q_cult")
-    r.talk("d_oracle_final", "I choose nothing")
+    r.talk("d_oracle_final", "First burn")
     assert r.ending() == "end_eradicated"
 
 
-def test_route_guardian_ending():
+def test_oracle_can_be_asked_again():
     r = Run()
-    r.talk("d_intro_marcus", "I am ready", "I'll go")
     r.main_story()
-    for floor in range(1, 31):
-        r.player.tower.complete_floor(floor, r.player)
-    r.talk("d_oracle_final", "I choose nothing")
-    assert r.ending() == "end_secret_guardian"
+    r.talk("d_oracle_final", "Let the world burn")
+    again = [c for c in content.dialogues()["d_oracle_repeat"]["choices"] if c.get("next") == "d_oracle_final"]
+    assert again, "the repeat dialogue must lead back to the choice"
+    r.talk("d_oracle_final", "I want to strengthen the seal")
+    assert r.ending() == "end_good"
 
 
-def test_route_veil_ending_second_cycle():
-    r = Run(previous_cycles=1)
-    r.talk("d_intro_marcus", "I am ready", "I'll go")
-    r.main_story()
-    r.talk("d_kain_secret", "Tell me more")
-    r.talk("d_nexus_void", "You're not human")
-    r.talk("d_nexus_repeat", "Show me more")
-    r.kill("shadow", 30)  # shadow spawn kills recover memories
-    r.talk("d_oracle_final", "I choose nothing")
-    assert r.ending() == "end_secret_veil"
-
-
-def test_route_true_ending_second_cycle():
-    r = Run(previous_cycles=1)
-    r.talk("d_intro_marcus", "I don't remember", "I just want")
-    r.main_story()
-    r.talk("d_kain_secret", "Tell me more")
-    r.talk("d_nexus_void", "You're not human")
-    r.talk("d_nexus_repeat", "Show me more")
-    r.talk("d_oracle_final", "I want to break the cycle")
-    assert r.ending() == "end_true"
-
-
-def test_true_ending_locked_in_first_cycle():
-    r = Run()
-    r.talk("d_intro_marcus", "I don't remember", "I just want")
-    r.main_story()
-    r.talk("d_kain_secret", "Tell me more")
-    r.talk("d_nexus_void", "You're not human")
-    r.talk("d_nexus_repeat", "Show me more")
-    if any(c["text"]["en"].startswith("I want to break") for c in
-           director.visible_choices(r.player, content.dialogues()["d_oracle_final"])):
+def test_true_ending_locked_until_all_main_endings():
+    from story import endings
+    endings.set_seen(["end_good", "end_bad"])
+    try:
+        r = Run(previous_cycles=1)
+        r.main_story()
+        assert not any(c["text"]["en"].startswith("I want to break") and not c.get("_locked") for c in
+                       director.visible_choices(r.player, content.dialogues()["d_oracle_final"]))
+        endings.set_seen(endings.normal_ending_ids())
         r.talk("d_oracle_final", "I want to break the cycle")
-    assert r.ending() != "end_true"
+        assert r.ending() == "end_true"
+    finally:
+        endings.set_seen([])
 
 
 def test_atmosphere_every_biome():

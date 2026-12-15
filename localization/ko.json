@@ -103,7 +103,10 @@
   "cat_neutral": "노멀",
   "cat_secret": "비밀",
   "cat_eradicated": "근절",
-  "hint": "↑↓ 선택 · Esc — 뒤로"
+  "hint": "↑↓ 선택 · Esc — 뒤로",
+  "seen_count": "본 주요 결말: {count}/{total}",
+  "true_locked": "모든 주요 결말 이후 열림",
+  "back_to_oracle": "신탁자에게 돌아가기 (다른 결말)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D 이동 · W 점프 · Space/좌클릭 공격 · 1-4 스킬 · Shift 대시 · Ctrl/우클릭 방어 · H 물약 · E 대화 · I C K Q M J 메뉴 · Esc 일시정지",
   "you_died": "쓰러졌다",
   "respawn": "아무 키나 눌러 왕도에서 부활",
-  "clock": "{day}일째 {time}"
+  "clock": "{day}일째 {time}",
+  "goal_via": "→ 경유: {region}"
  },
  "combat": {
   "miss": "빗나감",
@@ -217,7 +221,8 @@
   "relation_up": "{name}은(는) 이 일을 기억할 것이다.",
   "relation_down": "{name}은(는) 마음에 들지 않은 듯하다.",
   "choice_recorded": "당신의 선택은 대가를 부른다…",
-  "path_opened": "새로운 길: {name}"
+  "path_opened": "새로운 길: {name}",
+  "tower_memory": "{floor}층: 지난 순환의 기억이 돌아왔다."
  },
  "save": {
   "title_save": "저장하기",
@@ -409,7 +414,8 @@
   "not_connected": "여기서는 그곳으로 가는 길이 없다",
   "sealed_hint": "봉인됨 — 먼저 강철 거상을 쓰러뜨려라",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ 지역 선택 · Enter — 이동 · Esc — 뒤로"
+  "hint": "↑↓ 지역 선택 · Enter — 이동 · Esc — 뒤로",
+  "tower_gate": "시련의 탑"
  },
  "dialogue": {
   "continue": "▼ 클릭 또는 Enter",
@@ -417,7 +423,8 @@
   "auto": "자동",
   "log": "기록",
   "log_title": "대화 기록",
-  "hint": "Enter/클릭 — 다음 · Ctrl — 읽은 문장 건너뛰기 · A — 자동 · L — 기록 · Esc — 닫기"
+  "hint": "Enter/클릭 — 다음 · Ctrl — 읽은 문장 건너뛰기 · A — 자동 · L — 기록 · Esc — 닫기",
+  "locked": "잠김: {hint}"
  },
  "shop": {
   "title": "상인",

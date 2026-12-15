@@ -173,7 +173,10 @@
   "cat_neutral": "Neutral",
   "cat_secret": "Secret",
   "cat_eradicated": "Eradicated",
-  "hint": "↑↓ choose · Esc — back"
+  "hint": "↑↓ choose · Esc — back",
+  "seen_count": "Main endings seen: {count}/{total}",
+  "true_locked": "Opens after every main ending",
+  "back_to_oracle": "Back to the Oracle (another ending)"
  },
  "dialogues": {
   "d_intro_marcus": {
@@ -343,7 +346,8 @@
   "controls": "A/D move · W jump · Space/LMB attack · 1-4 skills · Shift dash · Ctrl/RMB block · H potion · E talk · I C K Q M J menus · Esc pause",
   "you_died": "You have fallen",
   "respawn": "Press any key to rise again in the capital",
-  "clock": "Day {day}, {time}"
+  "clock": "Day {day}, {time}",
+  "goal_via": "→ via {region}"
  },
  "combat": {
   "miss": "Miss",
@@ -385,7 +389,8 @@
   "relation_up": "{name} will remember this.",
   "relation_down": "{name} did not like that.",
   "choice_recorded": "Your choice has consequences…",
-  "path_opened": "New path: {name}"
+  "path_opened": "New path: {name}",
+  "tower_memory": "Floor {floor}: a memory of a past cycle returns."
  },
  "save": {
   "title_save": "Save Game",
@@ -577,7 +582,8 @@
   "not_connected": "No road leads there from here",
   "sealed_hint": "Sealed — defeat the Iron Colossus first",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ choose region · Enter — travel · Esc — back"
+  "hint": "↑↓ choose region · Enter — travel · Esc — back",
+  "tower_gate": "Tower of Trials"
  },
  "dialogue": {
   "continue": "▼ Click or press Enter",
@@ -585,7 +591,8 @@
   "auto": "Auto",
   "log": "Log",
   "log_title": "Dialogue history",
-  "hint": "Enter/click — next · Ctrl — skip read text · A — auto · L — history · Esc — close"
+  "hint": "Enter/click — next · Ctrl — skip read text · A — auto · L — history · Esc — close",
+  "locked": "Locked: {hint}"
  },
  "shop": {
   "title": "Merchant",

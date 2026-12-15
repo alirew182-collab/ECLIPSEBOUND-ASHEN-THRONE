@@ -69,20 +69,13 @@
             900,
             800
           ]
-        },
-        {
-          "id": "tower_keeper",
-          "pos": [
-            1500,
-            620
-          ],
-          "tower": true
         }
       ],
       "map_pos": [
         560,
         420
-      ]
+      ],
+      "tower_gate": true
     },
     {
       "id": "ashen_forest",
@@ -134,15 +127,7 @@
         "ko": "결코 잎을 틔우지 않는 회색 나무들. 길에서는 고블린 무리가 사냥감을 노린다.",
         "ar": "أشجار رمادية لا تورق أبدًا. قطعان الغيلان تصطاد على الطرقات."
       },
-      "npcs": [
-        {
-          "id": "kain",
-          "pos": [
-            400,
-            400
-          ]
-        }
-      ],
+      "npcs": [],
       "map_pos": [
         340,
         330
@@ -216,7 +201,24 @@
       "map_pos": [
         190,
         190
-      ]
+      ],
+      "requires_flag": "quest_done:q_forest",
+      "unlock_hint": {
+        "en": "Opens after the forest road is cleared.",
+        "ru": "Откроется, когда лесная дорога будет очищена.",
+        "kk": "Орман жолы тазартылғанда ашылады.",
+        "de": "Öffnet sich, sobald die Waldstraße frei ist.",
+        "fr": "S'ouvre une fois la route de la forêt dégagée.",
+        "es": "Se abre cuando el camino del bosque quede despejado.",
+        "pt": "Abre quando a estrada da floresta estiver livre.",
+        "it": "Si apre quando la strada della foresta è libera.",
+        "pl": "Otworzy się po oczyszczeniu leśnej drogi.",
+        "tr": "Orman yolu temizlenince açılır.",
+        "zh": "清理森林道路后开放。",
+        "ja": "森の街道を切り開くと開放される。",
+        "ko": "숲길을 정리하면 열린다.",
+        "ar": "يُفتح بعد تطهير طريق الغابة."
+      }
     },
     {
       "id": "scar_desert",
@@ -272,7 +274,24 @@
       "map_pos": [
         760,
         540
-      ]
+      ],
+      "requires_flag": "flag:first_artefact_found",
+      "unlock_hint": {
+        "en": "Opens after the Drowned Warden falls.",
+        "ru": "Откроется после победы над Утонувшим Стражем.",
+        "kk": "Суға батқан күзетші жеңілгеннен кейін ашылады.",
+        "de": "Öffnet sich, wenn der Ertrunkene Wächter gefallen ist.",
+        "fr": "S'ouvre après la chute du Gardien Noyé.",
+        "es": "Se abre tras la caída del Guardián Ahogado.",
+        "pt": "Abre depois que o Guardião Afogado cair.",
+        "it": "Si apre dopo la caduta del Guardiano Annegato.",
+        "pl": "Otworzy się po pokonaniu Utopionego Strażnika.",
+        "tr": "Boğulmuş Muhafız düşünce açılır.",
+        "zh": "击败溺亡守卫后开放。",
+        "ja": "溺れし番人を倒すと開放される。",
+        "ko": "익사한 수문장을 쓰러뜨리면 열린다.",
+        "ar": "يُفتح بعد سقوط الحارس الغريق."
+      }
     },
     {
       "id": "iron_peak_mountains",
@@ -408,7 +427,23 @@
         1090,
         170
       ],
-      "requires_flag": "colossus_defeated"
+      "requires_flag": "colossus_defeated",
+      "unlock_hint": {
+        "en": "Opens when you hold both Hearts: defeat the Iron Colossus.",
+        "ru": "Откроется, когда у вас будут оба Сердца: победите Железного Колосса.",
+        "kk": "Екі Жүрек те қолыңызда болғанда ашылады: Темір алыпты жеңіңіз.",
+        "de": "Öffnet sich, wenn du beide Herzen hast: Besiege den Eisernen Koloss.",
+        "fr": "S'ouvre quand vous détenez les deux Cœurs : vainquez le Colosse de fer.",
+        "es": "Se abre cuando tengas ambos Corazones: derrota al Coloso de Hierro.",
+        "pt": "Abre quando você tiver os dois Corações: derrote o Colosso de Ferro.",
+        "it": "Si apre quando hai entrambi i Cuori: sconfiggi il Colosso di Ferro.",
+        "pl": "Otworzy się, gdy zdobędziesz oba Serca: pokonaj Żelaznego Kolosa.",
+        "tr": "İki Kalp de sendeyken açılır: Demir Dev'i yen.",
+        "zh": "集齐两颗心脏后开放：击败钢铁巨像。",
+        "ja": "二つの心臓が揃うと開放される：鋼鉄の巨像を倒せ。",
+        "ko": "두 심장을 모두 얻으면 열린다: 강철 거상을 쓰러뜨려라.",
+        "ar": "يُفتح عندما يكون القلبان معك: اهزم العملاق الحديدي."
+      }
     }
   ],
   "npcs": {
@@ -518,77 +553,6 @@
       },
       "dialogue": "d_lira_brother",
       "dialogue_after": "d_lira_repeat"
-    },
-    "tower_keeper": {
-      "name": {
-        "en": "Keeper of the Tower",
-        "ru": "Хранитель Башни",
-        "kk": "Мұнара күзетшісі",
-        "de": "Hüter des Turms",
-        "fr": "Gardien de la Tour",
-        "es": "Guardián de la Torre",
-        "pt": "Guardião da Torre",
-        "it": "Custode della Torre",
-        "pl": "Strażnik Wieży",
-        "tr": "Kule Bekçisi",
-        "zh": "高塔守护者",
-        "ja": "塔の番人",
-        "ko": "탑의 수호자",
-        "ar": "حارس البرج"
-      },
-      "role": {
-        "en": "Tower of Trials",
-        "ru": "Башня Испытаний",
-        "kk": "Сынақтар мұнарасы",
-        "de": "Turm der Prüfungen",
-        "fr": "Tour des Épreuves",
-        "es": "Torre de las Pruebas",
-        "pt": "Torre das Provações",
-        "it": "Torre delle Prove",
-        "pl": "Wieża Prób",
-        "tr": "Sınavlar Kulesi",
-        "zh": "试炼之塔",
-        "ja": "試練の塔",
-        "ko": "시련의 탑",
-        "ar": "برج الاختبارات"
-      },
-      "dialogue": "d_tower_keeper"
-    },
-    "kain": {
-      "name": {
-        "en": "Kain",
-        "ru": "Кайн",
-        "kk": "Каин",
-        "de": "Kain",
-        "fr": "Kain",
-        "es": "Kain",
-        "pt": "Kain",
-        "it": "Kain",
-        "pl": "Kain",
-        "tr": "Kain",
-        "zh": "凯恩",
-        "ja": "カイン",
-        "ko": "카인",
-        "ar": "كاين"
-      },
-      "role": {
-        "en": "Mage of the Silent Order",
-        "ru": "Маг Ордена Молчаливых",
-        "kk": "Үнсіз орденнің сиқыршысы",
-        "de": "Magier des Schweigenden Ordens",
-        "fr": "Mage de l'Ordre Silencieux",
-        "es": "Mago de la Orden Silenciosa",
-        "pt": "Mago da Ordem Silenciosa",
-        "it": "Mago dell'Ordine Silente",
-        "pl": "Mag Milczącego Zakonu",
-        "tr": "Sessiz Cemiyet'in büyücüsü",
-        "zh": "沉默修会的法师",
-        "ja": "沈黙の騎士団の魔術師",
-        "ko": "침묵의 기사단 마법사",
-        "ar": "ساحر من الرهبنة الصامتة"
-      },
-      "dialogue": "d_kain_secret",
-      "dialogue_after": "d_kain_repeat"
     },
     "nexus": {
       "name": {

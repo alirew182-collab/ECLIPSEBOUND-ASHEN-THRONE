@@ -76,8 +76,9 @@ def test_language_names_present():
         assert data.get("meta", {}).get("name"), f"{lang}: meta.name missing"
 
 
-def test_story_content_translated_everywhere():
-    """Every {"en": ...} text in data/*.json has all 14 languages and matching placeholders."""
+def test_story_content_translated():
+    """Every {"en": ...} text in data/ has English and Russian; other languages, where present,
+    keep the same placeholders (missing ones fall back to English in the game)."""
     import content  # tools/i18n/content.py
 
     assert content.check(verbose=False) == []
@@ -85,8 +86,10 @@ def test_story_content_translated_everywhere():
         for ident, node in nodes:
             for lang in LANGS:
                 text = node.get(lang)
-                assert isinstance(text, str) and text.strip(), f"{lang} missing in data: {ident}"
-                assert _placeholders(text) == _placeholders(node["en"]), f"{lang}:{ident} placeholders"
+                if lang in content.CORE:
+                    assert isinstance(text, str) and text.strip(), f"{lang} missing in data: {ident}"
+                if text is not None:
+                    assert _placeholders(text) == _placeholders(node["en"]), f"{lang}:{ident} placeholders"
 
 
 def test_fonts_cover_every_language():

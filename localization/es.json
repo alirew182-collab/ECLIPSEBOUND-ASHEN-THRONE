@@ -103,7 +103,10 @@
   "cat_neutral": "Neutral",
   "cat_secret": "Secreto",
   "cat_eradicated": "Erradicación",
-  "hint": "↑↓ elegir · Esc — volver"
+  "hint": "↑↓ elegir · Esc — volver",
+  "seen_count": "Finales principales vistos: {count}/{total}",
+  "true_locked": "Se abre tras todos los finales principales",
+  "back_to_oracle": "Volver al Oráculo (otro final)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D mover · W saltar · Espacio/clic izq. atacar · 1-4 habilidades · Mayús embestida · Ctrl/clic der. bloquear · H poción · E hablar · I C K Q M J menús · Esc pausa",
   "you_died": "Has caído",
   "respawn": "Pulsa cualquier tecla para resurgir en la capital",
-  "clock": "Día {day}, {time}"
+  "clock": "Día {day}, {time}",
+  "goal_via": "→ por {region}"
  },
  "combat": {
   "miss": "Fallo",
@@ -217,7 +221,8 @@
   "relation_up": "{name} recordará esto.",
   "relation_down": "A {name} no le ha gustado.",
   "choice_recorded": "Tu decisión tendrá consecuencias…",
-  "path_opened": "Nueva senda: {name}"
+  "path_opened": "Nueva senda: {name}",
+  "tower_memory": "Piso {floor}: vuelve un recuerdo de un ciclo pasado."
  },
  "save": {
   "title_save": "Guardar partida",
@@ -409,7 +414,8 @@
   "not_connected": "Ningún camino lleva allí desde aquí",
   "sealed_hint": "Sellado: derrota primero al Coloso de Hierro",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ elegir región · Intro — viajar · Esc — volver"
+  "hint": "↑↓ elegir región · Intro — viajar · Esc — volver",
+  "tower_gate": "Torre de las Pruebas"
  },
  "dialogue": {
   "continue": "▼ Haz clic o pulsa Intro",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Registro",
   "log_title": "Historial del diálogo",
-  "hint": "Intro/clic — siguiente · Ctrl — saltar lo leído · A — auto · L — historial · Esc — cerrar"
+  "hint": "Intro/clic — siguiente · Ctrl — saltar lo leído · A — auto · L — historial · Esc — cerrar",
+  "locked": "Bloqueado: {hint}"
  },
  "shop": {
   "title": "Mercader",

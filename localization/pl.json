@@ -103,7 +103,10 @@
   "cat_neutral": "Neutralne",
   "cat_secret": "Sekretne",
   "cat_eradicated": "Wytępienie",
-  "hint": "↑↓ wybór · Esc — wstecz"
+  "hint": "↑↓ wybór · Esc — wstecz",
+  "seen_count": "Główne zakończenia: {count}/{total}",
+  "true_locked": "Otworzy się po wszystkich głównych zakończeniach",
+  "back_to_oracle": "Wróć do Wyroczni (inne zakończenie)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D ruch · W skok · Spacja/LPM atak · 1-4 umiejętności · Shift zryw · Ctrl/PPM blok · H mikstura · E rozmowa · I C K Q M J menu · Esc pauza",
   "you_died": "Poległeś",
   "respawn": "Naciśnij dowolny klawisz, aby powstać w stolicy",
-  "clock": "Dzień {day}, {time}"
+  "clock": "Dzień {day}, {time}",
+  "goal_via": "→ przez: {region}"
  },
  "combat": {
   "miss": "Pudło",
@@ -217,7 +221,8 @@
   "relation_up": "{name} zapamięta to.",
   "relation_down": "{name} się to nie spodobało.",
   "choice_recorded": "Twój wybór będzie miał konsekwencje…",
-  "path_opened": "Nowa ścieżka: {name}"
+  "path_opened": "Nowa ścieżka: {name}",
+  "tower_memory": "Piętro {floor}: wraca wspomnienie z dawnego cyklu."
  },
  "save": {
   "title_save": "Zapisz grę",
@@ -409,7 +414,8 @@
   "not_connected": "Stąd nie prowadzi tam żadna droga",
   "sealed_hint": "Zapieczętowane — najpierw pokonaj Żelaznego Kolosa",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ wybór regionu · Enter — podróżuj · Esc — wstecz"
+  "hint": "↑↓ wybór regionu · Enter — podróżuj · Esc — wstecz",
+  "tower_gate": "Wieża Prób"
  },
  "dialogue": {
   "continue": "▼ Kliknij lub naciśnij Enter",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Historia",
   "log_title": "Historia rozmowy",
-  "hint": "Enter/klik — dalej · Ctrl — pomiń przeczytane · A — auto · L — historia · Esc — zamknij"
+  "hint": "Enter/klik — dalej · Ctrl — pomiń przeczytane · A — auto · L — historia · Esc — zamknij",
+  "locked": "Zablokowane: {hint}"
  },
  "shop": {
   "title": "Kupiec",

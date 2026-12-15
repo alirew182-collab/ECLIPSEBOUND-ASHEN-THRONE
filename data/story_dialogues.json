@@ -28,44 +28,40 @@
         {
           "speaker": "elder_marcus",
           "text": {
-            "en": "The Eclipse changed everything... but you are here. Alive.",
-            "ru": "Затмение изменило всё... Но ты здесь. Живой.",
-            "kk": "Тұтылу бәрін өзгертті… бірақ сен осындасың. Тірісің.",
-            "de": "Die Finsternis hat alles verändert… aber du bist hier. Am Leben.",
-            "fr": "L'Éclipse a tout changé… mais tu es là. Vivant.",
-            "es": "El Eclipse lo cambió todo… pero estás aquí. Vivo.",
-            "pt": "O Eclipse mudou tudo… mas você está aqui. Vivo.",
-            "it": "L'Eclissi ha cambiato tutto… ma tu sei qui. Vivo.",
-            "pl": "Zaćmienie zmieniło wszystko… ale ty tu jesteś. Żywy.",
-            "tr": "Tutulma her şeyi değiştirdi… ama sen buradasın. Hayattasın.",
-            "zh": "日蚀改变了一切……但你在这里。还活着。",
-            "ja": "蝕がすべてを変えてしまった……だが、お前はここにいる。生きている。",
-            "ko": "일식이 모든 것을 바꿔 놓았다… 하지만 너는 여기 있다. 살아서.",
-            "ar": "غيّر الكسوف كل شيء… لكنك هنا. حيّ."
-          },
-          "conditions": [],
-          "emotion": "sad"
+            "en": "Three days ago we buried you at the gate. This morning you walked back in. You are a Returned.",
+            "ru": "Три дня назад мы похоронили тебя у ворот. Сегодня утром ты вошёл в город сам. Ты — Возвращённый.",
+            "kk": "Үш күн бұрын біз сені қақпа жанында жерледік. Бүгін таңертең сен қалаға өзің кірдің. Сен — Қайтып келген.",
+            "de": "Vor drei Tagen haben wir dich am Tor begraben. Heute Morgen bist du zurückgekommen. Du bist ein Wiederkehrer.",
+            "fr": "Il y a trois jours, nous t'avons enterré près de la porte. Ce matin, tu es revenu. Tu es un Revenant.",
+            "es": "Hace tres días te enterramos junto a la puerta. Esta mañana volviste a entrar. Eres un Retornado.",
+            "pt": "Há três dias nós te enterramos junto ao portão. Hoje de manhã você voltou. Você é um Retornado.",
+            "it": "Tre giorni fa ti abbiamo sepolto alla porta. Stamattina sei tornato. Sei un Ritornato.",
+            "pl": "Trzy dni temu pochowaliśmy cię przy bramie. Dziś rano wróciłeś. Jesteś Powracającym.",
+            "tr": "Üç gün önce seni kapının yanına gömdük. Bu sabah geri geldin. Sen bir Dönüşçüsün.",
+            "zh": "三天前我们把你葬在城门边。今天早上你自己走了回来。你是归还者。",
+            "ja": "三日前、我々はお前を門のそばに葬った。今朝、お前は自分の足で戻ってきた。お前は『還りし者』だ。",
+            "ko": "사흘 전 우리는 너를 성문 옆에 묻었다. 오늘 아침 너는 걸어서 돌아왔다. 너는 귀환자다.",
+            "ar": "قبل ثلاثة أيام دفنّاك عند البوابة. هذا الصباح عدتَ ماشيًا. أنت من العائدين."
+          }
         },
         {
           "speaker": "elder_marcus",
           "text": {
-            "en": "Are you ready for the trials ahead?",
-            "ru": "Ты готов к испытаниям?",
-            "kk": "Алдағы сынақтарға дайынсың ба?",
-            "de": "Bist du bereit für die Prüfungen, die vor dir liegen?",
-            "fr": "Es-tu prêt pour les épreuves qui t'attendent ?",
-            "es": "¿Estás listo para las pruebas que te esperan?",
-            "pt": "Está pronto para as provações que virão?",
-            "it": "Sei pronto per le prove che ti attendono?",
-            "pl": "Czy jesteś gotów na próby, które cię czekają?",
-            "tr": "Önündeki sınavlara hazır mısın?",
-            "zh": "你准备好面对前方的试炼了吗？",
-            "ja": "この先の試練に挑む覚悟はあるか？",
-            "ko": "앞으로의 시련에 맞설 준비가 되었느냐?",
-            "ar": "هل أنت مستعد للاختبارات القادمة؟"
-          },
-          "conditions": [],
-          "emotion": "serious"
+            "en": "Returned come back only when the seal on the Ashen King is failing. If it breaks, the ash takes the city. Will you help?",
+            "ru": "Возвращённые приходят, только когда печать на Пепельном Короле слабеет. Если она падёт, пепел поглотит город. Поможешь?",
+            "kk": "Қайтып келгендер Күл патшасының мөрі әлсірегенде ғана оралады. Ол бұзылса, күл қаланы жұтады. Көмектесесің бе?",
+            "de": "Wiederkehrer kommen nur, wenn das Siegel des Aschenkönigs bricht. Fällt es, verschlingt die Asche die Stadt. Hilfst du?",
+            "fr": "Les Revenants ne reviennent que lorsque le sceau du Roi des Cendres faiblit. S'il cède, la cendre engloutit la ville. Tu nous aides ?",
+            "es": "Los Retornados solo vuelven cuando el sello del Rey de Ceniza se debilita. Si cae, la ceniza devorará la ciudad. ¿Nos ayudarás?",
+            "pt": "Os Retornados só voltam quando o selo do Rei das Cinzas enfraquece. Se ele cair, as cinzas tomam a cidade. Vai ajudar?",
+            "it": "I Ritornati tornano solo quando il sigillo del Re di Cenere cede. Se si spezza, la cenere inghiotte la città. Ci aiuterai?",
+            "pl": "Powracający wracają tylko wtedy, gdy pieczęć Popielnego Króla słabnie. Jeśli pęknie, popiół pochłonie miasto. Pomożesz?",
+            "tr": "Dönüşçüler yalnızca Kül Kralı'nın mührü zayıfladığında gelir. Mühür kırılırsa kül şehri yutar. Yardım edecek misin?",
+            "zh": "只有当灰烬之王的封印衰弱时，归还者才会回来。封印一旦破碎，灰烬就会吞没城市。你愿意帮忙吗？",
+            "ja": "還りし者が戻るのは、灰の王の封印が弱まった時だけだ。封印が破れれば、灰が街を呑み込む。力を貸すか？",
+            "ko": "귀환자는 잿빛 왕의 봉인이 약해질 때만 돌아온다. 봉인이 깨지면 재가 도시를 삼킨다. 도와주겠나?",
+            "ar": "العائدون لا يرجعون إلا حين يضعف ختم ملك الرماد. إن انكسر، ابتلع الرماد المدينة. هل ستساعد؟"
+          }
         }
       ],
       "choices": [
@@ -141,44 +137,59 @@
         {
           "speaker": "elder_marcus",
           "text": {
-            "en": "Goblins block the forest road. Clear it, then go to the Sunken Ruins — the first artefact sleeps there.",
-            "ru": "Гоблины перекрыли лесную дорогу. Очисти её, а затем иди к Тонущим Руинам — там спит первый артефакт.",
-            "kk": "Гоблиндер орман жолын бөгеп тұр. Оны тазарт, сосын Суға батқан қирандыларға бар — алғашқы артефакт сонда ұйықтап жатыр.",
-            "de": "Goblins blockieren die Waldstraße. Mach sie frei und geh dann zu den Versunkenen Ruinen — dort schläft das erste Artefakt.",
-            "fr": "Des gobelins bloquent la route de la forêt. Dégage-la, puis va aux Ruines Englouties — le premier artefact y sommeille.",
-            "es": "Unos goblins bloquean el camino del bosque. Despéjalo y luego ve a las Ruinas Sumergidas: allí duerme el primer artefacto.",
-            "pt": "Goblins bloqueiam a estrada da floresta. Libere-a e depois vá às Ruínas Submersas — o primeiro artefato dorme lá.",
-            "it": "I goblin bloccano la strada della foresta. Liberala, poi vai alle Rovine Sommerse: lì dorme il primo artefatto.",
-            "pl": "Gobliny blokują leśną drogę. Oczyść ją, a potem idź do Zatopionych Ruin — tam śpi pierwszy artefakt.",
-            "tr": "Goblinler orman yolunu kesiyor. Yolu temizle, sonra Batık Harabeler'e git — ilk eser orada uyuyor.",
-            "zh": "哥布林堵住了森林道路。清理它，然后前往沉没遗迹——第一件神器就沉睡在那里。",
-            "ja": "ゴブリンが森の街道を塞いでいる。道を開いたら沈んだ遺跡へ行け――最初のアーティファクトがそこに眠っている。",
-            "ko": "고블린들이 숲길을 막고 있다. 길을 연 다음 가라앉은 폐허로 가거라. 첫 번째 유물이 그곳에 잠들어 있다.",
-            "ar": "الغيلان تسدّ طريق الغابة. طهّره، ثم اذهب إلى الأطلال الغارقة — هناك تنام القطعة الأثرية الأولى."
-          },
-          "conditions": [],
-          "emotion": "neutral"
+            "en": "The seal is held by two Hearts. The Cult of the Deep stole them and gave them to their guardians.",
+            "ru": "Печать держат два Сердца. Культ Глубины украл их и отдал своим стражам.",
+            "kk": "Мөрді екі Жүрек ұстап тұр. Тереңдік культі оларды ұрлап, өз күзетшілеріне берді.",
+            "de": "Das Siegel wird von zwei Herzen gehalten. Der Kult der Tiefe hat sie gestohlen und seinen Wächtern gegeben.",
+            "fr": "Le sceau tient grâce à deux Cœurs. Le Culte des Profondeurs les a volés et confiés à ses gardiens.",
+            "es": "Dos Corazones sostienen el sello. El Culto de lo Profundo los robó y se los dio a sus guardianes.",
+            "pt": "Dois Corações sustentam o selo. O Culto das Profundezas os roubou e entregou aos seus guardiões.",
+            "it": "Il sigillo è retto da due Cuori. Il Culto dell'Abisso li ha rubati e affidati ai suoi guardiani.",
+            "pl": "Pieczęć trzymają dwa Serca. Kult Głębin je ukradł i oddał swoim strażnikom.",
+            "tr": "Mührü iki Kalp ayakta tutuyor. Derinlik Tarikatı onları çaldı ve muhafızlarına verdi.",
+            "zh": "封印由两颗心脏维系。深渊教团偷走了它们，交给了自己的守卫。",
+            "ja": "封印は二つの心臓が支えている。深淵の教団がそれを盗み、番人たちに預けた。",
+            "ko": "봉인은 두 개의 심장이 지탱한다. 심연의 교단이 그것을 훔쳐 자기네 수호자들에게 맡겼다.",
+            "ar": "يحمل الختمَ قلبان. سرقتهما طائفة الأعماق وأعطتهما لحرّاسها."
+          }
         },
         {
           "speaker": "elder_marcus",
           "text": {
-            "en": "Be careful. Not everyone returns the same.",
-            "ru": "Будь осторожен. Не все возвращаются прежними.",
-            "kk": "Абай бол. Бәрі бұрынғыдай болып оралмайды.",
-            "de": "Sei vorsichtig. Nicht jeder kehrt so zurück, wie er gegangen ist.",
-            "fr": "Sois prudent. Tout le monde ne revient pas inchangé.",
-            "es": "Ten cuidado. No todos vuelven siendo los mismos.",
-            "pt": "Tenha cuidado. Nem todos voltam iguais.",
-            "it": "Fai attenzione. Non tutti tornano uguali.",
-            "pl": "Uważaj. Nie każdy wraca taki sam.",
-            "tr": "Dikkatli ol. Herkes aynı şekilde geri dönmüyor.",
-            "zh": "小心。不是每个人回来时都还是原来的自己。",
-            "ja": "気をつけろ。誰もが元のまま帰ってくるわけではない。",
-            "ko": "조심하거라. 모두가 예전 모습 그대로 돌아오는 것은 아니다.",
-            "ar": "كن حذرًا. ليس كل من يعود يعود كما كان."
-          },
-          "conditions": [],
-          "emotion": "serious"
+            "en": "The Heart of the Deep is in the Sunken Ruins, past the Ashen Forest. The Heart of the Forge is in the Iron Peaks.",
+            "ru": "Сердце Глубин — в Затонувших руинах, за Пепельным лесом. Сердце Горна — на Железных пиках.",
+            "kk": "Тереңдік жүрегі — Күлді орманның арғы жағындағы Суға батқан қирандыларда. Ұста жүрегі — Темір шыңдарда.",
+            "de": "Das Herz der Tiefe liegt in den Versunkenen Ruinen hinter dem Aschenwald. Das Herz der Schmiede in den Eisengipfeln.",
+            "fr": "Le Cœur des Profondeurs est dans les Ruines Englouties, après la Forêt des Cendres. Le Cœur de la Forge, aux Pics de Fer.",
+            "es": "El Corazón de lo Profundo está en las Ruinas Sumergidas, tras el Bosque de Ceniza. El de la Forja, en los Picos de Hierro.",
+            "pt": "O Coração das Profundezas está nas Ruínas Submersas, depois da Floresta das Cinzas. O da Forja, nos Picos de Ferro.",
+            "it": "Il Cuore dell'Abisso è nelle Rovine Sommerse, oltre la Foresta di Cenere. Quello della Forgia, nei Picchi di Ferro.",
+            "pl": "Serce Głębin jest w Zatopionych Ruinach, za Popielnym Lasem. Serce Kuźni — na Żelaznych Szczytach.",
+            "tr": "Derinliğin Kalbi, Kül Ormanı'nın ötesindeki Batık Harabeler'de. Demirhane Kalbi, Demir Zirveler'de.",
+            "zh": "深渊之心在灰烬森林另一头的沉没遗迹，熔炉之心在钢铁群峰。",
+            "ja": "深淵の心臓は灰の森の先、沈んだ遺跡に。炉の心臓は鉄の峰にある。",
+            "ko": "심연의 심장은 잿빛 숲 너머 가라앉은 폐허에, 용광로의 심장은 강철 봉우리에 있다.",
+            "ar": "قلب الأعماق في الأطلال الغارقة خلف غابة الرماد، وقلب الكور في القمم الحديدية."
+          }
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Bring both to the Black Castle. Start with the forest road: goblins hold it. The map (M) shows which roads are open.",
+            "ru": "Принеси оба в Чёрный замок. Начни с лесной дороги: её держат гоблины. Карта (M) покажет, какие пути открыты.",
+            "kk": "Екеуін де Қара қамалға әкел. Орман жолынан баста: оны гоблиндер ұстап тұр. Карта (M) қай жолдар ашық екенін көрсетеді.",
+            "de": "Bring beide zur Schwarzen Burg. Fang mit der Waldstraße an: Goblins halten sie. Die Karte (M) zeigt, welche Wege offen sind.",
+            "fr": "Apporte-les tous deux au Château Noir. Commence par la route de la forêt : des gobelins la tiennent. La carte (M) montre les routes ouvertes.",
+            "es": "Lleva ambos al Castillo Negro. Empieza por el camino del bosque: lo tienen los goblins. El mapa (M) muestra qué caminos están abiertos.",
+            "pt": "Leve os dois ao Castelo Negro. Comece pela estrada da floresta: goblins a dominam. O mapa (M) mostra quais caminhos estão abertos.",
+            "it": "Portali entrambi al Castello Nero. Comincia dalla strada della foresta: la tengono i goblin. La mappa (M) mostra le vie aperte.",
+            "pl": "Zanieś oba do Czarnego Zamku. Zacznij od leśnej drogi: trzymają ją gobliny. Mapa (M) pokaże, które drogi są otwarte.",
+            "tr": "İkisini de Kara Kale'ye getir. Orman yolundan başla: goblinler orayı tutuyor. Harita (M) hangi yolların açık olduğunu gösterir.",
+            "zh": "把两颗心脏都带到黑色城堡。先从森林道路开始：那里被哥布林占据。地图（M）会显示哪些道路已开放。",
+            "ja": "二つとも黒の城へ運べ。まずは森の街道からだ。ゴブリンが塞いでいる。地図（M）でどの道が開いているか分かる。",
+            "ko": "두 심장을 모두 검은 성으로 가져가라. 먼저 숲길부터: 고블린이 막고 있다. 지도(M)에서 열린 길을 확인할 수 있다.",
+            "ar": "أحضر القلبين إلى القلعة السوداء. ابدأ بطريق الغابة: الغيلان تسيطر عليه. الخريطة (M) تُظهر الطرق المفتوحة."
+          }
         }
       ],
       "choices": [
@@ -199,30 +210,94 @@
             "ko": "가겠습니다.",
             "ar": "سأذهب."
           },
-          "next": null,
-          "conditions": [],
-          "result": "give_quest:q_forest, give_quest:q_ruins"
+          "result": "give_quest:q_forest, flag:goal_known",
+          "next": null
         },
         {
           "text": {
-            "en": "I need to think.",
-            "ru": "Мне нужно подумать.",
-            "kk": "Ойлануым керек.",
-            "de": "Ich muss nachdenken.",
-            "fr": "J'ai besoin de réfléchir.",
-            "es": "Necesito pensarlo.",
-            "pt": "Preciso pensar.",
-            "it": "Ho bisogno di pensarci.",
-            "pl": "Muszę to przemyśleć.",
-            "tr": "Düşünmem gerek.",
-            "zh": "我需要想一想。",
-            "ja": "少し考えさせてくれ。",
-            "ko": "생각할 시간이 필요합니다.",
-            "ar": "أحتاج إلى التفكير."
+            "en": "What is the Tower of Trials?",
+            "ru": "А что за Башня Испытаний?",
+            "kk": "Сынақтар мұнарасы деген не?",
+            "de": "Was ist der Turm der Prüfungen?",
+            "fr": "Qu'est-ce que la Tour des Épreuves ?",
+            "es": "¿Qué es la Torre de las Pruebas?",
+            "pt": "O que é a Torre das Provações?",
+            "it": "Cos'è la Torre delle Prove?",
+            "pl": "Czym jest Wieża Prób?",
+            "tr": "Sınavlar Kulesi nedir?",
+            "zh": "试炼之塔是什么？",
+            "ja": "試練の塔とは何だ？",
+            "ko": "시련의 탑이란 무엇인가?",
+            "ar": "ما هو برج الاختبارات؟"
           },
-          "next": null,
-          "conditions": [],
-          "result": "give_quest:q_forest"
+          "result": null,
+          "next": "d_intro_marcus_tower"
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_intro_marcus_tower",
+      "npc": "elder_marcus",
+      "lines": [
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The Tower keeps the memories of everyone who fell inside it. Yours too, from your past lives.",
+            "ru": "Башня хранит память всех, кто в ней пал. И твою тоже — из прошлых жизней.",
+            "kk": "Мұнара ішінде қаза тапқандардың бәрінің жадын сақтайды. Сенің өткен өмірлеріңнің жадын да.",
+            "de": "Der Turm bewahrt die Erinnerungen aller, die in ihm fielen. Auch deine, aus früheren Leben.",
+            "fr": "La Tour garde la mémoire de tous ceux qui y sont tombés. La tienne aussi, celle de tes vies passées.",
+            "es": "La Torre guarda la memoria de todos los que cayeron en ella. También la tuya, de tus vidas pasadas.",
+            "pt": "A Torre guarda a memória de todos que caíram nela. A sua também, das suas vidas passadas.",
+            "it": "La Torre custodisce la memoria di chiunque vi sia caduto. Anche la tua, delle vite passate.",
+            "pl": "Wieża przechowuje pamięć wszystkich, którzy w niej polegli. Twoją też, z poprzednich żyć.",
+            "tr": "Kule, içinde düşen herkesin anısını saklar. Seninkini de, geçmiş hayatlarından.",
+            "zh": "塔中保存着所有在其中倒下之人的记忆。也包括你前世的记忆。",
+            "ja": "塔は、その中で倒れた者すべての記憶を抱えている。お前の前世の記憶もな。",
+            "ko": "탑은 그 안에서 쓰러진 모든 이의 기억을 품고 있다. 네 전생의 기억도.",
+            "ar": "يحفظ البرج ذكريات كل من سقط فيه. وذكرياتك أيضًا، من حيواتك السابقة."
+          }
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Every fifth floor gives one memory back. Climb when you are strong enough. It is not the road to the Hearts.",
+            "ru": "Каждый пятый этаж возвращает одно воспоминание. Поднимайся, когда окрепнешь. Это не дорога к Сердцам.",
+            "kk": "Әр бесінші қабат бір естелікті қайтарады. Күшейгенде көтеріл. Бұл Жүректерге апаратын жол емес.",
+            "de": "Jede fünfte Ebene gibt eine Erinnerung zurück. Steig hinauf, wenn du stark genug bist. Zu den Herzen führt er nicht.",
+            "fr": "Chaque cinquième étage rend un souvenir. Monte quand tu seras assez fort. Ce n'est pas le chemin des Cœurs.",
+            "es": "Cada quinto piso devuelve un recuerdo. Sube cuando seas lo bastante fuerte. No es el camino a los Corazones.",
+            "pt": "Cada quinto andar devolve uma lembrança. Suba quando estiver forte. Não é o caminho para os Corações.",
+            "it": "Ogni quinto piano restituisce un ricordo. Sali quando sarai abbastanza forte. Non è la strada per i Cuori.",
+            "pl": "Co piąte piętro oddaje jedno wspomnienie. Wspinaj się, gdy będziesz silny. To nie jest droga do Serc.",
+            "tr": "Her beşinci kat bir anıyı geri verir. Yeterince güçlenince tırman. Kalplere giden yol bu değil.",
+            "zh": "每第五层会还给你一段记忆。等你足够强大再去攀登。那不是通往心脏的路。",
+            "ja": "五階ごとに記憶が一つ戻る。十分に強くなってから登れ。心臓への道ではない。",
+            "ko": "다섯 층마다 기억 하나가 돌아온다. 충분히 강해지면 올라라. 심장으로 가는 길은 아니다.",
+            "ar": "كل طابق خامس يعيد ذكرى واحدة. اصعد حين تصبح قويًا بما يكفي. ليس هذا طريق القلبين."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll go.",
+            "ru": "Я пойду.",
+            "kk": "Барамын.",
+            "de": "Ich gehe.",
+            "fr": "J'y vais.",
+            "es": "Iré.",
+            "pt": "Eu vou.",
+            "it": "Andrò.",
+            "pl": "Pójdę.",
+            "tr": "Gideceğim.",
+            "zh": "我去。",
+            "ja": "行ってくる。",
+            "ko": "가겠습니다.",
+            "ar": "سأذهب."
+          },
+          "result": "give_quest:q_forest, flag:goal_known",
+          "next": null
         }
       ]
     },
@@ -233,23 +308,21 @@
         {
           "speaker": "elder_marcus",
           "text": {
-            "en": "You were found dead at the edge of the city. Three days later you came back.",
-            "ru": "Тебя нашли мёртвым на окраине города. Через три дня ты вернулся.",
-            "kk": "Сені қаланың шетінен өлі күйінде тапты. Үш күннен соң сен қайта оралдың.",
-            "de": "Man fand dich tot am Stadtrand. Drei Tage später kamst du zurück.",
-            "fr": "On t'a retrouvé mort aux portes de la ville. Trois jours plus tard, tu es revenu.",
-            "es": "Te encontraron muerto a las afueras de la ciudad. Tres días después volviste.",
-            "pt": "Você foi encontrado morto na periferia da cidade. Três dias depois, voltou.",
-            "it": "Ti hanno trovato morto ai margini della città. Tre giorni dopo sei tornato.",
-            "pl": "Znaleziono cię martwego na skraju miasta. Trzy dni później wróciłeś.",
-            "tr": "Seni şehrin kıyısında ölü bulmuşlardı. Üç gün sonra geri döndün.",
-            "zh": "有人在城外发现了你的尸体。三天后，你回来了。",
-            "ja": "お前は街の外れで死体となって見つかった。そして三日後、戻ってきた。",
-            "ko": "너는 도시 외곽에서 시체로 발견되었다. 그리고 사흘 뒤에 돌아왔지.",
-            "ar": "عُثر عليك ميتًا عند أطراف المدينة. وبعد ثلاثة أيام عدت."
-          },
-          "conditions": [],
-          "emotion": "serious"
+            "en": "The Returned always forget. What you lost is kept in the Tower of Trials, floor by floor.",
+            "ru": "Возвращённые всегда забывают. То, что ты потерял, хранится в Башне Испытаний, этаж за этажом.",
+            "kk": "Қайтып келгендер әрқашан ұмытады. Жоғалтқаның Сынақтар мұнарасында қабат-қабатымен сақталған.",
+            "de": "Wiederkehrer vergessen immer. Was du verloren hast, liegt im Turm der Prüfungen, Ebene für Ebene.",
+            "fr": "Les Revenants oublient toujours. Ce que tu as perdu est gardé dans la Tour des Épreuves, étage après étage.",
+            "es": "Los Retornados siempre olvidan. Lo que perdiste se guarda en la Torre de las Pruebas, piso a piso.",
+            "pt": "Os Retornados sempre esquecem. O que você perdeu está guardado na Torre das Provações, andar por andar.",
+            "it": "I Ritornati dimenticano sempre. Ciò che hai perso è custodito nella Torre delle Prove, piano dopo piano.",
+            "pl": "Powracający zawsze zapominają. To, co straciłeś, leży w Wieży Prób, piętro po piętrze.",
+            "tr": "Dönüşçüler hep unutur. Kaybettiklerin Sınavlar Kulesi'nde, kat kat saklanıyor.",
+            "zh": "归还者总会遗忘。你失去的东西，一层一层地保存在试炼之塔里。",
+            "ja": "還りし者は必ず忘れる。失ったものは試練の塔に、一階ずつ収められている。",
+            "ko": "귀환자는 늘 잊는다. 네가 잃은 것은 시련의 탑에 한 층씩 보관되어 있다.",
+            "ar": "العائدون ينسون دائمًا. ما فقدته محفوظ في برج الاختبارات، طابقًا بعد طابق."
+          }
         },
         {
           "speaker": "elder_marcus",
@@ -500,7 +573,7 @@
           },
           "next": null,
           "conditions": [],
-          "result": "betrayal_add_5, world_corruption_add_5, moral_alignment_add_-5, give_quest:q_forest"
+          "result": "betrayal_add_5, world_corruption_add_5, moral_alignment_add_-5, give_quest:q_forest, flag:goal_known"
         }
       ]
     },
@@ -531,6 +604,26 @@
         }
       ],
       "choices": [
+        {
+          "text": {
+            "en": "Remind me of the plan.",
+            "ru": "Напомни, что мне делать.",
+            "kk": "Не істеу керегін еске салшы.",
+            "de": "Erinnere mich an den Plan.",
+            "fr": "Rappelle-moi le plan.",
+            "es": "Recuérdame el plan.",
+            "pt": "Me lembre do plano.",
+            "it": "Ricordami il piano.",
+            "pl": "Przypomnij mi plan.",
+            "tr": "Planı hatırlat.",
+            "zh": "再跟我说一遍计划。",
+            "ja": "計画をもう一度教えてくれ。",
+            "ko": "계획을 다시 말해 줘.",
+            "ar": "ذكّرني بالخطة."
+          },
+          "result": null,
+          "next": "d_marcus_plan"
+        },
         {
           "text": {
             "en": "Tell me about the Eclipse.",
@@ -573,6 +666,91 @@
           },
           "next": null,
           "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_marcus_plan",
+      "npc": "elder_marcus",
+      "lines": [
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The seal is held by two Hearts. The Cult of the Deep stole them and gave them to their guardians.",
+            "ru": "Печать держат два Сердца. Культ Глубины украл их и отдал своим стражам.",
+            "kk": "Мөрді екі Жүрек ұстап тұр. Тереңдік культі оларды ұрлап, өз күзетшілеріне берді.",
+            "de": "Das Siegel wird von zwei Herzen gehalten. Der Kult der Tiefe hat sie gestohlen und seinen Wächtern gegeben.",
+            "fr": "Le sceau tient grâce à deux Cœurs. Le Culte des Profondeurs les a volés et confiés à ses gardiens.",
+            "es": "Dos Corazones sostienen el sello. El Culto de lo Profundo los robó y se los dio a sus guardianes.",
+            "pt": "Dois Corações sustentam o selo. O Culto das Profundezas os roubou e entregou aos seus guardiões.",
+            "it": "Il sigillo è retto da due Cuori. Il Culto dell'Abisso li ha rubati e affidati ai suoi guardiani.",
+            "pl": "Pieczęć trzymają dwa Serca. Kult Głębin je ukradł i oddał swoim strażnikom.",
+            "tr": "Mührü iki Kalp ayakta tutuyor. Derinlik Tarikatı onları çaldı ve muhafızlarına verdi.",
+            "zh": "封印由两颗心脏维系。深渊教团偷走了它们，交给了自己的守卫。",
+            "ja": "封印は二つの心臓が支えている。深淵の教団がそれを盗み、番人たちに預けた。",
+            "ko": "봉인은 두 개의 심장이 지탱한다. 심연의 교단이 그것을 훔쳐 자기네 수호자들에게 맡겼다.",
+            "ar": "يحمل الختمَ قلبان. سرقتهما طائفة الأعماق وأعطتهما لحرّاسها."
+          }
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "The Heart of the Deep is in the Sunken Ruins, past the Ashen Forest. The Heart of the Forge is in the Iron Peaks.",
+            "ru": "Сердце Глубин — в Затонувших руинах, за Пепельным лесом. Сердце Горна — на Железных пиках.",
+            "kk": "Тереңдік жүрегі — Күлді орманның арғы жағындағы Суға батқан қирандыларда. Ұста жүрегі — Темір шыңдарда.",
+            "de": "Das Herz der Tiefe liegt in den Versunkenen Ruinen hinter dem Aschenwald. Das Herz der Schmiede in den Eisengipfeln.",
+            "fr": "Le Cœur des Profondeurs est dans les Ruines Englouties, après la Forêt des Cendres. Le Cœur de la Forge, aux Pics de Fer.",
+            "es": "El Corazón de lo Profundo está en las Ruinas Sumergidas, tras el Bosque de Ceniza. El de la Forja, en los Picos de Hierro.",
+            "pt": "O Coração das Profundezas está nas Ruínas Submersas, depois da Floresta das Cinzas. O da Forja, nos Picos de Ferro.",
+            "it": "Il Cuore dell'Abisso è nelle Rovine Sommerse, oltre la Foresta di Cenere. Quello della Forgia, nei Picchi di Ferro.",
+            "pl": "Serce Głębin jest w Zatopionych Ruinach, za Popielnym Lasem. Serce Kuźni — na Żelaznych Szczytach.",
+            "tr": "Derinliğin Kalbi, Kül Ormanı'nın ötesindeki Batık Harabeler'de. Demirhane Kalbi, Demir Zirveler'de.",
+            "zh": "深渊之心在灰烬森林另一头的沉没遗迹，熔炉之心在钢铁群峰。",
+            "ja": "深淵の心臓は灰の森の先、沈んだ遺跡に。炉の心臓は鉄の峰にある。",
+            "ko": "심연의 심장은 잿빛 숲 너머 가라앉은 폐허에, 용광로의 심장은 강철 봉우리에 있다.",
+            "ar": "قلب الأعماق في الأطلال الغارقة خلف غابة الرماد، وقلب الكور في القمم الحديدية."
+          }
+        },
+        {
+          "speaker": "elder_marcus",
+          "text": {
+            "en": "Bring both to the Black Castle. Start with the forest road: goblins hold it. The map (M) shows which roads are open.",
+            "ru": "Принеси оба в Чёрный замок. Начни с лесной дороги: её держат гоблины. Карта (M) покажет, какие пути открыты.",
+            "kk": "Екеуін де Қара қамалға әкел. Орман жолынан баста: оны гоблиндер ұстап тұр. Карта (M) қай жолдар ашық екенін көрсетеді.",
+            "de": "Bring beide zur Schwarzen Burg. Fang mit der Waldstraße an: Goblins halten sie. Die Karte (M) zeigt, welche Wege offen sind.",
+            "fr": "Apporte-les tous deux au Château Noir. Commence par la route de la forêt : des gobelins la tiennent. La carte (M) montre les routes ouvertes.",
+            "es": "Lleva ambos al Castillo Negro. Empieza por el camino del bosque: lo tienen los goblins. El mapa (M) muestra qué caminos están abiertos.",
+            "pt": "Leve os dois ao Castelo Negro. Comece pela estrada da floresta: goblins a dominam. O mapa (M) mostra quais caminhos estão abertos.",
+            "it": "Portali entrambi al Castello Nero. Comincia dalla strada della foresta: la tengono i goblin. La mappa (M) mostra le vie aperte.",
+            "pl": "Zanieś oba do Czarnego Zamku. Zacznij od leśnej drogi: trzymają ją gobliny. Mapa (M) pokaże, które drogi są otwarte.",
+            "tr": "İkisini de Kara Kale'ye getir. Orman yolundan başla: goblinler orayı tutuyor. Harita (M) hangi yolların açık olduğunu gösterir.",
+            "zh": "把两颗心脏都带到黑色城堡。先从森林道路开始：那里被哥布林占据。地图（M）会显示哪些道路已开放。",
+            "ja": "二つとも黒の城へ運べ。まずは森の街道からだ。ゴブリンが塞いでいる。地図（M）でどの道が開いているか分かる。",
+            "ko": "두 심장을 모두 검은 성으로 가져가라. 먼저 숲길부터: 고블린이 막고 있다. 지도(M)에서 열린 길을 확인할 수 있다.",
+            "ar": "أحضر القلبين إلى القلعة السوداء. ابدأ بطريق الغابة: الغيلان تسيطر عليه. الخريطة (M) تُظهر الطرق المفتوحة."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай.",
+            "kk": "Сау бол.",
+            "de": "Leb wohl.",
+            "fr": "Au revoir.",
+            "es": "Adiós.",
+            "pt": "Adeus.",
+            "it": "Addio.",
+            "pl": "Żegnaj.",
+            "tr": "Hoşça kal.",
+            "zh": "再见。",
+            "ja": "さらばだ。",
+            "ko": "안녕히 계십시오.",
+            "ar": "وداعًا."
+          },
+          "result": null,
+          "next": null
         }
       ]
     },
@@ -674,23 +852,21 @@
         {
           "speaker": "lira",
           "text": {
-            "en": "My brother vanished in the Tower. The Cult of the Deep took him. Help me.",
-            "ru": "Мой брат пропал в Башне. Его забрал Культ Глубины. Помоги мне.",
-            "kk": "Ағам Мұнарада жоғалып кетті. Оны Тереңдік культі алып кетті. Көмектес.",
-            "de": "Mein Bruder ist im Turm verschwunden. Der Kult der Tiefe hat ihn geholt. Hilf mir.",
-            "fr": "Mon frère a disparu dans la Tour. Le Culte des Profondeurs l'a emmené. Aide-moi.",
-            "es": "Mi hermano desapareció en la Torre. El Culto de lo Profundo se lo llevó. Ayúdame.",
-            "pt": "Meu irmão sumiu na Torre. O Culto das Profundezas o levou. Me ajude.",
-            "it": "Mio fratello è scomparso nella Torre. L'ha preso il Culto dell'Abisso. Aiutami.",
-            "pl": "Mój brat zniknął w Wieży. Zabrał go Kult Głębin. Pomóż mi.",
-            "tr": "Kardeşim Kule'de kayboldu. Onu Derinlik Tarikatı aldı. Bana yardım et.",
-            "zh": "我的哥哥在塔中失踪了。是深渊教团带走了他。帮帮我。",
-            "ja": "兄が塔で消えたの。深淵の教団に連れ去られた。お願い、力を貸して。",
-            "ko": "오빠가 탑에서 사라졌어. 심연의 교단이 데려갔어. 도와줘.",
-            "ar": "اختفى أخي في البرج. أخذته طائفة الأعماق. ساعدني."
-          },
-          "conditions": [],
-          "emotion": "sad"
+            "en": "My brother followed the Cult of the Deep into the Tower of Trials and never came down. Help me find him.",
+            "ru": "Мой брат пошёл за Культом Глубины в Башню Испытаний и не вернулся. Помоги мне его найти.",
+            "kk": "Ағам Тереңдік культінің соңынан Сынақтар мұнарасына кіріп, қайтып шықпады. Оны табуға көмектес.",
+            "de": "Mein Bruder folgte dem Kult der Tiefe in den Turm der Prüfungen und kam nie zurück. Hilf mir, ihn zu finden.",
+            "fr": "Mon frère a suivi le Culte des Profondeurs dans la Tour des Épreuves et n'est jamais redescendu. Aide-moi à le retrouver.",
+            "es": "Mi hermano siguió al Culto de lo Profundo a la Torre de las Pruebas y nunca bajó. Ayúdame a encontrarlo.",
+            "pt": "Meu irmão seguiu o Culto das Profundezas até a Torre das Provações e nunca desceu. Me ajude a encontrá-lo.",
+            "it": "Mio fratello ha seguito il Culto dell'Abisso nella Torre delle Prove e non è più sceso. Aiutami a trovarlo.",
+            "pl": "Mój brat poszedł za Kultem Głębin do Wieży Prób i nigdy nie zszedł. Pomóż mi go odnaleźć.",
+            "tr": "Kardeşim Derinlik Tarikatı'nın peşinden Sınavlar Kulesi'ne girdi ve hiç inmedi. Onu bulmama yardım et.",
+            "zh": "我哥哥追着深渊教团进了试炼之塔，再也没有下来。帮我找到他。",
+            "ja": "兄は深淵の教団を追って試練の塔に入り、二度と降りてこなかった。兄を探すのを手伝って。",
+            "ko": "오빠는 심연의 교단을 쫓아 시련의 탑에 들어갔다가 다시는 내려오지 않았어. 오빠를 찾도록 도와줘.",
+            "ar": "تبع أخي طائفة الأعماق إلى برج الاختبارات ولم ينزل أبدًا. ساعدني في العثور عليه."
+          }
         }
       ],
       "choices": [
@@ -768,23 +944,21 @@
         {
           "speaker": "lira",
           "text": {
-            "en": "Every cultist you cut down brings me closer to him.",
-            "ru": "Каждый убитый культист приближает меня к брату.",
-            "kk": "Сен құлатқан әр культист мені оған жақындата түседі.",
-            "de": "Jeder Kultist, den du niederstreckst, bringt mich ihm näher.",
-            "fr": "Chaque cultiste que tu abats me rapproche de lui.",
-            "es": "Cada cultista que abates me acerca más a él.",
-            "pt": "Cada cultista que você derruba me aproxima dele.",
-            "it": "Ogni cultista che abbatti mi avvicina a lui.",
-            "pl": "Każdy kultysta, którego powalisz, przybliża mnie do niego.",
-            "tr": "Devirdiğin her tarikatçı beni ona biraz daha yaklaştırıyor.",
-            "zh": "你每砍倒一个教徒，我就离他更近一步。",
-            "ja": "あなたが教団員を一人倒すたびに、兄に一歩近づける。",
-            "ko": "네가 교단원을 하나 쓰러뜨릴 때마다 오빠에게 한 걸음 더 다가가.",
-            "ar": "كل تابع تُسقطه يقرّبني منه أكثر."
-          },
-          "conditions": [],
-          "emotion": "confident"
+            "en": "He went past the fifth floor. If you climb that high, you will find what is left of him.",
+            "ru": "Он поднялся выше пятого этажа. Если доберёшься туда, найдёшь то, что от него осталось.",
+            "kk": "Ол бесінші қабаттан жоғары көтерілді. Сонда жетсең, одан қалғанын табасың.",
+            "de": "Er ist über die fünfte Ebene hinausgegangen. Wenn du so hoch steigst, findest du, was von ihm übrig ist.",
+            "fr": "Il est monté au-delà du cinquième étage. Si tu grimpes jusque-là, tu trouveras ce qu'il reste de lui.",
+            "es": "Subió más allá del quinto piso. Si llegas tan alto, encontrarás lo que queda de él.",
+            "pt": "Ele passou do quinto andar. Se você subir até lá, vai encontrar o que restou dele.",
+            "it": "È salito oltre il quinto piano. Se arrivi fin lassù, troverai ciò che resta di lui.",
+            "pl": "Poszedł wyżej niż piąte piętro. Jeśli tam dotrzesz, znajdziesz to, co z niego zostało.",
+            "tr": "Beşinci katın ötesine geçti. O kadar yükseğe çıkarsan ondan geriye kalanı bulursun.",
+            "zh": "他越过了第五层。如果你爬到那么高，就能找到他留下的东西。",
+            "ja": "兄は五階より上へ行った。そこまで登れば、兄の残したものが見つかるはず。",
+            "ko": "오빠는 5층보다 위로 갔어. 거기까지 오르면 오빠가 남긴 걸 찾을 수 있을 거야.",
+            "ar": "صعد إلى ما بعد الطابق الخامس. إن بلغتَ ذلك الارتفاع، ستجد ما تبقّى منه."
+          }
         }
       ],
       "choices": [
@@ -807,243 +981,6 @@
           },
           "next": null,
           "conditions": []
-        }
-      ]
-    },
-    {
-      "dialogue_id": "d_tower_keeper",
-      "npc": "tower_keeper",
-      "lines": [
-        {
-          "speaker": "tower_keeper",
-          "text": {
-            "en": "The Tower of Trials has thirty floors. Each one remembers who fell there.",
-            "ru": "В Башне Испытаний тридцать этажей. Каждый помнит тех, кто на нём пал.",
-            "kk": "Сынақтар мұнарасының отыз қабаты бар. Әр қабат онда кім құлағанын есінде сақтайды.",
-            "de": "Der Turm der Prüfungen hat dreißig Ebenen. Jede erinnert sich daran, wer auf ihr fiel.",
-            "fr": "La Tour des Épreuves compte trente étages. Chacun se souvient de ceux qui y sont tombés.",
-            "es": "La Torre de las Pruebas tiene treinta pisos. Cada uno recuerda quién cayó en él.",
-            "pt": "A Torre das Provações tem trinta andares. Cada um se lembra de quem caiu ali.",
-            "it": "La Torre delle Prove ha trenta piani. Ognuno ricorda chi vi è caduto.",
-            "pl": "Wieża Prób ma trzydzieści pięter. Każde pamięta, kto na nim poległ.",
-            "tr": "Sınavlar Kulesi'nin otuz katı var. Her kat orada düşenleri hatırlar.",
-            "zh": "试炼之塔共有三十层。每一层都记得谁倒在了那里。",
-            "ja": "試練の塔は三十階ある。どの階も、そこで倒れた者を覚えている。",
-            "ko": "시련의 탑은 서른 층이다. 각 층은 그곳에서 쓰러진 자를 기억한다.",
-            "ar": "لبرج الاختبارات ثلاثون طابقًا. كل طابق يتذكر من سقط فيه."
-          },
-          "conditions": [],
-          "emotion": "serious"
-        }
-      ],
-      "choices": [
-        {
-          "text": {
-            "en": "Enter the Tower.",
-            "ru": "Войти в Башню.",
-            "kk": "Мұнараға кіру.",
-            "de": "Den Turm betreten.",
-            "fr": "Entrer dans la Tour.",
-            "es": "Entrar en la Torre.",
-            "pt": "Entrar na Torre.",
-            "it": "Entrare nella Torre.",
-            "pl": "Wejdź do Wieży.",
-            "tr": "Kuleye gir.",
-            "zh": "进入高塔。",
-            "ja": "塔に入る。",
-            "ko": "탑에 들어간다.",
-            "ar": "ادخل البرج."
-          },
-          "next": null,
-          "conditions": [],
-          "result": "open_tower"
-        },
-        {
-          "text": {
-            "en": "Later.",
-            "ru": "Позже.",
-            "kk": "Кейінірек.",
-            "de": "Später.",
-            "fr": "Plus tard.",
-            "es": "Más tarde.",
-            "pt": "Mais tarde.",
-            "it": "Più tardi.",
-            "pl": "Później.",
-            "tr": "Sonra.",
-            "zh": "以后再说。",
-            "ja": "また今度。",
-            "ko": "나중에.",
-            "ar": "لاحقًا."
-          },
-          "next": null,
-          "conditions": []
-        }
-      ]
-    },
-    {
-      "dialogue_id": "d_kain_secret",
-      "npc": "kain",
-      "lines": [
-        {
-          "speaker": "kain",
-          "text": {
-            "en": "A Returned walking the ash roads. The Silent Order would pay for a look at you.",
-            "ru": "Возрождённый бродит по пепельным дорогам. Орден Молчаливых дорого заплатил бы, чтобы взглянуть на тебя.",
-            "kk": "Күл жолдарымен жүрген Оралған. Үнсіз орден саған бір қарау үшін ақы төлер еді.",
-            "de": "Ein Wiedergekehrter auf den Aschenstraßen. Der Schweigende Orden würde dafür zahlen, dich anzusehen.",
-            "fr": "Un Revenu sur les routes de cendres. L'Ordre Silencieux paierait pour t'examiner.",
-            "es": "Un Retornado por los caminos de ceniza. La Orden Silenciosa pagaría por echarte un vistazo.",
-            "pt": "Um Retornado nas estradas de cinzas. A Ordem Silenciosa pagaria para dar uma olhada em você.",
-            "it": "Un Ritornato sulle strade di cenere. L'Ordine Silente pagherebbe per darti un'occhiata.",
-            "pl": "Powracający na popielnych drogach. Milczący Zakon zapłaciłby, żeby ci się przyjrzeć.",
-            "tr": "Kül yollarında dolaşan bir Dönen. Sessiz Cemiyet sana bir göz atmak için para öderdi.",
-            "zh": "一个行走在灰烬之路上的归来者。沉默修会愿意花钱看看你。",
-            "ja": "灰の街道を歩く帰還者か。沈黙の騎士団なら、お前を調べるために金を払うだろう。",
-            "ko": "잿빛 길을 걷는 귀환자라. 침묵의 기사단이라면 너를 살펴보는 값으로 돈을 내겠지.",
-            "ar": "عائد يسير على طرق الرماد. الرهبنة الصامتة ستدفع لتلقي نظرة عليك."
-          },
-          "conditions": [],
-          "emotion": "confident"
-        },
-        {
-          "speaker": "kain",
-          "text": {
-            "en": "The forest hides ruins older than any kingdom. Older than the sun we have now.",
-            "ru": "Лес скрывает руины старше любого королевства. Старше нынешнего солнца.",
-            "kk": "Орман кез келген патшалықтан да көне қирандыларды жасырады. Қазіргі күнімізден де көне.",
-            "de": "Der Wald verbirgt Ruinen, älter als jedes Königreich. Älter als die Sonne, die wir jetzt haben.",
-            "fr": "La forêt cache des ruines plus anciennes que tout royaume. Plus anciennes que le soleil que nous avons aujourd'hui.",
-            "es": "El bosque oculta ruinas más antiguas que cualquier reino. Más antiguas que el sol que tenemos ahora.",
-            "pt": "A floresta esconde ruínas mais antigas que qualquer reino. Mais antigas que o sol que temos agora.",
-            "it": "La foresta nasconde rovine più antiche di qualsiasi regno. Più antiche del sole che abbiamo ora.",
-            "pl": "Las skrywa ruiny starsze niż jakiekolwiek królestwo. Starsze niż słońce, które mamy teraz.",
-            "tr": "Orman, her krallıktan daha eski harabeler saklıyor. Şimdiki güneşimizden bile eski.",
-            "zh": "森林里藏着比任何王国都古老的遗迹。比我们现在的太阳还要古老。",
-            "ja": "森にはどの王国よりも古い遺跡が隠れている。今の太陽よりも古い。",
-            "ko": "숲에는 어떤 왕국보다도 오래된 폐허가 숨어 있다. 지금의 태양보다도 오래된.",
-            "ar": "تخفي الغابة أطلالًا أقدم من أي مملكة. أقدم من الشمس التي لدينا الآن."
-          },
-          "conditions": [
-            "knowledge >= 30"
-          ],
-          "emotion": "neutral"
-        }
-      ],
-      "choices": [
-        {
-          "text": {
-            "en": "You work for the Cult, don't you?",
-            "ru": "Ты работаешь на Культ, верно?",
-            "kk": "Сен культ үшін жұмыс істейсің, солай ма?",
-            "de": "Du arbeitest für den Kult, nicht wahr?",
-            "fr": "Tu travailles pour le Culte, n'est-ce pas ?",
-            "es": "Trabajas para el Culto, ¿verdad?",
-            "pt": "Você trabalha para o Culto, não é?",
-            "it": "Lavori per il Culto, vero?",
-            "pl": "Pracujesz dla Kultu, prawda?",
-            "tr": "Tarikat için çalışıyorsun, değil mi?",
-            "zh": "你在为教团做事，对吧？",
-            "ja": "教団の手先なんだろう？",
-            "ko": "교단을 위해 일하는 거지?",
-            "ar": "أنت تعمل لصالح الطائفة، أليس كذلك؟"
-          },
-          "next": null,
-          "conditions": [
-            "knowledge >= 50"
-          ],
-          "result": "flag:kain_exposed, hidden_reputation_add_15, knowledge_add_5"
-        },
-        {
-          "text": {
-            "en": "Tell me more.",
-            "ru": "Расскажи больше.",
-            "kk": "Тағы айтып бер.",
-            "de": "Erzähl mir mehr.",
-            "fr": "Dis-m'en plus.",
-            "es": "Cuéntame más.",
-            "pt": "Conte-me mais.",
-            "it": "Dimmi di più.",
-            "pl": "Powiedz mi więcej.",
-            "tr": "Daha fazlasını anlat.",
-            "zh": "再多告诉我一些。",
-            "ja": "もっと聞かせてくれ。",
-            "ko": "더 이야기해 줘.",
-            "ar": "أخبرني المزيد."
-          },
-          "next": null,
-          "conditions": [],
-          "result": "knowledge_add_10, flag:kain_met"
-        },
-        {
-          "text": {
-            "en": "I don't trust you.",
-            "ru": "Я тебе не верю.",
-            "kk": "Мен саған сенбеймін.",
-            "de": "Ich traue dir nicht.",
-            "fr": "Je ne te fais pas confiance.",
-            "es": "No confío en ti.",
-            "pt": "Não confio em você.",
-            "it": "Non mi fido di te.",
-            "pl": "Nie ufam ci.",
-            "tr": "Sana güvenmiyorum.",
-            "zh": "我不相信你。",
-            "ja": "あなたは信用できない。",
-            "ko": "당신은 믿을 수 없어.",
-            "ar": "لا أثق بك."
-          },
-          "next": null,
-          "conditions": [],
-          "result": "flag:kain_met"
-        }
-      ]
-    },
-    {
-      "dialogue_id": "d_kain_repeat",
-      "npc": "kain",
-      "lines": [
-        {
-          "speaker": "kain",
-          "text": {
-            "en": "Knowledge is a blade without a handle, hunter.",
-            "ru": "Знание — клинок без рукояти, охотник.",
-            "kk": "Білім — сабы жоқ жүз, аңшы.",
-            "de": "Wissen ist eine Klinge ohne Griff, Jäger.",
-            "fr": "Le savoir est une lame sans poignée, chasseur.",
-            "es": "El conocimiento es una hoja sin empuñadura, cazador.",
-            "pt": "O conhecimento é uma lâmina sem cabo, caçador.",
-            "it": "La conoscenza è una lama senza impugnatura, cacciatore.",
-            "pl": "Wiedza to ostrze bez rękojeści, łowco.",
-            "tr": "Bilgi sapı olmayan bir kılıçtır, avcı.",
-            "zh": "知识是一把没有剑柄的刀，猎人。",
-            "ja": "知識とは柄のない刃だ、狩人よ。",
-            "ko": "지식은 손잡이 없는 칼날이다, 사냥꾼.",
-            "ar": "المعرفة نصل بلا مقبض أيها الصياد."
-          },
-          "conditions": [],
-          "emotion": "serious"
-        }
-      ],
-      "choices": [
-        {
-          "text": {
-            "en": "Goodbye.",
-            "ru": "Прощай.",
-            "kk": "Сау бол.",
-            "de": "Leb wohl.",
-            "fr": "Au revoir.",
-            "es": "Adiós.",
-            "pt": "Adeus.",
-            "it": "Addio.",
-            "pl": "Żegnaj.",
-            "tr": "Hoşça kal.",
-            "zh": "再见。",
-            "ja": "さらばだ。",
-            "ko": "잘 가.",
-            "ar": "وداعًا."
-          },
-          "next": null,
-          "conditions": [],
-          "result": "knowledge_add_1"
         }
       ]
     },
@@ -1285,51 +1222,27 @@
         {
           "speaker": "oracle",
           "text": {
-            "en": "You remember the earlier cycles, don't you? Then you know the seal is a cage.",
-            "ru": "Ты помнишь прежние циклы, правда? Значит, ты знаешь, что печать — это клетка.",
-            "kk": "Бұрынғы циклдер есіңде, солай ма? Онда мөрдің тор екенін білесің.",
-            "de": "Du erinnerst dich an die früheren Zyklen, nicht wahr? Dann weißt du, dass das Siegel ein Käfig ist.",
-            "fr": "Tu te souviens des cycles précédents, n'est-ce pas ? Alors tu sais que le sceau est une cage.",
-            "es": "Recuerdas los ciclos anteriores, ¿verdad? Entonces sabes que el sello es una jaula.",
-            "pt": "Você se lembra dos ciclos anteriores, não é? Então sabe que o selo é uma jaula.",
-            "it": "Ricordi i cicli precedenti, vero? Allora sai che il sigillo è una gabbia.",
-            "pl": "Pamiętasz wcześniejsze cykle, prawda? Więc wiesz, że pieczęć jest klatką.",
-            "tr": "Önceki döngüleri hatırlıyorsun, değil mi? O hâlde mührün bir kafes olduğunu biliyorsun.",
-            "zh": "你记得之前的轮回，对吧？那你就知道，封印是一座牢笼。",
-            "ja": "前の円環を覚えているのでしょう？　なら、封印が檻だと知っているはず。",
-            "ko": "지난 순환들을 기억하지? 그렇다면 봉인이 우리라는 것도 알겠지.",
-            "ar": "أنت تتذكر الدورات السابقة، أليس كذلك؟ إذن تعلم أن الختم قفص."
+            "en": "You have stood here six times, and you remember every ending. There is one more door.",
+            "ru": "Ты стоял здесь шесть раз и помнишь каждый конец. Есть ещё одна дверь.",
+            "kk": "Сен мұнда алты рет тұрдың және әр соңын есіңде сақтадың. Тағы бір есік бар.",
+            "de": "Sechsmal hast du hier gestanden, und du erinnerst dich an jedes Ende. Es gibt noch eine Tür.",
+            "fr": "Tu t'es tenu ici six fois, et tu te souviens de chaque fin. Il reste une porte.",
+            "es": "Has estado aquí seis veces y recuerdas cada final. Queda una puerta más.",
+            "pt": "Você esteve aqui seis vezes e lembra de cada fim. Há mais uma porta.",
+            "it": "Sei stato qui sei volte e ricordi ogni finale. C'è ancora una porta.",
+            "pl": "Stałeś tu sześć razy i pamiętasz każde zakończenie. Są jeszcze jedne drzwi.",
+            "tr": "Burada altı kez durdun ve her sonu hatırlıyorsun. Bir kapı daha var.",
+            "zh": "你已在这里站过六次，记得每一个结局。还有一扇门。",
+            "ja": "お前はここに六度立ち、すべての結末を覚えている。扉はもう一つある。",
+            "ko": "너는 이곳에 여섯 번 섰고, 모든 결말을 기억한다. 문이 하나 더 있다.",
+            "ar": "وقفتَ هنا ست مرات، وتتذكر كل نهاية. هناك باب آخر."
           },
           "conditions": [
-            "ancient_truth >= 50"
-          ],
-          "emotion": "serious"
+            "endings_seen >= 6"
+          ]
         }
       ],
       "choices": [
-        {
-          "text": {
-            "en": "I want to break the cycle.",
-            "ru": "Я хочу разорвать цикл.",
-            "kk": "Мен циклді бұзғым келеді.",
-            "de": "Ich will den Zyklus brechen.",
-            "fr": "Je veux briser le cycle.",
-            "es": "Quiero romper el ciclo.",
-            "pt": "Quero quebrar o ciclo.",
-            "it": "Voglio spezzare il ciclo.",
-            "pl": "Chcę przerwać cykl.",
-            "tr": "Döngüyü kırmak istiyorum.",
-            "zh": "我要打破轮回。",
-            "ja": "円環を断ち切りたい。",
-            "ko": "순환을 끊고 싶다.",
-            "ar": "أريد كسر الدورة."
-          },
-          "next": null,
-          "conditions": [
-            "ancient_truth >= 70"
-          ],
-          "result": "end_true_unlock, flag:oracle_truth_told, knowledge_add_10"
-        },
         {
           "text": {
             "en": "I want to strengthen the seal.",
@@ -1347,32 +1260,28 @@
             "ko": "봉인을 강화하고 싶다.",
             "ar": "أريد تقوية الختم."
           },
-          "next": null,
-          "conditions": [],
-          "result": "end_good_unlock, moral_alignment_add_10, trust_add_10"
+          "result": "end_good_unlock, moral_alignment_add_10, trust_add_10",
+          "next": null
         },
         {
           "text": {
-            "en": "Let the world burn.",
-            "ru": "Пусть мир сгорит.",
-            "kk": "Әлем жана берсін.",
-            "de": "Soll die Welt brennen.",
-            "fr": "Que le monde brûle.",
-            "es": "Que arda el mundo.",
-            "pt": "Que o mundo queime.",
-            "it": "Che il mondo bruci.",
-            "pl": "Niech świat płonie.",
-            "tr": "Bırak dünya yansın.",
-            "zh": "让世界燃烧吧。",
-            "ja": "世界など燃えてしまえ。",
-            "ko": "세상이 불타도록 내버려 둬라.",
-            "ar": "فليحترق العالم."
+            "en": "Return the Hearts to the elements. No one rules.",
+            "ru": "Верну Сердца стихиям. Пусть никто не правит.",
+            "kk": "Жүректерді стихияларға қайтарамын. Ешкім билемесін.",
+            "de": "Gib die Herzen den Elementen zurück. Niemand herrscht.",
+            "fr": "Rendre les Cœurs aux éléments. Personne ne règne.",
+            "es": "Devolver los Corazones a los elementos. Que nadie gobierne.",
+            "pt": "Devolver os Corações aos elementos. Ninguém governa.",
+            "it": "Restituire i Cuori agli elementi. Nessuno regna.",
+            "pl": "Oddam Serca żywiołom. Niech nikt nie rządzi.",
+            "tr": "Kalpleri elementlere geri ver. Kimse hükmetmesin.",
+            "zh": "把心脏还给元素。谁也不要统治。",
+            "ja": "心臓を元素に還す。誰も支配しない。",
+            "ko": "심장을 원소에게 돌려준다. 아무도 다스리지 않는다.",
+            "ar": "أعيد القلبين إلى العناصر. لا يحكم أحد."
           },
-          "next": null,
-          "conditions": [
-            "world_corruption >= 15"
-          ],
-          "result": "end_worst_unlock, world_corruption_add_45, moral_alignment_add_-40"
+          "result": "end_neutral_unlock, knowledge_add_5",
+          "next": null
         },
         {
           "text": {
@@ -1391,9 +1300,108 @@
             "ko": "나는 아무것도 선택하지 않겠다.",
             "ar": "لا أختار شيئًا."
           },
+          "result": "end_bad_unlock, flag:oracle_refused, betrayal_add_30, moral_alignment_add_-20",
+          "next": null
+        },
+        {
+          "text": {
+            "en": "Let the world burn.",
+            "ru": "Пусть мир сгорит.",
+            "kk": "Әлем жана берсін.",
+            "de": "Soll die Welt brennen.",
+            "fr": "Que le monde brûle.",
+            "es": "Que arda el mundo.",
+            "pt": "Que o mundo queime.",
+            "it": "Che il mondo bruci.",
+            "pl": "Niech świat płonie.",
+            "tr": "Bırak dünya yansın.",
+            "zh": "让世界燃烧吧。",
+            "ja": "世界など燃えてしまえ。",
+            "ko": "세상이 불타도록 내버려 둬라.",
+            "ar": "فليحترق العالم."
+          },
+          "result": "end_worst_unlock, world_corruption_add_45, moral_alignment_add_-40",
+          "next": null
+        },
+        {
+          "text": {
+            "en": "Let me forget all of it. I want an ordinary life.",
+            "ru": "Дай мне всё забыть. Я хочу обычной жизни."
+          },
+          "result": "end_false_unlock, forgotten_memories_add_-20",
+          "next": null
+        },
+        {
+          "text": {
+            "en": "First burn the Cult of the Deep out of every city.",
+            "ru": "Сначала выжгу Культ Глубины из каждого города.",
+            "kk": "Алдымен Тереңдік культін әр қаладан өртеп шығарамын.",
+            "de": "Zuerst brenne ich den Kult der Tiefe aus jeder Stadt.",
+            "fr": "D'abord, brûler le Culte des Profondeurs dans chaque ville.",
+            "es": "Primero, quemar al Culto de lo Profundo en cada ciudad.",
+            "pt": "Primeiro, queimar o Culto das Profundezas de cada cidade.",
+            "it": "Prima estirpare col fuoco il Culto dell'Abisso da ogni città.",
+            "pl": "Najpierw wypalę Kult Głębin z każdego miasta.",
+            "tr": "Önce Derinlik Tarikatı'nı her şehirden yakıp silerim.",
+            "zh": "先把深渊教团从每座城市里烧尽。",
+            "ja": "まず深淵の教団を全ての街から焼き払う。",
+            "ko": "먼저 모든 도시에서 심연의 교단을 불태워 없앤다.",
+            "ar": "أولًا سأحرق طائفة الأعماق من كل مدينة."
+          },
+          "result": "end_eradicated_unlock, hidden_reputation_add_10",
           "next": null,
-          "conditions": [],
-          "result": "flag:oracle_refused, betrayal_add_30, moral_alignment_add_-20"
+          "conditions": [
+            "quest_done:q_cult"
+          ],
+          "locked_ending": "end_eradicated"
+        },
+        {
+          "text": {
+            "en": "Give the Hearts to Lira. She carries the first Hunter's blood.",
+            "ru": "Отдам Сердца Лире. В ней кровь Первой Охотницы.",
+            "kk": "Жүректерді Лираға беремін. Оның бойында Алғашқы аңшының қаны бар.",
+            "de": "Gib Lira die Herzen. In ihr fließt das Blut der ersten Jägerin.",
+            "fr": "Donner les Cœurs à Lira. Elle porte le sang de la première Chasseuse.",
+            "es": "Dar los Corazones a Lira. Lleva la sangre de la primera Cazadora.",
+            "pt": "Dar os Corações a Lira. Ela tem o sangue da primeira Caçadora.",
+            "it": "Dare i Cuori a Lira. Porta il sangue della prima Cacciatrice.",
+            "pl": "Oddam Serca Lirze. Płynie w niej krew pierwszej Łowczyni.",
+            "tr": "Kalpleri Lira'ya ver. Damarlarında ilk Avcı'nın kanı var.",
+            "zh": "把心脏交给莉拉。她身上流着第一位猎人的血。",
+            "ja": "心臓をリラに託す。彼女には最初の狩人の血が流れている。",
+            "ko": "심장을 리라에게 준다. 그녀에게는 첫 사냥꾼의 피가 흐른다.",
+            "ar": "أعطي القلبين لليرا. في عروقها دم الصيادة الأولى."
+          },
+          "result": "end_secret_lira_unlock, lira_trust_add_10",
+          "next": null,
+          "conditions": [
+            "quest_done:q_lira"
+          ],
+          "locked_ending": "end_secret_lira"
+        },
+        {
+          "text": {
+            "en": "I want to break the cycle.",
+            "ru": "Я хочу разорвать цикл.",
+            "kk": "Мен циклді бұзғым келеді.",
+            "de": "Ich will den Zyklus brechen.",
+            "fr": "Je veux briser le cycle.",
+            "es": "Quiero romper el ciclo.",
+            "pt": "Quero quebrar o ciclo.",
+            "it": "Voglio spezzare il ciclo.",
+            "pl": "Chcę przerwać cykl.",
+            "tr": "Döngüyü kırmak istiyorum.",
+            "zh": "我要打破轮回。",
+            "ja": "円環を断ち切りたい。",
+            "ko": "순환을 끊고 싶다.",
+            "ar": "أريد كسر الدورة."
+          },
+          "result": "end_true_unlock, flag:oracle_truth_told, knowledge_add_10",
+          "next": null,
+          "conditions": [
+            "endings_seen >= 6"
+          ],
+          "locked_ending": "end_true"
         }
       ]
     },
@@ -1424,6 +1432,26 @@
         }
       ],
       "choices": [
+        {
+          "text": {
+            "en": "I want to choose again.",
+            "ru": "Я хочу выбрать заново.",
+            "kk": "Қайта таңдағым келеді.",
+            "de": "Ich will neu wählen.",
+            "fr": "Je veux choisir à nouveau.",
+            "es": "Quiero elegir de nuevo.",
+            "pt": "Quero escolher de novo.",
+            "it": "Voglio scegliere di nuovo.",
+            "pl": "Chcę wybrać jeszcze raz.",
+            "tr": "Yeniden seçmek istiyorum.",
+            "zh": "我想重新选择。",
+            "ja": "選び直したい。",
+            "ko": "다시 선택하고 싶다.",
+            "ar": "أريد أن أختار من جديد."
+          },
+          "result": null,
+          "next": "d_oracle_final"
+        },
         {
           "text": {
             "en": "I'm ready.",

@@ -103,7 +103,10 @@
   "cat_neutral": "Neutro",
   "cat_secret": "Secreto",
   "cat_eradicated": "Erradicação",
-  "hint": "↑↓ escolher · Esc — voltar"
+  "hint": "↑↓ escolher · Esc — voltar",
+  "seen_count": "Finais principais vistos: {count}/{total}",
+  "true_locked": "Abre depois de todos os finais principais",
+  "back_to_oracle": "Voltar ao Oráculo (outro final)"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D mover · W pular · Espaço/botão esq. atacar · 1-4 habilidades · Shift investida · Ctrl/botão dir. bloquear · H poção · E falar · I C K Q M J menus · Esc pausa",
   "you_died": "Você caiu",
   "respawn": "Pressione qualquer tecla para renascer na capital",
-  "clock": "Dia {day}, {time}"
+  "clock": "Dia {day}, {time}",
+  "goal_via": "→ por {region}"
  },
  "combat": {
   "miss": "Errou",
@@ -217,7 +221,8 @@
   "relation_up": "{name} vai se lembrar disso.",
   "relation_down": "{name} não gostou disso.",
   "choice_recorded": "Sua escolha terá consequências…",
-  "path_opened": "Novo caminho: {name}"
+  "path_opened": "Novo caminho: {name}",
+  "tower_memory": "Andar {floor}: volta uma lembrança de um ciclo passado."
  },
  "save": {
   "title_save": "Salvar jogo",
@@ -409,7 +414,8 @@
   "not_connected": "Nenhuma estrada leva até lá daqui",
   "sealed_hint": "Selado — derrote primeiro o Colosso de Ferro",
   "gate": "{name} ({min}–{max})",
-  "hint": "↑↓ escolher região · Enter — viajar · Esc — voltar"
+  "hint": "↑↓ escolher região · Enter — viajar · Esc — voltar",
+  "tower_gate": "Torre das Provações"
  },
  "dialogue": {
   "continue": "▼ Clique ou pressione Enter",
@@ -417,7 +423,8 @@
   "auto": "Auto",
   "log": "Registro",
   "log_title": "Histórico do diálogo",
-  "hint": "Enter/clique — próximo · Ctrl — pular o lido · A — auto · L — histórico · Esc — fechar"
+  "hint": "Enter/clique — próximo · Ctrl — pular o lido · A — auto · L — histórico · Esc — fechar",
+  "locked": "Bloqueado: {hint}"
  },
  "shop": {
   "title": "Mercadora",

@@ -149,13 +149,25 @@ def on_player_death(player, world_manager):
     return [(t("notify.death", gold=lost), RED)]
 
 
+def region_open(player, region):
+    """True when the story allows entering ``region`` (regions open in story order)."""
+    return region is not None and (not region.requires_flag or director.check_condition(player, region.requires_flag))
+
+
+def sealed_note(region):
+    """'<Region> is sealed.' plus what opens it."""
+    hint = _loc(region.unlock_hint) if region.unlock_hint else ""
+    name = t("notify.region_sealed", name=region.display_name)
+    return f"{name} {hint}" if hint else name
+
+
 def enter_region(player, world_manager, quest_system, region_id, force=False):
     """Travel to a region; applies first-visit story hooks and quest checks."""
     region = world_manager.get_region(region_id)
     if region is None:
         return None, [(t("notify.travel_blocked"), RED)]
-    if region.requires_flag and not player.story_flags.has_flag(region.requires_flag) and not force:
-        return None, [(t("notify.region_sealed", name=region.display_name), RED)]
+    if not region_open(player, region) and not force:
+        return None, [(sealed_note(region), RED)]
     region, first = world_manager.travel_to(region_id, force=force)
     if region is None:
         return None, [(t("notify.travel_blocked"), RED)]

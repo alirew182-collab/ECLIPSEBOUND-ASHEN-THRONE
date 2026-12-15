@@ -8,6 +8,7 @@ import zlib
 import pygame
 
 from config import (
+    CHECKPOINT_SLOT,
     COLOR_GOLD, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_BOSS_SCREEN, STATE_CHARACTER_SCREEN,
     STATE_DIALOGUE, STATE_INVENTORY, STATE_PAUSE, STATE_QUEST_LOG, STATE_SECRET_JOURNAL, STATE_SKILL_TREE,
     STATE_WORLD_MAP,
@@ -21,6 +22,8 @@ from ui.field_view import FieldInput, draw_hud, draw_minimap
 from ui.screens.base_screen import BaseScreen
 from ui.side_view import SideView
 from world.side_field import PLAYER_HALF, SideBattlefield, build_level
+
+TOWER_GATE = "__tower"  # gate id of the Tower of Trials entrance in the capital
 
 NPC_COLORS = {"elder_marcus": (140, 110, 80), "merchant_elena": (170, 130, 60), "lira": (90, 130, 90),
               "tower_keeper": (110, 90, 150), "kain": (60, 60, 120), "nexus": (40, 40, 40), "oracle": (180, 180, 220)}
@@ -70,8 +73,7 @@ class GameScreen(BaseScreen):
             self.lair["cleared"] = self.lair["boss_id"] in self.player.bosses_defeated
         for g in self.gates:
             other = self.world_manager.get_region(g["to"])
-            g["locked"] = bool(other and other.requires_flag
-                               and not self.player.story_flags.has_flag(other.requires_flag))
+            g["locked"] = bool(other and not session.region_open(self.player, other))
         self._refresh_markers()
         self.sound.play_music(self.region.music if self.region else "town")
 
@@ -130,8 +132,11 @@ class GameScreen(BaseScreen):
         for side, others in ((-1, left), (1, right)):
             for i, other in enumerate(others):
                 gx = 170 + i * 260 if side < 0 else w - 170 - i * 260
-                locked = bool(other.requires_flag and not self.player.story_flags.has_flag(other.requires_flag))
+                locked = not session.region_open(self.player, other)
                 self.gates.append({"to": other.id, "x": gx, "y": stand(gx), "locked": locked, "label": ""})
+        if region.tower_gate:
+            tx = 700 + len(self.npcs) * 430 + 120
+            self.gates.append({"to": TOWER_GATE, "x": tx, "y": stand(tx), "locked": False, "label": ""})
         self.lair = None
         if region.boss:
             bdata = content.boss_data(region.boss["id"]) or {}
@@ -166,7 +171,9 @@ class GameScreen(BaseScreen):
             npc["label"] = loc_text((content.npc_data(npc["id"]) or {}).get("name"), npc["id"])
         for gate in self.gates:
             other = self.world_manager.get_region(gate["to"])
-            if other is not None:
+            if gate["to"] == TOWER_GATE:
+                gate["label"] = t("map.tower_gate")
+            elif other is not None:
                 gate["label"] = t("map.gate", name=other.display_name, min=other.level_range[0],
                                   max=other.level_range[1])
         if self.lair:
@@ -242,14 +249,20 @@ class GameScreen(BaseScreen):
             self.game.pending_dialogue = obj["id"]
             self.state_machine.push(STATE_DIALOGUE)
         elif kind == "gate":
-            if obj["locked"]:
-                self.game.toast(t("notify.region_sealed", name=obj["label"]), (240, 100, 90))
+            if obj["to"] == TOWER_GATE:
+                self.game.arena_request = {"mode": "tower"}
+                self.state_machine.push(STATE_BOSS_SCREEN)
+            elif obj["locked"]:
+                self.game.toast(session.sealed_note(self.world_manager.get_region(obj["to"])), (240, 100, 90), 4.0)
             else:
                 self.travel(obj["to"])
         elif kind == "lair":
             if obj["cleared"]:
                 self.game.toast(t("notify.lair_cleared"), COLOR_TEXT_DIM)
             else:
+                if (content.boss_data(obj["boss_id"]) or {}).get("final"):
+                    # lets the ending screen send the player back to the Oracle for another ending
+                    self.game.save_slot(CHECKPOINT_SLOT, "checkpoint")
                 self.game.arena_request = {"mode": "boss", "boss_id": obj["boss_id"]}
                 self.state_machine.push(STATE_BOSS_SCREEN)
         return True
@@ -349,18 +362,83 @@ class GameScreen(BaseScreen):
         self.sound.play_music(self.region.music)
 
     # ------------------------------------------------------------ draw
-    def _quest_line(self):
+    def _goal(self):
+        """Where the current objective is: ``(hud_text, x_in_this_region_or_None)``.
+
+        Players got lost between regions; the HUD now names the next region on the way
+        and an arrow points at the gate, NPC or lair to head for."""
         qs = self.quest_system
         if not qs or not qs.quest_log:
-            return ""
+            return "", None
         active = qs.quest_log.get_active()
         if not active:
-            return ""
+            return "", None
         main = sorted(active, key=lambda q: q.type != "main")[0]
         obj = next((o for o in main.objectives if not o.completed), None)
         if obj is None:
-            return main.title
-        return f"{main.title}: {obj.text} {obj.current}/{obj.amount}"
+            return main.title, None
+        text = f"{main.title}: {obj.text}" + (f" {obj.current}/{obj.amount}" if obj.amount > 1 else "")
+        here = self.region_id
+        target_region, target_x = None, None
+        regions = list(self.world_manager.world_map.regions.values())
+        if obj.obj_type == "talk":
+            target_region = next((r.id for r in regions if any(n["id"] == obj.target for n in r.npcs)), None)
+            npc = next((n for n in self.npcs if n["id"] == obj.target), None)
+            target_x = npc["x"] if npc else None
+        elif obj.obj_type == "reach":
+            target_region = obj.target
+        elif obj.obj_type == "boss":
+            target_region = next((r.id for r in regions if r.boss and r.boss.get("id") == obj.target), None)
+            target_x = self.lair["x"] if self.lair and self.lair["boss_id"] == obj.target else None
+        elif obj.obj_type == "kill":
+            if not (self.region and obj.target in (self.region.enemies or [])):
+                target_region = next((r.id for r in regions if obj.target in (r.enemies or [])
+                                      and session.region_open(self.player, r)), None)
+        elif obj.obj_type == "tower":
+            target_region = "ashen_capital"
+            tower = next((g for g in self.gates if g["to"] == TOWER_GATE), None)
+            target_x = tower["x"] if tower else None
+        if target_region and target_region != here:
+            step = self._next_step(here, target_region)
+            gate = next((g for g in self.gates if g["to"] == step), None)
+            if gate is not None:
+                other = self.world_manager.get_region(step)
+                text += "  " + t("hud.goal_via", region=other.display_name if other else step)
+                return text, gate["x"]
+        return text, target_x if target_region in (None, here) else None
+
+    def _next_step(self, start, goal):
+        """First region on the shortest road from ``start`` to ``goal`` (breadth-first)."""
+        prev, queue = {start: None}, [start]
+        while queue:
+            cur = queue.pop(0)
+            if cur == goal:
+                break
+            for nxt in (self.world_manager.get_region(cur).connections if self.world_manager.get_region(cur) else []):
+                if nxt not in prev:
+                    prev[nxt] = cur
+                    queue.append(nxt)
+        if goal not in prev:
+            return None
+        step = goal
+        while prev[step] != start and prev[step] is not None:
+            step = prev[step]
+        return step
+
+    def _draw_goal_arrow(self, surface, target_x):
+        """A gold chevron over the goal, or at the screen edge pointing to it."""
+        sx = target_x - self.view.cam_x
+        pulse = 0.5 + 0.5 * math.sin(pygame.time.get_ticks() / 260)
+        gold = (255, 214, 120)
+        if 40 < sx < LOGICAL_WIDTH - 40:
+            y = 150 + pulse * 8
+            pygame.draw.polygon(surface, gold, [(sx - 12, y), (sx + 12, y), (sx, y + 14)])
+            return
+        x = 26 if sx <= 40 else LOGICAL_WIDTH - 26
+        d = -1 if sx <= 40 else 1
+        y = LOGICAL_HEIGHT // 2
+        off = pulse * 6 * d
+        pygame.draw.polygon(surface, gold, [(x + off + 12 * d, y), (x + off - 6 * d, y - 16), (x + off - 6 * d, y + 16)])
 
     def draw(self, surface):
         if getattr(self, "_labels_lang", None) != self.game.loc.get_language() and self.field is not None:
@@ -386,7 +464,10 @@ class GameScreen(BaseScreen):
         if place and scheduler:
             day, hour, minute = scheduler.clock()
             place = f"{place}  ·  {t('hud.clock', day=day, time=f'{hour:02d}:{minute:02d}')}"
-        draw_hud(self.ui, surface, self.player, self.field, place, self._quest_line(), show_keys=not touch)
+        goal_text, goal_x = self._goal()
+        draw_hud(self.ui, surface, self.player, self.field, place, goal_text, show_keys=not touch)
+        if goal_x is not None and not self.dead_timer > 0:
+            self._draw_goal_arrow(surface, goal_x)
         if not touch:
             draw_minimap(surface, self.field, self.npcs, self.gates, self.lair)
         if self.prompt:

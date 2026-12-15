@@ -22,7 +22,9 @@ class Region:
         self.boss = data.get("boss")
         self.description = data.get("description", "")
         self.map_pos = tuple(data.get("map_pos", (0, 0)))
-        self.requires_flag = data.get("requires_flag")
+        self.requires_flag = data.get("requires_flag")  # a story condition (see story.director.check_condition)
+        self.unlock_hint = data.get("unlock_hint")
+        self.tower_gate = bool(data.get("tower_gate", False))
         self.discovered = False
         self.visited = False
 

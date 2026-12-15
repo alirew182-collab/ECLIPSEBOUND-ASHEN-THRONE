@@ -198,7 +198,7 @@ class WorldMapScreen(BaseScreen):
             if not region.discovered:
                 continue
             is_current = current is not None and region.id == current.id
-            sealed = region.requires_flag and not self.player.story_flags.has_flag(region.requires_flag)
+            sealed = not session.region_open(self.player, region)
             ring = COLOR_GOLD if is_current else ((170, 60, 60) if sealed else
                                                   (COLOR_GOLD_DARK if region.visited else (110, 100, 96)))
             if is_current:
@@ -249,8 +249,9 @@ class WorldMapScreen(BaseScreen):
                                   (f" — {t('map.defeated')}" if done else ""), 890, y, size=15,
                                   color=(240, 130, 110), width=340)
                 y += 44
-            if region.requires_flag and not self.player.story_flags.has_flag(region.requires_flag):
-                self.ui.draw_text(surface, t("map.sealed_hint"), 890, y, size=15, color=(240, 110, 100), width=340)
+            if not session.region_open(self.player, region):
+                hint = loc_text(region.unlock_hint, "") or t("map.sealed_hint")
+                self.ui.draw_text(surface, hint, 890, y, size=15, color=(240, 110, 100), width=340, max_lines=3)
         mouse = self.game.mouse_pos()
         enabled = self.can_travel(region)
         label = t("map.here") if region is not None and current is not None and region.id == current.id else \

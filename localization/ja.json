@@ -103,7 +103,10 @@
   "cat_neutral": "ノーマル",
   "cat_secret": "シークレット",
   "cat_eradicated": "根絶",
-  "hint": "↑↓ 選択 · Esc — 戻る"
+  "hint": "↑↓ 選択 · Esc — 戻る",
+  "seen_count": "見た主要エンディング：{count}/{total}",
+  "true_locked": "すべての主要エンディング後に解放",
+  "back_to_oracle": "神託者のもとへ戻る（別の結末）"
  },
  "dialogues": {},
  "menu": {
@@ -175,7 +178,8 @@
   "controls": "A/D 移動 · W ジャンプ · Space/左クリック 攻撃 · 1-4 スキル · Shift ダッシュ · Ctrl/右クリック ガード · H ポーション · E 会話 · I C K Q M J メニュー · Esc ポーズ",
   "you_died": "力尽きた",
   "respawn": "いずれかのキーで王都にて復活",
-  "clock": "{day}日目 {time}"
+  "clock": "{day}日目 {time}",
+  "goal_via": "→ 経由：{region}"
  },
  "combat": {
   "miss": "ミス",
@@ -217,7 +221,8 @@
   "relation_up": "{name} はこのことを覚えているだろう。",
   "relation_down": "{name} は不満そうだ。",
   "choice_recorded": "その選択は運命を変える…",
-  "path_opened": "新たな道：{name}"
+  "path_opened": "新たな道：{name}",
+  "tower_memory": "{floor}階：過去の周回の記憶が戻った。"
  },
  "save": {
   "title_save": "セーブ",
@@ -409,7 +414,8 @@
   "not_connected": "ここからは道が通じていない",
   "sealed_hint": "封印中 — まず鋼鉄の巨像を倒せ",
   "gate": "{name}（{min}–{max}）",
-  "hint": "↑↓ 地域を選択 · Enter — 移動 · Esc — 戻る"
+  "hint": "↑↓ 地域を選択 · Enter — 移動 · Esc — 戻る",
+  "tower_gate": "試練の塔"
  },
  "dialogue": {
   "continue": "▼ クリックまたは Enter",
@@ -417,7 +423,8 @@
   "auto": "オート",
   "log": "ログ",
   "log_title": "会話ログ",
-  "hint": "Enter/クリック — 次へ · Ctrl — 既読スキップ · A — オート · L — ログ · Esc — 閉じる"
+  "hint": "Enter/クリック — 次へ · Ctrl — 既読スキップ · A — オート · L — ログ · Esc — 閉じる",
+  "locked": "未解放：{hint}"
  },
  "shop": {
   "title": "商人",

@@ -30,8 +30,10 @@ class QuestSystem:
         quest = self.quest_log.add_available(quest_id)
         if quest is None:
             return False
-        if activate and player.stats.level >= quest.level_req:
-            self.quest_log.accept_quest(quest_id, player)
+        # A quest handed over in a conversation starts at once; its level is a recommendation shown in the log,
+        # never a hidden "available" state the player has to discover.
+        if activate:
+            self.quest_log.accept_quest(quest_id, player, force=True)
             self._emit("quest_started", name=quest.title)
         else:
             self._emit("quest_available", name=quest.title)
@@ -55,6 +57,9 @@ class QuestSystem:
             if wm_region.visited:
                 self.notify(player, "reach", wm_region.id)
         self.notify(player, "level", str(player.stats.level))
+        tower = getattr(player, "tower", None)
+        if tower is not None:
+            self.notify(player, "tower", str(len(tower.completed_floors)))
 
     def notify(self, player, obj_type, target, amount=1):
         """Advance every active objective matching ``obj_type``/``target``.

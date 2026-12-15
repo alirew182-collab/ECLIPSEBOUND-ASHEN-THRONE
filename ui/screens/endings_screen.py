@@ -2,7 +2,7 @@
 
 import pygame
 
-from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_CREATION
+from config import CHECKPOINT_SLOT, COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_CREATION
 from localization.localization_manager import loc_text, safe_format, t
 from story import content
 from ui.screens.base_screen import BaseScreen
@@ -31,7 +31,10 @@ class EndingsScreen(BaseScreen):
         if self.mode == "reached":
             eid = self.game.reached_ending
             self.ending = next((e for e in self.endings() if e["ending_id"] == eid), None)
-            self.menu.set_items([(t("endings.new_cycle"), "ngplus"), (t("endings.to_menu"), "menu")])
+            items = [(t("endings.new_cycle"), "ngplus"), (t("endings.to_menu"), "menu")]
+            if self.game.save_manager.save_exists(CHECKPOINT_SLOT):
+                items.insert(0, (t("endings.back_to_oracle"), "oracle"))
+            self.menu.set_items(items)
             self.sound.play_music("ending")
         self.list.index = 0
 
@@ -40,6 +43,11 @@ class EndingsScreen(BaseScreen):
         return sorted(content.load("story_endings").get("endings", []), key=lambda e: -e.get("priority", 0))
 
     def _menu(self, action):
+        if action == "oracle":
+            ok, _msg = self.game.load_slot(CHECKPOINT_SLOT)
+            if ok:
+                return
+            action = "menu"
         if action == "ngplus":
             self.game.ngplus_requested = True
             self.game.player = None
@@ -97,8 +105,12 @@ class EndingsScreen(BaseScreen):
         seen = seen_ending_ids(self.game)
         if self.player is not None:
             seen |= set(self.player.ending_manager.seen_endings)
+        from story.endings import normal_ending_ids
+        normal = set(normal_ending_ids())
         self.ui.draw_text(surface, t("endings.count", seen=len(seen & {e["ending_id"] for e in endings}),
-                                     total=len(endings)), 40, 90, size=17, color=COLOR_TEXT_DIM)
+                                     total=len(endings)) + "   ·   " +
+                          t("endings.seen_count", count=len(seen & normal), total=len(normal)),
+                          40, 90, size=17, color=COLOR_TEXT_DIM)
         self.ui.draw_panel(surface, 30, 110, 440, 520)
         for i, rect in self.list.rows(len(endings)):
             e = endings[i]
@@ -124,4 +136,6 @@ class EndingsScreen(BaseScreen):
                 self.ui.draw_text(surface, t("endings.locked"), 510, 126, size=24, color=COLOR_TEXT_DIM)
                 self.ui.draw_text(surface, t("endings.hint_label"), 510, 176, size=17, color=COLOR_GOLD)
                 self.ui.draw_text(surface, loc_text(e.get("secret_hint"), "?"), 510, 204, size=17, width=720)
+                if e.get("category") == "true":
+                    self.ui.draw_text(surface, t("endings.true_locked"), 510, 262, size=17, color=(240, 110, 100))
         self.ui.draw_hint(surface, t("endings.hint"))

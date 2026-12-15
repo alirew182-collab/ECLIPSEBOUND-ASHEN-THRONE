@@ -78,6 +78,7 @@ TILE_SIZE = 40
 # Save system (slot 0 is the autosave slot)
 MAX_SAVE_SLOTS = 5
 AUTOSAVE_SLOT = 0
+CHECKPOINT_SLOT = 90  # hidden: saved before the final boss, never listed in the save screen
 AUTOSAVE_INTERVAL = 180.0
 
 # Graphics quality settings

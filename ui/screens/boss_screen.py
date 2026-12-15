@@ -118,6 +118,7 @@ class BossScreen(BaseScreen):
             ending = director.choose_ending(self.player)
             profile = session.finish_playthrough(self.player, ending, self.game.playtime)
             self.game.save_manager.set_setting("ngplus_profile", profile)
+            self.game.refresh_seen_endings()
             self.game.reached_ending = ending.ending_id
             self.game.save_slot(0)
 
@@ -126,6 +127,10 @@ class BossScreen(BaseScreen):
         if ok:
             self.game.toast(t("notify.floor_cleared", floor=self.floor, xp=reward["xp"], gold=reward["gold"]),
                             (120, 230, 140), 4.0)
+            if self.floor % 5 == 0:  # the Tower gives back one memory of a past cycle every five floors
+                for var in ("knowledge", "ancient_truth", "forgotten_memories"):
+                    self.player.story_flags.add(var, 5)
+                self.game.toast(t("notify.tower_memory", floor=self.floor), (200, 160, 255), 4.5)
         if self.quest_system:
             self.quest_system.notify(self.player, "tower", str(len(self.player.tower.completed_floors)))
         for text, color in session.progression_notes(self.player):

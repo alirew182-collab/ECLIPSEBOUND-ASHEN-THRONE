@@ -14,7 +14,7 @@ Result strings come from ``data/story_dialogues.json`` and are comma separated:
 import re
 
 from localization.localization_manager import loc_text
-from story import content
+from story import content, endings
 
 _VAR_RE = re.compile(r"^([a-z_]+?)_(add|subtract)_(-?\d+)$")
 _COND_RE = re.compile(r"^([a-z_]+)\s*(>=|<=|>|<|==)\s*(-?\d+)$")
@@ -30,6 +30,12 @@ def check_condition(player, cond):
         return not player.story_flags.has_flag(cond[6:])
     if cond.startswith("flag:"):
         return player.story_flags.has_flag(cond[5:])
+    if cond.startswith("endings_seen"):
+        m = _COND_RE.match(cond)
+        if m:
+            value, current = int(m.group(3)), len(endings.seen_normal())
+            return {">=": current >= value, "<=": current <= value, ">": current > value,
+                    "<": current < value, "==": current == value}[m.group(2)]
     if cond.startswith("quest_done:"):
         qs = player.quest_system
         return bool(qs and qs.quest_log and cond[11:] in qs.quest_log.completed_quests)
@@ -85,7 +91,8 @@ def apply_result(player, result, quest_system=None):
         elif token.startswith("flag:"):
             player.story_flags.set_flag(token[5:])
         elif token.startswith("end_") and token.endswith("_unlock"):
-            for other in ("end_true_unlock", "end_good_unlock", "end_worst_unlock"):
+            # One ending per playthrough: the latest choice at the Oracle wins.
+            for other in [f"{e['ending_id']}_unlock" for e in content.load("story_endings").get("endings", [])]:
                 player.story_flags.set_ending_flag(other, False)
             player.story_flags.set_ending_flag(token)
         else:
@@ -121,7 +128,15 @@ def visible_lines(player, dialogue):
 
 
 def visible_choices(player, dialogue):
-    return [c for c in dialogue.get("choices", []) if check_all(player, c.get("conditions"))]
+    """Choices the player can pick, plus ending choices shown locked (``_locked``) so the
+    player knows they exist and how to open them."""
+    out = []
+    for c in dialogue.get("choices", []):
+        if check_all(player, c.get("conditions")):
+            out.append(c)
+        elif c.get("locked_ending"):
+            out.append(dict(c, _locked=True))
+    return out
 
 
 REGION_DISCOVERY = {
@@ -177,15 +192,22 @@ def story_notes(player):
 
 
 def choose_ending(player):
-    """Return the highest-priority ending whose conditions are met."""
-    playthrough = player.ngplus.playthrough_count + 1
+    """The ending the player chose at the Oracle.
+
+    The true ending needs every normal ending seen first; a save from before 0.11
+    without a choice falls back to the ending its old flags point to."""
     manager = player.ending_manager
-    manager.check_unlocks(player.story_flags, player.route_manager, playthrough)
-    candidates = [e for e in manager.endings.values()
-                  if e.check_unlock(player.story_flags, player.route_manager, playthrough)]
-    if not candidates:
-        return manager.get_ending("end_false")
-    return max(candidates, key=lambda e: getattr(e, "priority", 0))
+    chosen = None
+    for ending in manager.endings.values():
+        if player.story_flags.has_ending_flag(f"{ending.ending_id}_unlock"):
+            chosen = ending
+    if chosen is not None and chosen.ending_id == "end_true" and not endings.all_normal_seen():
+        chosen = None
+    if chosen is None:
+        fallback = "end_bad" if player.story_flags.has_flag("oracle_refused") else "end_good"
+        chosen = manager.get_ending(fallback) or next(iter(manager.endings.values()))
+    chosen.unlock()
+    return chosen
 
 
 def ending_text(ending, player):
