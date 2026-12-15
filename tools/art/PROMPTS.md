@@ -1,32 +1,43 @@
-# Art prompts still to generate
+# Art prompts
 
-Each character keeps one seed for every emotion, so the face stays the same. The Marcus prompts in
-`generated.tsv` are the template: same style sentence, same white background, only the person and
-the expression change. Emotions the dialogue uses: serious (9 lines), neutral (6), sad (3), surprised (3), happy (2),
-confident (2), scared (1), angry (1), counted in `data/story_dialogues.json`, field `emotion`.
+All painted art was generated locally with Animagine XL 4.0 by `tools/art/generate_local.py`, except
+`bg/black_castle` (Z-Image-Turbo, earlier, on a free Hugging Face Space). The exact prompt, seed and model
+of every image are in `generated.tsv`; this file explains how they are built so new images match.
 
-Style sentence (end of every portrait prompt):
-`Japanese anime game art, clean line art, soft cel shading, dark fantasy. Plain solid white background, character centered, nothing else in the image.`
+## Portraits
 
-| Asset | Seed | Person (start of the prompt) |
+- One seed per character; it never changes: Marcus 1101, Lira 2202, Elena 3303, Tower Keeper 4404,
+  Kain 5505, Nexus 6606, Oracle 7707.
+- The neutral portrait is text-to-image, 832x1216, 28 steps, CFG 5, Euler Ancestral.
+- Every other emotion is an img2img pass over the neutral image with the same seed, strength 0.5,
+  and only the expression tags changed. This keeps the face, hair and outfit the same.
+- Prompt = character tags + expression tags + the common tail:
+  `upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres`
+- `tools/art_pipeline.py` removes the white background and scales the cut-out.
+
+Emotions the dialogue uses (field `emotion` in `data/story_dialogues.json`): serious, neutral, sad,
+surprised, happy, confident, scared, angry. A missing emotion falls back to the neutral face.
+
+| Character | Emotions made | Character tags (start of the prompt) |
 |---|---|---|
-| portrait/lira_* | 2202 | Anime visual novel character sprite. Upper body of a young huntress in her twenties, short dark red hair, sharp determined eyes, scarred leather armour with a crimson scarf, a short bow on her back. |
-| portrait/merchant_elena_* | 3303 | Anime visual novel character sprite. Upper body of a shrewd merchant woman in her thirties, braided chestnut hair, green travelling coat with many pouches, a ledger in one hand. |
-| portrait/tower_keeper_* | 4404 | Anime visual novel character sprite. Upper body of a tall silent tower guardian in violet-black plate armour, face hidden by a smooth helm with a single violet slit of light. |
-| portrait/kain_* | 5505 | Anime visual novel character sprite. Upper body of a slender male mage in his thirties, neat black hair, thin smile, deep blue robe of a scholarly order with silver clasps, holding a closed book. |
-| portrait/nexus_* | 6606 | Anime visual novel character sprite. Upper body of an androgynous being in human form, pale skin, white hair, calm cyan glowing eyes, simple grey robe, faint geometric lines on the skin. |
-| portrait/oracle_* | 7707 | Anime visual novel character sprite. Upper body of a blind old seeress, long white hair, eyes covered by a pale cloth band, golden robe worn with age, a thin chain with a small sun disc. |
+| elder_marcus | neutral, angry, happy, sad, scared, serious, surprised | old man, long white beard, grey hooded robe, gold trim, wooden staff |
+| lira | neutral, confident, sad, surprised | young woman, short dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow, quiver |
+| merchant_elena | neutral, happy | woman, braided brown hair, green coat with pouches, ledger |
+| tower_keeper | neutral | armored knight, closed helmet, violet glowing visor, dark plate armor |
+| kain | neutral, confident, serious | young man, black hair, blue scholar robe with silver clasps, holding a book |
+| nexus | neutral, surprised | androgynous, white hair, glowing cyan eyes, grey robe, geometric glowing lines |
+| oracle | neutral, sad, serious | old woman, long white hair, blindfold, worn golden robe, sun pendant |
 
-Backgrounds (1280x720, no people, no text), one seed each, picked at generation time and written to
-`generated.tsv`:
+## Backgrounds
 
-| Asset | Prompt |
-|---|---|
-| bg/ashen_capital | Anime dark fantasy game background, ruined gothic capital city covered in grey ash under an eclipsed black sun with a burning corona, broken spires, empty cobblestone plaza, drifting ash, cold blue and ember orange palette, painterly anime background art, no people, no text |
-| bg/ashen_forest | Anime dark fantasy game background, forest of dead grey trees and falling ash leaves under an eclipsed sun, narrow dirt road, faint green light between trunks, painterly anime background art, no people, no text |
-| bg/sunken_ruins | Anime dark fantasy game background, ancient stone temple half sunk in dark water, broken pillars, pale teal glow under the surface, eclipsed sun in a misty sky, painterly anime background art, no people, no text |
-| bg/scar_desert | Anime dark fantasy game background, red desert split by a huge glowing scar in the ground, wind-blown sand, bones of a giant creature, eclipsed sun, painterly anime background art, no people, no text |
-| bg/iron_peaks | Anime dark fantasy game background, jagged iron-grey mountains with snow, abandoned mine scaffolds, cold wind, eclipsed sun behind clouds, painterly anime background art, no people, no text |
+1344x768, then scaled to 1280x720. No people, no text. Seeds: ashen_capital 12201, ashen_forest 12202,
+sunken_ruins 12203, scar_desert 12204, iron_peaks 12205. Prompt = place tags (ruined gothic city with ash
+and embers; dead forest with green light and fog; half-submerged temple with a teal glow; red desert with a
+glowing fissure and giant bones; snowy peaks with abandoned mine scaffolding) + the common tail
+`no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot` + the quality tags.
 
-Free services only: Hugging Face Spaces on the free ZeroGPU quota. The models used so far (Qwen-Image,
-Z-Image-Turbo) are Apache-2.0; record the model and seed of every new image in `generated.tsv`.
+## Rules
+
+- Describe characters in our own words. Never name a franchise, artist, studio or existing character.
+- Free tools only. Record model and seed of every new image in `generated.tsv`.
+- Keep raw files in `tools/art/raw/` as WebP quality 95.

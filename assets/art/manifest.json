@@ -1,4 +1,18 @@
 {
+  "bg/ashen_capital": {
+    "file": "assets/art/bg/ashen_capital.jpg",
+    "model": "animagine-xl-4.0",
+    "seed": "12201",
+    "prompt": "ruins, gothic architecture, city, ash, grey sky, broken spire, cobblestone, plaza, embers, no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "bg/ashen_forest": {
+    "file": "assets/art/bg/ashen_forest.jpg",
+    "model": "animagine-xl-4.0",
+    "seed": "12202",
+    "prompt": "forest, dead tree, bare tree, falling leaves, ash, dirt road, green light, fog, no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
   "bg/black_castle": {
     "file": "assets/art/bg/black_castle.jpg",
     "model": "z-image-turbo",
@@ -6,18 +20,179 @@
     "prompt": "(prompt not recorded: anime dark fantasy background of a black castle under an eclipsed sun)",
     "license": "Generated with Z-Image-Turbo (Apache-2.0 model license); output owned by the project"
   },
+  "bg/iron_peaks": {
+    "file": "assets/art/bg/iron_peaks.jpg",
+    "model": "animagine-xl-4.0",
+    "seed": "12205",
+    "prompt": "mountains, snow, rocky peaks, abandoned mine, wooden scaffolding, cold wind, clouds, no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "bg/scar_desert": {
+    "file": "assets/art/bg/scar_desert.jpg",
+    "model": "animagine-xl-4.0",
+    "seed": "12204",
+    "prompt": "desert, red sand, giant crack, glowing fissure, giant skeleton, bones, sandstorm, no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "bg/sunken_ruins": {
+    "file": "assets/art/bg/sunken_ruins.jpg",
+    "model": "animagine-xl-4.0",
+    "seed": "12203",
+    "prompt": "ruins, temple, partially submerged, water, broken pillar, teal glow, mist, no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
   "portrait/elder_marcus_angry": {
     "file": "assets/art/portrait/elder_marcus_angry.png",
-    "model": "qwen-image",
+    "model": "animagine-xl-4.0",
     "seed": "1101",
-    "prompt": "Anime visual novel character sprite. Upper body of a kind old village elder with a long silver beard, warm tired eyes, dark grey hooded robe with gold embroidery, holding a gnarled wooden staff. Angry shouting expression, furrowed brows, facing the viewer. Japanese anime game art, clean line art, soft cel shading, dark fantasy. Plain solid white background, character centered, nothing else in the image.",
-    "license": "Generated with Qwen-Image (Apache-2.0 model license); output owned by the project"
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, angry, shouting, open mouth, v-shaped eyebrows, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/elder_marcus_happy": {
+    "file": "assets/art/portrait/elder_marcus_happy.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1101",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, smile, open mouth, happy, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
   },
   "portrait/elder_marcus_neutral": {
     "file": "assets/art/portrait/elder_marcus_neutral.png",
-    "model": "qwen-image",
+    "model": "animagine-xl-4.0",
     "seed": "1101",
-    "prompt": "Anime visual novel character sprite. Upper body of a kind old village elder with a long silver beard, warm tired eyes, dark grey hooded robe with gold embroidery, holding a gnarled wooden staff. Calm neutral expression, facing the viewer. Japanese anime game art, clean line art, soft cel shading, dark fantasy. Plain solid white background, character centered, nothing else in the image.",
-    "license": "Generated with Qwen-Image (Apache-2.0 model license); output owned by the project"
+    "prompt": "1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/elder_marcus_sad": {
+    "file": "assets/art/portrait/elder_marcus_sad.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1101",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, sad, frown, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/elder_marcus_scared": {
+    "file": "assets/art/portrait/elder_marcus_scared.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1101",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, scared, sweat, wide-eyed, open mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/elder_marcus_serious": {
+    "file": "assets/art/portrait/elder_marcus_serious.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1101",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/elder_marcus_surprised": {
+    "file": "assets/art/portrait/elder_marcus_surprised.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1101",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, grey hooded robe, gold trim, holding staff, wooden staff, surprised, open mouth, wide-eyed, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/kain_confident": {
+    "file": "assets/art/portrait/kain_confident.png",
+    "model": "animagine-xl-4.0",
+    "seed": "5505",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, adult male, black hair, short hair, blue eyes, thin smile, blue robe, silver trim, scholar, holding book, closed book, smirk, confident, smug, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/kain_neutral": {
+    "file": "assets/art/portrait/kain_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "5505",
+    "prompt": "1boy, solo, adult male, black hair, short hair, blue eyes, thin smile, blue robe, silver trim, scholar, holding book, closed book, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/kain_serious": {
+    "file": "assets/art/portrait/kain_serious.png",
+    "model": "animagine-xl-4.0",
+    "seed": "5505",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, adult male, black hair, short hair, blue eyes, thin smile, blue robe, silver trim, scholar, holding book, closed book, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/lira_confident": {
+    "file": "assets/art/portrait/lira_confident.png",
+    "model": "animagine-xl-4.0",
+    "seed": "2202",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, young woman, short hair, dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow \\(weapon\\), quiver, smirk, confident, smug, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/lira_neutral": {
+    "file": "assets/art/portrait/lira_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "2202",
+    "prompt": "1girl, solo, young woman, short hair, dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow \\(weapon\\), quiver, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/lira_sad": {
+    "file": "assets/art/portrait/lira_sad.png",
+    "model": "animagine-xl-4.0",
+    "seed": "2202",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, young woman, short hair, dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow \\(weapon\\), quiver, sad, frown, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/lira_surprised": {
+    "file": "assets/art/portrait/lira_surprised.png",
+    "model": "animagine-xl-4.0",
+    "seed": "2202",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, young woman, short hair, dark red hair, red eyes, scar on cheek, leather armor, red scarf, bow \\(weapon\\), quiver, surprised, open mouth, wide-eyed, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/merchant_elena_happy": {
+    "file": "assets/art/portrait/merchant_elena_happy.png",
+    "model": "animagine-xl-4.0",
+    "seed": "3303",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, mature female, brown hair, braided hair, single braid, green eyes, green coat, belt pouch, holding book, smile, open mouth, happy, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/merchant_elena_neutral": {
+    "file": "assets/art/portrait/merchant_elena_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "3303",
+    "prompt": "1girl, solo, mature female, brown hair, braided hair, single braid, green eyes, green coat, belt pouch, holding book, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/nexus_neutral": {
+    "file": "assets/art/portrait/nexus_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "6606",
+    "prompt": "1other, solo, androgynous, pale skin, white hair, medium hair, glowing eyes, aqua eyes, grey robe, glowing tattoo, geometric pattern, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/nexus_surprised": {
+    "file": "assets/art/portrait/nexus_surprised.png",
+    "model": "animagine-xl-4.0",
+    "seed": "6606",
+    "prompt": "img2img from neutral, strength 0.5: 1other, solo, androgynous, pale skin, white hair, medium hair, glowing eyes, aqua eyes, grey robe, glowing tattoo, geometric pattern, surprised, open mouth, wide-eyed, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/oracle_neutral": {
+    "file": "assets/art/portrait/oracle_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "7707",
+    "prompt": "1girl, solo, old woman, long hair, white hair, blindfold, white blindfold, golden robe, worn clothes, necklace, sun pendant, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/oracle_sad": {
+    "file": "assets/art/portrait/oracle_sad.png",
+    "model": "animagine-xl-4.0",
+    "seed": "7707",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, old woman, long hair, white hair, blindfold, white blindfold, golden robe, worn clothes, necklace, sun pendant, sad, frown, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/oracle_serious": {
+    "file": "assets/art/portrait/oracle_serious.png",
+    "model": "animagine-xl-4.0",
+    "seed": "7707",
+    "prompt": "img2img from neutral, strength 0.5: 1girl, solo, old woman, long hair, white hair, blindfold, white blindfold, golden robe, worn clothes, necklace, sun pendant, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/tower_keeper_neutral": {
+    "file": "assets/art/portrait/tower_keeper_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "4404",
+    "prompt": "1other, solo, full armor, helmet, no face, dark purple armor, plate armor, glowing visor, purple light, cape, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
   }
 }

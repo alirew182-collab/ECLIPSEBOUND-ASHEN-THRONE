@@ -25,6 +25,8 @@ OUT = os.path.join(ROOT, "assets", "art")
 LICENSES = {
     "qwen-image": "Generated with Qwen-Image (Apache-2.0 model license); output owned by the project",
     "z-image-turbo": "Generated with Z-Image-Turbo (Apache-2.0 model license); output owned by the project",
+    "animagine-xl-4.0": ("Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, "
+                         "used within the model's use restrictions"),
 }
 # target sizes (max height for cut-outs, exact size for backgrounds)
 PORTRAIT_H = 680

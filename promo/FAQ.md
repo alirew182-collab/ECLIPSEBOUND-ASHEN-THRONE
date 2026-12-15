@@ -23,7 +23,7 @@ source with `build_windows.bat`.
 
 **Was AI used to make it?**
 Yes. Code was written with AI assistance, the painted art was generated with open models
-(Qwen-Image, Z-Image-Turbo, both Apache-2.0) and the translations other than English and Russian are
+(Animagine XL 4.0 under Open RAIL++-M, run on our own computer, and Z-Image-Turbo under Apache-2.0) and the translations other than English and Russian are
 AI-assisted. Details: [ASSET_LICENSES.md](../ASSET_LICENSES.md).
 
 **Gamepad?**
