@@ -16,7 +16,8 @@ First build that can be played start to finish and is checked by automated tests
   skip, auto, history log, choice cards for keyboard, mouse and touch.
 - After a choice, ribbons show which story variables moved and which way.
 - Weather per region on two parallax depths and a vignette tinted per biome.
-- Skill icons drawn from what each skill does (damage type, how it hits, heavy skills marked).
+- Skill icons drawn from what each skill does: damage type, how it hits, status, special effect,
+  class; passives show the attribute they raise. All 48 are distinct.
 - Main menu over the painted Black Castle with its ember weather.
 - Skill effects that were only in the text now work: Backstab +25% critical chance, Execution up to
   +80% damage to wounded targets, Power Strike stuns ordinary enemies for 0.6 s. The skill screen lists them.

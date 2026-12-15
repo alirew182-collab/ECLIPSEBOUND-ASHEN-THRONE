@@ -48,9 +48,12 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
   Translations beyond ru/en were made with AI help and still need native-speaker review.
 - **Saves:** SQLite slots with an autosave and an automatic backup of the previous save.
 - **Field atmosphere:** weather per region (ash, leaves, sand, snow, embers, motes) on two parallax
-  depths, a tinted vignette per biome, a short hit-stop on critical hits.
+  depths, a tinted vignette per biome, a day/night cycle (one game day is 24 real minutes; the field
+  darkens toward midnight), a short hit-stop on critical hits.
 - **Skill icons** are drawn from what the skill does: the emblem shows the damage type, the outer mark
-  shows how it hits (projectile, burst, area, sweep, passive), a gold rim marks heavy skills.
+  shows how it hits (projectile, burst, area, sweep), badges show the status it leaves and any stun,
+  execute or critical bonus, a gold rim marks heavy skills, the background is tinted by class. Passives
+  show the attribute they raise. All 48 icons are different (tested).
 
 ## Running from source
 
@@ -67,7 +70,7 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 65 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 68 tests: gameplay, story routes, saves, localization, fonts
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```

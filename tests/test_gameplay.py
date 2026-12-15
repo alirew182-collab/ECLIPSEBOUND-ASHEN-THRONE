@@ -532,3 +532,18 @@ def test_skill_effects_described_in_text_exist():
     fe = field.add_enemy(Enemy.create("goblin", 30), 430, 300)
     field._damage_enemy(fe, nodes["Power Strike"])
     assert fe.state == "recover" and fe.timer >= 0.6
+
+
+def test_every_skill_icon_is_distinct():
+    import pygame
+
+    from engine.icons import skill_icon
+    from progression.skills_tree import SkillTree
+
+    pygame.init()
+    pygame.display.set_mode((1, 1))
+    tree = SkillTree("Warrior")
+    for cls in tree.tree_data:
+        tree.add_class_skills(cls)
+    pixels = {sid: pygame.image.tobytes(skill_icon(n, 48), "RGBA") for sid, n in tree.nodes.items()}
+    assert len(set(pixels.values())) == len(pixels) == 48
