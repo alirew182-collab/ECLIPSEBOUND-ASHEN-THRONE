@@ -356,7 +356,10 @@
   "cannot_assign": "Yalnızca öğrenilmiş etkin yetenekler atanabilir",
   "hint": "↑↓ seç · Enter — öğren/geliştir · 1-4 — ata · Esc — geri",
   "learned": "Öğrenildi: {name}",
-  "upgraded": "{name} {level}. seviyeye geliştirildi"
+  "upgraded": "{name} {level}. seviyeye geliştirildi",
+  "crit_bonus": "+%{pct} kritik şansı",
+  "execute": "Yaralı hedeflere +%{pct}'e kadar hasar",
+  "stagger": "{s} sn sersemletir (boss'lar hariç)"
  },
  "quests": {
   "title": "Görev günlüğü",

@@ -70,7 +70,11 @@ def player_hit(player, target, skill=None, combo=1, rng=random):
     dtype = (skill.damage_type if skill and skill.damage_type else "physical")
     amount = (player.attack_power() * mult * combo_multiplier(combo) * rage_multiplier(player)
               * rng.uniform(0.9, 1.1))
-    crit = rng.random() < player.crit_chance()
+    execute = getattr(skill, "execute_bonus", 0.0) if skill else 0.0
+    if execute and getattr(target, "stats", None) is not None:
+        missing = 1.0 - target.stats.hp / max(1, target.stats.max_hp())
+        amount *= 1.0 + execute * max(0.0, min(1.0, missing))
+    crit = rng.random() < player.crit_chance() + (getattr(skill, "crit_bonus", 0.0) if skill else 0.0)
     if crit:
         amount *= CRIT_MULTIPLIER
     amount = mitigate(amount, getattr(target, "defense", 0))

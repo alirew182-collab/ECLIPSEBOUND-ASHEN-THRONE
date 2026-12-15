@@ -249,7 +249,10 @@
   "cannot_assign": "Si possono assegnare solo abilità attive apprese",
   "hint": "↑↓ scegli · Invio — impara/potenzia · 1-4 — assegna · Esc — indietro",
   "learned": "Appresa: {name}",
-  "upgraded": "{name} potenziata al livello {level}"
+  "upgraded": "{name} potenziata al livello {level}",
+  "crit_bonus": "+{pct}% di probabilità critica",
+  "execute": "Fino a +{pct}% di danni ai bersagli feriti",
+  "stagger": "Stordisce per {s} s (non i boss)"
  },
  "quests": {
   "title": "Diario delle missioni",

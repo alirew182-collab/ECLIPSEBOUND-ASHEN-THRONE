@@ -18,6 +18,8 @@ First build that can be played start to finish and is checked by automated tests
 - Weather per region on two parallax depths and a vignette tinted per biome.
 - Skill icons drawn from what each skill does (damage type, how it hits, heavy skills marked).
 - Main menu over the painted Black Castle with its ember weather.
+- Skill effects that were only in the text now work: Backstab +25% critical chance, Execution up to
+  +80% damage to wounded targets, Power Strike stuns ordinary enemies for 0.6 s. The skill screen lists them.
 - Berserker rage: up to +60% damage as health runs out (it was described but not implemented).
 - A 0.3 s cross-fade when the scene changes (field, dialogue, arena, ending, region travel);
   menus open instantly.

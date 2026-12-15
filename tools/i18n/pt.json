@@ -249,7 +249,10 @@
   "cannot_assign": "Só habilidades ativas aprendidas podem ser atribuídas",
   "hint": "↑↓ escolher · Enter — aprender/aprimorar · 1-4 — atribuir · Esc — voltar",
   "learned": "Aprendida: {name}",
-  "upgraded": "{name} aprimorada para o nível {level}"
+  "upgraded": "{name} aprimorada para o nível {level}",
+  "crit_bonus": "+{pct}% de chance crítica",
+  "execute": "Até +{pct}% de dano em alvos feridos",
+  "stagger": "Atordoa por {s} s (exceto chefes)"
  },
  "quests": {
   "title": "Diário de missões",

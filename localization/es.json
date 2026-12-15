@@ -356,7 +356,10 @@
   "cannot_assign": "Solo se pueden asignar habilidades activas aprendidas",
   "hint": "↑↓ elegir · Intro — aprender/mejorar · 1-4 — asignar · Esc — volver",
   "learned": "Aprendida: {name}",
-  "upgraded": "{name} mejorada a nivel {level}"
+  "upgraded": "{name} mejorada a nivel {level}",
+  "crit_bonus": "+{pct} % de probabilidad crítica",
+  "execute": "Hasta +{pct} % de daño a objetivos heridos",
+  "stagger": "Aturde {s} s (no a jefes)"
  },
  "quests": {
   "title": "Diario de misiones",

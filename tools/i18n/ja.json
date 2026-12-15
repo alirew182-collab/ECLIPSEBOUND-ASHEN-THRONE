@@ -249,7 +249,10 @@
   "cannot_assign": "セットできるのは習得済みのアクティブスキルのみ",
   "hint": "↑↓ 選択 · Enter — 習得/強化 · 1-4 — セット · Esc — 戻る",
   "learned": "習得：{name}",
-  "upgraded": "{name} がレベル {level} になった"
+  "upgraded": "{name} がレベル {level} になった",
+  "crit_bonus": "クリティカル率 +{pct}%",
+  "execute": "負傷した敵へのダメージ最大 +{pct}%",
+  "stagger": "{s} 秒スタン（ボスを除く）"
  },
  "quests": {
   "title": "クエスト記録",

@@ -494,3 +494,41 @@ def test_berserker_hits_harder_when_wounded():
     w = Player("W", "Warrior")
     w.stats.hp = 1
     assert rage_multiplier(w) == 1.0
+
+
+def test_skill_effects_described_in_text_exist():
+    """Backstab crits more often, Execution grows with the target's wounds, Power Strike stuns."""
+    from characters.player import Player
+    from characters.enemy import Enemy
+    from progression.skills_tree import SkillTree
+    from world.field import Battlefield
+
+    tree = SkillTree("Warrior")
+    for cls in tree.tree_data:
+        tree.add_class_skills(cls)
+    nodes = {n.display_name: n for n in tree.nodes.values()}
+    p = Player("T", "Warrior")
+
+    class Fixed:  # rng: always rolls 0.2, so crit happens only when chance > 0.2
+        def random(self):
+            return 0.2
+
+        def uniform(self, a, b):
+            return 1.0
+
+    target = Enemy.create("goblin", 1)
+    plain = ce.player_hit(p, target, nodes["Power Strike"], rng=Fixed())
+    back = ce.player_hit(p, target, nodes["Backstab"], rng=Fixed())
+    assert p.crit_chance() < 0.2 and not plain.crit and back.crit
+
+    ex = nodes["Execution"]
+    full = ce.player_hit(p, target, ex, rng=Fixed()).damage
+    target.stats.hp = 1
+    wounded = ce.player_hit(p, target, ex, rng=Fixed()).damage
+    assert wounded > full * 1.5
+
+    field = Battlefield(p, 800, 600, rng=random.Random(1))
+    field.place_player(400, 300)
+    fe = field.add_enemy(Enemy.create("goblin", 30), 430, 300)
+    field._damage_enemy(fe, nodes["Power Strike"])
+    assert fe.state == "recover" and fe.timer >= 0.6

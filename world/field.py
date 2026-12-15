@@ -316,6 +316,9 @@ class Battlefield:
         if skill is not None and skill.status in STATUS_RULES and fe.alive:
             rule = STATUS_RULES[skill.status]
             fe.statuses[skill.status] = [rule["duration"], rules.status_tick_damage(skill.status, result.damage), 1.0]
+        if skill is not None and getattr(skill, "stagger", 0.0) and fe.alive and not fe.enemy.is_boss:
+            fe.state = "recover"
+            fe.timer = max(fe.timer, skill.stagger)
         if not fe.enemy.is_boss:
             # small knockback
             ang = math.atan2(fe.y - self.py, fe.x - self.px)

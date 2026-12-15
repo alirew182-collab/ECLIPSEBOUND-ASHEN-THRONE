@@ -249,7 +249,10 @@
   "cannot_assign": "Nur erlernte aktive Fertigkeiten können belegt werden",
   "hint": "↑↓ wählen · Enter — erlernen/verbessern · 1-4 — Leiste belegen · Esc — zurück",
   "learned": "Erlernt: {name}",
-  "upgraded": "{name} auf Stufe {level} verbessert"
+  "upgraded": "{name} auf Stufe {level} verbessert",
+  "crit_bonus": "+{pct} % kritische Chance",
+  "execute": "Bis zu +{pct} % Schaden an verwundeten Zielen",
+  "stagger": "Betäubt für {s} s (keine Bosse)"
  },
  "quests": {
   "title": "Questbuch",

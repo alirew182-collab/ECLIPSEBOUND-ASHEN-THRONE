@@ -356,7 +356,10 @@
   "cannot_assign": "Można przypisać tylko poznane umiejętności aktywne",
   "hint": "↑↓ wybór · Enter — naucz/ulepsz · 1-4 — przypisz · Esc — wstecz",
   "learned": "Poznano: {name}",
-  "upgraded": "{name} ulepszono do poziomu {level}"
+  "upgraded": "{name} ulepszono do poziomu {level}",
+  "crit_bonus": "+{pct}% szansy na krytyk",
+  "execute": "Do +{pct}% obrażeń rannym celom",
+  "stagger": "Ogłusza na {s} s (poza bossami)"
  },
  "quests": {
   "title": "Dziennik zadań",

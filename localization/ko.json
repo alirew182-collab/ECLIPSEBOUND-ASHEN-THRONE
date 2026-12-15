@@ -356,7 +356,10 @@
   "cannot_assign": "배운 액티브 스킬만 등록할 수 있다",
   "hint": "↑↓ 선택 · Enter — 습득/강화 · 1-4 — 등록 · Esc — 뒤로",
   "learned": "습득: {name}",
-  "upgraded": "{name} 레벨 {level}(으)로 강화"
+  "upgraded": "{name} 레벨 {level}(으)로 강화",
+  "crit_bonus": "치명타 확률 +{pct}%",
+  "execute": "부상당한 대상에게 피해 최대 +{pct}%",
+  "stagger": "{s}초 기절 (보스 제외)"
  },
  "quests": {
   "title": "퀘스트 일지",

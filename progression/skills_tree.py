@@ -22,6 +22,9 @@ class SkillNode:
         self.aoe = bool(data.get("aoe", False))
         self.range = data.get("range")
         self.status = data.get("status")
+        self.crit_bonus = float(data.get("crit_bonus", 0.0))  # added to critical chance
+        self.execute_bonus = float(data.get("execute_bonus", 0.0))  # extra damage x target's missing health
+        self.stagger = float(data.get("stagger", 0.0))  # seconds a non-boss target is stunned
         self.stats = dict(data.get("stats", {}))
         self.description = data.get("description", "")
         self.tier = data.get("tier", 1)

@@ -249,7 +249,10 @@
   "cannot_assign": "Seules les compétences actives apprises peuvent être assignées",
   "hint": "↑↓ choisir · Entrée — apprendre/améliorer · 1-4 — assigner · Échap — retour",
   "learned": "Appris : {name}",
-  "upgraded": "{name} amélioré au niveau {level}"
+  "upgraded": "{name} amélioré au niveau {level}",
+  "crit_bonus": "+{pct} % de chance de critique",
+  "execute": "Jusqu'à +{pct} % de dégâts aux cibles blessées",
+  "stagger": "Étourdit {s} s (sauf les boss)"
  },
  "quests": {
   "title": "Journal de quêtes",

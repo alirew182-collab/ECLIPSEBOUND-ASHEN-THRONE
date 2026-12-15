@@ -39,7 +39,8 @@
       "cost": 10,
       "damage_type": "physical",
       "damage_multiplier": 1.8,
-      "aoe": false
+      "aoe": false,
+      "stagger": 0.6
     },
     "warrior_whirlwind": {
       "name": {
@@ -160,7 +161,8 @@
       "cost": 35,
       "damage_type": "physical",
       "damage_multiplier": 3.2,
-      "aoe": false
+      "aoe": false,
+      "execute_bonus": 0.8
     },
     "knight_shield_bash": {
       "name": {
@@ -363,7 +365,8 @@
       "cost": 20,
       "damage_type": "physical",
       "damage_multiplier": 2.5,
-      "aoe": false
+      "aoe": false,
+      "crit_bonus": 0.25
     },
     "passive_crit": {
       "name": {

@@ -356,7 +356,10 @@
   "cannot_assign": "只能分配已学会的主动技能",
   "hint": "↑↓ 选择 · 回车 — 学习/升级 · 1-4 — 放入技能栏 · Esc — 返回",
   "learned": "已学会：{name}",
-  "upgraded": "{name} 提升至 {level} 级"
+  "upgraded": "{name} 提升至 {level} 级",
+  "crit_bonus": "暴击率 +{pct}%",
+  "execute": "对受伤目标伤害最多 +{pct}%",
+  "stagger": "眩晕 {s} 秒（首领除外）"
  },
  "quests": {
   "title": "任务日志",

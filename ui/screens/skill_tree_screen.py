@@ -143,6 +143,12 @@ class SkillTreeScreen(BaseScreen):
                     rows.append(t("skills.range", range=node.range))
                 if node.status:
                     rows.append(t("skills.status", status=t(f"status.{node.status}", default=node.status)))
+                if node.crit_bonus:
+                    rows.append(t("skills.crit_bonus", pct=int(node.crit_bonus * 100)))
+                if node.execute_bonus:
+                    rows.append(t("skills.execute", pct=int(node.execute_bonus * 100)))
+                if node.stagger:
+                    rows.append(t("skills.stagger", s=f"{node.stagger:.1f}"))
             else:
                 rows = [t("skills.passive_bonus", bonus=", ".join(
                     f"{t(f'attributes.{k}', default=k)} +{v}" for k, v in node.stats.items()))]

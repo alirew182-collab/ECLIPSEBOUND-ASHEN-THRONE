@@ -524,7 +524,10 @@
   "cannot_assign": "Only learned active skills can be assigned",
   "hint": "↑↓ choose · Enter — learn/upgrade · 1-4 — assign to hotbar · Esc — back",
   "learned": "Learned: {name}",
-  "upgraded": "{name} upgraded to level {level}"
+  "upgraded": "{name} upgraded to level {level}",
+  "crit_bonus": "+{pct}% critical chance",
+  "execute": "Up to +{pct}% damage to wounded targets",
+  "stagger": "Stuns for {s} s (not bosses)"
  },
  "quests": {
   "title": "Quest Log",
