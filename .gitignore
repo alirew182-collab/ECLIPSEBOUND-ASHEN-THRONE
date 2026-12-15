@@ -278,3 +278,6 @@ $Recycle.Bin/*
 .buildozer/
 bin/
 savegames/
+
+# local build output (build_windows.bat)
+builds/
