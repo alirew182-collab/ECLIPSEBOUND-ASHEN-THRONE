@@ -10,6 +10,7 @@ from ui.screens.base_screen import BaseScreen
 
 QUALITIES = list(GRAPHICS_QUALITY.keys())
 TOUCH_MODES = ["auto", "on", "off"]
+TEXT_SPEEDS = ["slow", "normal", "fast", "instant"]
 
 
 class SettingsScreen(BaseScreen):
@@ -19,14 +20,14 @@ class SettingsScreen(BaseScreen):
         self.show_controls = False
 
     def rows(self):
-        rows = ["volume_music", "volume_sfx", "sound_enabled", "graphics_quality"]
+        rows = ["volume_music", "volume_sfx", "sound_enabled", "graphics_quality", "text_speed"]
         if not is_android():
             rows.append("fullscreen")
         rows += ["touch_controls", "language", "controls", "back"]
         return rows
 
     def row_rect(self, i):
-        return pygame.Rect(LOGICAL_WIDTH // 2 - 330, 110 + i * 56, 660, 48)
+        return pygame.Rect(LOGICAL_WIDTH // 2 - 330, 100 + i * 52, 660, 46)
 
     @property
     def sm(self):
@@ -42,6 +43,8 @@ class SettingsScreen(BaseScreen):
             return t("common.on") if sm.get_setting("sound_enabled", True) else t("common.off")
         if key == "graphics_quality":
             return t(f"settings.quality_{sm.get_setting('graphics_quality', DEFAULT_GRAPHICS_QUALITY)}")
+        if key == "text_speed":
+            return t(f"settings.speed_{sm.get_setting('text_speed', 'normal')}")
         if key == "fullscreen":
             return t("common.on") if self.game.fullscreen else t("common.off")
         if key == "touch_controls":
@@ -62,6 +65,10 @@ class SettingsScreen(BaseScreen):
             cur = sm.get_setting(key, DEFAULT_GRAPHICS_QUALITY)
             idx = QUALITIES.index(cur) if cur in QUALITIES else 1
             sm.set_setting(key, QUALITIES[(idx + step) % len(QUALITIES)])
+        elif key == "text_speed":
+            cur = sm.get_setting(key, "normal")
+            idx = TEXT_SPEEDS.index(cur) if cur in TEXT_SPEEDS else 1
+            sm.set_setting(key, TEXT_SPEEDS[(idx + step) % len(TEXT_SPEEDS)])
         elif key == "fullscreen":
             self.game.set_fullscreen(not self.game.fullscreen)
         elif key == "touch_controls":

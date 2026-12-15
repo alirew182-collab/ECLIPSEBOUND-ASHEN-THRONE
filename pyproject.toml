@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["build", "dist", "release", "builds", ".buildozer"]
+
+[tool.ruff.lint]
+# correctness-focused set; style rules are not enforced on the legacy code base
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

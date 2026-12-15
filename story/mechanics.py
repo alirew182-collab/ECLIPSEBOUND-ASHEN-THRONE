@@ -249,7 +249,8 @@ class AlternateEventSystem:
             ok = True
             for var_id, min_val in cond.get("variables", {}).items():
                 if story_flags.get(var_id) < min_val:
-                    ok = False; break
+                    ok = False
+                    break
             if ok:
                 return variant
         return variants[0] if variants else None
@@ -286,10 +287,12 @@ class SecretAchievementSystem:
             ok = True
             for var_id, min_val in cond.get("variables", {}).items():
                 if story_flags.get(var_id) < min_val:
-                    ok = False; break
+                    ok = False
+                    break
             for flag_id, required in cond.get("flags", {}).items():
                 if story_flags.has_flag(flag_id) != required:
-                    ok = False; break
+                    ok = False
+                    break
             if ok:
                 self.unlocked_secret.add(ach_id)
                 newly.append(ach_id)

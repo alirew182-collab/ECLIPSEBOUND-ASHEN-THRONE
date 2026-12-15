@@ -4,13 +4,13 @@ from config import (
     ATTRIBUTES, COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH,
 )
 from engine.graphics import sprite_generator
+from engine.names import MAX_NAME, accept_char, name_error, normalize_name
 from localization.localization_manager import t
 from progression.class_tree import ClassSystem
 from ui.screens.base_screen import BaseScreen
 
 START_CLASSES = ["Warrior", "Knight", "Assassin", "Mage", "Necromancer", "Summoner", "Ranger"]
 BONUS_POINTS = 5
-MAX_NAME = 16
 
 
 class CharacterCreationScreen(BaseScreen):
@@ -67,11 +67,13 @@ class CharacterCreationScreen(BaseScreen):
         self.sound.play_sfx("menu_select")
 
     def _start(self):
-        name = self.name.strip()
-        if not name:
-            self.error = t("create.error_empty")
+        problem = name_error(self.name)
+        if problem:
+            key, fmt = problem
+            self.error = t(key, **fmt)
             self.focus = "name"
             return
+        name = normalize_name(self.name)
         self.sound.play_sfx("levelup")
         self.game.start_new_game(name, self.class_name, {k: v for k, v in self.bonus.items() if v},
                                  ngplus=self.ngplus)
@@ -79,9 +81,12 @@ class CharacterCreationScreen(BaseScreen):
     # ------------------------------------------------------------ input
     def handle_event(self, event):
         if event.type == pygame.TEXTINPUT and self.focus == "name":
-            if len(self.name) < MAX_NAME and event.text.isprintable():
-                self.name = (self.name + event.text)[:MAX_NAME]
+            typed = "".join(ch for ch in event.text if accept_char(ch))
+            if typed and len(self.name) < MAX_NAME:
+                self.name = (self.name + typed)[:MAX_NAME]
                 self.error = ""
+            elif event.text and not typed:
+                self.error = t("create.error_chars")
             return
         if event.type == pygame.KEYDOWN:
             self._key(event)

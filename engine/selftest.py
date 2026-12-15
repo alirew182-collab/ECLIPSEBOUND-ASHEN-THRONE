@@ -108,11 +108,13 @@ class SelfTest:
             gs = self.top()
             self.game.pending_dialogue = "elder_marcus"
             self.game.state_machine.push("dialogue")
+            self.frames(90)
+            self.shot("dialogue")
             for _ in range(12):
                 self.frames(30, _key(pygame.K_RETURN))
-                if self.top().state_name != "dialogue":
+                if self.top().state_name != "dialogue" or self.top().showing_choices:
                     break
-            self.shot("dialogue")
+            self.shot("dialogue_choices")
             for _ in range(10):
                 if self.top().state_name != "dialogue":
                     break

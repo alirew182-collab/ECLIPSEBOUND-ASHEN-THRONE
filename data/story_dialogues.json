@@ -22,7 +22,8 @@
             "ko": "돌아왔구나, 사냥꾼. 돌아왔구나, {player_name}.",
             "ar": "مرحبًا بعودتك أيها الصياد. مرحبًا بعودتك يا {player_name}."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "happy"
         },
         {
           "speaker": "elder_marcus",
@@ -42,7 +43,8 @@
             "ko": "일식이 모든 것을 바꿔 놓았다… 하지만 너는 여기 있다. 살아서.",
             "ar": "غيّر الكسوف كل شيء… لكنك هنا. حيّ."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "sad"
         },
         {
           "speaker": "elder_marcus",
@@ -62,7 +64,8 @@
             "ko": "앞으로의 시련에 맞설 준비가 되었느냐?",
             "ar": "هل أنت مستعد للاختبارات القادمة؟"
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -153,7 +156,8 @@
             "ko": "고블린들이 숲길을 막고 있다. 길을 연 다음 가라앉은 폐허로 가거라. 첫 번째 유물이 그곳에 잠들어 있다.",
             "ar": "الغيلان تسدّ طريق الغابة. طهّره، ثم اذهب إلى الأطلال الغارقة — هناك تنام القطعة الأثرية الأولى."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "neutral"
         },
         {
           "speaker": "elder_marcus",
@@ -173,7 +177,8 @@
             "ko": "조심하거라. 모두가 예전 모습 그대로 돌아오는 것은 아니다.",
             "ar": "كن حذرًا. ليس كل من يعود يعود كما كان."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -243,7 +248,8 @@
             "ko": "너는 도시 외곽에서 시체로 발견되었다. 그리고 사흘 뒤에 돌아왔지.",
             "ar": "عُثر عليك ميتًا عند أطراف المدينة. وبعد ثلاثة أيام عدت."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         },
         {
           "speaker": "elder_marcus",
@@ -265,7 +271,8 @@
           },
           "conditions": [
             "knowledge >= 10"
-          ]
+          ],
+          "emotion": "surprised"
         },
         {
           "speaker": "elder_marcus",
@@ -285,7 +292,8 @@
             "ko": "아무에게도 말하지 마라. 아샤르의 손이 너 같은 자들을 사냥하고 있다.",
             "ar": "لا تخبر أحدًا. يد آشار تطارد أمثالك."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "scared"
         }
       ],
       "choices": [
@@ -356,7 +364,8 @@
             "ko": "죽은 뒤 다른 삶의 기억을 안고 돌아온 사냥꾼들이다.",
             "ar": "صيادون ماتوا ثم عادوا بذكريات حياة أخرى."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "neutral"
         },
         {
           "speaker": "elder_marcus",
@@ -376,7 +385,8 @@
             "ko": "연대기에 따르면, 그들은 봉인이 약해질 때마다 반드시 돌아온다고 한다.",
             "ar": "تقول السجلات إنهم يعودون دائمًا حين يضعف الختم."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -445,7 +455,8 @@
             "ko": "자만은 너보다 뛰어난 사냥꾼들도 죽였다. 하지만 이 도시에는 칼 한 자루라도 필요하다.",
             "ar": "لقد قتل الكبرياء صيادين أفضل منك. لكن المدينة تحتاج إلى كل نصل."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "angry"
         }
       ],
       "choices": [
@@ -515,7 +526,8 @@
             "ko": "봉인은 날마다 약해지고 있다, {player_name}. 멈추지 마라.",
             "ar": "الختم يضعف كل يوم يا {player_name}. واصل التقدم."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -586,7 +598,8 @@
             "ko": "왕도 최고의 물건들이야. 물약, 강철, 룬까지. 돈만 있다면 말이지.",
             "ar": "أفضل البضائع في العاصمة. جرعات وفولاذ ورونيات — إن كان معك المال."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "happy"
         }
       ],
       "choices": [
@@ -655,7 +668,8 @@
             "ko": "네가 그 귀환자야? 그럼 넌 망자들이 걷는 길을 걸어온 거네.",
             "ar": "أأنت العائد؟ إذن فقد سرت حيث يسير الموتى."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "surprised"
         },
         {
           "speaker": "lira",
@@ -675,7 +689,8 @@
             "ko": "오빠가 탑에서 사라졌어. 심연의 교단이 데려갔어. 도와줘.",
             "ar": "اختفى أخي في البرج. أخذته طائفة الأعماق. ساعدني."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "sad"
         }
       ],
       "choices": [
@@ -768,7 +783,8 @@
             "ko": "네가 교단원을 하나 쓰러뜨릴 때마다 오빠에게 한 걸음 더 다가가.",
             "ar": "كل تابع تُسقطه يقرّبني منه أكثر."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "confident"
         }
       ],
       "choices": [
@@ -816,7 +832,8 @@
             "ko": "시련의 탑은 서른 층이다. 각 층은 그곳에서 쓰러진 자를 기억한다.",
             "ar": "لبرج الاختبارات ثلاثون طابقًا. كل طابق يتذكر من سقط فيه."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -885,7 +902,8 @@
             "ko": "잿빛 길을 걷는 귀환자라. 침묵의 기사단이라면 너를 살펴보는 값으로 돈을 내겠지.",
             "ar": "عائد يسير على طرق الرماد. الرهبنة الصامتة ستدفع لتلقي نظرة عليك."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "confident"
         },
         {
           "speaker": "kain",
@@ -907,7 +925,8 @@
           },
           "conditions": [
             "knowledge >= 30"
-          ]
+          ],
+          "emotion": "neutral"
         }
       ],
       "choices": [
@@ -1000,7 +1019,8 @@
             "ko": "지식은 손잡이 없는 칼날이다, 사냥꾼.",
             "ar": "المعرفة نصل بلا مقبض أيها الصياد."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -1049,7 +1069,8 @@
             "ko": "너는 전에도 이 물 위를 걸었다. 아흔아홉 번, 어쩌면 그 이상.",
             "ar": "لقد سرت على هذا الماء من قبل. تسعًا وتسعين مرة، وربما أكثر."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "neutral"
         },
         {
           "speaker": "nexus",
@@ -1071,7 +1092,8 @@
           },
           "conditions": [
             "forgotten_memories >= 10"
-          ]
+          ],
+          "emotion": "surprised"
         }
       ],
       "choices": [
@@ -1164,7 +1186,8 @@
             "ko": "순환은 바퀴다. 너는 그것을 붙잡아 두는 못이다.",
             "ar": "الدورة عجلة. وأنت المسمار الذي يثبّتها."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "neutral"
         }
       ],
       "choices": [
@@ -1235,7 +1258,8 @@
             "ko": "또다시 올라왔구나, {player_name}. 언제나처럼.",
             "ar": "إذن صعدت مرة أخرى يا {player_name}. كما تفعل دائمًا."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "sad"
         },
         {
           "speaker": "oracle",
@@ -1255,7 +1279,8 @@
             "ko": "모든 순환은 이곳에서 끝난다. 봉인, 잿빛 왕, 그리고 선택.",
             "ar": "كل دورة تنتهي هنا. الختم، وملك الرماد، واختيار."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "neutral"
         },
         {
           "speaker": "oracle",
@@ -1277,7 +1302,8 @@
           },
           "conditions": [
             "ancient_truth >= 50"
-          ]
+          ],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -1393,7 +1419,8 @@
             "ko": "잿빛 왕이 문 너머에서 기다리고 있다. 너의 선택은 이미 내려졌다.",
             "ar": "ملك الرماد ينتظر وراء البوابة. لقد حُسم اختيارك."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [

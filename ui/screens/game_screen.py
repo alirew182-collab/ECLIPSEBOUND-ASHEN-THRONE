@@ -107,7 +107,6 @@ class GameScreen(BaseScreen):
         field = Battlefield(self.player, w, h, rng=self.rng)
         self.npcs = []
         for entry in region.npcs:
-            data = content.npc_data(entry.get("id")) or {}
             x, y = entry.get("pos", (w / 2, h / 2))
             self.npcs.append({"id": entry["id"], "x": min(x, w - 60), "y": min(y, h - 60),
                               "label": "",
@@ -294,7 +293,7 @@ class GameScreen(BaseScreen):
         self.prompt = ""
         if target:
             kind, obj = target
-            key = "E" if not self.game.touch_controls_enabled() else "E"
+            key = "E"  # same label on the touch button
             if kind == "npc":
                 self.prompt = t("prompt.talk", key=key, name=obj["label"])
             elif kind == "gate":
