@@ -190,8 +190,10 @@ class SelfTest:
                 opened.append(name)
             assert self.top().state_name == STATE_GAME, self.top().state_name
             self.game.state_machine.push("secret_journal")
-            self.frames(1, _key(pygame.K_TAB))
-            self.frames(1, _key(pygame.K_TAB))
+            for _ in range(3):  # the journal remembers its last tab
+                if self.top().tab == "paths":
+                    break
+                self.frames(1, _key(pygame.K_TAB))
             assert self.top().tab == "paths" and self.top().entries(), "journal paths tab is empty"
             self.frames(2)
             self.shot("journal_paths")
