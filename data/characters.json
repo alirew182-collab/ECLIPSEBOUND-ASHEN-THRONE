@@ -1,0 +1,1635 @@
+{
+  "characters": {
+    "memory": {
+      "name": {
+        "en": "Memory",
+        "ru": "Память"
+      },
+      "role": {
+        "en": "What the Tower gives back",
+        "ru": "То, что возвращает Башня"
+      },
+      "age": null,
+      "origin": null,
+      "faction": null,
+      "appearance": {
+        "en": "A voice that sounds like your own.",
+        "ru": "Голос, похожий на твой собственный."
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "—",
+        "ru": "—"
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "Second person, past tense.",
+        "ru": "Второе лицо, прошедшее время."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "odran": {
+      "name": {
+        "en": "Odran",
+        "ru": "Одран"
+      },
+      "role": {
+        "en": "Keeper of First Landing, teacher of Flow",
+        "ru": "Смотритель Первой площадки, учитель Течения"
+      },
+      "age": 71,
+      "origin": {
+        "en": "Born on the Threshold floors",
+        "ru": "Родился на этажах Порога"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Bald, heavy, a Registry coat gone grey at the seams.",
+        "ru": "Лысый, грузный, плащ Реестра посерел по швам."
+      },
+      "personality": {
+        "en": "Patient, dry, never raises his voice.",
+        "ru": "Терпелив, сух, никогда не повышает голос."
+      },
+      "goal": {
+        "en": "Send climbers up who come back down.",
+        "ru": "Отправлять наверх тех, кто потом спускается."
+      },
+      "fear": {
+        "en": "That he taught the man who broke the seal last time.",
+        "ru": "Что он учил того, кто в прошлый раз сломал печать."
+      },
+      "secret": {
+        "en": "He kept the Tower's keys for the Registry for forty years and lost one of them.",
+        "ru": "Сорок лет хранил для Реестра ключи Башни и один потерял."
+      },
+      "history": {
+        "en": "A climber who stopped at floor five and never left it.",
+        "ru": "Восходящий, остановившийся на пятом этаже и не ушедший с него."
+      },
+      "philosophy": {
+        "en": "Breath first. Everything else follows the breath.",
+        "ru": "Сначала дыхание. Всё остальное идёт за ним."
+      },
+      "speech": {
+        "en": "Short sentences. Counts aloud.",
+        "ru": "Короткие фразы. Считает вслух."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "steady_breath",
+          "river_palm"
+        ],
+        "minigame": "energy_hold",
+        "access": ""
+      },
+      "dialogue": "d_master_odran",
+      "portrait": "tower_keeper",
+      "dialogue_after": "d_master_odran"
+    },
+    "brannoch": {
+      "name": {
+        "en": "Brannoch 'Iron Teeth'",
+        "ru": "Браннох «Железные зубы»"
+      },
+      "role": {
+        "en": "Sword teacher",
+        "ru": "Учитель меча"
+      },
+      "age": 58,
+      "origin": {
+        "en": "Kest, a mining town",
+        "ru": "Кест, шахтёрский город"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Iron caps on three front teeth, a missing ear.",
+        "ru": "Железные коронки на трёх передних зубах, нет одного уха."
+      },
+      "personality": {
+        "en": "Strict, unfair on purpose, laughs only at real progress.",
+        "ru": "Строг, нарочно несправедлив, смеётся только над настоящими успехами."
+      },
+      "goal": {
+        "en": "One student who outlives him.",
+        "ru": "Один ученик, который его переживёт."
+      },
+      "fear": {
+        "en": "Teaching someone who then kills with his cut.",
+        "ru": "Научить кого-то, кто потом будет убивать его ударом."
+      },
+      "secret": {
+        "en": "He taught Corvin Vale.",
+        "ru": "Он учил Корвина Вейла."
+      },
+      "history": {
+        "en": "Fought the Twins of Kest for his town and lost the ear.",
+        "ru": "Дрался с Близнецами из Кеста за свой город и потерял ухо."
+      },
+      "philosophy": {
+        "en": "A thousand cuts on a post, then one on a man.",
+        "ru": "Тысяча ударов по столбу, потом один по человеку."
+      },
+      "speech": {
+        "en": "Shouts the count. Calls everyone 'post'.",
+        "ru": "Выкрикивает счёт. Всех зовёт «столб»."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "iron_line",
+          "three_count_cut"
+        ],
+        "minigame": "sword_rhythm",
+        "access": "",
+        "refuses_if": "rel:brannoch.respect <= -20",
+        "refusal": {
+          "en": "'You quit my yard twice. Posts don't quit. Get out.'",
+          "ru": "«Ты дважды бросал мой двор. Столбы не бросают. Вон»."
+        }
+      },
+      "dialogue": "d_master_brannoch",
+      "dialogue_after": "d_master_brannoch"
+    },
+    "tamsin": {
+      "name": {
+        "en": "Old Tamsin",
+        "ru": "Старая Тамсин"
+      },
+      "role": {
+        "en": "Seedwarden elder, teacher of Ward and Bond",
+        "ru": "Старейшина Хранителей, учитель Оберега и Уз"
+      },
+      "age": 84,
+      "origin": {
+        "en": "The Grey Orchard",
+        "ru": "Серый сад"
+      },
+      "faction": "seedwardens",
+      "appearance": {
+        "en": "Bent, bark-brown hands, a basket that never leaves her arm.",
+        "ru": "Сгорбленная, руки цвета коры, корзинка всегда на локте."
+      },
+      "personality": {
+        "en": "Suspicious, then fiercely loyal.",
+        "ru": "Подозрительна, потом яростно верна."
+      },
+      "goal": {
+        "en": "Keep the orchard alive one more century.",
+        "ru": "Сохранить сад ещё на столетие."
+      },
+      "fear": {
+        "en": "Fire.",
+        "ru": "Огня."
+      },
+      "secret": {
+        "en": "She planted the first grey seed herself and knows it was stolen from the Loom.",
+        "ru": "Она сама посадила первое серое семя и знает, что его украли у Стана."
+      },
+      "history": {
+        "en": "Has not left the orchard in sixty years.",
+        "ru": "Шестьдесят лет не выходила из сада."
+      },
+      "philosophy": {
+        "en": "Stand still and let things grow around you.",
+        "ru": "Стой спокойно и дай вещам расти вокруг тебя."
+      },
+      "speech": {
+        "en": "Talks to trees in front of people.",
+        "ru": "При людях разговаривает с деревьями."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "root_stance",
+          "grafted_ward"
+        ],
+        "minigame": "meditation",
+        "access": "flag:orchard_spared | rel:tamsin.trust >= 10",
+        "need": {
+          "en": "The grove does not teach strangers. Someone is cutting the grey branches on floor 16: find out who.",
+          "ru": "Роща не учит чужих. Кто-то режет серые ветви на 16-м этаже: узнай кто."
+        }
+      },
+      "dialogue": "d_master_tamsin",
+      "dialogue_after": "d_master_tamsin"
+    },
+    "hollin": {
+      "name": {
+        "en": "Mother Hollin",
+        "ru": "Матушка Холлин"
+      },
+      "role": {
+        "en": "Head of the Brine Compact, teacher of Blood and Ward",
+        "ru": "Глава Солёного договора, учитель Крови и Оберега"
+      },
+      "age": 62,
+      "origin": {
+        "en": "The Drowned Stair",
+        "ru": "Затопленная лестница"
+      },
+      "faction": "brine_compact",
+      "appearance": {
+        "en": "Salt-white hair in a net, a boat hook for a walking stick.",
+        "ru": "Белые от соли волосы в сетке, багор вместо трости."
+      },
+      "personality": {
+        "en": "Practical, counts debts, keeps her word.",
+        "ru": "Практична, считает долги, держит слово."
+      },
+      "goal": {
+        "en": "Get the Compact's children out of the water.",
+        "ru": "Вывести детей договора из воды."
+      },
+      "fear": {
+        "en": "The Cult of the Deep.",
+        "ru": "Культа Глубин."
+      },
+      "secret": {
+        "en": "Her son drowned at the Tide-Bell in the cycle you remember. In this one he is still alive.",
+        "ru": "Её сын утонул у Колокола в том цикле, который ты помнишь. В этом он ещё жив."
+      },
+      "history": {
+        "en": "Took over the Compact when the old ferryman walked into the water.",
+        "ru": "Возглавила договор, когда старый перевозчик ушёл в воду."
+      },
+      "philosophy": {
+        "en": "Everything is paid for. Better to pay in salt.",
+        "ru": "За всё платят. Лучше платить солью."
+      },
+      "speech": {
+        "en": "Speaks in prices.",
+        "ru": "Говорит ценами."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "tide_of_blood",
+          "salt_seal"
+        ],
+        "minigame": "meditation",
+        "access": "floor >= 25",
+        "refuses_if": "member:cult_of_deep",
+        "refusal": {
+          "en": "'You swore to the Deep. Drown on your own time.'",
+          "ru": "«Ты присягнул Глубинам. Тони в своё время»."
+        }
+      },
+      "dialogue": "d_master_hollin",
+      "dialogue_after": "d_master_hollin"
+    },
+    "kain": {
+      "name": {
+        "en": "Kain",
+        "ru": "Каин"
+      },
+      "role": {
+        "en": "Teacher of Veil and Hour, former Choir singer",
+        "ru": "Учитель Пелены и Часа, бывший певец хора"
+      },
+      "age": 45,
+      "origin": {
+        "en": "The Clockless City",
+        "ru": "Город без часов"
+      },
+      "faction": "hour_choir",
+      "appearance": {
+        "en": "Thin, smiling, wears a stopped watch on each wrist.",
+        "ru": "Худой, улыбается, на каждом запястье по остановленным часам."
+      },
+      "personality": {
+        "en": "Charming and wrong on purpose. His lessons are traps you must see through.",
+        "ru": "Обаятелен и нарочно неправ. Его уроки — ловушки, которые надо разгадать."
+      },
+      "goal": {
+        "en": "Find a student who stops believing him.",
+        "ru": "Найти ученика, который перестанет ему верить."
+      },
+      "fear": {
+        "en": "That the Choir is right and time should stop.",
+        "ru": "Что хор прав и время надо остановить."
+      },
+      "secret": {
+        "en": "He is the Choir's informer's master, and lets it happen so the climbers learn to doubt.",
+        "ru": "Он хозяин осведомителя хора и позволяет ему работать, чтобы восходящие учились сомневаться."
+      },
+      "history": {
+        "en": "Left the Choir after the held note took his voice for a year.",
+        "ru": "Ушёл из хора, когда тянущаяся нота на год отняла у него голос."
+      },
+      "philosophy": {
+        "en": "A lesson you believe is a lesson you have not learned.",
+        "ru": "Урок, в который ты веришь, — урок, который ты не выучил."
+      },
+      "speech": {
+        "en": "Sweet, polite, gives instructions with total confidence.",
+        "ru": "Мягко, вежливо, даёт указания с полной уверенностью."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "false_hour",
+          "quiet_step"
+        ],
+        "minigame": "meditation",
+        "access": "",
+        "variant": "kain",
+        "howto": {
+          "en": "Kain: 'Answer every bell, as quickly as you can. Trust me.'",
+          "ru": "Каин: «Отвечай на каждый колокол как можно быстрее. Доверься мне»."
+        }
+      },
+      "dialogue": "d_master_kain",
+      "portrait": "kain",
+      "dialogue_after": "d_master_kain"
+    },
+    "saelis": {
+      "name": {
+        "en": "Saelis Wren",
+        "ru": "Саэлис Рен"
+      },
+      "role": {
+        "en": "Glasswright rune-mistress",
+        "ru": "Рунная мастерица стеклодувов"
+      },
+      "age": 29,
+      "origin": {
+        "en": "Ember Reach",
+        "ru": "Тлеющий предел"
+      },
+      "faction": "glasswrights",
+      "appearance": {
+        "en": "Burn scars on both forearms, red hair cut short against the heat.",
+        "ru": "Ожоги на обоих предплечьях, рыжие волосы коротко острижены от жара."
+      },
+      "personality": {
+        "en": "Arrogant, precise, honest to the point of cruelty, secretly kind.",
+        "ru": "Высокомерна, точна, честна до жестокости, втайне добра."
+      },
+      "goal": {
+        "en": "Bring Aurel back.",
+        "ru": "Вернуть Аурела."
+      },
+      "fear": {
+        "en": "Being ordinary.",
+        "ru": "Быть обычной."
+      },
+      "secret": {
+        "en": "She is Aurel's granddaughter.",
+        "ru": "Она внучка Аурела."
+      },
+      "history": {
+        "en": "Youngest rune-mistress of the guild; teaches only ranked climbers because the others die.",
+        "ru": "Самая молодая рунная мастерица гильдии; учит только ранкеров, потому что остальные гибнут."
+      },
+      "philosophy": {
+        "en": "A rune drawn badly kills the one who draws it.",
+        "ru": "Плохо начерченная руна убивает того, кто её чертит."
+      },
+      "speech": {
+        "en": "Corrects grammar. Never says 'please'.",
+        "ru": "Поправляет речь. Никогда не говорит «пожалуйста»."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "r_saelis_1",
+          "if": "romance:saelis == 0 & rel:saelis.respect >= 6"
+        },
+        {
+          "id": "r_saelis_2",
+          "if": "romance:saelis >= 1 & floor >= 50"
+        },
+        {
+          "id": "r_saelis_3",
+          "if": "romance:saelis >= 3 & floor >= 60 & rel:saelis.trust >= 10"
+        },
+        {
+          "id": "r_saelis_4",
+          "if": "romance:saelis >= 4 & floor >= 75"
+        }
+      ],
+      "master": {
+        "teaches": [
+          "kiln_spark",
+          "arc_lattice"
+        ],
+        "minigame": "rune_circuit",
+        "access": "rank >= 2",
+        "need": {
+          "en": "Saelis teaches Bronze rank and higher. Pass the exam of the 20th floor and earn the renown.",
+          "ru": "Саэлис учит с бронзового ранга. Сдай экзамен 20-го этажа и набери славу."
+        }
+      },
+      "romance": {
+        "stance": "exclusive"
+      },
+      "dialogue": "d_master_saelis",
+      "dialogue_after": "d_master_saelis"
+    },
+    "aurel": {
+      "name": {
+        "en": "Aurel, the Kiln Saint",
+        "ru": "Аурел, Святой Печи"
+      },
+      "role": {
+        "en": "Former guardian of floor 50, teacher of Ember",
+        "ru": "Бывший страж 50-го этажа, учитель Тлен-огня"
+      },
+      "age": 97,
+      "origin": {
+        "en": "Ember Reach",
+        "ru": "Тлеющий предел"
+      },
+      "faction": "glasswrights",
+      "appearance": {
+        "en": "Glass-smooth skin, eyes like coals, a candle in his hand.",
+        "ru": "Кожа гладкая, как стекло, глаза как угли, в руке свеча."
+      },
+      "personality": {
+        "en": "Gentle, slow, sometimes forgets which century it is.",
+        "ru": "Мягок, медлителен, иногда забывает, какой сейчас век."
+      },
+      "goal": {
+        "en": "Heal one person before he goes out.",
+        "ru": "Вылечить одного человека, прежде чем погаснуть."
+      },
+      "fear": {
+        "en": "Burning anyone again.",
+        "ru": "Снова кого-нибудь сжечь."
+      },
+      "secret": {
+        "en": "He was an anchor for three cycles before the Tower made him a guardian.",
+        "ru": "Три цикла он был якорем, прежде чем Башня сделала его стражем."
+      },
+      "history": {
+        "en": "Founder of the Glasswrights; guardian of the fiftieth floor for two hundred years.",
+        "ru": "Основатель стеклодувов; двести лет страж пятидесятого этажа."
+      },
+      "philosophy": {
+        "en": "Keep the fire small.",
+        "ru": "Держи огонь маленьким."
+      },
+      "speech": {
+        "en": "Long pauses. Calls you 'child'.",
+        "ru": "Долгие паузы. Зовёт тебя «дитя»."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:45",
+          "if": "flag:guardian_spared_50"
+        }
+      ],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "slow_fire",
+          "glass_heart"
+        ],
+        "minigame": "energy_hold",
+        "access": "flag:guardian_spared_50",
+        "need": {
+          "en": "Aurel is the guardian of floor 50. Only someone who did not burn him can find him here.",
+          "ru": "Аурел — страж 50-го этажа. Найти его здесь может только тот, кто его не сжёг."
+        }
+      },
+      "dialogue": "d_master_aurel",
+      "dialogue_after": "d_master_aurel"
+    },
+    "dara": {
+      "name": {
+        "en": "Dara Quill",
+        "ru": "Дара Квилл"
+      },
+      "role": {
+        "en": "Sapphire ranker, former Hand of Ashar knife, teacher of Step and Void",
+        "ru": "Сапфировый ранкер, бывший нож Руки Ашара, учитель Шага и Пустоты"
+      },
+      "age": 31,
+      "origin": {
+        "en": "The Hanging Isles",
+        "ru": "Висячие острова"
+      },
+      "faction": "kite_clans",
+      "appearance": {
+        "en": "Grey leathers, a scar through one eyebrow, laughs with her whole face.",
+        "ru": "Серая кожа, шрам через бровь, смеётся всем лицом."
+      },
+      "personality": {
+        "en": "Competitive, loud, loyal once beaten.",
+        "ru": "Азартна, громка, верна тому, кто её победил."
+      },
+      "goal": {
+        "en": "Be the first ranker to beat Corvin Vale.",
+        "ru": "Стать первым ранкером, победившим Корвина Вейла."
+      },
+      "fear": {
+        "en": "Being owned again.",
+        "ru": "Снова кому-то принадлежать."
+      },
+      "secret": {
+        "en": "She killed an anchor for the Hand eight years ago. She has not told anyone.",
+        "ru": "Восемь лет назад она убила якоря по приказу Руки. Никому не рассказывала."
+      },
+      "history": {
+        "en": "Left the Hand, joined the Kite Clans, climbed to Sapphire in four years.",
+        "ru": "Ушла из Руки, пришла в Воздушные кланы, за четыре года поднялась до сапфира."
+      },
+      "philosophy": {
+        "en": "Fight first. Talk once somebody is on the floor.",
+        "ru": "Сначала драка. Разговор — когда кто-то уже на полу."
+      },
+      "speech": {
+        "en": "Teasing. Bets on everything.",
+        "ru": "Дразнит. Спорит на всё."
+      },
+      "schedule": [
+        {
+          "until_floor": 18,
+          "where": "floor:18"
+        },
+        {
+          "until_floor": 999,
+          "where": "floor:55"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "r_dara_1",
+          "if": "romance:dara == 0 & floor >= 55"
+        },
+        {
+          "id": "r_dara_2",
+          "if": "romance:dara >= 1 & floor >= 60 & rel:dara.affection >= 10"
+        },
+        {
+          "id": "r_dara_3",
+          "if": "romance:dara >= 3 & floor >= 65"
+        },
+        {
+          "id": "r_dara_4",
+          "if": "romance:dara >= 4 & floor >= 80"
+        }
+      ],
+      "master": {
+        "teaches": [
+          "knife_between_breaths",
+          "vanishing_line"
+        ],
+        "minigame": "reaction_dodge",
+        "access": "rel:dara.respect >= 5 | flag:scene_ev_dara_rival",
+        "refuses_if": "rel:dara.rivalry >= 60",
+        "refusal": {
+          "en": "'Teach my rival? Beat me first. Properly.'",
+          "ru": "«Учить соперника? Сначала победи меня. По-настоящему»."
+        }
+      },
+      "romance": {
+        "stance": "shared"
+      },
+      "dialogue": "d_master_dara",
+      "dialogue_after": "d_master_dara"
+    },
+    "vey": {
+      "name": {
+        "en": "Vey, the Last Scribe",
+        "ru": "Вей, Последний писец"
+      },
+      "role": {
+        "en": "Copyist of the Index, teacher of Hour",
+        "ru": "Переписчик Указателя, учитель Часа"
+      },
+      "age": null,
+      "origin": {
+        "en": "The Archive of Ash",
+        "ru": "Пепельный архив"
+      },
+      "faction": "quiet_order",
+      "appearance": {
+        "en": "Ink to the elbows, eyes white with age, writes without looking.",
+        "ru": "В чернилах по локоть, глаза белые от старости, пишет не глядя."
+      },
+      "personality": {
+        "en": "Kind, exact, unbearably calm.",
+        "ru": "Добр, точен, невыносимо спокоен."
+      },
+      "goal": {
+        "en": "Finish one copy of the Index without a forged line.",
+        "ru": "Закончить одну копию Указателя без поддельной строки."
+      },
+      "fear": {
+        "en": "That the Index is the Loom, and copying it feeds it.",
+        "ru": "Что Указатель — это Стан и что переписывая его, он его кормит."
+      },
+      "secret": {
+        "en": "He is one of the Ten founders.",
+        "ru": "Он один из Десяти основателей."
+      },
+      "history": {
+        "en": "Has copied the Index three hundred times, once per cycle.",
+        "ru": "Переписал Указатель триста раз, по разу за цикл."
+      },
+      "philosophy": {
+        "en": "Time is ink. Spend it carefully.",
+        "ru": "Время — чернила. Трать бережно."
+      },
+      "speech": {
+        "en": "Quotes the Index.",
+        "ru": "Цитирует Указатель."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "rewound_wound",
+          "unwritten_minute"
+        ],
+        "minigame": "meditation",
+        "access": "flag:index_read",
+        "need": {
+          "en": "Vey teaches only those who have read their own name in the Index (floor 63).",
+          "ru": "Вей учит только тех, кто прочёл своё имя в Указателе (63-й этаж)."
+        },
+        "variant": "twofold"
+      },
+      "dialogue": "d_master_vey",
+      "dialogue_after": "d_master_vey"
+    },
+    "ysolde": {
+      "name": {
+        "en": "Ysolde the Cartographer",
+        "ru": "Изольда-картограф"
+      },
+      "role": {
+        "en": "Mapmaker of the Tower, teacher of Void and tactics",
+        "ru": "Картограф Башни, учитель Пустоты и тактики"
+      },
+      "age": 44,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": "quiet_order",
+      "appearance": {
+        "en": "Ink-stained, a dozen pockets, a brass eyepiece.",
+        "ru": "В чернильных пятнах, дюжина карманов, латунный окуляр."
+      },
+      "personality": {
+        "en": "Dry humour, thinks in diagrams.",
+        "ru": "Сухой юмор, мыслит схемами."
+      },
+      "goal": {
+        "en": "Map floor 100.",
+        "ru": "Нанести на карту сотый этаж."
+      },
+      "fear": {
+        "en": "A blank map.",
+        "ru": "Пустой карты."
+      },
+      "secret": {
+        "en": "Her maps of floors 91-99 were drawn from memories of cycles she should not remember.",
+        "ru": "Её карты этажей 91–99 нарисованы по воспоминаниям о циклах, которых она не должна помнить."
+      },
+      "history": {
+        "en": "Mapped the Tower to floor 90 alone.",
+        "ru": "В одиночку нанесла Башню на карту до девяностого этажа."
+      },
+      "philosophy": {
+        "en": "Count the exits before the enemies.",
+        "ru": "Считай выходы раньше врагов."
+      },
+      "speech": {
+        "en": "Talks in coordinates.",
+        "ru": "Говорит координатами."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "master": {
+        "teaches": [
+          "map_of_absence",
+          "read_the_field"
+        ],
+        "minigame": "tactics",
+        "access": "rank >= 3",
+        "need": {
+          "en": "Ysolde teaches from Silver rank: she says lower ranks cannot read a map.",
+          "ru": "Изольда учит с серебряного ранга: говорит, что младшие не умеют читать карту."
+        }
+      },
+      "dialogue": "d_master_ysolde",
+      "dialogue_after": "d_master_ysolde"
+    },
+    "corvin": {
+      "name": {
+        "en": "Corvin Vale",
+        "ru": "Корвин Вейл"
+      },
+      "role": {
+        "en": "S-rank, the Registry's champion; secretly the Hand of Ashar",
+        "ru": "Ранг S, чемпион Реестра; тайно — Рука Ашара"
+      },
+      "age": 52,
+      "origin": {
+        "en": "Kest",
+        "ru": "Кест"
+      },
+      "faction": "hand_of_ashar",
+      "appearance": {
+        "en": "Tall, grey at the temples, the gentlest smile in the Registry.",
+        "ru": "Высокий, седые виски, самая мягкая улыбка в Реестре."
+      },
+      "personality": {
+        "en": "Warm, patient, completely sure.",
+        "ru": "Тёпл, терпелив, полностью уверен."
+      },
+      "goal": {
+        "en": "Keep the cycle turning so the world never ends.",
+        "ru": "Чтобы цикл продолжался и мир никогда не кончился."
+      },
+      "fear": {
+        "en": "An ending.",
+        "ru": "Конца."
+      },
+      "secret": {
+        "en": "He has killed you at the gate in seven cycles. He was an anchor himself once.",
+        "ru": "Он убивал тебя у ворот в семи циклах. Когда-то он сам был якорем."
+      },
+      "history": {
+        "en": "Your mentor in the last cycle. Brannoch's best student.",
+        "ru": "Твой наставник в прошлом цикле. Лучший ученик Бранноха."
+      },
+      "philosophy": {
+        "en": "A loop is a mercy. Ask anyone who has seen an ending.",
+        "ru": "Петля — это милость. Спроси любого, кто видел конец."
+      },
+      "speech": {
+        "en": "Calls you 'friend'. Means it.",
+        "ru": "Зовёт тебя «друг». Говорит искренне."
+      },
+      "schedule": [
+        {
+          "until_floor": 39,
+          "where": "floor:10",
+          "if": "!flag:corvin_exposed"
+        },
+        {
+          "until_floor": 999,
+          "where": "floor:99",
+          "if": "flag:corvin_at_loom"
+        }
+      ],
+      "relations": {},
+      "scenes": [],
+      "dialogue": "d_corvin",
+      "dialogue_after": "d_corvin"
+    },
+    "ivo": {
+      "name": {
+        "en": "Ivo",
+        "ru": "Иво"
+      },
+      "role": {
+        "en": "Lira's brother, diver of the Cult of the Deep",
+        "ru": "Брат Лиры, ныряльщик Культа Глубин"
+      },
+      "age": 22,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": "cult_of_deep",
+      "appearance": {
+        "en": "Thin, sunburnt, the Cult's mark burned into his left hand.",
+        "ru": "Худой, обгоревший на солнце, знак Культа выжжен на левой руке."
+      },
+      "personality": {
+        "en": "Angry, ashamed, desperate to be forgiven.",
+        "ru": "Зол, стыдится, отчаянно хочет прощения."
+      },
+      "goal": {
+        "en": "Make the Tower pay for what it took.",
+        "ru": "Заставить Башню заплатить за то, что она отняла."
+      },
+      "fear": {
+        "en": "That Lira will see what he became.",
+        "ru": "Что Лира увидит, кем он стал."
+      },
+      "secret": {
+        "en": "He dreams of the last cycle and thinks it is a prophecy.",
+        "ru": "Ему снится прошлый цикл, и он думает, что это пророчество."
+      },
+      "history": {
+        "en": "Climbed with you and Corvin last time; joined the Cult after Lira died.",
+        "ru": "В прошлый раз поднимался с тобой и Корвином; ушёл в Культ после смерти Лиры."
+      },
+      "philosophy": {
+        "en": "The water keeps what the Tower takes.",
+        "ru": "Вода хранит то, что забирает Башня."
+      },
+      "speech": {
+        "en": "Quick, bitter, swallows the ends of sentences.",
+        "ru": "Быстро, горько, глотает концы фраз."
+      },
+      "schedule": [
+        {
+          "until_floor": 32,
+          "where": "floor:27"
+        },
+        {
+          "until_floor": 999,
+          "where": "floor:75",
+          "if": "flag:ivo_saved"
+        }
+      ],
+      "relations": {},
+      "scenes": [],
+      "dialogue": "d_ivo",
+      "dialogue_after": "d_ivo"
+    },
+    "nadira": {
+      "name": {
+        "en": "Nadira Sel",
+        "ru": "Надира Сель"
+      },
+      "role": {
+        "en": "Sapphire ranker, contract hunter",
+        "ru": "Сапфировый ранкер, охотница за контрактами"
+      },
+      "age": 28,
+      "origin": {
+        "en": "Scar Desert",
+        "ru": "Шрамовая пустыня"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Desert veil worn loose, gold rings in her ears, two short spears.",
+        "ru": "Пустынная вуаль свободно, золотые кольца в ушах, два коротких копья."
+      },
+      "personality": {
+        "en": "Easygoing, generous, impossible to shock.",
+        "ru": "Лёгкая, щедрая, её невозможно смутить."
+      },
+      "goal": {
+        "en": "Retire rich at floor 85 and open a teahouse at the top of the world.",
+        "ru": "Уйти на покой богатой на 85-м этаже и открыть чайную на вершине мира."
+      },
+      "fear": {
+        "en": "Dying in a hole where nobody will find her.",
+        "ru": "Умереть в дыре, где её никто не найдёт."
+      },
+      "secret": {
+        "en": "She owes the Brine Compact a debt she can never pay.",
+        "ru": "Она должна Солёному договору долг, который никогда не выплатит."
+      },
+      "history": {
+        "en": "Took every contract on the Drowned Stair until the Compact took her boat.",
+        "ru": "Брала каждый контракт на Затопленной лестнице, пока договор не забрал её лодку."
+      },
+      "philosophy": {
+        "en": "Share the fire and nobody freezes.",
+        "ru": "Поделись огнём — и никто не замёрзнет."
+      },
+      "speech": {
+        "en": "Laughs at her own jokes first.",
+        "ru": "Первой смеётся над своими шутками."
+      },
+      "schedule": [
+        {
+          "until_floor": 40,
+          "where": "floor:25"
+        },
+        {
+          "until_floor": 70,
+          "where": "floor:55"
+        },
+        {
+          "until_floor": 999,
+          "where": "floor:85"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "r_nadira_1",
+          "if": "romance:nadira == 0"
+        },
+        {
+          "id": "r_nadira_2",
+          "if": "romance:nadira >= 1 & floor >= 50"
+        },
+        {
+          "id": "r_nadira_3",
+          "if": "romance:nadira >= 3 & floor >= 60"
+        },
+        {
+          "id": "r_nadira_4",
+          "if": "romance:nadira >= 4 & floor >= 85"
+        }
+      ],
+      "romance": {
+        "stance": "shared"
+      },
+      "dialogue": "d_nadira",
+      "dialogue_after": "d_nadira"
+    },
+    "hask": {
+      "name": {
+        "en": "Hask the Unbowed",
+        "ru": "Хаск Несгибаемый"
+      },
+      "role": {
+        "en": "Ruby ranker who holds a rock on the Isles",
+        "ru": "Рубиновый ранкер, держащий скалу на Островах"
+      },
+      "age": 49,
+      "origin": {
+        "en": "Iron Peak",
+        "ru": "Железный пик"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "A wall of a man in stone-grey plate.",
+        "ru": "Стена, а не человек, в доспехе цвета камня."
+      },
+      "personality": {
+        "en": "Proud, simple, keeps every promise.",
+        "ru": "Горд, прост, держит каждое обещание."
+      },
+      "goal": {
+        "en": "Hold his rock until someone worthy takes it.",
+        "ru": "Держать скалу, пока её не возьмёт достойный."
+      },
+      "fear": {
+        "en": "Being moved.",
+        "ru": "Сдвинуться с места."
+      },
+      "secret": {
+        "en": "He cannot climb any higher: his knees are gone.",
+        "ru": "Он не может подняться выше: колени отказали."
+      },
+      "history": {
+        "en": "Has held the same rock for eleven years.",
+        "ru": "Одиннадцать лет держит одну скалу."
+      },
+      "philosophy": {
+        "en": "Don't move.",
+        "ru": "Не двигайся."
+      },
+      "speech": {
+        "en": "Few words.",
+        "ru": "Мало слов."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:56"
+        }
+      ],
+      "relations": {},
+      "scenes": [],
+      "dialogue": "d_hask",
+      "dialogue_after": "d_hask"
+    },
+    "mirela": {
+      "name": {
+        "en": "Mirela Vost",
+        "ru": "Мирела Вост"
+      },
+      "role": {
+        "en": "Registrar of the Registry",
+        "ru": "Регистратор Реестра"
+      },
+      "age": 60,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Iron-grey bun, ink on one cheek.",
+        "ru": "Серый пучок, чернила на щеке."
+      },
+      "personality": {
+        "en": "Cold, fair, overworked.",
+        "ru": "Холодна, справедлива, перегружена."
+      },
+      "goal": {
+        "en": "A Registry without the Hand inside it.",
+        "ru": "Реестр без Руки внутри."
+      },
+      "fear": {
+        "en": "That Corvin is right.",
+        "ru": "Что Корвин прав."
+      },
+      "secret": {
+        "en": "She has suspected Corvin for ten years.",
+        "ru": "Десять лет подозревает Корвина."
+      },
+      "history": {
+        "en": "Ranked Diamond before she took the desk.",
+        "ru": "Была алмазным ранкером, прежде чем села за стол."
+      },
+      "philosophy": {
+        "en": "Write it down or it didn't happen.",
+        "ru": "Запиши — иначе этого не было."
+      },
+      "speech": {
+        "en": "Official.",
+        "ru": "Официально."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [],
+      "dialogue": "d_mirela",
+      "dialogue_after": "d_mirela"
+    },
+    "tobin": {
+      "name": {
+        "en": "Tobin Ashgrove",
+        "ru": "Тобин Эшгроув"
+      },
+      "role": {
+        "en": "Gold ranker, Seedwarden-born",
+        "ru": "Золотой ранкер, сын Хранителей"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "seedwardens",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Tobin climbs for the orchard's sake and dies on floor 40 in every cycle you remember.",
+        "ru": "Тобин поднимается ради сада и в каждом цикле, который ты помнишь, гибнет на 40-м этаже."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "petra": {
+      "name": {
+        "en": "Petra Linn",
+        "ru": "Петра Линн"
+      },
+      "role": {
+        "en": "Gold ranker, Registry examiner",
+        "ru": "Золотой ранкер, экзаменатор Реестра"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Petra grades the rank exams and has never passed anyone on the first try.",
+        "ru": "Петра принимает экзамены на ранг и ни разу никого не пропустила с первой попытки."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "gideon": {
+      "name": {
+        "en": "Gideon Marr",
+        "ru": "Гидеон Марр"
+      },
+      "role": {
+        "en": "Diamond ranker, retired at floor 30",
+        "ru": "Алмазный ранкер, ушедший на покой на 30-м"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "brine_compact",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Gideon stopped climbing when he saw the Tide-Bell. He will not say what he saw.",
+        "ru": "Гидеон бросил подъём, когда увидел Колокол Прилива. Что он увидел, не говорит."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "wen": {
+      "name": {
+        "en": "Wen Sorrow",
+        "ru": "Вэн Скорбный"
+      },
+      "role": {
+        "en": "Sapphire ranker, Warden's son",
+        "ru": "Сапфировый ранкер, сын Стража"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "wardens_of_loom",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Wen is the son of the Warden called Sorrow. He climbs to reach his mother.",
+        "ru": "Вэн — сын Стража по имени Скорбь. Он поднимается, чтобы дойти до матери."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "ilsabet": {
+      "name": {
+        "en": "Ilsabet Crane",
+        "ru": "Ильзабет Крейн"
+      },
+      "role": {
+        "en": "Silver ranker, Choir defector",
+        "ru": "Серебряный ранкер, беглянка из хора"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "hour_choir",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Ilsabet sang in the held note for a year and escaped. She still hums it in her sleep.",
+        "ru": "Ильзабет год пела тянущуюся ноту и сбежала. Во сне до сих пор её напевает."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "oswin": {
+      "name": {
+        "en": "Oswin Hale",
+        "ru": "Освин Хейл"
+      },
+      "role": {
+        "en": "Bronze ranker, porter's son",
+        "ru": "Бронзовый ранкер, сын носильщика"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Oswin is nineteen and sure he will be S-rank. In your last life he died on floor 12.",
+        "ru": "Освину девятнадцать, и он уверен, что станет S-рангом. В прошлой жизни он погиб на 12-м."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "juno": {
+      "name": {
+        "en": "Juno Var",
+        "ru": "Юно Вар"
+      },
+      "role": {
+        "en": "Silver ranker, Kite Clan flyer",
+        "ru": "Серебряный ранкер, лётчица Воздушных кланов"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "kite_clans",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "Juno flies between the isles without a rope. The clans think she is mad.",
+        "ru": "Юно летает между островами без верёвки. Кланы считают её сумасшедшей."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "twins_kest": {
+      "name": {
+        "en": "The Twins of Kest",
+        "ru": "Близнецы из Кеста"
+      },
+      "role": {
+        "en": "Ruby rankers, contract killers",
+        "ru": "Рубиновые ранкеры, наёмные убийцы"
+      },
+      "age": null,
+      "origin": {
+        "en": "—",
+        "ru": "—"
+      },
+      "faction": "hand_of_ashar",
+      "appearance": {
+        "en": "—",
+        "ru": "—"
+      },
+      "personality": {
+        "en": "—",
+        "ru": "—"
+      },
+      "goal": {
+        "en": "—",
+        "ru": "—"
+      },
+      "fear": {
+        "en": "—",
+        "ru": "—"
+      },
+      "secret": {
+        "en": "—",
+        "ru": "—"
+      },
+      "history": {
+        "en": "The Twins took Brannoch's ear. They take Hand contracts and Registry contracts in the same week.",
+        "ru": "Близнецы отняли у Бранноха ухо. Берут контракты Руки и Реестра в одну и ту же неделю."
+      },
+      "philosophy": {
+        "en": "—",
+        "ru": "—"
+      },
+      "speech": {
+        "en": "—",
+        "ru": "—"
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": []
+    },
+    "lira": {
+      "name": {
+        "en": "Lira",
+        "ru": "Лира"
+      },
+      "role": {
+        "en": "Huntress of the capital",
+        "ru": "Охотница столицы"
+      },
+      "age": 24,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Braid, bow, a hunter's coat too big for her.",
+        "ru": "Коса, лук, охотничий плащ ей не по размеру."
+      },
+      "personality": {
+        "en": "Brave, stubborn, says what she thinks.",
+        "ru": "Смелая, упрямая, говорит, что думает."
+      },
+      "goal": {
+        "en": "Find her brother Ivo.",
+        "ru": "Найти брата Иво."
+      },
+      "fear": {
+        "en": "Water.",
+        "ru": "Воды."
+      },
+      "secret": {
+        "en": "She dreams of drowning and does not know why.",
+        "ru": "Ей снится, что она тонет, и она не знает почему."
+      },
+      "history": {
+        "en": "Climbed with you and Ivo in the last cycle and died at the Tide-Bell.",
+        "ru": "В прошлом цикле поднималась с тобой и Иво и погибла у Колокола Прилива."
+      },
+      "philosophy": {
+        "en": "If it's worth doing, do it before breakfast.",
+        "ru": "Если дело стоящее — сделай до завтрака."
+      },
+      "speech": {
+        "en": "Direct.",
+        "ru": "Прямо."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "r_lira_1",
+          "if": "romance:lira == 0 & flag:talked_lira & alive:lira"
+        },
+        {
+          "id": "r_lira_2",
+          "if": "romance:lira >= 1 & floor >= 10 & alive:lira"
+        },
+        {
+          "id": "r_lira_3",
+          "if": "romance:lira >= 3 & floor >= 20 & alive:lira"
+        },
+        {
+          "id": "r_lira_4",
+          "if": "romance:lira >= 4 & floor >= 31 & alive:lira"
+        }
+      ],
+      "romance": {
+        "stance": "exclusive"
+      }
+    },
+    "merchant_elena": {
+      "name": {
+        "en": "Elena",
+        "ru": "Елена"
+      },
+      "role": {
+        "en": "Merchant of the capital",
+        "ru": "Торговка столицы"
+      },
+      "age": 33,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Ledger under one arm, spectacles on a chain.",
+        "ru": "Книга учёта под мышкой, очки на цепочке."
+      },
+      "personality": {
+        "en": "Shrewd, warm under the shrewdness, keeps accounts of feelings too.",
+        "ru": "Расчётлива, под расчётом — тепло, ведёт учёт и чувствам."
+      },
+      "goal": {
+        "en": "Outlive the seal and the Registry's taxes.",
+        "ru": "Пережить печать и налоги Реестра."
+      },
+      "fear": {
+        "en": "Being lied to.",
+        "ru": "Лжи."
+      },
+      "secret": {
+        "en": "She sold supplies to the Hand of Ashar without knowing who they were.",
+        "ru": "Она продавала припасы Руке Ашара, не зная, кто это."
+      },
+      "history": {
+        "en": "Took over her father's stall at fifteen.",
+        "ru": "В пятнадцать лет приняла отцовский прилавок."
+      },
+      "philosophy": {
+        "en": "Everything has a price, except what you share.",
+        "ru": "У всего есть цена, кроме того, чем делишься."
+      },
+      "speech": {
+        "en": "Bargaining.",
+        "ru": "Торгуется."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "r_merchant_elena_1",
+          "if": "romance:merchant_elena == 0 & flag:talked_merchant_elena"
+        },
+        {
+          "id": "r_merchant_elena_2",
+          "if": "romance:merchant_elena >= 1 & floor >= 15"
+        },
+        {
+          "id": "r_merchant_elena_3",
+          "if": "romance:merchant_elena >= 3 & floor >= 30"
+        },
+        {
+          "id": "r_merchant_elena_4",
+          "if": "romance:merchant_elena >= 4 & floor >= 50"
+        }
+      ],
+      "romance": {
+        "stance": "shared_if_trust",
+        "trust_needed": 30
+      }
+    }
+  }
+}

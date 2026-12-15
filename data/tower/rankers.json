@@ -1,0 +1,617 @@
+{
+  "ranks": [
+    {
+      "name": {
+        "en": "Unranked",
+        "ru": "Без ранга"
+      },
+      "renown": 0,
+      "exam_floor": null
+    },
+    {
+      "name": {
+        "en": "Iron",
+        "ru": "Железо"
+      },
+      "renown": 25,
+      "exam_floor": 10
+    },
+    {
+      "name": {
+        "en": "Bronze",
+        "ru": "Бронза"
+      },
+      "renown": 80,
+      "exam_floor": 20
+    },
+    {
+      "name": {
+        "en": "Silver",
+        "ru": "Серебро"
+      },
+      "renown": 170,
+      "exam_floor": 30
+    },
+    {
+      "name": {
+        "en": "Gold",
+        "ru": "Золото"
+      },
+      "renown": 300,
+      "exam_floor": 40
+    },
+    {
+      "name": {
+        "en": "Sapphire",
+        "ru": "Сапфир"
+      },
+      "renown": 450,
+      "exam_floor": 50
+    },
+    {
+      "name": {
+        "en": "Ruby",
+        "ru": "Рубин"
+      },
+      "renown": 650,
+      "exam_floor": 60
+    },
+    {
+      "name": {
+        "en": "Diamond",
+        "ru": "Алмаз"
+      },
+      "renown": 900,
+      "exam_floor": 70
+    },
+    {
+      "name": {
+        "en": "Sun (S)",
+        "ru": "Солнце (S)"
+      },
+      "renown": 1200,
+      "exam_floor": 80
+    },
+    {
+      "name": {
+        "en": "Anchor",
+        "ru": "Якорь"
+      },
+      "renown": 1600,
+      "exam_floor": 100,
+      "hidden": true,
+      "condition": "flag:index_read"
+    }
+  ],
+  "rankers": {
+    "corvin": {
+      "name": {
+        "en": "Corvin Vale",
+        "ru": "Корвин Вейл"
+      },
+      "score": 2400,
+      "growth": 6,
+      "stops_at": 90,
+      "rank": {
+        "en": "Sun (S)",
+        "ru": "Солнце (S)"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "mirela": {
+      "name": {
+        "en": "Mirela Vost",
+        "ru": "Мирела Вост"
+      },
+      "score": 1900,
+      "growth": 3,
+      "stops_at": 70,
+      "rank": {
+        "en": "Diamond",
+        "ru": "Алмаз"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "hask": {
+      "name": {
+        "en": "Hask the Unbowed",
+        "ru": "Хаск Несгибаемый"
+      },
+      "score": 1100,
+      "growth": 5,
+      "stops_at": 60,
+      "rank": {
+        "en": "Ruby",
+        "ru": "Рубин"
+      },
+      "hidden_only": false,
+      "listed_dead": true
+    },
+    "dara": {
+      "name": {
+        "en": "Dara Quill",
+        "ru": "Дара Квилл"
+      },
+      "score": 700,
+      "growth": 9,
+      "stops_at": 80,
+      "rank": {
+        "en": "Sapphire",
+        "ru": "Сапфир"
+      },
+      "hidden_only": false,
+      "listed_dead": true
+    },
+    "nadira": {
+      "name": {
+        "en": "Nadira Sel",
+        "ru": "Надира Сель"
+      },
+      "score": 650,
+      "growth": 8,
+      "stops_at": 85,
+      "rank": {
+        "en": "Sapphire",
+        "ru": "Сапфир"
+      },
+      "hidden_only": false,
+      "listed_dead": true
+    },
+    "twins_kest": {
+      "name": {
+        "en": "The Twins of Kest",
+        "ru": "Близнецы из Кеста"
+      },
+      "score": 820,
+      "growth": 4,
+      "stops_at": 50,
+      "rank": {
+        "en": "Ruby",
+        "ru": "Рубин"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "tobin": {
+      "name": {
+        "en": "Tobin Ashgrove",
+        "ru": "Тобин Эшгроув"
+      },
+      "score": 300,
+      "growth": 7,
+      "stops_at": 40,
+      "rank": {
+        "en": "Gold",
+        "ru": "Золото"
+      },
+      "hidden_only": false,
+      "listed_dead": true
+    },
+    "petra": {
+      "name": {
+        "en": "Petra Linn",
+        "ru": "Петра Линн"
+      },
+      "score": 420,
+      "growth": 5,
+      "stops_at": 45,
+      "rank": {
+        "en": "Gold",
+        "ru": "Золото"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "gideon": {
+      "name": {
+        "en": "Gideon Marr",
+        "ru": "Гидеон Марр"
+      },
+      "score": 1300,
+      "growth": 2,
+      "stops_at": 30,
+      "rank": {
+        "en": "Diamond",
+        "ru": "Алмаз"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "wen": {
+      "name": {
+        "en": "Wen Sorrow",
+        "ru": "Вэн Скорбный"
+      },
+      "score": 520,
+      "growth": 6,
+      "stops_at": 65,
+      "rank": {
+        "en": "Sapphire",
+        "ru": "Сапфир"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "ilsabet": {
+      "name": {
+        "en": "Ilsabet Crane",
+        "ru": "Ильзабет Крейн"
+      },
+      "score": 260,
+      "growth": 8,
+      "stops_at": 35,
+      "rank": {
+        "en": "Silver",
+        "ru": "Серебро"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "oswin": {
+      "name": {
+        "en": "Oswin Hale",
+        "ru": "Освин Хейл"
+      },
+      "score": 150,
+      "growth": 6,
+      "stops_at": 25,
+      "rank": {
+        "en": "Bronze",
+        "ru": "Бронза"
+      },
+      "hidden_only": false,
+      "listed_dead": true
+    },
+    "juno": {
+      "name": {
+        "en": "Juno Var",
+        "ru": "Юно Вар"
+      },
+      "score": 90,
+      "growth": 9,
+      "stops_at": 60,
+      "rank": {
+        "en": "Silver",
+        "ru": "Серебро"
+      },
+      "hidden_only": false,
+      "listed_dead": false
+    },
+    "ivo": {
+      "name": {
+        "en": "Ivo",
+        "ru": "Иво"
+      },
+      "score": 400,
+      "growth": 3,
+      "stops_at": 27,
+      "rank": {
+        "en": "Struck off",
+        "ru": "Вычеркнут"
+      },
+      "hidden_only": true,
+      "listed_dead": false
+    }
+  },
+  "contracts": {
+    "c_census": {
+      "name": {
+        "en": "Census Escort",
+        "ru": "Сопровождение переписи"
+      },
+      "floor": 8,
+      "condition": "no_mistakes",
+      "description": {
+        "en": "Find the Hand's scout among the waiting climbers without a wrong accusation.",
+        "ru": "Найти разведчика Руки среди ждущих, ни разу не обвинив невиновного."
+      },
+      "renown": 15,
+      "gold": 120,
+      "factions": {
+        "registry": 10
+      },
+      "requires": ""
+    },
+    "c_clean_hands": {
+      "name": {
+        "en": "Clean Hands",
+        "ru": "Чистые руки"
+      },
+      "floor": 19,
+      "condition": "untouched",
+      "description": {
+        "en": "Clear Pruning Season without being hit once.",
+        "ru": "Пройти Пору обрезки, ни разу не получив удара."
+      },
+      "renown": 20,
+      "gold": 150,
+      "factions": {
+        "seedwardens": 10
+      },
+      "requires": "rank >= 1"
+    },
+    "c_bell": {
+      "name": {
+        "en": "Silence the Bell",
+        "ru": "Заглушить колокол"
+      },
+      "floor": 30,
+      "condition": "spare",
+      "description": {
+        "en": "End the Tide-Bell without breaking it.",
+        "ru": "Остановить Колокол Прилива, не разбив его."
+      },
+      "renown": 40,
+      "gold": 300,
+      "factions": {
+        "brine_compact": 20
+      },
+      "requires": "floor >= 21"
+    },
+    "c_informer": {
+      "name": {
+        "en": "The Choir's Ears",
+        "ru": "Уши хора"
+      },
+      "floor": 39,
+      "condition": "no_mistakes",
+      "description": {
+        "en": "Unmask the Choir's informer on the first try.",
+        "ru": "Раскрыть осведомителя хора с первой попытки."
+      },
+      "renown": 25,
+      "gold": 200,
+      "factions": {
+        "quiet_order": 10
+      },
+      "requires": "rank >= 2"
+    },
+    "c_kiln": {
+      "name": {
+        "en": "Bring Aurel Home",
+        "ru": "Вернуть Аурела"
+      },
+      "floor": 50,
+      "condition": "spare",
+      "description": {
+        "en": "The Glasswrights pay for their founder alive.",
+        "ru": "Стеклодувы платят за своего основателя живым."
+      },
+      "renown": 60,
+      "gold": 500,
+      "factions": {
+        "glasswrights": 30
+      },
+      "requires": "floor >= 41"
+    },
+    "c_secret_isles": {
+      "name": {
+        "en": "Clan Cartography",
+        "ru": "Картография кланов"
+      },
+      "floor": 53,
+      "condition": "secret",
+      "description": {
+        "en": "Find the clan mark nobody has found.",
+        "ru": "Найти знак клана, который никто не нашёл."
+      },
+      "renown": 30,
+      "gold": 250,
+      "factions": {
+        "kite_clans": 15
+      },
+      "requires": "rank >= 3"
+    },
+    "c_wind": {
+      "name": {
+        "en": "Name the Wind",
+        "ru": "Назвать ветер"
+      },
+      "floor": 60,
+      "condition": "spare",
+      "description": {
+        "en": "Give the wind its name back.",
+        "ru": "Вернуть ветру его имя."
+      },
+      "renown": 60,
+      "gold": 400,
+      "factions": {
+        "kite_clans": 30
+      },
+      "requires": "floor >= 51"
+    },
+    "c_forger": {
+      "name": {
+        "en": "The Brown Ink",
+        "ru": "Коричневые чернила"
+      },
+      "floor": 69,
+      "condition": "no_mistakes",
+      "description": {
+        "en": "Catch the Index forger.",
+        "ru": "Поймать подделывателя Указателя."
+      },
+      "renown": 35,
+      "gold": 300,
+      "factions": {
+        "quiet_order": 20
+      },
+      "requires": "flag:index_read"
+    },
+    "c_crown": {
+      "name": {
+        "en": "Refuse the Crown",
+        "ru": "Отказаться от короны"
+      },
+      "floor": 80,
+      "condition": "spare",
+      "description": {
+        "en": "Leave the throne empty.",
+        "ru": "Оставить трон пустым."
+      },
+      "renown": 80,
+      "gold": 600,
+      "factions": {
+        "registry": 10
+      },
+      "requires": "rank >= 5"
+    },
+    "c_faithless": {
+      "name": {
+        "en": "The Bought Warden",
+        "ru": "Купленный страж"
+      },
+      "floor": 87,
+      "condition": "no_mistakes",
+      "description": {
+        "en": "Find which Warden sold the stair.",
+        "ru": "Найти, какой страж продал лестницу."
+      },
+      "renown": 50,
+      "gold": 500,
+      "factions": {
+        "wardens_of_loom": 25
+      },
+      "requires": "rank >= 6"
+    },
+    "c_untouched_guard": {
+      "name": {
+        "en": "Royal Rules",
+        "ru": "Королевские правила"
+      },
+      "floor": 74,
+      "condition": "untouched",
+      "description": {
+        "en": "Win the guards' duel untouched.",
+        "ru": "Выиграть поединок стражи без единого касания."
+      },
+      "renown": 45,
+      "gold": 350,
+      "factions": {},
+      "requires": "rank >= 4"
+    }
+  },
+  "titles": {
+    "t_honest": {
+      "name": {
+        "en": "The Honest Question",
+        "ru": "Честный вопрос"
+      },
+      "condition": "flag:tower_secret_7"
+    },
+    "t_bellbreaker": {
+      "name": {
+        "en": "Who Silenced the Bell",
+        "ru": "Заглушивший колокол"
+      },
+      "condition": "flag:tide_bell_silenced"
+    },
+    "t_mercy": {
+      "name": {
+        "en": "Merciful Climber",
+        "ru": "Милосердный восходящий"
+      },
+      "condition": "flag:guardian_spared_50 & flag:pruner_spared"
+    },
+    "t_reader": {
+      "name": {
+        "en": "Reader of the Index",
+        "ru": "Читавший Указатель"
+      },
+      "condition": "flag:index_read"
+    },
+    "t_flawless_logic": {
+      "name": {
+        "en": "Cold Head",
+        "ru": "Холодная голова"
+      },
+      "condition": "",
+      "flawless": [
+        "logic",
+        8
+      ]
+    },
+    "t_flawless_social": {
+      "name": {
+        "en": "The Listener",
+        "ru": "Слушающий"
+      },
+      "condition": "",
+      "flawless": [
+        "social",
+        6
+      ]
+    },
+    "t_flawless_any": {
+      "name": {
+        "en": "Without a Mistake",
+        "ru": "Без ошибок"
+      },
+      "condition": "",
+      "flawless": [
+        "any",
+        40
+      ]
+    },
+    "t_secret_hunter": {
+      "name": {
+        "en": "Secret Hunter",
+        "ru": "Охотник за тайнами"
+      },
+      "condition": "relic:grey_seed & relic:kite_spool & relic:glasswright_lens"
+    },
+    "t_crownless": {
+      "name": {
+        "en": "Crownless",
+        "ru": "Без короны"
+      },
+      "condition": "flag:crown_refused"
+    },
+    "t_unknotted": {
+      "name": {
+        "en": "Who Untied the Knot",
+        "ru": "Развязавший узел"
+      },
+      "condition": "flag:loom_unknotted"
+    }
+  },
+  "ledger": {
+    "ashar": {
+      "name": {
+        "en": "Ashar, the first anchor",
+        "ru": "Ашар, первый якорь"
+      },
+      "cycles": 340
+    },
+    "merel": {
+      "name": {
+        "en": "Merel the Weaver",
+        "ru": "Мерел-ткачиха"
+      },
+      "cycles": 12
+    },
+    "aurel_anchor": {
+      "name": {
+        "en": "Aurel (before he was a saint)",
+        "ru": "Аурел (до того, как стал святым)"
+      },
+      "cycles": 3
+    },
+    "sorrow": {
+      "name": {
+        "en": "The woman now called Sorrow",
+        "ru": "Женщина, которую теперь зовут Скорбь"
+      },
+      "cycles": 41
+    },
+    "corvin_anchor": {
+      "name": {
+        "en": "Corvin Vale",
+        "ru": "Корвин Вейл"
+      },
+      "cycles": 7
+    }
+  }
+}

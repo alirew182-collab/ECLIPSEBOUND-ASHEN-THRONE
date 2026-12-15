@@ -25,7 +25,8 @@ from config import (
     COLOR_BG, STATE_MENU, STATE_GAME, STATE_PAUSE, STATE_CHARACTER_CREATION, STATE_INVENTORY,
     STATE_CHARACTER_SCREEN, STATE_SKILL_TREE, STATE_QUEST_LOG, STATE_WORLD_MAP, STATE_DIALOGUE,
     STATE_BOSS_SCREEN, STATE_SETTINGS, STATE_SAVE_LOAD, STATE_SECRET_JOURNAL, STATE_ENDINGS,
-    STATE_NG_PLUS, STATE_LANGUAGE, STATE_SHOP, AUTOSAVE_SLOT, AUTOSAVE_INTERVAL,
+    STATE_NG_PLUS, STATE_LANGUAGE, STATE_SHOP, STATE_TRAINING, STATE_MASTER, STATE_CODEX, STATE_ARTS,
+    AUTOSAVE_SLOT, AUTOSAVE_INTERVAL,
     GRAPHICS_QUALITY, DEFAULT_GRAPHICS_QUALITY,
 )
 from engine.paths import resource_path, user_data_dir, is_android
@@ -96,6 +97,9 @@ class Game:
         self.world_manager = None
         self.quest_system = None
         self.pending_dialogue = None  # npc id for the dialogue screen
+        self.pending_dialogue_id = None  # or a dialogue id to open directly (Tower scenes, memories)
+        self.training_request = None  # {"kind", "variant", "difficulty", "threshold", "callback", ...}
+        self.master_request = None  # master id for the master screen
         self.save_mode = "load"  # save/load screen mode
         self.ngplus_requested = False
         self.in_arena = False
@@ -195,6 +199,10 @@ class Game:
         from ui.screens.ngplus_screen import NGPlusScreen
         from ui.screens.language_select import LanguageSelectScreen
         from ui.screens.shop_screen import ShopScreen
+        from ui.screens.training_screen import TrainingScreen
+        from ui.screens.master_screen import MasterScreen
+        from ui.screens.codex_screen import CodexScreen
+        from ui.screens.arts_screen import ArtsScreen
         sm = self.state_machine
         for name, cls in (
             (STATE_MENU, MainMenuScreen), (STATE_GAME, GameScreen), (STATE_PAUSE, PauseScreen),
@@ -204,6 +212,8 @@ class Game:
             (STATE_BOSS_SCREEN, BossScreen), (STATE_SETTINGS, SettingsScreen), (STATE_SAVE_LOAD, SaveLoadScreen),
             (STATE_SECRET_JOURNAL, SecretJournalScreen), (STATE_ENDINGS, EndingsScreen), (STATE_NG_PLUS, NGPlusScreen),
             (STATE_LANGUAGE, LanguageSelectScreen), (STATE_SHOP, ShopScreen),
+            (STATE_TRAINING, TrainingScreen), (STATE_MASTER, MasterScreen), (STATE_CODEX, CodexScreen),
+            (STATE_ARTS, ArtsScreen),
         ):
             sm.register(name, cls(self))
 

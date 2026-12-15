@@ -2,7 +2,7 @@ import pygame
 
 from config import (
     COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_SCREEN, STATE_INVENTORY, STATE_QUEST_LOG, STATE_SAVE_LOAD,
-    STATE_SECRET_JOURNAL, STATE_SETTINGS, STATE_SKILL_TREE, STATE_WORLD_MAP,
+    STATE_ARTS, STATE_CODEX, STATE_SECRET_JOURNAL, STATE_SETTINGS, STATE_SKILL_TREE, STATE_WORLD_MAP,
 )
 from localization.localization_manager import t
 from ui.screens.base_screen import BaseScreen
@@ -36,6 +36,8 @@ class PauseScreen(BaseScreen):
                 (t("pause.inventory"), STATE_INVENTORY),
                 (t("pause.character"), STATE_CHARACTER_SCREEN),
                 (t("pause.skills"), STATE_SKILL_TREE),
+                (t("pause.arts"), STATE_ARTS),
+                (t("pause.codex"), STATE_CODEX),
                 (t("pause.quests"), STATE_QUEST_LOG),
                 (t("pause.world_map"), STATE_WORLD_MAP, not arena),
                 (t("pause.journal"), STATE_SECRET_JOURNAL),

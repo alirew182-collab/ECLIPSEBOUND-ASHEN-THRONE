@@ -11,12 +11,19 @@ def set_seen(ending_ids):
 
 
 def normal_ending_ids():
+    """The six main endings: good, neutral, bad, worst, false, eradicated (not the secret one,
+    not the true one)."""
     from story import content
-    return [e["ending_id"] for e in content.load("story_endings").get("endings", []) if e["ending_id"] != TRUE_ENDING]
+    return [e["ending_id"] for e in content.load("story_endings").get("endings", [])
+            if e.get("category") not in ("true", "secret")]
 
 
 def seen_normal():
     return _seen.intersection(normal_ending_ids())
+
+
+def seen_all():
+    return set(_seen)
 
 
 def all_normal_seen():

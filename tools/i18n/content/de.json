@@ -256,7 +256,6 @@
  "story_endings/endings/end_true/name": "Neuschöpfung",
  "story_endings/endings/end_true/description": "Der Held erkennt das wahre Wesen der Welt und entscheidet über das Schicksal des Zyklus.",
  "story_endings/endings/end_true/epilogue_text": "{player_name} zerbricht das Rad. Der Zyklus geht weiter — doch diesmal schreiben ihn lebende Hände.",
- "story_endings/endings/end_true/secret_hint": "Sieh die sechs anderen Enden und kehre dann zum Orakel zurück.",
  "story_endings/endings/end_secret_lira/name": "Erinnerung an den Ersten Jäger",
  "story_endings/endings/end_secret_lira/description": "Lira setzt die Jagd in einer neuen Welt fort und erinnert sich an alles.",
  "story_endings/endings/end_secret_lira/epilogue_text": "Lira trägt die Erinnerung an {player_name} in den nächsten Zyklus. Sie wird zur Legende einer neuen Welt.",
@@ -325,5 +324,7 @@
  "story_dialogues/dialogues/d_oracle_final/choices/7/text": "Ich will den Zyklus brechen.",
  "story_endings/endings/end_false/name": "Falscher Frieden",
  "story_endings/endings/end_false/description": "Du glaubst, die Welt sei gerettet, doch sie ist nur eine von vielen Versionen.",
- "story_endings/endings/end_false/epilogue_text": "Die Katastrophe ist aufgeschoben, nicht verhindert. Die Stille wird zurückkehren."
+ "story_endings/endings/end_false/epilogue_text": "Die Katastrophe ist aufgeschoben, nicht verhindert. Die Stille wird zurückkehren.",
+ "story_dialogues/dialogues/d_oracle_final/choices/5/text": "Zuerst brenne ich den Kult der Tiefe aus jeder Stadt.",
+ "story_dialogues/dialogues/d_oracle_final/choices/6/text": "Gib Lira die Herzen. In ihr fließt das Blut der ersten Jägerin."
 }

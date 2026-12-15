@@ -16,6 +16,9 @@ collected in ``self.events`` as tuples; the owning screen drains them each frame
 * ``("sfx", name)``
 * ``("fx", kind, x, y, radius, color)`` — visual-only effect
 * ``("message", text_key, kwargs)``
+
+Tower floors set ``self.rules`` (no_skills, no_potions, no_dash, no_basic) and may give an enemy a
+``ward``: then only one kind of hit hurts it (see :meth:`Battlefield._ward_broken`).
 """
 
 import math
@@ -138,6 +141,10 @@ class Battlefield:
         self.player_dead = False
         self.aim_override = None
         self.time = 0.0
+        self.rules = {}  # tower floor rules
+        self.warded_hits = 0
+        self.since_dash = 99.0
+        self.potions_used = 0
 
     # ------------------------------------------------------------ setup
     def add_enemy(self, enemy, x, y):
@@ -203,6 +210,9 @@ class Battlefield:
     def attack(self):
         if self.player_dead or self.attack_timer > 0 or self.dash_time > 0:
             return False
+        if self.rules.get("no_basic"):
+            self.emit("message", "tower.rule_no_basic", {})
+            return False
         self._aim()
         self.attack_timer = self.player.attack_cooldown()
         self.attack_anim = 0.18
@@ -225,6 +235,9 @@ class Battlefield:
         skill = self.player.hotbar_skill(slot)
         if skill is None or self.player_dead:
             return "none"
+        if self.rules.get("no_skills"):
+            self.emit("message", "tower.rule_no_skills", {})
+            return "sealed"
         if not self.skill_ready(skill):
             return "cooldown"
         if self.player.stats.mp < skill.cost:
@@ -252,6 +265,9 @@ class Battlefield:
         stats = self.player.stats
         if self.dash_cd > 0 or self.dash_time > 0 or stats.stamina < DASH_COST or self.player_dead:
             return False
+        if self.rules.get("no_dash"):
+            self.emit("message", "tower.rule_no_dash", {})
+            return False
         stats.stamina -= DASH_COST
         if self.move != (0.0, 0.0):
             self.dash_dir = self.move
@@ -266,7 +282,12 @@ class Battlefield:
     def drink_potion(self):
         if self.potion_cd > 0 or self.player_dead:
             return 0
+        if self.rules.get("no_potions"):
+            self.emit("message", "tower.rule_no_potions", {})
+            return 0
         healed = self.player.use_potion()
+        if healed:
+            self.potions_used += 1
         if healed:
             self.potion_cd = POTION_COOLDOWN
             self.emit("sfx", "heal")
@@ -298,7 +319,30 @@ class Battlefield:
                 hit = True
         return hit
 
+    def _ward_broken(self, ward, fe, skill):
+        """True when this hit gets through ``fe.ward``."""
+        if ward == "skills":
+            return skill is not None
+        if ward.startswith("element:"):
+            dtype = skill.damage_type if skill is not None else "physical"
+            return dtype == ward.split(":", 1)[1]
+        if ward == "after_dash":
+            return self.since_dash < 0.9
+        if ward == "back":  # struck from the side the foe is not facing
+            to_player = math.atan2(self.py - fe.y, self.px - fe.x)
+            return math.cos(to_player - fe.facing) < 0
+        return True
+
     def _damage_enemy(self, fe, skill):
+        ward = getattr(fe, "ward", None)
+        if ward and not self._ward_broken(ward, fe, skill):
+            self.warded_hits += 1
+            self.emit("block", fe.x, fe.y - fe.radius, False)
+            self.emit("sfx", "block")
+            return
+        practice = getattr(self.player, "practice", None)
+        if skill is not None and practice is not None:
+            practice(skill, self)
         if self.combo_timer > 0:
             self.combo += 1
         else:
@@ -372,6 +416,7 @@ class Battlefield:
     # ------------------------------------------------------------ update
     def update(self, dt):
         self.time += dt
+        self.since_dash = 0.0 if self.dash_time > 0 else self.since_dash + dt
         if self.player_dead:
             self._update_projectiles(dt)
             return

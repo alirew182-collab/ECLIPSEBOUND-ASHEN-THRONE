@@ -1,0 +1,368 @@
+{
+  "events": [
+    {
+      "id": "census",
+      "at_floor": 12,
+      "outcomes": [
+        {
+          "id": "caught",
+          "if": "flag:hand_scout_caught",
+          "effects": [
+            "faction:registry+10",
+            "faction:hand_of_ashar-10"
+          ],
+          "news": {
+            "en": "The Registry hanged a Hand scout at First Landing. Climbers are talking about who found him.",
+            "ru": "Реестр повесил разведчика Руки на Первой площадке. Восходящие спорят, кто его нашёл."
+          }
+        },
+        {
+          "id": "missed",
+          "if": "",
+          "effects": [
+            "flag:hand_watching"
+          ],
+          "news": {
+            "en": "A Hand scout walked out of First Landing with the Registry's list of new climbers. Your name is on it.",
+            "ru": "Разведчик Руки вышел с Первой площадки со списком новых восходящих. Твоё имя в нём."
+          }
+        }
+      ]
+    },
+    {
+      "id": "orchard",
+      "at_floor": 21,
+      "outcomes": [
+        {
+          "id": "saved",
+          "if": "flag:orchard_spared",
+          "effects": [
+            "faction:seedwardens+15"
+          ],
+          "news": {
+            "en": "The grey branches grew back. The Seedwardens have started saying your name at the harvest.",
+            "ru": "Серые ветви отросли. Хранители Семян стали произносить твоё имя на сборе урожая."
+          }
+        },
+        {
+          "id": "lost",
+          "if": "",
+          "effects": [
+            "faction:seedwardens-10"
+          ],
+          "news": {
+            "en": "Two rows of the Grey Orchard died. The Seedwardens closed the grove to strangers.",
+            "ru": "Два ряда Серого сада погибли. Хранители закрыли рощу для чужих."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lira_follows",
+      "at_floor": 28,
+      "outcomes": [
+        {
+          "id": "follows",
+          "if": "quest_done:q_lira | rel:lira.trust >= 20",
+          "effects": [
+            "flag:lira_in_tower",
+            "mem:lira:followed_into_tower"
+          ],
+          "news": {
+            "en": "Lira did not stay in the capital. She is two floors behind you, climbing alone.",
+            "ru": "Лира не осталась в столице. Она идёт за тобой, двумя этажами ниже, одна."
+          }
+        },
+        {
+          "id": "stays",
+          "if": "",
+          "effects": [],
+          "news": {
+            "en": "Lira stayed in the capital. Elena says she asks about you every day.",
+            "ru": "Лира осталась в столице. Елена говорит, она спрашивает о тебе каждый день."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tide_bell",
+      "at_floor": 30,
+      "outcomes": [
+        {
+          "id": "saved",
+          "if": "flag:lira_in_tower & flag:tide_bell_silenced",
+          "effects": [
+            "rel:lira.trust+25",
+            "mem:lira:saved_at_bell",
+            "flag:lira_saved"
+          ],
+          "news": {
+            "en": "The bell did not ring. Lira walked across the water where she died last time and did not know why you were crying.",
+            "ru": "Колокол не зазвонил. Лира прошла по воде там, где погибла в прошлый раз, и не поняла, почему ты плачешь."
+          }
+        },
+        {
+          "id": "died",
+          "if": "flag:lira_in_tower",
+          "effects": [
+            "fate:lira:dead",
+            "flag:lira_died_again"
+          ],
+          "news": {
+            "en": "The Tide-Bell rang. Lira was on the stair when the water came. It happened again.",
+            "ru": "Колокол Прилива зазвонил. Лира была на лестнице, когда пришла вода. Это случилось снова."
+          }
+        },
+        {
+          "id": "empty",
+          "if": "",
+          "effects": [],
+          "news": {
+            "en": "The Tide-Bell rang over empty water. Nobody you know was on the stair this time.",
+            "ru": "Колокол Прилива зазвонил над пустой водой. На лестнице в этот раз не было никого из твоих."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ivo",
+      "at_floor": 33,
+      "outcomes": [
+        {
+          "id": "left",
+          "if": "flag:ivo_spared",
+          "effects": [
+            "faction:cult_of_deep-15",
+            "rel:ivo.trust+15"
+          ],
+          "news": {
+            "en": "Ivo left the Cult of the Deep. They are looking for him on every flooded floor.",
+            "ru": "Иво ушёл из Культа Глубин. Его ищут на каждом затопленном этаже."
+          }
+        },
+        {
+          "id": "deeper",
+          "if": "",
+          "effects": [
+            "flag:ivo_cult",
+            "faction:cult_of_deep+5"
+          ],
+          "news": {
+            "en": "Ivo took the Cult's second oath. He leads their divers now.",
+            "ru": "Иво принёс вторую клятву Культа. Теперь он ведёт их ныряльщиков."
+          }
+        }
+      ]
+    },
+    {
+      "id": "corvin",
+      "at_floor": 40,
+      "outcomes": [
+        {
+          "id": "exposed",
+          "if": "relic:corvin_seal",
+          "effects": [
+            "fate:corvin:missing",
+            "flag:corvin_exposed",
+            "faction:registry+15",
+            "faction:hand_of_ashar-25"
+          ],
+          "news": {
+            "en": "The Registry read the seal you found. Corvin Vale, S-rank, is a Hand of Ashar. He was gone before they came for him.",
+            "ru": "Реестр прочёл найденную тобой печать. Корвин Вейл, ранг S, — Рука Ашара. Когда за ним пришли, его уже не было."
+          }
+        },
+        {
+          "id": "trusted",
+          "if": "",
+          "effects": [
+            "flag:corvin_trusted",
+            "rel:corvin.trust+10"
+          ],
+          "news": {
+            "en": "Corvin Vale sent you a letter of congratulation for the fortieth floor. He offers to climb the rest with you.",
+            "ru": "Корвин Вейл прислал письмо с поздравлением за сороковой этаж. Предлагает пройти остаток вместе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass_war",
+      "at_floor": 47,
+      "outcomes": [
+        {
+          "id": "aurel",
+          "if": "flag:kiln_truth",
+          "effects": [
+            "faction:glasswrights+10"
+          ],
+          "news": {
+            "en": "The Glasswrights heard that someone read Aurel's marks. They stopped working and lit candles.",
+            "ru": "Стеклодувы узнали, что кто-то прочёл знаки Аурела. Они бросили работу и зажгли свечи."
+          }
+        },
+        {
+          "id": "war",
+          "if": "",
+          "effects": [
+            "faction:glasswrights-5"
+          ],
+          "news": {
+            "en": "The Hand of Ashar burned a Glasswright workshop. Nobody knows why.",
+            "ru": "Рука Ашара сожгла мастерскую стеклодувов. Никто не знает зачем."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clans",
+      "at_floor": 58,
+      "outcomes": [
+        {
+          "id": "caught",
+          "if": "flag:isle_saboteur_caught",
+          "effects": [
+            "faction:kite_clans+15"
+          ],
+          "news": {
+            "en": "The Kite Clans exiled the rigger who cut the rope. They tied a red thread to your wrist: friend of the rope.",
+            "ru": "Воздушные кланы изгнали такелажника, перерезавшего верёвку. Тебе повязали на запястье красную нить: друг верёвки."
+          }
+        },
+        {
+          "id": "fled",
+          "if": "",
+          "effects": [
+            "faction:kite_clans-5"
+          ],
+          "news": {
+            "en": "The rope cutter cut two more ropes and vanished.",
+            "ru": "Резчик верёвок перерезал ещё две и исчез."
+          }
+        }
+      ]
+    },
+    {
+      "id": "index",
+      "at_floor": 64,
+      "outcomes": [
+        {
+          "id": "hunted",
+          "if": "flag:index_read & flag:corvin_trusted",
+          "effects": [
+            "flag:corvin_knows"
+          ],
+          "news": {
+            "en": "Corvin asked, very kindly, what you read in the Index.",
+            "ru": "Корвин очень мягко спросил, что ты прочёл в Указателе."
+          }
+        },
+        {
+          "id": "quiet",
+          "if": "flag:index_read",
+          "effects": [
+            "faction:quiet_order+10"
+          ],
+          "news": {
+            "en": "The Quiet Order added a line to the Index: 'read by its subject'. It has never been written before.",
+            "ru": "Тихий орден добавил в Указатель строку: «прочитано тем, о ком написано». Такую ещё никогда не писали."
+          }
+        },
+        {
+          "id": "none",
+          "if": "",
+          "effects": [],
+          "news": {
+            "en": "Someone else read the Index this week. The Archive will not say who.",
+            "ru": "На этой неделе кто-то ещё читал Указатель. Архив не говорит кто."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ivo_exiles",
+      "at_floor": 75,
+      "outcomes": [
+        {
+          "id": "alive",
+          "if": "flag:ivo_spared",
+          "effects": [
+            "flag:ivo_saved",
+            "mem:ivo:reached_exiles"
+          ],
+          "news": {
+            "en": "Ivo reached the Exiles' Cellar alive. He sleeps by the stove and asks about Lira.",
+            "ru": "Иво добрался до Подвала изгнанников живым. Спит у печки и спрашивает о Лире."
+          }
+        },
+        {
+          "id": "dead",
+          "if": "",
+          "effects": [
+            "fate:ivo:dead"
+          ],
+          "news": {
+            "en": "The Cult's divers found Ivo's body on the Drowned Stair. He was holding a letter addressed to you.",
+            "ru": "Ныряльщики Культа нашли тело Иво на Затопленной лестнице. В руке у него было письмо тебе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_moves",
+      "at_floor": 86,
+      "outcomes": [
+        {
+          "id": "repelled",
+          "if": "faction:registry >= 25",
+          "effects": [
+            "faction:registry+10",
+            "faction:hand_of_ashar-10"
+          ],
+          "news": {
+            "en": "The Hand of Ashar marched on the capital. The Registry met them at the gate, with your contracts' money.",
+            "ru": "Рука Ашара двинулась на столицу. Реестр встретил их у ворот — на деньги твоих контрактов."
+          }
+        },
+        {
+          "id": "burned",
+          "if": "",
+          "effects": [
+            "world_corruption_add_10",
+            "flag:capital_burned"
+          ],
+          "news": {
+            "en": "The Hand of Ashar burned the lower city. The Registry did not have the people to stop them.",
+            "ru": "Рука Ашара сожгла нижний город. У Реестра не хватило людей, чтобы их остановить."
+          }
+        }
+      ]
+    },
+    {
+      "id": "corvin_return",
+      "at_floor": 96,
+      "outcomes": [
+        {
+          "id": "waits",
+          "if": "flag:corvin_trusted",
+          "effects": [
+            "flag:corvin_at_loom"
+          ],
+          "news": {
+            "en": "Corvin Vale is waiting at the top of the Tower. He says he has been waiting for seven cycles.",
+            "ru": "Корвин Вейл ждёт на вершине Башни. Говорит, что ждёт уже семь циклов."
+          }
+        },
+        {
+          "id": "gone",
+          "if": "",
+          "effects": [],
+          "news": {
+            "en": "Nobody has seen Corvin Vale since the fortieth floor.",
+            "ru": "Корвина Вейла никто не видел с сорокового этажа."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -256,7 +256,6 @@
  "story_endings/endings/end_true/name": "Recreación",
  "story_endings/endings/end_true/description": "El héroe descubre la verdadera naturaleza del mundo y decide el destino del ciclo.",
  "story_endings/endings/end_true/epilogue_text": "{player_name} rompe la rueda. El ciclo continúa, pero esta vez lo escriben manos vivas.",
- "story_endings/endings/end_true/secret_hint": "Ve los otros seis finales y vuelve al Oráculo.",
  "story_endings/endings/end_secret_lira/name": "Recuerdo del Primer Cazador",
  "story_endings/endings/end_secret_lira/description": "Lira continúa la caza en un mundo nuevo y lo recuerda todo.",
  "story_endings/endings/end_secret_lira/epilogue_text": "Lira lleva el recuerdo de {player_name} al siguiente ciclo. Se convierte en la leyenda de un mundo nuevo.",
@@ -325,5 +324,7 @@
  "story_dialogues/dialogues/d_oracle_final/choices/7/text": "Quiero romper el ciclo.",
  "story_endings/endings/end_false/name": "Falsa paz",
  "story_endings/endings/end_false/description": "Crees que el mundo se ha salvado, pero es solo una de muchas versiones.",
- "story_endings/endings/end_false/epilogue_text": "La catástrofe se aplaza, no se evita. La Calma volverá."
+ "story_endings/endings/end_false/epilogue_text": "La catástrofe se aplaza, no se evita. La Calma volverá.",
+ "story_dialogues/dialogues/d_oracle_final/choices/5/text": "Primero, quemar al Culto de lo Profundo en cada ciudad.",
+ "story_dialogues/dialogues/d_oracle_final/choices/6/text": "Dar los Corazones a Lira. Lleva la sangre de la primera Cazadora."
 }

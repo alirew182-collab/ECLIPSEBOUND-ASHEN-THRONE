@@ -202,6 +202,9 @@ def new_game(name, class_name, attribute_bonus=None, ngplus_profile=None, appear
         player.story_flags.add("knowledge", 5 * player.ngplus.playthrough_count)
         player.gold += 200 * player.ngplus.playthrough_count
     attach_story_content(player)
+    if ngplus_profile:
+        from progression import relics
+        relics.carry_over(player)  # relics marked "carry" return in every new cycle
     world = WorldManager()
     world.initialize()
     world.travel_to("ashen_capital", force=True)

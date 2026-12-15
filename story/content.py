@@ -35,7 +35,12 @@ def region_data(region_id):
 
 
 def npc_data(npc_id):
-    return world().get("npcs", {}).get(npc_id)
+    """A field NPC from world.json, or a character from data/characters.json (Tower people)."""
+    return world().get("npcs", {}).get(npc_id) or load("characters").get("characters", {}).get(npc_id)
+
+
+def characters():
+    return load("characters").get("characters", {})
 
 
 def enemy_data(enemy_type):
@@ -47,7 +52,19 @@ def boss_data(boss_id):
 
 
 def dialogues():
-    return {d["dialogue_id"]: d for d in load("story_dialogues").get("dialogues", [])}
+    """Story dialogues plus Tower scenes (floor events, memories) and character dialogues."""
+    if "_dialogues" not in _cache:
+        merged = {}
+        for name in ("story_dialogues", "tower/events", "tower/character_dialogues"):
+            for d in load(name).get("dialogues", []):
+                merged[d["dialogue_id"]] = d
+        _cache["_dialogues"] = merged
+    return _cache["_dialogues"]
+
+
+def ending_codas():
+    """Epilogue paragraphs chosen by the run (see director.ending_codas)."""
+    return load("story_endings").get("codas", [])
 
 
 def quests():

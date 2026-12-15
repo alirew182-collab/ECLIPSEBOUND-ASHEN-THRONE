@@ -278,7 +278,12 @@ class SelfTest:
             self.game.arena_request = {"mode": "tower"}
             self.game.state_machine.push("boss_screen")
             arena = self.top()
-            for _ in range(len(arena.waves) + 1):
+            if arena.reading:  # the floor's opening inscription: read it, then fight
+                self.shot("tower_intro")
+                self.frames(1, _key(pygame.K_RETURN))
+                assert arena.reading is None, "inscription panel did not close"
+            assert arena.challenge.objective(), "tower floor has no objective"
+            for _ in range(12):
                 for fe in list(arena.field.alive_enemies()):
                     fe.enemy.stats.hp = 1
                     arena.field._damage_enemy(fe, None)
@@ -291,6 +296,61 @@ class SelfTest:
             assert 1 in self.game.player.tower.completed_floors
             self.frames(1, _key(pygame.K_ESCAPE))
             return f"floors {self.game.player.tower.completed_floors}"
+
+        def tower_systems():
+            """Training minigame played with real key events, a master, arts and the codex."""
+            from progression import techniques
+            p = self.game.player
+            results = []
+            self.game.training_request = {"kind": "energy_hold", "difficulty": 1, "threshold": 50,
+                                          "callback": lambda score, bonus: results.append((score, bonus)),
+                                          "title": "selftest"}
+            self.game.state_machine.push("training")
+            screen = self.top()
+            assert screen.state_name == "training", screen.state_name
+            self.frames(160)  # the instruction card
+            self.shot("training_intro")
+            held = False
+            for _ in range(60 * 40):
+                g = screen.game_obj
+                if g.done:
+                    break
+                lo, hi = g.band(0)
+                want = g.level[0] < (lo + hi) / 2
+                if want != held:
+                    held = want
+                    etype = pygame.KEYDOWN if want else pygame.KEYUP
+                    self.frames(1, [_event(etype, key=pygame.K_SPACE, mod=0, unicode=" ", scancode=0)])
+                else:
+                    self.frames(1)
+            assert screen.game_obj.done, "minigame never ended"
+            self.shot("training_result")
+            self.frames(1, _key(pygame.K_ESCAPE))
+            assert results and results[0][0] >= 50, results
+            self.game.master_request = "odran"
+            self.game.state_machine.push("master")
+            self.frames(20)
+            assert self.top().state_name == "master", self.top().state_name
+            self.shot("master")
+            self.frames(1, _key(pygame.K_ESCAPE))
+            techniques.learn(p, "steady_breath")
+            self.game.state_machine.push("arts")
+            self.frames(25)
+            self.shot("arts")
+            self.frames(1, _key(pygame.K_TAB))
+            self.frames(2)
+            assert self.top().state_name == "arts"
+            self.frames(1, _key(pygame.K_ESCAPE))
+            self.game.state_machine.push("codex")
+            for i in range(6):
+                self.frames(25)
+                self.shot(f"codex_{i}")
+                self.frames(1, _key(pygame.K_RIGHT))
+            assert self.top().state_name == "codex"
+            self.frames(1, _key(pygame.K_ESCAPE))
+            self.frames(25)
+            assert self.top().state_name == STATE_GAME, self.top().state_name
+            return f"energy score {results[0][0]}, master, arts, codex"
 
         def final_boss_and_ngplus():
             self.game.arena_request = {"mode": "boss", "boss_id": "ashron"}
@@ -340,7 +400,7 @@ class SelfTest:
                            ("movement + actions", move_and_act), ("dialogue + quest", dialogue_and_quest),
                            ("shop", shop), ("travel + kill", travel_and_fight), ("real-time combat", real_combat),
                            ("all menu screens", screens), ("level up + skills + attributes", level_and_skills),
-                           ("save / load", save_load), ("boss fight", boss), ("tower floor", tower),
+                           ("save / load", save_load), ("boss fight", boss), ("tower floor", tower), ("tower systems", tower_systems),
                            ("final boss + ending + NG+", final_boss_and_ngplus), ("languages", languages),
                            ("quit to menu", quit_to_menu)):
             if self.game is None and name != "boot + language select":

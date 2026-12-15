@@ -4,7 +4,7 @@ from localization.localization_manager import loc_text
 
 EVOLUTION_LEVEL = 20
 SECONDARY_LEVEL = 30
-TOWER_FLOORS = 30
+TOWER_FLOORS = 100  # data/tower/floors.json; tests check the two agree
 
 
 class ClassEvolutionSystem:
@@ -171,7 +171,7 @@ class ClassEvolutionSystem:
 
 
 class TowerSystem:
-    """Tower of Trials: 30 floors of escalating waves; floor N enemies are level 3 + N."""
+    """Progress in the Tower of Trials (100 floors in ten strata, see tower/ and data/tower/)."""
 
     ENEMY_POOL = ["goblin", "wolf", "bandit", "skeleton", "wraith", "shadow", "scorpion",
                   "cultist", "golem", "drake", "knight"]
@@ -184,15 +184,21 @@ class TowerSystem:
 
     @staticmethod
     def floor_enemy_level(floor):
-        return 3 + floor
+        """Level 3 + N up to floor 30 (as before 0.11), then slower: floor 100 is level 93."""
+        if floor <= 30:
+            return 3 + floor
+        return 33 + round((floor - 30) * 0.86)
 
     def floor_waves(self, floor):
         """List of waves, each a list of enemy types; deterministic per floor."""
         import random
         rng = random.Random(floor * 7919)
-        waves = 2 + floor // 10
-        pool = self.ENEMY_POOL[: min(len(self.ENEMY_POOL), 3 + floor // 3)]
-        return [[rng.choice(pool) for _ in range(3 + floor // 6 + w)] for w in range(waves)]
+        waves = 2 + min(2, floor // 30)
+        from tower import floors as tower_floors  # each stratum has its own creatures
+        stratum = tower_floors.stratum_of(floor)
+        pool = (stratum or {}).get("enemies") or self.ENEMY_POOL[: min(len(self.ENEMY_POOL), 3 + floor // 3)]
+        # enemy level grows with the floor (floor_enemy_level); the count stays readable
+        return [[rng.choice(pool) for _ in range(3 + min(4, floor // 15) + w)] for w in range(waves)]
 
     def is_boss_floor(self, floor):
         return floor % 10 == 0
@@ -212,8 +218,10 @@ class TowerSystem:
         player.gold += gold
         reward = {"xp": xp, "gold": gold}
         self.floor_rewards[floor] = reward
+        if floor >= 30:
+            player.story_flags.set_flag("tower_conquered")  # pre-0.11 meaning: the old top floor
         if floor >= TOWER_FLOORS:
-            player.story_flags.set_flag("tower_conquered")
+            player.story_flags.set_flag("loom_reached")
         return True, reward
 
     def as_dict(self):

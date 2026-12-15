@@ -13,7 +13,7 @@ import merge  # noqa: E402
 
 LANGS = merge.LANGS
 # String literals that look like keys but are file names.
-NOT_KEYS = {"skills.json", "classes.json"}
+NOT_KEYS = {"skills.json", "classes.json", "world.json"}  # file names that look like keys
 # Legacy story texts kept only in en/ru (story content lives in data/*.json, not in UI tables).
 LEGACY_PREFIXES = ("dialogues.", "endings.end_")
 

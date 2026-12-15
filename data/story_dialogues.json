@@ -1399,9 +1399,14 @@
           "result": "end_true_unlock, flag:oracle_truth_told, knowledge_add_10",
           "next": null,
           "conditions": [
-            "endings_seen >= 6"
+            "endings_seen >= 6",
+            "flag:loom_unknotted"
           ],
-          "locked_ending": "end_true"
+          "locked_ending": "end_true",
+          "lock_hint": {
+            "en": "Six endings seen, and the Knot on floor 100 untied. The Knot listens only to someone holding the Last Thread who has read the Index.",
+            "ru": "Шесть концовок увидены, и Узел на сотом этаже развязан. Узел слушает только того, кто держит Последнюю нить и прочёл Указатель."
+          }
         }
       ]
     },

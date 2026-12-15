@@ -1,0 +1,145 @@
+{
+  "fusions": {
+    "f_current_blade": {
+      "parts": [
+        "iron_line",
+        "river_palm"
+      ],
+      "result": "current_blade",
+      "hidden": false,
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 65
+      }
+    },
+    "f_seven_count": {
+      "parts": [
+        "three_count_cut",
+        "knife_between_breaths"
+      ],
+      "result": "seven_count",
+      "hidden": true,
+      "hint": {
+        "en": "Two teachers count differently. Put their counts together.",
+        "ru": "Два учителя считают по-разному. Сложи их счёт."
+      },
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 75,
+        "variant": "feint"
+      }
+    },
+    "f_storm_kiln": {
+      "parts": [
+        "kiln_spark",
+        "arc_lattice"
+      ],
+      "result": "storm_kiln",
+      "hidden": false,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      }
+    },
+    "f_scalding_mist": {
+      "parts": [
+        "river_palm",
+        "kiln_spark"
+      ],
+      "result": "scalding_mist",
+      "hidden": true,
+      "hint": {
+        "en": "Fire and water tear each other apart, unless the breath holds both.",
+        "ru": "Огонь и вода рвут друг друга, если только дыхание не держит обоих."
+      },
+      "minigame": {
+        "minigame": "energy_hold",
+        "threshold": 75,
+        "variant": "twin"
+      }
+    },
+    "f_tidewall": {
+      "parts": [
+        "grafted_ward",
+        "salt_seal"
+      ],
+      "result": "tidewall",
+      "hidden": false,
+      "minigame": {
+        "minigame": "meditation",
+        "threshold": 65
+      }
+    },
+    "f_stopped_second": {
+      "parts": [
+        "false_hour",
+        "rewound_wound"
+      ],
+      "result": "stopped_second",
+      "hidden": true,
+      "hint": {
+        "en": "A false hour and a true wound. Kain lies, Vey does not. Which one is the key?",
+        "ru": "Ложный час и настоящая рана. Каин лжёт, Вей нет. Что из них ключ?"
+      },
+      "minigame": {
+        "minigame": "meditation",
+        "threshold": 80,
+        "variant": "kain"
+      }
+    },
+    "f_door_in_the_air": {
+      "parts": [
+        "map_of_absence",
+        "vanishing_line"
+      ],
+      "result": "door_in_the_air",
+      "hidden": false,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 75
+      }
+    },
+    "f_red_edge": {
+      "parts": [
+        "iron_line",
+        "tide_of_blood"
+      ],
+      "result": "red_edge",
+      "hidden": false,
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 65
+      }
+    },
+    "f_kiln_saint_form": {
+      "parts": [
+        "slow_fire",
+        "glass_heart"
+      ],
+      "result": "kiln_saint_form",
+      "hidden": true,
+      "hint": {
+        "en": "Only the one who did not burn the Kiln Saint can learn what he was.",
+        "ru": "Узнать, кем был Святой Печи, может только тот, кто его не сжёг."
+      },
+      "minigame": {
+        "minigame": "energy_hold",
+        "threshold": 85,
+        "variant": "heat"
+      }
+    },
+    "f_falling_line": {
+      "parts": [
+        "kite_cut",
+        "iron_line"
+      ],
+      "result": "falling_line",
+      "hidden": false,
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 65,
+        "variant": "mirror"
+      }
+    }
+  }
+}

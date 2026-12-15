@@ -23,6 +23,8 @@ class EndingsScreen(BaseScreen):
         self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 560, width=420, height=50)
         self.chars = 0.0
         self.ending = None
+        self.pages = []  # the epilogue, then one page per coda this run earned
+        self.page = 0
 
     def on_enter(self):
         self.mode = getattr(self.game, "endings_mode", "gallery")
@@ -31,6 +33,8 @@ class EndingsScreen(BaseScreen):
         if self.mode == "reached":
             eid = self.game.reached_ending
             self.ending = next((e for e in self.endings() if e["ending_id"] == eid), None)
+            self.pages = self._pages(self.ending) if self.ending else []
+            self.page = 0
             items = [(t("endings.new_cycle"), "ngplus"), (t("endings.to_menu"), "menu")]
             if self.game.save_manager.save_exists(CHECKPOINT_SLOT):
                 items.insert(0, (t("endings.back_to_oracle"), "oracle"))
@@ -59,12 +63,30 @@ class EndingsScreen(BaseScreen):
         name = self.player.name if self.player else ""
         return safe_format(loc_text(ending.get("epilogue_text"), ""), player_name=name)
 
+    def _pages(self, ending):
+        pages = [self.epilogue(ending)]
+        if self.player is not None:
+            from types import SimpleNamespace
+
+            from story import director
+            pages += director.ending_codas(SimpleNamespace(ending_id=ending["ending_id"]), self.player)
+        return pages
+
+    def current_text(self):
+        return self.pages[self.page] if self.pages else ""
+
     def handle_event(self, event):
         if self.mode == "reached":
-            text = self.epilogue(self.ending) if self.ending else ""
+            text = self.current_text()
+            pressed = event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN)
             if self.chars < len(text):
-                if event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                if pressed:
                     self.chars = len(text)
+                return
+            if self.page < len(self.pages) - 1:
+                if pressed:
+                    self.page += 1
+                    self.chars = 0.0
                 return
             self.menu.handle_event(event, self._menu)
             return
@@ -91,10 +113,13 @@ class EndingsScreen(BaseScreen):
         self.ui.draw_text(surface, t("endings.reached"), LOGICAL_WIDTH // 2, 60, size=20, color=COLOR_TEXT_DIM,
                           center=True)
         self.ui.draw_title(surface, loc_text(self.ending.get("name"), ""), 110)
-        text = self.epilogue(self.ending)
+        text = self.current_text()
         self.ui.draw_text(surface, text[:int(self.chars)], 160, 170, size=21, width=LOGICAL_WIDTH - 320,
                           color=COLOR_TEXT)
-        if self.chars >= len(text):
+        if len(self.pages) > 1:
+            self.ui.draw_text(surface, f"{self.page + 1} / {len(self.pages)}", LOGICAL_WIDTH - 160, 150, size=15,
+                              color=COLOR_TEXT_DIM, align="right")
+        if self.chars >= len(text) and self.page >= len(self.pages) - 1:
             self.menu.draw(surface, self.ui)
         else:
             self.ui.draw_hint(surface, t("dialogue.continue"))

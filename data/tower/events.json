@@ -1,0 +1,710 @@
+{
+  "dialogues": [
+    {
+      "dialogue_id": "ev_dara_rival",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "The Registry says you climbed eighteen floors in nine days. Nobody does that. Show me how.",
+            "ru": "Реестр говорит, ты прошёл восемнадцать этажей за девять дней. Так никто не может. Покажи как."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I've done it before.",
+            "ru": "Я уже это делал."
+          },
+          "result": "rel:dara.rivalry+10, rel:dara.respect+5, mem:dara:boasted",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I got lucky.",
+            "ru": "Повезло."
+          },
+          "result": "rel:dara.trust+5",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Get out of my way.",
+            "ru": "Уйди с дороги."
+          },
+          "result": "rel:dara.rivalry+20",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "ev_ivo_stair",
+      "npc": "ivo",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The last time you saw Ivo, he was shouting at you over Lira's body.",
+            "ru": "В последний раз ты видел Иво, когда он кричал на тебя над телом Лиры."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "ivo",
+          "text": {
+            "en": "Do I know you? I dreamed of you. You were standing in water up to your neck.",
+            "ru": "Я тебя знаю? Ты мне снился. Ты стоял в воде по шею."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Lira is alive. She is waiting for you in the capital. Go home.",
+            "ru": "Лира жива. Она ждёт тебя в столице. Иди домой."
+          },
+          "result": "flag:ivo_spared, rel:ivo.trust+15, mem:ivo:told_lira_alive",
+          "next": null,
+          "conditions": [
+            "quest_done:q_lira | rel:lira.trust >= 10"
+          ],
+          "lock_hint": {
+            "en": "Ivo will only listen if you know Lira well (her quest, or her trust).",
+            "ru": "Иво послушает, только если ты хорошо знаешь Лиру (её задание или доверие)."
+          }
+        },
+        {
+          "text": {
+            "en": "Leave the Cult.",
+            "ru": "Уходи из Культа."
+          },
+          "result": "rel:ivo.trust+5",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Your Cult will drown the city.",
+            "ru": "Твой Культ утопит город."
+          },
+          "result": "rel:ivo.rivalry+15, faction:cult_of_deep-5",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "(Let him go.)",
+            "ru": "(Отпустить его.)"
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "ev_ivo_after",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Ivo is gone from the stair. He left the Cult's mark carved on the step, crossed out.",
+            "ru": "Иво ушёл с лестницы. Знак Культа он вырезал на ступени — и перечеркнул."
+          },
+          "conditions": [
+            "flag:ivo_spared"
+          ]
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Ivo is gone from the stair. The water where he sat is very still.",
+            "ru": "Иво ушёл с лестницы. Вода там, где он сидел, совсем неподвижна."
+          },
+          "conditions": [
+            "!flag:ivo_spared"
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "ev_bell_after",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The water lies flat. For the first time in a hundred cycles, nobody drowned on the thirtieth floor.",
+            "ru": "Вода лежит ровно. Впервые за сто циклов на тридцатом этаже никто не утонул."
+          },
+          "conditions": [
+            "flag:tide_bell_silenced"
+          ]
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The bell's note stays in your ears for a long time.",
+            "ru": "Нота колокола ещё долго стоит в ушах."
+          },
+          "conditions": [
+            "!flag:tide_bell_silenced"
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "ev_hask",
+      "npc": "hask",
+      "lines": [
+        {
+          "speaker": "hask",
+          "text": {
+            "en": "Eleven years. Nobody moved me. You won't either.",
+            "ru": "Одиннадцать лет. Никто меня не сдвинул. И ты не сдвинешь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I don't want your rock. I want the stair behind it.",
+            "ru": "Мне не нужна твоя скала. Мне нужна лестница за ней."
+          },
+          "result": "rel:hask.respect+5",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Then I'll go through you.",
+            "ru": "Тогда пройду сквозь тебя."
+          },
+          "result": "rel:hask.rivalry+10",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "ev_index",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The Index opens at your name. It is there ninety-nine times, each in a different hand.",
+            "ru": "Указатель открывается на твоём имени. Оно здесь девяносто девять раз, каждый раз другим почерком."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Beside each entry: the floor where you died. Ten, thirty, forty, sixty-three, sixty-three, sixty-three...",
+            "ru": "Рядом с каждой записью — этаж, где ты умер. Десятый, тридцатый, сороковой, шестьдесят третий, шестьдесят третий, шестьдесят третий..."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Under the last entry, in a neat hand: 'Ended at the gate. C.V.'",
+            "ru": "Под последней записью, аккуратным почерком: «Окончен у ворот. К. В.»"
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Read on.",
+            "ru": "Читать дальше."
+          },
+          "result": "flag:index_read, ancient_truth_add_15, knowledge_add_10",
+          "next": "ev_index_2",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Close the book.",
+            "ru": "Закрыть книгу."
+          },
+          "result": "forgotten_memories_add_5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "ev_index_2",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Older names. Ashar, three hundred and forty times. Merel. Aurel. A woman's name scratched out and written over: Sorrow.",
+            "ru": "Более старые имена. Ашар — триста сорок раз. Мерел. Аурел. Женское имя, зачёркнутое и написанное поверх: Скорбь."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Every anchor. The Tower has been holding the seal on Ashron with people, one at a time.",
+            "ru": "Каждый якорь. Башня держит печать на Ашроне людьми, по одному."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Remember all of it.",
+            "ru": "Запомнить всё."
+          },
+          "result": "mem:vey:read_index",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "ev_index_after",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "You know now who wrote 'C.V.'",
+            "ru": "Теперь ты знаешь, кто написал «К. В.»"
+          },
+          "conditions": [
+            "flag:index_read"
+          ]
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "You leave the Index closed. Some things you are not ready to know.",
+            "ru": "Ты оставляешь Указатель закрытым. Есть вещи, к которым ты не готов."
+          },
+          "conditions": [
+            "!flag:index_read"
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "ev_loom_after",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The Loom has stopped. Below, the Oracle is waiting to hear how you want this to end.",
+            "ru": "Стан остановился. Внизу Оракул ждёт, как ты хочешь, чтобы это кончилось."
+          },
+          "conditions": [
+            "flag:loom_unknotted"
+          ]
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The knot holds. You have reached the top, and the Tower is still turning. The Oracle is waiting below.",
+            "ru": "Узел держит. Ты дошёл до вершины, а Башня всё ещё вращается. Оракул ждёт внизу."
+          },
+          "conditions": [
+            "!flag:loom_unknotted"
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_005",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "At First Landing, last time, Corvin bought you a drink and told you his rule: never trust a Gatekeeper's count.",
+            "ru": "На Первой площадке, в прошлый раз, Корвин угостил тебя и сказал своё правило: никогда не верь счёту Привратника."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "When you passed the gate last time, the Gatekeeper counted you as 'one' twice. You were the only one who heard.",
+            "ru": "Когда ты прошёл ворота в прошлый раз, Привратник дважды посчитал тебя как «один». Услышал только ты."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Remember the double count.",
+            "ru": "Запомнить двойной счёт."
+          },
+          "result": "flag:knows_gate_count, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "mem_010",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Lira climbed with you from the tenth floor. She said she was looking for Ivo. She was looking for you too.",
+            "ru": "С десятого этажа Лира поднималась с тобой. Говорила, что ищет Иво. Искала и тебя."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_015",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Old Tamsin chased you out of the grove with a broom. Someone had cut the grey branches and she blamed the climbers.",
+            "ru": "Старая Тамсин выгнала тебя из рощи метлой. Кто-то срезал серые ветви, и она винила восходящих."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_020",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "You killed the Pruner. The orchard went grey for good after that. You did not know it was sick only because someone poisoned it.",
+            "ru": "Ты убил Обрезчика. После этого сад посерел навсегда. Ты не знал, что он болел только потому, что его отравили."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_025",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Ivo told you the drowned keep the bell's tongue at the bottom of Black Water. You went down for it and got hit, and it sank.",
+            "ru": "Иво сказал, что утопленники хранят язык колокола на дне Чёрной воды. Ты спустился за ним, получил удар, и он утонул."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "If you had reached it untouched...",
+            "ru": "Если бы ты дошёл до него без единого удара..."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Remember: Black Water, untouched.",
+            "ru": "Запомнить: Чёрная вода, без ударов."
+          },
+          "result": "flag:knows_bell_tongue, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "mem_030",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The bell rang at the first mark. Too early. Lira was on the stair. You could not reach her.",
+            "ru": "Колокол ударил на первой отметке. Слишком рано. Лира была на лестнице. Ты не успел."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_035",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Kain told you to answer every bell. You did, for a month, and learned nothing. Ilsabet laughed at you.",
+            "ru": "Каин велел отвечать на каждый колокол. Ты отвечал месяц и ничему не научился. Ильзабет над тобой смеялась."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_040",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Tobin Ashgrove died on the fortieth floor. Corvin carried his body down himself, and wept, and you believed him.",
+            "ru": "Тобин Эшгроув погиб на сороковом этаже. Корвин сам снёс тело вниз и плакал, и ты ему верил."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "In the city archive on floor 37 a statue stood in the corner. Corvin hurried you past it.",
+            "ru": "В городском архиве на 37-м этаже в углу стояла статуя. Корвин торопил тебя мимо неё."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Remember the statue on floor 37.",
+            "ru": "Запомнить статую на 37-м."
+          },
+          "result": "flag:knows_corvin_statue, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "mem_045",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Saelis would not teach you; you were not ranked. You climbed past her without a word.",
+            "ru": "Саэлис не стала тебя учить: у тебя не было ранга. Ты прошёл мимо неё молча."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Aurel's cell on floor 47 had marks on the walls. Someone who stood still long enough could read them.",
+            "ru": "В келье Аурела на 47-м этаже на стенах были знаки. Тот, кто простоял бы там достаточно долго, прочёл бы их."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Remember Aurel's cell.",
+            "ru": "Запомнить келью Аурела."
+          },
+          "result": "flag:knows_aurel_cell, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "mem_050",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "You burned the Kiln Saint. The Glasswrights broke every lens they had made for the Registry.",
+            "ru": "Ты сжёг Святого Печи. Стеклодувы разбили все линзы, сделанные для Реестра."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_055",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Dara Quill beat you on the rope bridge and laughed. You never asked her to teach you.",
+            "ru": "Дара Квилл победила тебя на верёвочном мосту и смеялась. Ты так и не попросил её учить тебя."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_060",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The nameless wind threw Juno Var off the isles. The clans said she was looking for its name on a spool.",
+            "ru": "Безымянный ветер сбросил Юно Вар с островов. Кланы говорили, она искала его имя на катушке."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_065",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Vey looked at you and said: 'Again.' You did not understand him then.",
+            "ru": "Вей посмотрел на тебя и сказал: «Снова». Тогда ты его не понял."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_070",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The Censor struck out your name. For a week nobody in the Tower remembered you, not even Corvin. Or he pretended.",
+            "ru": "Цензор вычеркнул твоё имя. Неделю тебя никто в Башне не помнил, даже Корвин. Или он притворялся."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_075",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "In the Exiles' Cellar you found Ivo's letter. Ivo was not there.",
+            "ru": "В Подвале изгнанников ты нашёл письмо Иво. Самого Иво там не было."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_080",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "You put on the crown. For three days you ruled an upside-down kingdom. Then the seal broke.",
+            "ru": "Ты надел корону. Три дня ты правил перевёрнутым королевством. Потом печать пала."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_085",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "The Wardens asked why you climbed. You said 'to win'. They sent you down, and Corvin was waiting at the gate.",
+            "ru": "Стражи спросили, зачем ты поднимаешься. Ты сказал: «Чтобы победить». Тебя отправили вниз, а у ворот ждал Корвин."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_090",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Last time you never saw this floor.",
+            "ru": "В прошлый раз ты не видел этого этажа."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_095",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "Nexus says: none of your lives got this far. From here on you remember nothing, because nothing has happened yet.",
+            "ru": "Нексус говорит: ни одна из твоих жизней не дошла сюда. Дальше ты ничего не помнишь, потому что ничего ещё не было."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    },
+    {
+      "dialogue_id": "mem_100",
+      "npc": "memory",
+      "lines": [
+        {
+          "speaker": "memory",
+          "text": {
+            "en": "This is the knot. You have been it for a hundred cycles. Ashar was it for three hundred and forty before you.",
+            "ru": "Вот узел. Ты был им сто циклов. До тебя Ашар был им триста сорок."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": []
+    }
+  ]
+}

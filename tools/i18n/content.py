@@ -23,8 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 FILES = ["world", "quests", "skills", "story_dialogues", "story_endings", "story_secrets", "story_routes",
-         "tower/strata", "tower/floors", "tower/masters", "tower/techniques", "tower/factions", "tower/rankers",
-         "tower/secret_items", "tower/events"]
+         "characters", "tower/strata", "tower/floors", "tower/factions", "tower/rankers", "tower/timeline",
+         "tower/secret_items", "tower/events", "tower/character_dialogues", "abilities/disciplines",
+         "abilities/techniques", "abilities/fusions"]
 CORE = ["en", "ru"]
 TARGETS = ["kk", "de", "fr", "es", "pt", "it", "pl", "tr", "zh", "ja", "ko", "ar"]
 

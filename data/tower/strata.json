@@ -1,0 +1,266 @@
+{
+  "strata": [
+    {
+      "id": "threshold",
+      "name": {
+        "en": "The Threshold",
+        "ru": "Порог"
+      },
+      "first": 1,
+      "last": 10,
+      "biome": "tower",
+      "backdrop": null,
+      "enemies": [
+        "goblin",
+        "wolf",
+        "bandit"
+      ],
+      "tint": [
+        120,
+        90,
+        170
+      ],
+      "description": {
+        "en": "The Registry's floors. Clerks, porters and climbers who have not yet learned what the Tower wants.",
+        "ru": "Этажи Реестра. Писцы, носильщики и восходящие, которые ещё не поняли, чего хочет Башня."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "grey_orchard",
+      "name": {
+        "en": "The Grey Orchard",
+        "ru": "Серый сад"
+      },
+      "first": 11,
+      "last": 20,
+      "biome": "forest",
+      "backdrop": "ashen_forest",
+      "enemies": [
+        "wolf",
+        "goblin",
+        "wraith"
+      ],
+      "tint": [
+        120,
+        140,
+        110
+      ],
+      "description": {
+        "en": "An orchard that grows indoors under a ceiling of bark. The Seedwardens tend it and do not like visitors.",
+        "ru": "Сад, растущий под потолком из коры. За ним следят Хранители Семян, и гостей они не любят."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "drowned_stair",
+      "name": {
+        "en": "The Drowned Stair",
+        "ru": "Затопленная лестница"
+      },
+      "first": 21,
+      "last": 30,
+      "biome": "ruins",
+      "backdrop": "sunken_ruins",
+      "enemies": [
+        "skeleton",
+        "wraith",
+        "shadow"
+      ],
+      "tint": [
+        80,
+        130,
+        150
+      ],
+      "description": {
+        "en": "Sea water on the twenty-first floor of a tower that stands in a desert. The Brine Compact sells passage.",
+        "ru": "Морская вода на двадцать первом этаже башни, стоящей посреди пустыни. Проход продаёт Солёный договор."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "clockless_city",
+      "name": {
+        "en": "The Clockless City",
+        "ru": "Город без часов"
+      },
+      "first": 31,
+      "last": 40,
+      "biome": "urban",
+      "backdrop": "ashen_capital",
+      "enemies": [
+        "bandit",
+        "cultist",
+        "knight"
+      ],
+      "tint": [
+        150,
+        130,
+        110
+      ],
+      "description": {
+        "en": "A whole city inside ten floors. Every clock in it was stopped by the Hour Choir.",
+        "ru": "Целый город внутри десяти этажей. Каждые часы в нём остановлены Часовым хором."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "ember_reach",
+      "name": {
+        "en": "Ember Reach",
+        "ru": "Тлеющий предел"
+      },
+      "first": 41,
+      "last": 50,
+      "biome": "desert",
+      "backdrop": "scar_desert",
+      "enemies": [
+        "scorpion",
+        "cultist",
+        "drake"
+      ],
+      "tint": [
+        200,
+        110,
+        70
+      ],
+      "description": {
+        "en": "Glass furnaces that never cool. The Glasswrights make lenses here that see through lies.",
+        "ru": "Стеклянные печи, которые никогда не остывают. Стеклодувы делают здесь линзы, видящие ложь."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "hanging_isles",
+      "name": {
+        "en": "The Hanging Isles",
+        "ru": "Висячие острова"
+      },
+      "first": 51,
+      "last": 60,
+      "biome": "mountain",
+      "backdrop": "iron_peak_mountains",
+      "enemies": [
+        "drake",
+        "golem",
+        "wolf"
+      ],
+      "tint": [
+        130,
+        160,
+        200
+      ],
+      "description": {
+        "en": "Rocks hanging on chains in an open sky. The Kite Clans cross between them on silk.",
+        "ru": "Скалы на цепях в открытом небе. Воздушные кланы переходят между ними по шёлку."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "archive_of_ash",
+      "name": {
+        "en": "The Archive of Ash",
+        "ru": "Пепельный архив"
+      },
+      "first": 61,
+      "last": 70,
+      "biome": "castle",
+      "backdrop": "black_castle",
+      "enemies": [
+        "wraith",
+        "shadow",
+        "cultist"
+      ],
+      "tint": [
+        120,
+        110,
+        110
+      ],
+      "description": {
+        "en": "Shelves of burnt books that can still be read. On the sixty-third floor lies the Index of every name.",
+        "ru": "Полки сгоревших книг, которые всё ещё можно прочесть. На шестьдесят третьем этаже лежит Указатель всех имён."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "inverted_kingdom",
+      "name": {
+        "en": "The Inverted Kingdom",
+        "ru": "Перевёрнутое королевство"
+      },
+      "first": 71,
+      "last": 80,
+      "biome": "castle",
+      "backdrop": "black_castle",
+      "enemies": [
+        "knight",
+        "wraith",
+        "golem"
+      ],
+      "tint": [
+        150,
+        90,
+        120
+      ],
+      "description": {
+        "en": "A kingdom hanging upside down from the ceiling. Its court still sits, and still judges.",
+        "ru": "Королевство, висящее вниз головой с потолка. Его двор всё ещё заседает и всё ещё судит."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "hollow_choir",
+      "name": {
+        "en": "The Hollow Choir",
+        "ru": "Полый хор"
+      },
+      "first": 81,
+      "last": 90,
+      "biome": "tower",
+      "backdrop": null,
+      "enemies": [
+        "shadow",
+        "wraith",
+        "knight"
+      ],
+      "tint": [
+        110,
+        100,
+        160
+      ],
+      "description": {
+        "en": "Empty halls that sing. The Wardens of the Loom keep the last stair and decide who reaches it.",
+        "ru": "Пустые залы, которые поют. Стражи Стана держат последнюю лестницу и решают, кто до неё дойдёт."
+      },
+      "hidden_until_reached": false
+    },
+    {
+      "id": "unwritten",
+      "name": {
+        "en": "The Unwritten",
+        "ru": "Ненаписанное"
+      },
+      "first": 91,
+      "last": 100,
+      "biome": "tower",
+      "backdrop": null,
+      "enemies": [
+        "shadow",
+        "wraith",
+        "knight",
+        "drake",
+        "golem"
+      ],
+      "tint": [
+        190,
+        190,
+        210
+      ],
+      "description": {
+        "en": "Floors nobody has described, because nobody came back down from them.",
+        "ru": "Этажи, которые никто не описал, потому что никто с них не вернулся."
+      },
+      "hidden_until_reached": true
+    }
+  ]
+}

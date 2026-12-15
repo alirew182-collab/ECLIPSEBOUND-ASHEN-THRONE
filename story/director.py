@@ -9,6 +9,22 @@ Result strings come from ``data/story_dialogues.json`` and are comma separated:
 * ``give_quest:q_lira`` — offer/start a quest
 * ``quest_progress:talk:elder_marcus`` — advance an objective
 * ``open_shop`` / ``open_tower`` — UI actions returned to the caller
+
+Since 0.11 (Tower, relationships, factions, techniques, relics):
+
+* ``rel:lira.trust+10`` — change a relationship axis (trust, respect, rivalry, debt, affection)
+* ``mem:lira:saved_at_bell`` — the character remembers a deed
+* ``romance:lira:partner`` (``romance:lira:partner:hide`` keeps it secret) / ``romance:lira:end``
+* ``fate:ivo:dead`` — a character's status (alive, dead, missing, gone)
+* ``faction:registry+10`` / ``join:registry``
+* ``renown+20`` / ``relic:index_shard`` / ``learn:tech_id`` / ``hint_fusion:fusion_id``
+* ``open_master:odran`` / ``open_training:...`` — UI actions
+
+and conditions: ``cycle >= 2``, ``floor >= 30`` (highest floor reached), ``rank >= 3``,
+``renown >= 50``, ``rel:lira.trust >= 20``, ``mem:lira:saved_at_bell``, ``romance:lira >= 4``
+(stage index), ``partners >= 2``, ``relic:index_shard``, ``archive:fusions:f_id``,
+``mastery:tech_id >= 5``, ``knows:tech_id``, ``faction:registry >= 20``, ``member:registry``,
+``ending_seen:end_good``, ``alive:ivo``.
 """
 
 import re
@@ -20,14 +36,80 @@ _VAR_RE = re.compile(r"^([a-z_]+?)_(add|subtract)_(-?\d+)$")
 _COND_RE = re.compile(r"^([a-z_]+)\s*(>=|<=|>|<|==)\s*(-?\d+)$")
 
 UI_ACTIONS = ("open_shop", "open_tower")
+_OPS = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b,
+        "<": lambda a, b: a < b, "==": lambda a, b: a == b}
+_CMP_RE = re.compile(r"^(.+?)\s*(>=|<=|>|<|==)\s*(-?\d+)$")
+
+
+def _number(player, name):
+    """Numeric sources for conditions beyond story variables; None if ``name`` is not one."""
+    if name == "cycle":
+        return player.ngplus.playthrough_count + 1
+    if name == "floor":
+        return player.tower.max_floor_reached
+    if name in ("rank", "renown") and hasattr(player, "ranking"):
+        return player.ranking.rank if name == "rank" else player.ranking.renown
+    if name == "partners" and hasattr(player, "relations"):
+        return len(player.relations.partners())
+    if name == "spouses" and hasattr(player, "relations"):
+        return len(player.relations.spouses())
+    if name.startswith("rel:") and hasattr(player, "relations"):
+        char_id, _, axis = name[4:].partition(".")
+        return player.relations.get(char_id, axis)
+    if name.startswith("romance:") and hasattr(player, "relations"):
+        from progression.relations import stage_index
+        return stage_index(player.relations.stage(name[8:]))
+    if name.startswith("mastery:"):
+        node = player.skill_tree.nodes.get(name[8:])
+        return node.stage if node is not None and node.unlocked else 0
+    if name.startswith("faction:") and hasattr(player, "factions"):
+        return player.factions.get(name[8:])
+    return None
+
+
+def _extended(player, cond):
+    """0.11 conditions; returns None when ``cond`` is not one of them."""
+    m = _CMP_RE.match(cond)
+    if m:
+        value = _number(player, m.group(1).strip())
+        if value is not None:
+            return _OPS[m.group(2)](value, int(m.group(3)))
+    if cond.startswith("mem:") and hasattr(player, "relations"):
+        char_id, _, event = cond[4:].partition(":")
+        return player.relations.remembers(char_id, event)
+    if cond.startswith("relic:"):
+        return player.story_flags.has_flag(f"relic_{cond[6:]}")
+    if cond.startswith("archive:"):
+        kind, _, item = cond[8:].partition(":")
+        return player.ngplus.remembers(kind, item)
+    if cond.startswith("knows:"):
+        node = player.skill_tree.nodes.get(cond[6:])
+        return bool(node and node.unlocked)
+    if cond.startswith("member:") and hasattr(player, "factions"):
+        return player.factions.member == cond[7:]
+    if cond.startswith("ending_seen:"):
+        return cond[12:] in endings.seen_all() or cond[12:] in {
+            r.get("ending_id") for r in player.ngplus.completed_playthroughs}
+    if cond.startswith("alive:") and hasattr(player, "relations"):
+        return player.relations.status(cond[6:]) == "alive"
+    if cond.startswith("romance_ended:") and hasattr(player, "relations"):
+        return cond[14:] in player.relations.ended
+    return None
 
 
 def check_condition(player, cond):
     cond = cond.strip()
     if not cond:
         return True
-    if cond.startswith("!flag:"):
-        return not player.story_flags.has_flag(cond[6:])
+    if " | " in cond:
+        return any(check_condition(player, part) for part in cond.split(" | "))
+    if " & " in cond:
+        return all(check_condition(player, part) for part in cond.split(" & "))
+    if cond.startswith("!"):
+        return not check_condition(player, cond[1:])
+    extended = _extended(player, cond)
+    if extended is not None:
+        return extended
     if cond.startswith("flag:"):
         return player.story_flags.has_flag(cond[5:])
     if cond.startswith("endings_seen"):
@@ -79,8 +161,10 @@ def apply_result(player, result, quest_system=None):
     for token in (t.strip() for t in result.split(",")):
         if not token:
             continue
-        if token in UI_ACTIONS:
+        if token in UI_ACTIONS or token.startswith(("open_master:", "open_training:")):
             actions.append(token)
+        elif _apply_extended(player, token, actions):
+            continue
         elif token.startswith("give_quest:"):
             if quest_system:
                 quest_system.give_quest(token[11:], player)
@@ -105,8 +189,23 @@ def apply_result(player, result, quest_system=None):
     return actions
 
 
+def scene_for(player, char_id):
+    """The next unseen scene of a character (data/characters.json -> scenes) whose condition holds:
+    romance stages and other turning points play before the character's ordinary dialogue."""
+    for scene in (content.characters().get(char_id) or {}).get("scenes", []):
+        if not player.story_flags.has_flag(f"scene_{scene['id']}") and check_condition(player, scene.get("if", "")):
+            return scene["id"]
+    return None
+
+
 def dialogue_for_npc(player, npc_id):
-    """Pick the dialogue an NPC opens with (first meeting vs. repeat)."""
+    """Pick the dialogue an NPC opens with (a pending scene, first meeting or repeat)."""
+    if hasattr(player, "relations"):
+        player.relations.meet(npc_id)
+        scene = scene_for(player, npc_id)
+        if scene:
+            player.story_flags.set_flag(f"scene_{scene}")
+            return scene
     npc = content.npc_data(npc_id) or {}
     first = npc.get("dialogue")
     repeat = npc.get("dialogue_after")
@@ -134,7 +233,7 @@ def visible_choices(player, dialogue):
     for c in dialogue.get("choices", []):
         if check_all(player, c.get("conditions")):
             out.append(c)
-        elif c.get("locked_ending"):
+        elif c.get("locked_ending") or c.get("lock_hint"):
             out.append(dict(c, _locked=True))
     return out
 
@@ -201,7 +300,8 @@ def choose_ending(player):
     for ending in manager.endings.values():
         if player.story_flags.has_ending_flag(f"{ending.ending_id}_unlock"):
             chosen = ending
-    if chosen is not None and chosen.ending_id == "end_true" and not endings.all_normal_seen():
+    if chosen is not None and chosen.ending_id == "end_true" and not (
+            endings.all_normal_seen() and player.story_flags.has_flag("loom_unknotted")):
         chosen = None
     if chosen is None:
         fallback = "end_bad" if player.story_flags.has_flag("oracle_refused") else "end_good"
@@ -210,6 +310,78 @@ def choose_ending(player):
     return chosen
 
 
+def ending_codas(ending, player):
+    """Extra epilogue paragraphs (data/story_endings.json -> codas) for what this run did."""
+    from localization.localization_manager import safe_format
+    rel = getattr(player, "relations", None)
+    names = [rel.name(c) for c in rel.partners()] if rel else []
+    joined = names[0] if len(names) == 1 else (", ".join(names[:-1]) + " & " + names[-1] if names else "")
+    out = []
+    for coda in content.ending_codas():
+        if coda.get("endings") and ending.ending_id not in coda["endings"]:
+            continue
+        if check_condition(player, coda.get("if", "")):
+            out.append(safe_format(loc_text(coda["text"]), player_name=player.name, partners=joined))
+    return out
+
+
 def ending_text(ending, player):
     from localization.localization_manager import safe_format
-    return safe_format(loc_text(ending.epilogue_text), player_name=player.name)
+    text = safe_format(loc_text(ending.epilogue_text), player_name=player.name)
+    return "\n\n".join([text] + ending_codas(ending, player))
+
+
+_DELTA_RE = re.compile(r"^(.+?)([+-]\d+)$")
+
+
+def _apply_extended(player, token, actions):
+    """0.11 result tokens; True when ``token`` was one of them."""
+    if token.startswith("rel:") and hasattr(player, "relations"):
+        m = _DELTA_RE.match(token[4:])
+        if m:
+            char_id, _, axis = m.group(1).partition(".")
+            player.relations.change(char_id, axis, int(m.group(2)))
+            return True
+    if token.startswith("mem:") and hasattr(player, "relations"):
+        char_id, _, event = token[4:].partition(":")
+        player.relations.remember(char_id, event)
+        return True
+    if token.startswith("fate:") and hasattr(player, "relations"):
+        _, char_id, status = token.split(":", 2)
+        player.relations.set_status(char_id, status)
+        return True
+    if token.startswith("romance:") and hasattr(player, "relations"):
+        parts = token.split(":")
+        char_id, action = parts[1], parts[2]
+        if action == "end":
+            notes = player.relations.end(char_id)
+        else:
+            honest = not (len(parts) > 3 and parts[3] == "hide")
+            notes = player.relations.advance(char_id, action, honest=honest, floor=player.tower.max_floor_reached)
+        player.pending_notes.extend(player.relations.note_text(k, c) for k, c in notes)
+        return True
+    if token.startswith("faction:") and hasattr(player, "factions"):
+        m = _DELTA_RE.match(token[8:])
+        if m:
+            player.factions.change(m.group(1), int(m.group(2)))
+            return True
+    if token.startswith("join:") and hasattr(player, "factions"):
+        player.factions.join(player, token[5:])
+        return True
+    if token.startswith("renown") and hasattr(player, "ranking"):
+        m = _DELTA_RE.match(token)
+        if m:
+            player.ranking.add_renown(int(m.group(2)))
+            return True
+    if token.startswith("relic:"):
+        from progression import relics
+        player.pending_notes.extend(text for text, _ in relics.grant(player, token[6:]))
+        return True
+    if token.startswith("learn:"):
+        from progression import techniques
+        player.pending_notes.extend(text for text, _ in techniques.learn(player, token[6:]))
+        return True
+    if token.startswith("hint_fusion:"):
+        player.story_flags.set_flag(f"fusion_hint_{token[12:]}")
+        return True
+    return False

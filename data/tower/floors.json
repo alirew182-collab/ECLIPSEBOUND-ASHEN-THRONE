@@ -1,0 +1,3930 @@
+{
+  "floors": [
+    {
+      "floor": 1,
+      "name": {
+        "en": "The Clerk's Hall",
+        "ru": "Зал писцов"
+      },
+      "intro": {
+        "en": "Desks, ink and a Registry clerk who writes your name before you have said it. Beyond the desks, the first beasts of the Tower.",
+        "ru": "Столы, чернила и писец Реестра, который записывает твоё имя раньше, чем ты его назвал. За столами — первые твари Башни."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 2,
+      "name": {
+        "en": "The Porters' Stair",
+        "ru": "Лестница носильщиков"
+      },
+      "intro": {
+        "en": "A sign on the wall: 'Porters carry. Climbers climb. Nobody drinks on the stair.' The porters' potion crates are nailed shut.",
+        "ru": "Табличка на стене: «Носильщики носят. Восходящие восходят. На лестнице никто не пьёт». Ящики с зельями заколочены."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_potions",
+        "waves": 2
+      },
+      "secret": {
+        "type": "no_potion",
+        "relic": "porters_token"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 3,
+      "name": {
+        "en": "Six Marks",
+        "ru": "Шесть меток"
+      },
+      "intro": {
+        "en": "Climbers before you hid their marks in this hall so that the next ones would learn to look up. Some marks are on the ledges.",
+        "ru": "Восходящие до тебя спрятали в этом зале свои метки, чтобы следующие научились смотреть вверх. Часть меток на уступах."
+      },
+      "kind": "sigils",
+      "type": "exploration",
+      "params": {
+        "count": 4,
+        "guards": true
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 4,
+      "name": {
+        "en": "The Counting Room",
+        "ru": "Счётная"
+      },
+      "intro": {
+        "en": "Four runes and a tablet. The Registry trains its clerks here: light the runes from the smallest number to the largest.",
+        "ru": "Четыре руны и табличка. Здесь Реестр учит писцов: зажечь руны от меньшего числа к большему."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 4,
+        "rule": "ascending"
+      },
+      "secret": {
+        "type": "statue",
+        "lore": "registry_founding",
+        "seconds": 6
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "clue": {
+        "en": "The tablet: 'Count up, as a clerk counts coin.' A statue in the corner has stood here longer than the desks.",
+        "ru": "Табличка: «Считай вверх, как писец считает монеты». Статуя в углу стоит здесь дольше столов."
+      },
+      "stratum": "threshold"
+    },
+    {
+      "floor": 5,
+      "name": {
+        "en": "First Landing",
+        "ru": "Первая площадка"
+      },
+      "intro": {
+        "en": "The Registry's outpost. Climbers rest, trade and look for teachers. The stair clerk lets nobody up without the Registry's motto.",
+        "ru": "Застава Реестра. Восходящие отдыхают, торгуют и ищут учителей. Писец лестницы не пускает наверх без девиза Реестра."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Stair clerk",
+          "ru": "Писец лестницы"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Old porter",
+              "ru": "Старый носильщик"
+            },
+            "line": {
+              "en": "The motto? Starts with 'One stair', same as every year.",
+              "ru": "Девиз? Начинается с «Одна лестница», как каждый год."
+            }
+          },
+          {
+            "name": {
+              "en": "Tired climber",
+              "ru": "Уставший восходящий"
+            },
+            "line": {
+              "en": "Last year it ended with 'one name'. They changed it after someone's name went missing from the books.",
+              "ru": "В прошлом году он кончался на «одно имя». Его сменили, когда чьё-то имя пропало из книг."
+            }
+          },
+          {
+            "name": {
+              "en": "Registry scribe",
+              "ru": "Писарь Реестра"
+            },
+            "line": {
+              "en": "Climbers mock the new motto. It says every one of them owes something, and only one thing.",
+              "ru": "Восходящие смеются над новым девизом. Он говорит, что каждый из них что-то должен, и только одно."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "One stair, one name.",
+            "ru": "Одна лестница, одно имя."
+          },
+          {
+            "en": "One stair, one debt.",
+            "ru": "Одна лестница, один долг."
+          },
+          {
+            "en": "Two stairs, one debt.",
+            "ru": "Две лестницы, один долг."
+          },
+          {
+            "en": "One stair, no debt.",
+            "ru": "Одна лестница, без долгов."
+          }
+        ],
+        "answer": 1
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_005",
+      "haven": true,
+      "masters": [
+        "odran",
+        "brannoch"
+      ],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 6,
+      "name": {
+        "en": "The Practice Yard",
+        "ru": "Учебный двор"
+      },
+      "intro": {
+        "en": "Brannoch's students left their wooden posts here. A note: 'Today you fight with your techniques only. The arm that swings without thinking stays down.'",
+        "ru": "Ученики Бранноха оставили здесь деревянные столбы. Записка: «Сегодня бьёшь только техниками. Рука, которая машет без мысли, остаётся опущенной»."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_basic",
+        "waves": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 7,
+      "name": {
+        "en": "The Three Doors",
+        "ru": "Три двери"
+      },
+      "intro": {
+        "en": "Three statues guard three doors. One statue lies. The Registry calls this floor 'the first honest question'.",
+        "ru": "Три статуи стерегут три двери. Одна статуя лжёт. Реестр называет этот этаж «первым честным вопросом»."
+      },
+      "kind": "liar",
+      "type": "logic",
+      "params": {},
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "first_honest_coin"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 8,
+      "name": {
+        "en": "The Waiting Room",
+        "ru": "Зал ожидания"
+      },
+      "intro": {
+        "en": "Three climbers are stuck here, waiting for a group to go up with. A Registry notice says one of the morning group was a scout of the Hand of Ashar.",
+        "ru": "Здесь застряли трое восходящих, ждут группу, чтобы идти дальше. В объявлении Реестра сказано: один из утренней группы — разведчик Руки Ашара."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Mott, porter",
+              "ru": "Мотт, носильщик"
+            },
+            "line": {
+              "en": "I came up with the morning group. Twelve of us. The stairs took three.",
+              "ru": "Я поднялся с утренней группой. Нас было двенадцать. Лестница забрала троих."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Selka, scribe",
+              "ru": "Селка, писарь"
+            },
+            "line": {
+              "en": "Twelve in the morning group, I counted them for the Registry. Three fell on the stairs.",
+              "ru": "В утренней группе двенадцать, я считала для Реестра. Трое упали на лестнице."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Fenn, hunter",
+              "ru": "Фенн, охотник"
+            },
+            "line": {
+              "en": "Morning group? I was in it. Nine of us, nobody lost. Easy climb.",
+              "ru": "Утренняя группа? Я в ней был. Нас девять, никто не потерялся. Лёгкий подъём."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "hand_scout_caught"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 9,
+      "name": {
+        "en": "The Lampless Hall",
+        "ru": "Зал без ламп"
+      },
+      "intro": {
+        "en": "The lamps on this floor were broken on purpose. Three lanterns are still whole, if you can find them.",
+        "ru": "Лампы на этом этаже разбиты нарочно. Три фонаря ещё целы, если их найти."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 3,
+        "radius": 210
+      },
+      "secret": {
+        "type": "untouched",
+        "relic": "lamplighters_wick"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 10,
+      "name": {
+        "en": "The Gate That Counts",
+        "ru": "Врата, что считают"
+      },
+      "intro": {
+        "en": "The Gatekeeper counts every climber who passes. He has counted you before. The number did not match.",
+        "ru": "Привратник считает каждого восходящего. Тебя он уже считал. Число не сошлось."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "gatekeeper",
+          "name": {
+            "en": "The Gatekeeper Who Counts",
+            "ru": "Привратник-счетовод"
+          },
+          "sprite": "knight",
+          "dtype": "physical",
+          "hp_mult": 7,
+          "dmg_mult": 1.3,
+          "phases": [
+            {
+              "threshold": 0.6,
+              "name": {
+                "en": "Second Ledger",
+                "ru": "Вторая книга"
+              }
+            },
+            {
+              "threshold": 0.25,
+              "name": {
+                "en": "Final Tally",
+                "ru": "Последний итог"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:knows_gate_count",
+          "title": {
+            "en": "The Gatekeeper's ledger",
+            "ru": "Книга Привратника"
+          },
+          "flag": "gatekeeper_recounted",
+          "options": [
+            {
+              "text": {
+                "en": "You counted me twice. I died at your gate and came back.",
+                "ru": "Ты посчитал меня дважды. Я умер у твоих ворот и вернулся."
+              },
+              "reply": {
+                "en": "He looks at the ledger a long time. Then he strikes out a line and steps aside.",
+                "ru": "Он долго смотрит в книгу. Потом вычёркивает строку и отходит в сторону."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Count again.",
+                "ru": "Посчитай заново."
+              },
+              "reply": {
+                "en": "'I always count again.' He raises the axe.",
+                "ru": "«Я всегда считаю заново». Он поднимает топор."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_010",
+      "haven": false,
+      "masters": [],
+      "stratum": "threshold"
+    },
+    {
+      "floor": 11,
+      "name": {
+        "en": "Bark Ceiling",
+        "ru": "Потолок из коры"
+      },
+      "intro": {
+        "en": "Roots hang from above like ropes. The orchard's wolves hunt in packs and come in turns.",
+        "ru": "Корни свисают сверху, как канаты. Волки сада охотятся стаями и приходят по очереди."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 3,
+        "rule": "untouched",
+        "max_hits": 6
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 12,
+      "name": {
+        "en": "The Grafting Rows",
+        "ru": "Ряды прививок"
+      },
+      "intro": {
+        "en": "Every tree here is grafted from two others. The Seedwardens hid grafting marks among them; some are high in the branches.",
+        "ru": "Каждое дерево здесь привито от двух других. Хранители Семян спрятали среди них метки прививки; часть — высоко в ветвях."
+      },
+      "kind": "sigils",
+      "type": "exploration",
+      "params": {
+        "count": 5,
+        "guards": true
+      },
+      "secret": {
+        "type": "ledge",
+        "relic": "grey_seed"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 13,
+      "name": {
+        "en": "Spore Fog",
+        "ru": "Споровый туман"
+      },
+      "intro": {
+        "en": "The air here eats at the lungs. The Seedwardens planted warding stones; near a lit one you can breathe.",
+        "ru": "Воздух здесь разъедает лёгкие. Хранители поставили обережные камни: рядом с зажжённым можно дышать."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 40,
+        "every": 4.5,
+        "cap": 5,
+        "drain": 0.012,
+        "wards": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 14,
+      "name": {
+        "en": "Rings of the Old Tree",
+        "ru": "Кольца старого дерева"
+      },
+      "intro": {
+        "en": "Runes cut into a stump. The tablet beside it is in the Seedwardens' hand.",
+        "ru": "Руны, вырезанные на пне. Рядом табличка почерком Хранителей Семян."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 5,
+        "rule": "descending"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "clue": {
+        "en": "The tablet: 'Read the rings from the oldest inward... no, from the outside in. The outer ring is the largest number.'",
+        "ru": "Табличка: «Читай кольца от старшего внутрь... нет, снаружи внутрь. Внешнее кольцо — самое большое число»."
+      },
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 15,
+      "name": {
+        "en": "The Seedwardens' Grove",
+        "ru": "Роща Хранителей"
+      },
+      "intro": {
+        "en": "A village of the Seedwardens under the largest tree. Their gate-keeper asks for the grove's word before anyone may climb on.",
+        "ru": "Деревня Хранителей Семян под самым большим деревом. Привратник рощи требует слово рощи, прежде чем пустить выше."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Grove gate-keeper",
+          "ru": "Привратник рощи"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Child with a basket",
+              "ru": "Ребёнок с корзинкой"
+            },
+            "line": {
+              "en": "The word is a tree name! Granny says it's the tree that grows back after fire.",
+              "ru": "Слово — это имя дерева! Бабушка говорит, это дерево, которое отрастает после пожара."
+            }
+          },
+          {
+            "name": {
+              "en": "Seedwarden",
+              "ru": "Хранитель Семян"
+            },
+            "line": {
+              "en": "Not the oak. Oaks die in fire, whatever the songs say.",
+              "ru": "Не дуб. Дубы гибнут в огне, что бы ни пели в песнях."
+            }
+          },
+          {
+            "name": {
+              "en": "Beekeeper",
+              "ru": "Пасечник"
+            },
+            "line": {
+              "en": "Birch burns like paper, the ash tree sprouts from its own roots after a fire. Don't mix them up.",
+              "ru": "Берёза горит как бумага, а ясень после пожара даёт побеги от корней. Не путай."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "Oak.",
+            "ru": "Дуб."
+          },
+          {
+            "en": "Birch.",
+            "ru": "Берёза."
+          },
+          {
+            "en": "Ash tree.",
+            "ru": "Ясень."
+          },
+          {
+            "en": "Willow.",
+            "ru": "Ива."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_015",
+      "haven": true,
+      "masters": [
+        "tamsin"
+      ],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 16,
+      "name": {
+        "en": "The Thief in the Orchard",
+        "ru": "Вор в саду"
+      },
+      "intro": {
+        "en": "Someone has been cutting the grey branches that keep the orchard alive. Four pickers worked here today.",
+        "ru": "Кто-то срезает серые ветви, на которых держится сад. Сегодня здесь работали четверо сборщиков."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Hale, picker",
+              "ru": "Хейл, сборщик"
+            },
+            "line": {
+              "en": "I picked the east rows alone all day. Nobody else came east.",
+              "ru": "Весь день собирал на восточных рядах один. На восток больше никто не приходил."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Bryn, picker",
+              "ru": "Брин, сборщица"
+            },
+            "line": {
+              "en": "I worked the west rows with Corra. Neither of us left the other.",
+              "ru": "Я работала на западных рядах с Коррой. Ни одна из нас не отходила от другой."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Corra, picker",
+              "ru": "Корра, сборщица"
+            },
+            "line": {
+              "en": "Bryn and I were together on the west rows the whole day.",
+              "ru": "Мы с Брин весь день были вместе на западных рядах."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Dunmore, picker",
+              "ru": "Данмор, сборщик"
+            },
+            "line": {
+              "en": "I was on the east rows with Hale all day. He'll tell you.",
+              "ru": "Я весь день был на восточных рядах с Хейлом. Он подтвердит."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "orchard_spared"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 17,
+      "name": {
+        "en": "Root Hollow",
+        "ru": "Корневая яма"
+      },
+      "intro": {
+        "en": "A pit under the roots, dark as a cellar. The Seedwardens keep lanterns here for the night harvest.",
+        "ru": "Яма под корнями, тёмная, как погреб. Хранители держат здесь фонари для ночного сбора."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 4,
+        "radius": 210
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 18,
+      "name": {
+        "en": "The Rival",
+        "ru": "Соперница"
+      },
+      "intro": {
+        "en": "A climber in grey leathers waits on the stair. She is a Registry ranker, she says, and nobody passes her floor without proving something. Her armour stops anything but a technique.",
+        "ru": "На лестнице ждёт восходящая в серой коже. Говорит, что она ранкер Реестра и через её этаж никто не проходит, ничего не доказав. Её доспех держит всё, кроме техники."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "bandit",
+        "ward": "skills"
+      },
+      "secret": null,
+      "event": "ev_dara_rival",
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 19,
+      "name": {
+        "en": "Pruning Season",
+        "ru": "Пора обрезки"
+      },
+      "intro": {
+        "en": "The orchard is pruning itself. Branches fall without warning. Do not get hit: the Seedwardens test their apprentices here.",
+        "ru": "Сад обрезает сам себя. Ветви падают без предупреждения. Не попадайся под удары: здесь Хранители испытывают учеников."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "untouched",
+        "waves": 2,
+        "max_hits": 4
+      },
+      "secret": {
+        "type": "quick",
+        "relic": "pruning_hook",
+        "seconds": 70
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 20,
+      "name": {
+        "en": "The Pruner",
+        "ru": "Обрезчик"
+      },
+      "intro": {
+        "en": "The orchard's guardian cuts away whatever is sick. It decided long ago that climbers are a sickness.",
+        "ru": "Страж сада срезает всё больное. Давным-давно он решил, что восходящие — болезнь."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "pruner",
+          "name": {
+            "en": "The Pruner",
+            "ru": "Обрезчик"
+          },
+          "sprite": "golem",
+          "dtype": "poison",
+          "hp_mult": 8,
+          "dmg_mult": 1.35,
+          "phases": [
+            {
+              "threshold": 0.5,
+              "name": {
+                "en": "Second Growth",
+                "ru": "Вторая поросль"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:orchard_spared",
+          "title": {
+            "en": "The Pruner listens",
+            "ru": "Обрезчик слушает"
+          },
+          "flag": "pruner_spared",
+          "options": [
+            {
+              "text": {
+                "en": "The one who cut your grey branches is caught. The orchard is not sick.",
+                "ru": "Того, кто резал твои серые ветви, поймали. Сад не болен."
+              },
+              "reply": {
+                "en": "The shears stop. The Pruner turns back to the trees.",
+                "ru": "Ножницы замирают. Обрезчик поворачивается к деревьям."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Then cut me.",
+                "ru": "Тогда режь меня."
+              },
+              "reply": {
+                "en": "It does.",
+                "ru": "Он режет."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_020",
+      "haven": false,
+      "masters": [],
+      "stratum": "grey_orchard"
+    },
+    {
+      "floor": 21,
+      "name": {
+        "en": "Salt Landing",
+        "ru": "Соляная площадка"
+      },
+      "intro": {
+        "en": "Water to the knees. The drowned climb out of it in waves. A Brine Compact boatman watches and does not help.",
+        "ru": "Вода по колено. Утопленники выходят из неё волнами. Лодочник Солёного договора смотрит и не помогает."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 3,
+        "rule": "no_potions"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 22,
+      "name": {
+        "en": "The Tide Clock",
+        "ru": "Часы прилива"
+      },
+      "intro": {
+        "en": "The water rises every few seconds. Hold out until the tide turns. Lit wards keep the cold off.",
+        "ru": "Вода поднимается каждые несколько секунд. Продержись, пока прилив не повернёт. Зажжённые обереги не пускают холод."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 45,
+        "every": 3.5,
+        "cap": 6,
+        "drain": 0.01,
+        "wards": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 23,
+      "name": {
+        "en": "The Pressure Gauge",
+        "ru": "Манометр"
+      },
+      "intro": {
+        "en": "A Brine Compact pump keeps this floor dry. Its gauge is broken. Hold the pressure in the band by hand, as the pumpmen do.",
+        "ru": "Насос Солёного договора держит этаж сухим. Его манометр сломан. Держи давление в полосе вручную, как насосники."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "energy_hold",
+        "score": 60,
+        "difficulty": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 24,
+      "name": {
+        "en": "Echo Chamber",
+        "ru": "Эхо-камера"
+      },
+      "intro": {
+        "en": "Runes that light up in an order and fade. The Compact's divers learn to repeat what the echo says.",
+        "ru": "Руны загораются по порядку и гаснут. Ныряльщики договора учатся повторять то, что говорит эхо."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 5,
+        "rule": "echo"
+      },
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "drowned_lantern"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 25,
+      "name": {
+        "en": "The Compact's Moorings",
+        "ru": "Причал договора"
+      },
+      "intro": {
+        "en": "Boats tied to the stair rails. The Brine Compact runs the passage up. The ferryman asks for the toll word.",
+        "ru": "Лодки, привязанные к перилам. Солёный договор держит переправу наверх. Перевозчик спрашивает слово пошлины."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Ferryman",
+          "ru": "Перевозчик"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Net-mender",
+              "ru": "Чинильщица сетей"
+            },
+            "line": {
+              "en": "The toll word is a number of knots. Always odd, the Compact hates even numbers.",
+              "ru": "Слово пошлины — число узлов. Всегда нечётное, договор ненавидит чётные."
+            }
+          },
+          {
+            "name": {
+              "en": "Diver",
+              "ru": "Ныряльщик"
+            },
+            "line": {
+              "en": "More than three, I know that. Three knots is for children.",
+              "ru": "Больше трёх, это я знаю. Три узла — для детей."
+            }
+          },
+          {
+            "name": {
+              "en": "Drunk sailor",
+              "ru": "Пьяный матрос"
+            },
+            "line": {
+              "en": "Fewer than nine! Nine knots is the drowning knot, nobody says that.",
+              "ru": "Меньше девяти! Девять узлов — узел утопленника, его не говорят."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "Three knots.",
+            "ru": "Три узла."
+          },
+          {
+            "en": "Six knots.",
+            "ru": "Шесть узлов."
+          },
+          {
+            "en": "Seven knots.",
+            "ru": "Семь узлов."
+          },
+          {
+            "en": "Nine knots.",
+            "ru": "Девять узлов."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_025",
+      "haven": true,
+      "masters": [
+        "hollin"
+      ],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 26,
+      "name": {
+        "en": "The Drowned Duelist",
+        "ru": "Утонувший дуэлянт"
+      },
+      "intro": {
+        "en": "A drowned knight still guards the stair. The water slows its turn: it cannot guard its back.",
+        "ru": "Утонувший рыцарь всё ещё стережёт лестницу. Вода замедляет его поворот: спину он не прикрывает."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "skeleton",
+        "ward": "back"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 27,
+      "name": {
+        "en": "The Brother",
+        "ru": "Брат"
+      },
+      "intro": {
+        "en": "A young man sits on the steps with a Cult of the Deep mark on his hand. He knows your face. You know his name before he says it: Ivo.",
+        "ru": "На ступенях сидит юноша со знаком Культа Глубин на руке. Он знает твоё лицо. Ты знаешь его имя раньше, чем он его называет: Иво."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 2,
+        "rule": "untouched",
+        "max_hits": 6
+      },
+      "secret": null,
+      "event": "ev_ivo_stair",
+      "after": "ev_ivo_after",
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 28,
+      "name": {
+        "en": "Black Water",
+        "ru": "Чёрная вода"
+      },
+      "intro": {
+        "en": "No light reaches this floor. Divers leave lanterns on the posts for each other.",
+        "ru": "Свет сюда не доходит. Ныряльщики оставляют друг другу фонари на столбах."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 3,
+        "radius": 180
+      },
+      "secret": {
+        "type": "untouched",
+        "relic": "bell_tongue"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 29,
+      "name": {
+        "en": "The Bell Ringers",
+        "ru": "Звонари"
+      },
+      "intro": {
+        "en": "The Tide-Bell's ringers live here. One of them rang it early in your last life. Listen to them before the bell.",
+        "ru": "Здесь живут звонари Колокола Прилива. Один из них в прошлой жизни ударил в него раньше времени. Выслушай их до колокола."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Head ringer",
+              "ru": "Старший звонарь"
+            },
+            "line": {
+              "en": "The bell rings at high tide. Never before. I keep the tide book myself.",
+              "ru": "Колокол звонит в полный прилив. Никогда раньше. Книгу приливов веду я сам."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Young ringer",
+              "ru": "Молодой звонарь"
+            },
+            "line": {
+              "en": "High tide is at the third mark today. The head ringer showed me.",
+              "ru": "Полный прилив сегодня на третьей отметке. Старший показал мне."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Rope keeper",
+              "ru": "Хранитель верёвок"
+            },
+            "line": {
+              "en": "High tide is at the first mark today. I'd ring at the first mark, to be safe.",
+              "ru": "Полный прилив сегодня на первой отметке. Я бы ударил на первой, для верности."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "bell_ringer_caught"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 30,
+      "name": {
+        "en": "The Tide-Bell",
+        "ru": "Колокол Прилива"
+      },
+      "intro": {
+        "en": "A bell the size of a house hangs over the water. In your last life Lira died under it. This time you know how it sounds.",
+        "ru": "Над водой висит колокол размером с дом. В прошлой жизни под ним погибла Лира. В этот раз ты знаешь, как он звучит."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "tide_bell",
+          "name": {
+            "en": "The Tide-Bell",
+            "ru": "Колокол Прилива"
+          },
+          "sprite": "wraith",
+          "dtype": "ice",
+          "hp_mult": 9,
+          "dmg_mult": 1.4,
+          "phases": [
+            {
+              "threshold": 0.66,
+              "name": {
+                "en": "Rising Tide",
+                "ru": "Прилив"
+              }
+            },
+            {
+              "threshold": 0.33,
+              "name": {
+                "en": "Drowning Peal",
+                "ru": "Тонущий звон"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "relic:bell_tongue",
+          "title": {
+            "en": "The bell's tongue",
+            "ru": "Язык колокола"
+          },
+          "flag": "tide_bell_silenced",
+          "options": [
+            {
+              "text": {
+                "en": "Strike the bell with its own tongue, backwards.",
+                "ru": "Ударить колокол его же языком, в обратную сторону."
+              },
+              "reply": {
+                "en": "The note goes down instead of up. The water falls back. The bell is silent.",
+                "ru": "Нота идёт вниз, а не вверх. Вода отступает. Колокол молчит."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Throw the tongue into the water.",
+                "ru": "Бросить язык в воду."
+              },
+              "reply": {
+                "en": "The bell rings anyway.",
+                "ru": "Колокол всё равно звонит."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": "ev_bell_after",
+      "memory": "mem_030",
+      "haven": false,
+      "masters": [],
+      "stratum": "drowned_stair"
+    },
+    {
+      "floor": 31,
+      "name": {
+        "en": "Stopped Square",
+        "ru": "Остановившаяся площадь"
+      },
+      "intro": {
+        "en": "A market square where every clock shows the same minute. Street thieves work the crowd in groups.",
+        "ru": "Рыночная площадь, где все часы показывают одну и ту же минуту. Карманники работают толпой."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 3,
+        "rule": "no_basic"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 32,
+      "name": {
+        "en": "The Clockmaker's Shop",
+        "ru": "Мастерская часовщика"
+      },
+      "intro": {
+        "en": "A clockmaker left his gears in two piles: odd teeth and even teeth. The runes on his bench want the same order.",
+        "ru": "Часовщик разложил шестерни на две кучки: с нечётным числом зубцов и с чётным. Руны на верстаке хотят того же порядка."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 6,
+        "rule": "odd_even"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "clue": {
+        "en": "A note on the bench: 'Odd ones first, smallest to largest. Then the even ones, the same way.'",
+        "ru": "Записка на верстаке: «Сначала нечётные, от меньшего к большему. Потом чётные, так же»."
+      },
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 33,
+      "name": {
+        "en": "Bell Tower Without Bells",
+        "ru": "Колокольня без колоколов"
+      },
+      "intro": {
+        "en": "The Hour Choir took the bells away. What is left is rhythm: strike when the mark reaches the line.",
+        "ru": "Часовой хор унёс колокола. Остался ритм: бей, когда метка дойдёт до черты."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "sword_rhythm",
+        "score": 60,
+        "difficulty": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 34,
+      "name": {
+        "en": "Curfew",
+        "ru": "Комендантский час"
+      },
+      "intro": {
+        "en": "The city guard has orders to seize anyone on the street. Hold out until the curfew bell that never rings... rings.",
+        "ru": "У стражи приказ хватать всех на улице. Продержись, пока колокол комендантского часа, который никогда не звонит... не зазвонит."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 50,
+        "every": 3.5,
+        "cap": 7,
+        "drain": 0.0
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 35,
+      "name": {
+        "en": "The Choir House",
+        "ru": "Дом хора"
+      },
+      "intro": {
+        "en": "The Hour Choir's hall, where time is kept still. Kain, a teacher with an odd reputation, lives in its cellar. The choir's doorkeeper asks for the hour.",
+        "ru": "Зал Часового хора, где время держат неподвижным. В его подвале живёт Каин, учитель со странной славой. Привратник хора спрашивает час."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Choir doorkeeper",
+          "ru": "Привратник хора"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Choir boy",
+              "ru": "Певчий"
+            },
+            "line": {
+              "en": "The answer is an hour on the clock face, between one and twelve.",
+              "ru": "Ответ — час на циферблате, от одного до двенадцати."
+            }
+          },
+          {
+            "name": {
+              "en": "Lamplighter",
+              "ru": "Фонарщик"
+            },
+            "line": {
+              "en": "It's the hour all the clocks stopped at, of course.",
+              "ru": "Это час, на котором остановились все часы, конечно."
+            }
+          },
+          {
+            "name": {
+              "en": "Beggar",
+              "ru": "Нищий"
+            },
+            "line": {
+              "en": "Look at any clock in the square: both hands point straight down, together.",
+              "ru": "Посмотри на любые часы на площади: обе стрелки смотрят прямо вниз, вместе."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "Twelve.",
+            "ru": "Двенадцать."
+          },
+          {
+            "en": "Six.",
+            "ru": "Шесть."
+          },
+          {
+            "en": "Half past six.",
+            "ru": "Половина седьмого."
+          },
+          {
+            "en": "Three.",
+            "ru": "Три."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_035",
+      "haven": true,
+      "masters": [
+        "kain"
+      ],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 36,
+      "name": {
+        "en": "The Watchmen",
+        "ru": "Дозорные"
+      },
+      "intro": {
+        "en": "A watch post of the city. Its captain's sword is enchanted against magic and blades alike, unless it is struck right after a dodge.",
+        "ru": "Пост городской стражи. Меч капитана зачарован и от магии, и от клинков, если только удар не идёт сразу после уклонения."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "knight",
+        "ward": "after_dash"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 37,
+      "name": {
+        "en": "The Archive Clerk",
+        "ru": "Архивариус"
+      },
+      "intro": {
+        "en": "A city clerk keeps records of everyone who passed. Someone has been paying him to forget one name: Corvin Vale's.",
+        "ru": "Городской архивариус записывает всех, кто проходит. Кто-то платит ему, чтобы он забыл одно имя: Корвина Вейла."
+      },
+      "kind": "sigils",
+      "type": "exploration",
+      "params": {
+        "count": 5,
+        "guards": true
+      },
+      "secret": {
+        "type": "statue",
+        "relic": "corvin_seal",
+        "seconds": 7
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 38,
+      "name": {
+        "en": "Lightless Quarter",
+        "ru": "Квартал без света"
+      },
+      "intro": {
+        "en": "The lamplighters went on strike. Light the street lanterns yourself.",
+        "ru": "Фонарщики бастуют. Зажги уличные фонари сам."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 4,
+        "radius": 210
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 39,
+      "name": {
+        "en": "The Choir's Informer",
+        "ru": "Осведомитель хора"
+      },
+      "intro": {
+        "en": "Somebody tells the Hour Choir everything the climbers plan. Three locals offer to help you; one of them is the informer.",
+        "ru": "Кто-то пересказывает Часовому хору все планы восходящих. Трое местных предлагают помощь; один из них — осведомитель."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Locksmith",
+              "ru": "Слесарь"
+            },
+            "line": {
+              "en": "I never go near the Choir House. They pay badly and talk worse.",
+              "ru": "Я к Дому хора не хожу. Платят плохо, говорят ещё хуже."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Seamstress",
+              "ru": "Швея"
+            },
+            "line": {
+              "en": "Your friend Kain? I've never met him. I don't know anyone in that house.",
+              "ru": "Твой друг Каин? Никогда его не видела. Я никого в том доме не знаю."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Candle seller",
+              "ru": "Продавец свечей"
+            },
+            "line": {
+              "en": "Kain the teacher? Lives in the cellar, likes his tea cold. Never been there myself, of course.",
+              "ru": "Каин-учитель? Живёт в подвале, пьёт холодный чай. Сам я там, конечно, не бывал."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "kain_unmasked"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 40,
+      "name": {
+        "en": "The Stopped Choir",
+        "ru": "Остановленный хор"
+      },
+      "intro": {
+        "en": "The choir that stopped every clock in the city stands here, singing one held note. It has held it for three hundred years.",
+        "ru": "Хор, остановивший все часы города, стоит здесь и поёт одну тянущуюся ноту. Тянет её триста лет."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "stopped_choir",
+          "name": {
+            "en": "The Stopped Choir",
+            "ru": "Остановленный хор"
+          },
+          "sprite": "shadow",
+          "dtype": "shadow",
+          "hp_mult": 9,
+          "dmg_mult": 1.45,
+          "phases": [
+            {
+              "threshold": 0.6,
+              "name": {
+                "en": "Second Voice",
+                "ru": "Второй голос"
+              }
+            },
+            {
+              "threshold": 0.3,
+              "name": {
+                "en": "Breath Run Out",
+                "ru": "Кончилось дыхание"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:kain_unmasked",
+          "title": {
+            "en": "The held note",
+            "ru": "Тянущаяся нота"
+          },
+          "flag": "choir_released",
+          "options": [
+            {
+              "text": {
+                "en": "Your informer is gone. Nobody is listening for you any more. Let the note end.",
+                "ru": "Твой осведомитель раскрыт. Тебя больше никто не слушает. Дай ноте закончиться."
+              },
+              "reply": {
+                "en": "The note breaks. Somewhere below, every clock in the city ticks once.",
+                "ru": "Нота обрывается. Где-то внизу все часы города разом делают один удар."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Sing with them.",
+                "ru": "Петь с ними."
+              },
+              "reply": {
+                "en": "Your voice is not enough.",
+                "ru": "Твоего голоса не хватает."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_040",
+      "haven": false,
+      "masters": [],
+      "stratum": "clockless_city"
+    },
+    {
+      "floor": 41,
+      "name": {
+        "en": "The Cooling Yard",
+        "ru": "Остывочный двор"
+      },
+      "intro": {
+        "en": "Glass cools here in rows. Scorpions come for the warmth. Your techniques are sealed by the heat: fight with the blade.",
+        "ru": "Здесь рядами остывает стекло. Скорпионы приходят погреться. Жар запечатывает техники: дерись клинком."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_skills",
+        "waves": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 42,
+      "name": {
+        "en": "The Furnace Gauge",
+        "ru": "Мера печи"
+      },
+      "intro": {
+        "en": "A Glasswright furnace with two flues. Keep both fires in the band at once, or the glass cracks.",
+        "ru": "Печь стеклодувов с двумя дымоходами. Держи оба огня в полосе одновременно, иначе стекло треснет."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "energy_hold",
+        "score": 65,
+        "difficulty": 3,
+        "variant": "twin"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 43,
+      "name": {
+        "en": "The Lens Rows",
+        "ru": "Ряды линз"
+      },
+      "intro": {
+        "en": "Runes etched into lenses. Read them as if in a mirror: the Glasswrights write backwards so that the glass reads forwards.",
+        "ru": "Руны, вытравленные на линзах. Читай их как в зеркале: стеклодувы пишут наоборот, чтобы стекло читало прямо."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 5,
+        "rule": "mirror"
+      },
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "glasswright_lens"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 44,
+      "name": {
+        "en": "Heat Haze",
+        "ru": "Марево"
+      },
+      "intro": {
+        "en": "The air shimmers and burns. The Glasswrights' cold stones are the only shelter.",
+        "ru": "Воздух дрожит и жжёт. Холодные камни стеклодувов — единственное укрытие."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 50,
+        "every": 4.0,
+        "cap": 6,
+        "drain": 0.014,
+        "wards": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 45,
+      "name": {
+        "en": "The Glasswrights' Hall",
+        "ru": "Зал стеклодувов"
+      },
+      "intro": {
+        "en": "A guild hall made of glass. Saelis Wren teaches runes here, and only to ranked climbers. The hall's porter asks for the colour of the day.",
+        "ru": "Гильдейский зал из стекла. Здесь Саэлис Рен учит рунам, и только ранкеров. Привратник зала спрашивает цвет дня."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Glass porter",
+          "ru": "Стекольный привратник"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Apprentice",
+              "ru": "Ученица"
+            },
+            "line": {
+              "en": "The colour of the day is the colour of the glass we pour today. Not clear glass, that's every day.",
+              "ru": "Цвет дня — цвет стекла, которое льют сегодня. Не прозрачное, оно каждый день."
+            }
+          },
+          {
+            "name": {
+              "en": "Furnace hand",
+              "ru": "Кочегар"
+            },
+            "line": {
+              "en": "Today we add copper. Copper never gives red in our furnaces, too cold.",
+              "ru": "Сегодня добавляем медь. Красного медь в наших печах не даёт, слишком холодно."
+            }
+          },
+          {
+            "name": {
+              "en": "Lens grinder",
+              "ru": "Шлифовщик"
+            },
+            "line": {
+              "en": "Copper in a cool furnace: blue, not green. Green is iron.",
+              "ru": "Медь в нежаркой печи — синяя, не зелёная. Зелёный — это железо."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "Clear.",
+            "ru": "Прозрачный."
+          },
+          {
+            "en": "Red.",
+            "ru": "Красный."
+          },
+          {
+            "en": "Green.",
+            "ru": "Зелёный."
+          },
+          {
+            "en": "Blue.",
+            "ru": "Синий."
+          }
+        ],
+        "answer": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_045",
+      "haven": true,
+      "masters": [
+        "saelis",
+        "aurel"
+      ],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 46,
+      "name": {
+        "en": "The Smelters' Strike",
+        "ru": "Стачка плавильщиков"
+      },
+      "intro": {
+        "en": "Smelters threw down their tools. Their foreman wears a glass coat that only techniques crack.",
+        "ru": "Плавильщики бросили инструмент. Их бригадир носит стеклянную куртку, которую раскалывают только техники."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "cultist",
+        "ward": "skills"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 47,
+      "name": {
+        "en": "The Kiln Saint's Cell",
+        "ru": "Келья Святого Печи"
+      },
+      "intro": {
+        "en": "An empty cell with a bed of glass. Aurel lived here before the Tower made him its guardian. His marks are hidden on the walls.",
+        "ru": "Пустая келья со стеклянной постелью. Здесь жил Аурел, прежде чем Башня сделала его стражем. Его знаки спрятаны на стенах."
+      },
+      "kind": "sigils",
+      "type": "hidden",
+      "params": {
+        "count": 4,
+        "guards": false
+      },
+      "secret": {
+        "type": "statue",
+        "lore": "kiln_saint",
+        "seconds": 8,
+        "result": "flag:kiln_truth"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 48,
+      "name": {
+        "en": "The Ash Pit",
+        "ru": "Зольная яма"
+      },
+      "intro": {
+        "en": "Below the furnaces it is dark and full of ash. Drakes nest here. Find the old furnace lamps.",
+        "ru": "Под печами темно и полно золы. Здесь гнездятся драконы. Найди старые печные лампы."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 3,
+        "radius": 210
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 49,
+      "name": {
+        "en": "Burnt Hands",
+        "ru": "Обожжённые руки"
+      },
+      "intro": {
+        "en": "A Glasswright who will not drink potions tests you: climb this floor without one, as she climbed it.",
+        "ru": "Стеклодув, которая не пьёт зелий, проверяет тебя: пройди этот этаж без единого, как прошла она."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_potions",
+        "waves": 3
+      },
+      "secret": {
+        "type": "untouched",
+        "relic": "ember_glass_shard"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 50,
+      "name": {
+        "en": "The Kiln Saint",
+        "ru": "Святой Печи"
+      },
+      "intro": {
+        "en": "Aurel burns in the middle of the Reach. He was a healer once. The Tower gave him a fire and a stair to guard.",
+        "ru": "Аурел горит посреди Предела. Когда-то он был лекарем. Башня дала ему огонь и лестницу, которую надо стеречь."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "aurel",
+          "name": {
+            "en": "Aurel, the Kiln Saint",
+            "ru": "Аурел, Святой Печи"
+          },
+          "sprite": "cultist",
+          "dtype": "fire",
+          "hp_mult": 10,
+          "dmg_mult": 1.5,
+          "phases": [
+            {
+              "threshold": 0.6,
+              "name": {
+                "en": "White Heat",
+                "ru": "Белый жар"
+              }
+            },
+            {
+              "threshold": 0.3,
+              "name": {
+                "en": "Glass Rain",
+                "ru": "Стеклянный дождь"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:kiln_truth",
+          "title": {
+            "en": "Aurel remembers",
+            "ru": "Аурел вспоминает"
+          },
+          "flag": "guardian_spared_50",
+          "options": [
+            {
+              "text": {
+                "en": "You were a healer. You kept this fire small so it would not hurt anyone.",
+                "ru": "Ты был лекарем. Ты держал этот огонь маленьким, чтобы он никого не ранил."
+              },
+              "reply": {
+                "en": "The fire sinks to a candle. 'Small,' he says. 'Yes. I remember small.'",
+                "ru": "Огонь опускается до свечи. «Маленьким, — говорит он. — Да. Я помню маленьким»."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Burn out.",
+                "ru": "Сгори дотла."
+              },
+              "reply": {
+                "en": "He tries to.",
+                "ru": "Он пытается."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_050",
+      "haven": false,
+      "masters": [],
+      "stratum": "ember_reach"
+    },
+    {
+      "floor": 51,
+      "name": {
+        "en": "The First Chain",
+        "ru": "Первая цепь"
+      },
+      "intro": {
+        "en": "You climb out onto a rock hanging on a chain. The wind is strong and so are the drakes.",
+        "ru": "Ты выходишь на скалу, висящую на цепи. Ветер сильный, драконы тоже."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 3,
+        "rule": "no_dash"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 52,
+      "name": {
+        "en": "Kite Lines",
+        "ru": "Нити змеев"
+      },
+      "intro": {
+        "en": "The Kite Clans train their young to dodge falling stones. They will let you try.",
+        "ru": "Воздушные кланы учат молодых уворачиваться от падающих камней. Тебе дадут попробовать."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "reaction_dodge",
+        "score": 60,
+        "difficulty": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 53,
+      "name": {
+        "en": "The Clan Marks",
+        "ru": "Знаки кланов"
+      },
+      "intro": {
+        "en": "Each clan carves its mark on the highest rock it has reached. Find them.",
+        "ru": "Каждый клан вырезает знак на самой высокой скале, до которой добрался. Найди их."
+      },
+      "kind": "sigils",
+      "type": "exploration",
+      "params": {
+        "count": 6,
+        "guards": true
+      },
+      "secret": {
+        "type": "ledge",
+        "relic": "kite_spool"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 54,
+      "name": {
+        "en": "Storm Front",
+        "ru": "Грозовой фронт"
+      },
+      "intro": {
+        "en": "A storm passes between the isles. Hold on until it moves on.",
+        "ru": "Между островами идёт гроза. Держись, пока она не уйдёт."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 55,
+        "every": 3.2,
+        "cap": 7,
+        "drain": 0.0
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 55,
+      "name": {
+        "en": "The Kite Market",
+        "ru": "Рынок змеев"
+      },
+      "intro": {
+        "en": "Silk, rope and gossip. Dara Quill trains climbers here, for a price. The clan elder asks for the knot that holds a kite in a storm.",
+        "ru": "Шёлк, верёвки и сплетни. Здесь за плату учит Дара Квилл. Старейшина клана спрашивает узел, который держит змея в грозу."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Clan elder",
+          "ru": "Старейшина клана"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Rope maker",
+              "ru": "Канатчик"
+            },
+            "line": {
+              "en": "A storm knot is never a slip knot. Slip knots let go.",
+              "ru": "Грозовой узел — никогда не скользящий. Скользящий отпускает."
+            }
+          },
+          {
+            "name": {
+              "en": "Kite child",
+              "ru": "Ребёнок-змеевик"
+            },
+            "line": {
+              "en": "It has a bird's name! All our good knots do.",
+              "ru": "У него птичье имя! У всех наших хороших узлов птичьи."
+            }
+          },
+          {
+            "name": {
+              "en": "Old flyer",
+              "ru": "Старый лётчик"
+            },
+            "line": {
+              "en": "Not the heron. The heron is for calm days.",
+              "ru": "Не цапля. Цапля — для тихих дней."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "The slip knot.",
+            "ru": "Скользящий узел."
+          },
+          {
+            "en": "The heron.",
+            "ru": "Цапля."
+          },
+          {
+            "en": "The swift.",
+            "ru": "Стриж."
+          },
+          {
+            "en": "The carrick bend.",
+            "ru": "Кэррик."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_055",
+      "haven": true,
+      "masters": [
+        "dara"
+      ],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 56,
+      "name": {
+        "en": "The Unbowed",
+        "ru": "Несгибаемый"
+      },
+      "intro": {
+        "en": "Hask the Unbowed, a ranker, holds this rock against all comers. He turns slowly. Strike his back.",
+        "ru": "Хаск Несгибаемый, ранкер, держит эту скалу против всех. Он медленно поворачивается. Бей в спину."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "golem",
+        "ward": "back"
+      },
+      "secret": null,
+      "event": "ev_hask",
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 57,
+      "name": {
+        "en": "The Fallen Isle",
+        "ru": "Упавший остров"
+      },
+      "intro": {
+        "en": "An isle that broke its chain and caught on the one below. Its runes are tilted, and their order mirrored.",
+        "ru": "Остров, сорвавшийся с цепи и зацепившийся за нижний. Его руны перекошены, а порядок отражён."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 6,
+        "rule": "mirror"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 58,
+      "name": {
+        "en": "The Cut Rope",
+        "ru": "Перерезанная верёвка"
+      },
+      "intro": {
+        "en": "Someone cut a bridge rope and a clan lost three flyers. Four clan members were near the rope.",
+        "ru": "Кто-то перерезал верёвку моста, и клан потерял трёх лётчиков. У верёвки были четверо из клана."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Wren",
+              "ru": "Рен"
+            },
+            "line": {
+              "en": "I was flying, I never touched the rope. Ask the spotters.",
+              "ru": "Я был в воздухе, верёвки не касался. Спроси наблюдателей."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Spotter Ade",
+              "ru": "Наблюдатель Адэ"
+            },
+            "line": {
+              "en": "Wren was in the air the whole time. I watched him.",
+              "ru": "Рен всё время был в воздухе. Я следил за ним."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Spotter Lune",
+              "ru": "Наблюдательница Луна"
+            },
+            "line": {
+              "en": "Ade and I were together at the spotting post. Neither of us went near the rope.",
+              "ru": "Мы с Адэ были вместе на посту. Никто из нас к верёвке не подходил."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Rigger Tull",
+              "ru": "Такелажник Талл"
+            },
+            "line": {
+              "en": "The rope was cut with a knife from the air side. Only a flyer could do it. Wren did it.",
+              "ru": "Верёвку срезали ножом со стороны воздуха. Это мог сделать только лётчик. Это Рен."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "isle_saboteur_caught"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 59,
+      "name": {
+        "en": "The Night Crossing",
+        "ru": "Ночная переправа"
+      },
+      "intro": {
+        "en": "The clans cross at night with lanterns tied to the ropes. Light them.",
+        "ru": "Кланы переходят ночью с фонарями на верёвках. Зажги их."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 4,
+        "radius": 190
+      },
+      "secret": {
+        "type": "quick",
+        "relic": "sky_compass",
+        "seconds": 80
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 60,
+      "name": {
+        "en": "The Wind Without a Name",
+        "ru": "Ветер без имени"
+      },
+      "intro": {
+        "en": "The clans say this wind once had a name and lost it. Since then it throws everyone off the isles.",
+        "ru": "Кланы говорят, у этого ветра когда-то было имя, и он его потерял. С тех пор он сбрасывает всех с островов."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "nameless_wind",
+          "name": {
+            "en": "The Wind Without a Name",
+            "ru": "Ветер без имени"
+          },
+          "sprite": "drake",
+          "dtype": "lightning",
+          "hp_mult": 10,
+          "dmg_mult": 1.55,
+          "phases": [
+            {
+              "threshold": 0.5,
+              "name": {
+                "en": "Gale Force",
+                "ru": "Шквал"
+              }
+            },
+            {
+              "threshold": 0.2,
+              "name": {
+                "en": "Eye of the Storm",
+                "ru": "Глаз бури"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "relic:kite_spool",
+          "title": {
+            "en": "The spool",
+            "ru": "Катушка"
+          },
+          "flag": "wind_named",
+          "options": [
+            {
+              "text": {
+                "en": "Call it by the name on the clan spool: Tamar.",
+                "ru": "Назвать его именем с клановой катушки: Тамар."
+              },
+              "reply": {
+                "en": "The wind drops to a breeze and lifts the spool out of your hands, very gently.",
+                "ru": "Ветер стихает до бриза и очень бережно поднимает катушку из твоих рук."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Shout into it.",
+                "ru": "Кричать в него."
+              },
+              "reply": {
+                "en": "It shouts back.",
+                "ru": "Он кричит в ответ."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_060",
+      "haven": false,
+      "masters": [],
+      "stratum": "hanging_isles"
+    },
+    {
+      "floor": 61,
+      "name": {
+        "en": "Burnt Stacks",
+        "ru": "Сгоревшие стеллажи"
+      },
+      "intro": {
+        "en": "Shelves of burnt books. The ash is still warm. Things made of it walk between the stacks.",
+        "ru": "Полки сгоревших книг. Пепел ещё тёплый. Между стеллажами ходит то, что из него сделано."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 3,
+        "rule": "untouched",
+        "max_hits": 5
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 62,
+      "name": {
+        "en": "The Reading Room",
+        "ru": "Читальный зал"
+      },
+      "intro": {
+        "en": "The Quiet Order allows no noise here. Fight without dashing: the scuff of boots wakes the librarians.",
+        "ru": "Тихий орден не допускает здесь шума. Дерись без рывков: шарканье будит библиотекарей."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_dash",
+        "waves": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 63,
+      "name": {
+        "en": "The Index",
+        "ru": "Указатель"
+      },
+      "intro": {
+        "en": "A book as long as a road, with every name the Loom has ever woven. Your name is in it, many times.",
+        "ru": "Книга длиной с дорогу, в ней каждое имя, которое когда-либо соткал Стан. Твоё имя там много раз."
+      },
+      "kind": "sigils",
+      "type": "hidden",
+      "params": {
+        "count": 5,
+        "guards": false
+      },
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "index_shard"
+      },
+      "event": "ev_index",
+      "after": "ev_index_after",
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 64,
+      "name": {
+        "en": "The Catalogue Runes",
+        "ru": "Каталожные руны"
+      },
+      "intro": {
+        "en": "A librarian's catalogue in runes. The Quiet Order echoes every reading.",
+        "ru": "Библиотечный каталог в рунах. Тихий орден повторяет каждое чтение."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 6,
+        "rule": "echo"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 65,
+      "name": {
+        "en": "The Quiet Order",
+        "ru": "Тихий орден"
+      },
+      "intro": {
+        "en": "Monks who copy what burns. Vey the Last Scribe and Ysolde the Cartographer live among them. The librarian asks for the shelf mark.",
+        "ru": "Монахи, переписывающие то, что горит. Среди них живут Вей, Последний писец, и Изольда-картограф. Библиотекарь спрашивает шифр полки."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Librarian",
+          "ru": "Библиотекарь"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Copyist",
+              "ru": "Переписчик"
+            },
+            "line": {
+              "en": "Shelf marks are a letter and a number.",
+              "ru": "Шифр — буква и число."
+            }
+          },
+          {
+            "name": {
+              "en": "Novice",
+              "ru": "Послушник"
+            },
+            "line": {
+              "en": "The letter is the first letter of 'Loom'.",
+              "ru": "Буква — первая буква слова «Loom», Стан."
+            }
+          },
+          {
+            "name": {
+              "en": "Blind monk",
+              "ru": "Слепой монах"
+            },
+            "line": {
+              "en": "The number is how many Artefacts there are. Not the Hearts, the Artefacts.",
+              "ru": "Число — сколько всего Артефактов. Не Сердец, Артефактов."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "L-2.",
+            "ru": "L-2."
+          },
+          {
+            "en": "L-9.",
+            "ru": "L-9."
+          },
+          {
+            "en": "A-9.",
+            "ru": "A-9."
+          },
+          {
+            "en": "L-10.",
+            "ru": "L-10."
+          }
+        ],
+        "answer": 1
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_065",
+      "haven": true,
+      "masters": [
+        "vey",
+        "ysolde"
+      ],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 66,
+      "name": {
+        "en": "The Censor's Clerk",
+        "ru": "Писец Цензора"
+      },
+      "intro": {
+        "en": "A clerk of the Censor guards the stair. His ink burns blades. Only techniques reach him.",
+        "ru": "Лестницу стережёт писец Цензора. Его чернила жгут клинки. Достают до него только техники."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "wraith",
+        "ward": "skills"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 67,
+      "name": {
+        "en": "The Unlit Wing",
+        "ru": "Неосвещённое крыло"
+      },
+      "intro": {
+        "en": "A wing of the Archive where lamps are forbidden. The Order hid reading lanterns anyway.",
+        "ru": "Крыло Архива, где лампы запрещены. Орден всё равно спрятал там лампы для чтения."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 5,
+        "radius": 180
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 68,
+      "name": {
+        "en": "The Thousand Second Test",
+        "ru": "Испытание тысячи секунд"
+      },
+      "intro": {
+        "en": "Vey's students sit here and keep two balances at once: breath and pulse.",
+        "ru": "Ученики Вея сидят здесь и держат два равновесия сразу: дыхание и пульс."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "meditation",
+        "score": 65,
+        "difficulty": 3,
+        "variant": "twofold"
+      },
+      "secret": {
+        "type": "no_mistakes",
+        "lore": "nine_artefacts"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 69,
+      "name": {
+        "en": "The Forger",
+        "ru": "Подделыватель"
+      },
+      "intro": {
+        "en": "Someone in the Archive forges entries in the Index. Three copyists work on the volume with your name.",
+        "ru": "Кто-то в Архиве подделывает записи в Указателе. Над томом с твоим именем работают трое переписчиков."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Copyist Arn",
+              "ru": "Переписчик Арн"
+            },
+            "line": {
+              "en": "I copy in black ink only. The Order forbids any other.",
+              "ru": "Я пишу только чёрными чернилами. Орден запрещает другие."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Copyist Mae",
+              "ru": "Переписчица Мэй"
+            },
+            "line": {
+              "en": "Black ink, always. The forged lines are in brown ink, I saw them.",
+              "ru": "Всегда чёрными. Поддельные строки — коричневыми, я видела."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Copyist Brenn",
+              "ru": "Переписчик Бренн"
+            },
+            "line": {
+              "en": "I never saw the forged lines. Shame about your name, though: struck out three times, page four hundred.",
+              "ru": "Поддельных строк я не видел. Жаль только твоё имя: вычеркнуто трижды, страница четыреста."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "forger_caught"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 70,
+      "name": {
+        "en": "The Censor",
+        "ru": "Цензор"
+      },
+      "intro": {
+        "en": "The Censor strikes names from the Index so that the Loom forgets them. Yours is next on his list.",
+        "ru": "Цензор вычёркивает имена из Указателя, чтобы Стан их забыл. Твоё — следующее в его списке."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "censor",
+          "name": {
+            "en": "The Censor",
+            "ru": "Цензор"
+          },
+          "sprite": "knight",
+          "dtype": "shadow",
+          "hp_mult": 11,
+          "dmg_mult": 1.6,
+          "phases": [
+            {
+              "threshold": 0.6,
+              "name": {
+                "en": "Red Ink",
+                "ru": "Красные чернила"
+              }
+            },
+            {
+              "threshold": 0.3,
+              "name": {
+                "en": "Blank Page",
+                "ru": "Чистая страница"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:index_read",
+          "title": {
+            "en": "The Censor's list",
+            "ru": "Список Цензора"
+          },
+          "flag": "censor_stopped",
+          "options": [
+            {
+              "text": {
+                "en": "Read your own name aloud. It is on your list too.",
+                "ru": "Прочти вслух своё имя. Оно тоже в твоём списке."
+              },
+              "reply": {
+                "en": "He reads it. He keeps reading it. He puts the pen down.",
+                "ru": "Он читает его. Читает снова и снова. Он кладёт перо."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Strike mine, then.",
+                "ru": "Тогда вычеркни моё."
+              },
+              "reply": {
+                "en": "He tries. The ink will not take.",
+                "ru": "Он пытается. Чернила не ложатся."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_070",
+      "haven": false,
+      "masters": [],
+      "stratum": "archive_of_ash"
+    },
+    {
+      "floor": 71,
+      "name": {
+        "en": "The Upside-Down Gate",
+        "ru": "Перевёрнутые ворота"
+      },
+      "intro": {
+        "en": "You walk on the ceiling of a kingdom. Its soldiers march below your feet and then turn to face you.",
+        "ru": "Ты идёшь по потолку королевства. Его солдаты маршируют под твоими ногами, а потом поворачиваются к тебе."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 4,
+        "rule": "no_skills"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 72,
+      "name": {
+        "en": "The Court of Questions",
+        "ru": "Суд вопросов"
+      },
+      "intro": {
+        "en": "Three judges, three doors. One judge always lies. The kingdom calls this justice.",
+        "ru": "Три судьи, три двери. Один судья всегда лжёт. Королевство называет это правосудием."
+      },
+      "kind": "liar",
+      "type": "logic",
+      "params": {},
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 73,
+      "name": {
+        "en": "The War Table",
+        "ru": "Военный стол"
+      },
+      "intro": {
+        "en": "A general hanging upside down offers a game of war. Beat him and he shows you the stair.",
+        "ru": "Генерал, висящий вниз головой, предлагает сыграть в войну. Обыграй его — он покажет лестницу."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "tactics",
+        "score": 65,
+        "difficulty": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 74,
+      "name": {
+        "en": "The Untouched Guard",
+        "ru": "Неприкасаемая стража"
+      },
+      "intro": {
+        "en": "Royal guards duel by the old rule: whoever is touched three times loses.",
+        "ru": "Королевская стража дерётся по старому правилу: кого коснулись трижды — проиграл."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "untouched",
+        "waves": 3,
+        "max_hits": 3
+      },
+      "secret": {
+        "type": "untouched",
+        "relic": "inverted_crown_pin"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 75,
+      "name": {
+        "en": "The Exiles' Cellar",
+        "ru": "Подвал изгнанников"
+      },
+      "intro": {
+        "en": "Those the kingdom judged guilty live here, right way up. Their gate-keeper asks for the kingdom's sentence.",
+        "ru": "Те, кого королевство признало виновными, живут здесь, головой вверх. Их привратник спрашивает приговор королевства."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Exiles' gate-keeper",
+          "ru": "Привратник изгнанников"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Exiled knight",
+              "ru": "Изгнанный рыцарь"
+            },
+            "line": {
+              "en": "The sentence always starts with 'Up'.",
+              "ru": "Приговор всегда начинается со слова «Вверх»."
+            }
+          },
+          {
+            "name": {
+              "en": "Exiled cook",
+              "ru": "Изгнанный повар"
+            },
+            "line": {
+              "en": "It isn't death. The kingdom doesn't kill. It turns people over.",
+              "ru": "Это не смерть. Королевство не убивает. Оно переворачивает людей."
+            }
+          },
+          {
+            "name": {
+              "en": "Exiled child",
+              "ru": "Изгнанный ребёнок"
+            },
+            "line": {
+              "en": "They told me: 'Up is down for you now.'",
+              "ru": "Мне сказали: «Теперь для тебя верх — это низ»."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "Down is death.",
+            "ru": "Вниз — смерть."
+          },
+          {
+            "en": "Up is down for you now.",
+            "ru": "Теперь для тебя верх — это низ."
+          },
+          {
+            "en": "Up to the gallows.",
+            "ru": "Вверх, на виселицу."
+          },
+          {
+            "en": "Up is death.",
+            "ru": "Вверх — смерть."
+          }
+        ],
+        "answer": 1
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_075",
+      "haven": true,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 76,
+      "name": {
+        "en": "The King's Champion",
+        "ru": "Королевский поборник"
+      },
+      "intro": {
+        "en": "The champion's armour bends every blow except one struck from behind, where the king cannot see.",
+        "ru": "Доспех поборника отводит любой удар, кроме нанесённого сзади, где король не видит."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "knight",
+        "ward": "back"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 77,
+      "name": {
+        "en": "The Mirror Hall",
+        "ru": "Зеркальный зал"
+      },
+      "intro": {
+        "en": "Runes in a hall of mirrors. Everything here is reflected, including the order.",
+        "ru": "Руны в зеркальном зале. Здесь всё отражено, и порядок тоже."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 7,
+        "rule": "mirror"
+      },
+      "secret": {
+        "type": "statue",
+        "lore": "inverted_king",
+        "seconds": 8
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 78,
+      "name": {
+        "en": "The Dungeon Above",
+        "ru": "Темница наверху"
+      },
+      "intro": {
+        "en": "The kingdom's dungeon is at the top, of course. No light. Find the jailers' lamps.",
+        "ru": "Темница королевства, разумеется, наверху. Света нет. Найди лампы тюремщиков."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 5,
+        "radius": 210
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 79,
+      "name": {
+        "en": "The Siege",
+        "ru": "Осада"
+      },
+      "intro": {
+        "en": "The kingdom is besieged by its own reflection. Hold the wall until the siege lifts.",
+        "ru": "Королевство осаждает его собственное отражение. Держи стену, пока осаду не снимут."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 60,
+        "every": 3.0,
+        "cap": 8,
+        "drain": 0.0
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 80,
+      "name": {
+        "en": "The Crowned Reflection",
+        "ru": "Коронованное отражение"
+      },
+      "intro": {
+        "en": "On the throne sits someone with your face and a crown. It is what you become in one of your endings.",
+        "ru": "На троне сидит кто-то с твоим лицом и в короне. Это то, кем ты становишься в одной из своих концовок."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "crowned_reflection",
+          "name": {
+            "en": "The Crowned Reflection",
+            "ru": "Коронованное отражение"
+          },
+          "sprite": "knight",
+          "dtype": "holy",
+          "hp_mult": 11,
+          "dmg_mult": 1.65,
+          "phases": [
+            {
+              "threshold": 0.6,
+              "name": {
+                "en": "Royal Decree",
+                "ru": "Королевский указ"
+              }
+            },
+            {
+              "threshold": 0.3,
+              "name": {
+                "en": "Usurper",
+                "ru": "Узурпатор"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "endings_seen >= 3",
+          "title": {
+            "en": "The reflection waits",
+            "ru": "Отражение ждёт"
+          },
+          "flag": "crown_refused",
+          "options": [
+            {
+              "text": {
+                "en": "I have worn that crown. It did not save anyone.",
+                "ru": "Я носил эту корону. Она никого не спасла."
+              },
+              "reply": {
+                "en": "The reflection takes the crown off and offers it to you. You do not take it. It fades.",
+                "ru": "Отражение снимает корону и протягивает тебе. Ты не берёшь. Оно бледнеет."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Give me the crown.",
+                "ru": "Отдай мне корону."
+              },
+              "reply": {
+                "en": "It laughs with your voice.",
+                "ru": "Оно смеётся твоим голосом."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_080",
+      "haven": false,
+      "masters": [],
+      "stratum": "inverted_kingdom"
+    },
+    {
+      "floor": 81,
+      "name": {
+        "en": "The Singing Hall",
+        "ru": "Поющий зал"
+      },
+      "intro": {
+        "en": "An empty hall that sings in a voice like many people at once. Shadows come out of the song.",
+        "ru": "Пустой зал поёт голосом, похожим на многих людей сразу. Из песни выходят тени."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 4,
+        "rule": "no_potions"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 82,
+      "name": {
+        "en": "The Unwalked Hall",
+        "ru": "Нехоженый зал"
+      },
+      "intro": {
+        "en": "Nobody has walked here in centuries. Do not use your techniques: the hall eats them.",
+        "ru": "Здесь веками никто не ходил. Не используй техники: зал их съедает."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_skills",
+        "waves": 3
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 83,
+      "name": {
+        "en": "The Wardens' Ward",
+        "ru": "Обереги Стражей"
+      },
+      "intro": {
+        "en": "The Wardens of the Loom test every climber in the dark. Light the old lamps.",
+        "ru": "Стражи Стана испытывают каждого восходящего в темноте. Зажги старые лампы."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 5,
+        "radius": 170
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 84,
+      "name": {
+        "en": "The Warden's Circuit",
+        "ru": "Схема стража"
+      },
+      "intro": {
+        "en": "A circuit of runes that turns as you trace it. Only those who remember can pass.",
+        "ru": "Схема рун, которая поворачивается, пока ты её чертишь. Пройдут только те, кто помнит."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "rune_circuit",
+        "score": 70,
+        "difficulty": 4,
+        "variant": "unstable"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 85,
+      "name": {
+        "en": "The Last Hearth",
+        "ru": "Последний очаг"
+      },
+      "intro": {
+        "en": "The Wardens of the Loom keep the last warm room in the Tower. Their elder asks why you climb.",
+        "ru": "Стражи Стана держат последнюю тёплую комнату в Башне. Их старший спрашивает, зачем ты поднимаешься."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Elder Warden",
+          "ru": "Старший страж"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Young Warden",
+              "ru": "Молодой страж"
+            },
+            "line": {
+              "en": "He doesn't want a reason. He wants the true one, and the true one is short.",
+              "ru": "Ему не нужна причина. Ему нужна настоящая, а настоящая — короткая."
+            }
+          },
+          {
+            "name": {
+              "en": "Old Warden",
+              "ru": "Старый страж"
+            },
+            "line": {
+              "en": "Climbers who say 'to win' are sent back down. Winning is what the Loom wants.",
+              "ru": "Тех, кто говорит «чтобы победить», отправляют вниз. Победы хочет Стан."
+            }
+          },
+          {
+            "name": {
+              "en": "Cook",
+              "ru": "Повар"
+            },
+            "line": {
+              "en": "He likes the ones who climb to end something, not to start something.",
+              "ru": "Ему нравятся те, кто поднимается, чтобы что-то закончить, а не начать."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "To win.",
+            "ru": "Чтобы победить."
+          },
+          {
+            "en": "To become the new anchor.",
+            "ru": "Чтобы стать новым якорем."
+          },
+          {
+            "en": "To end it.",
+            "ru": "Чтобы это закончить."
+          },
+          {
+            "en": "Because the Registry told me to, and because I owe the dead an explanation.",
+            "ru": "Потому что так велел Реестр и потому что я должен мёртвым объяснение."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_085",
+      "haven": true,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 86,
+      "name": {
+        "en": "The Echo Choir",
+        "ru": "Хор эха"
+      },
+      "intro": {
+        "en": "The choir sings a phrase and waits. Repeat it in runes.",
+        "ru": "Хор поёт фразу и ждёт. Повтори её рунами."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 7,
+        "rule": "echo"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 87,
+      "name": {
+        "en": "The Faithless Warden",
+        "ru": "Неверный страж"
+      },
+      "intro": {
+        "en": "One of the Wardens has already sold the last stair to the Hand of Ashar. Three Wardens stand at the door.",
+        "ru": "Один из Стражей уже продал последнюю лестницу Руке Ашара. У двери стоят трое Стражей."
+      },
+      "kind": "traitor",
+      "type": "social",
+      "params": {
+        "residents": [
+          {
+            "name": {
+              "en": "Warden Ilse",
+              "ru": "Страж Ильза"
+            },
+            "line": {
+              "en": "Corm taught me this door, and he taught Pell after me. The Hand has never set foot here.",
+              "ru": "Корм учил меня держать эту дверь, а после меня — Пелла. Рука сюда ни разу не ступала."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Warden Corm",
+              "ru": "Страж Корм"
+            },
+            "line": {
+              "en": "I have kept this door forty-one years. Every Warden here learned it from me.",
+              "ru": "Я держу эту дверь сорок один год. Каждый страж здесь учился у меня."
+            },
+            "traitor": false
+          },
+          {
+            "name": {
+              "en": "Warden Pell",
+              "ru": "Страж Пелл"
+            },
+            "line": {
+              "en": "I am the oldest here. I was at this door before both of them, forty-five years.",
+              "ru": "Я тут старший. Я был у этой двери раньше их обоих, сорок пять лет."
+            },
+            "traitor": true
+          }
+        ],
+        "flag": "warden_traitor_caught"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 88,
+      "name": {
+        "en": "The Long Note",
+        "ru": "Долгая нота"
+      },
+      "intro": {
+        "en": "The Hollow Choir holds one note for as long as you can hold out against what it calls.",
+        "ru": "Полый хор тянет одну ноту так долго, сколько ты выстоишь против того, что она зовёт."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 70,
+        "every": 2.8,
+        "cap": 9,
+        "drain": 0.0
+      },
+      "secret": {
+        "type": "no_potion",
+        "relic": "hollow_reed"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 89,
+      "name": {
+        "en": "The Duel of Breaths",
+        "ru": "Поединок дыханий"
+      },
+      "intro": {
+        "en": "A Warden who has not breathed in a century. Only a strike right after you dodge reaches him.",
+        "ru": "Страж, который не дышал сто лет. Достать его можно только ударом сразу после уклонения."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "wraith",
+        "ward": "after_dash"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 90,
+      "name": {
+        "en": "Warden Sorrow",
+        "ru": "Страж Скорбь"
+      },
+      "intro": {
+        "en": "The last Warden. She has stopped every anchor before you, and she cried for each of them.",
+        "ru": "Последний Страж. Она останавливала каждого якоря до тебя и плакала по каждому."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "warden_sorrow",
+          "name": {
+            "en": "Warden Sorrow",
+            "ru": "Страж Скорбь"
+          },
+          "sprite": "wraith",
+          "dtype": "holy",
+          "hp_mult": 12,
+          "dmg_mult": 1.7,
+          "phases": [
+            {
+              "threshold": 0.66,
+              "name": {
+                "en": "First Grief",
+                "ru": "Первое горе"
+              }
+            },
+            {
+              "threshold": 0.33,
+              "name": {
+                "en": "Last Grief",
+                "ru": "Последнее горе"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "flag:ivo_saved | flag:tide_bell_silenced",
+          "title": {
+            "en": "Sorrow listens",
+            "ru": "Скорбь слушает"
+          },
+          "flag": "sorrow_comforted",
+          "options": [
+            {
+              "text": {
+                "en": "This time someone did not die. Ask me who.",
+                "ru": "В этот раз кто-то не умер. Спроси меня кто."
+              },
+              "reply": {
+                "en": "She asks. You tell her. She stands aside and does not cry.",
+                "ru": "Она спрашивает. Ты отвечаешь. Она отходит в сторону и не плачет."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Cry for me too.",
+                "ru": "Поплачь и обо мне."
+              },
+              "reply": {
+                "en": "She already is.",
+                "ru": "Она уже плачет."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_090",
+      "haven": false,
+      "masters": [],
+      "stratum": "hollow_choir"
+    },
+    {
+      "floor": 91,
+      "name": {
+        "en": "The First Unwritten Floor",
+        "ru": "Первый ненаписанный этаж"
+      },
+      "intro": {
+        "en": "No walls, no floor, a stair made of lines of text that have not been written yet.",
+        "ru": "Ни стен, ни пола, лестница из строк, которые ещё не написаны."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "waves": 4,
+        "rule": "no_dash"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 92,
+      "name": {
+        "en": "The Blank Stair",
+        "ru": "Пустая лестница"
+      },
+      "intro": {
+        "en": "The stair forgets you as you climb. Hold on while it writes you back.",
+        "ru": "Лестница забывает тебя, пока ты поднимаешься. Держись, пока она вписывает тебя обратно."
+      },
+      "kind": "survive",
+      "type": "survival",
+      "params": {
+        "seconds": 70,
+        "every": 2.6,
+        "cap": 9,
+        "drain": 0.012,
+        "wards": 4
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 93,
+      "name": {
+        "en": "The Hundred Rewinds",
+        "ru": "Сто перемоток"
+      },
+      "intro": {
+        "en": "Runes that were activated in every cycle before this one. Their order is the order of your deaths.",
+        "ru": "Руны, которые зажигали в каждом цикле до этого. Их порядок — порядок твоих смертей."
+      },
+      "kind": "rune_order",
+      "type": "logic",
+      "params": {
+        "runes": 8,
+        "rule": "descending"
+      },
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "anchor_splinter"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 94,
+      "name": {
+        "en": "The Unwritten Duel",
+        "ru": "Ненаписанный поединок"
+      },
+      "intro": {
+        "en": "Your own shadow from a cycle you do not remember. It knows your techniques and blocks everything else.",
+        "ru": "Твоя тень из цикла, которого ты не помнишь. Она знает твои техники и блокирует всё остальное."
+      },
+      "kind": "duel",
+      "type": "combat",
+      "params": {
+        "enemy": "shadow",
+        "ward": "skills"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 95,
+      "name": {
+        "en": "The Margin",
+        "ru": "Поле страницы"
+      },
+      "intro": {
+        "en": "Where the people who did not fit the story live. Nexus waits here. The margin's keeper asks your real name.",
+        "ru": "Здесь живут те, кто не поместился в историю. Здесь ждёт Нексус. Хранитель поля спрашивает твоё настоящее имя."
+      },
+      "kind": "haven",
+      "type": "social",
+      "params": {
+        "warden": {
+          "en": "Keeper of the margin",
+          "ru": "Хранитель поля"
+        },
+        "residents": [
+          {
+            "name": {
+              "en": "Forgotten climber",
+              "ru": "Забытый восходящий"
+            },
+            "line": {
+              "en": "Not the name the Registry wrote. That one is a number.",
+              "ru": "Не то имя, что записал Реестр. То — номер."
+            }
+          },
+          {
+            "name": {
+              "en": "Nexus",
+              "ru": "Нексус"
+            },
+            "line": {
+              "en": "Not 'Ashar'. I am what is left of Ashar. You are not him.",
+              "ru": "Не «Ашар». Я — то, что осталось от Ашара. Ты не он."
+            }
+          },
+          {
+            "name": {
+              "en": "Child of the margin",
+              "ru": "Ребёнок поля"
+            },
+            "line": {
+              "en": "The name you came back with, at the gate. The one they buried.",
+              "ru": "Имя, с которым ты вернулся, у ворот. То, которое похоронили."
+            }
+          }
+        ],
+        "phrases": [
+          {
+            "en": "The Registry number.",
+            "ru": "Номер в Реестре."
+          },
+          {
+            "en": "Ashar.",
+            "ru": "Ашар."
+          },
+          {
+            "en": "The name I was buried with.",
+            "ru": "Имя, с которым меня похоронили."
+          },
+          {
+            "en": "Anchor.",
+            "ru": "Якорь."
+          }
+        ],
+        "answer": 2
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": "mem_095",
+      "haven": true,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 96,
+      "name": {
+        "en": "The Last Lanterns",
+        "ru": "Последние фонари"
+      },
+      "intro": {
+        "en": "Nothing here has ever been lit. You carry the only fire.",
+        "ru": "Здесь никогда ничего не горело. Единственный огонь несёшь ты."
+      },
+      "kind": "dark",
+      "type": "survival",
+      "params": {
+        "lanterns": 6,
+        "radius": 160
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 97,
+      "name": {
+        "en": "The Weaver's Test",
+        "ru": "Испытание ткача"
+      },
+      "intro": {
+        "en": "A circuit that grows each time you trace it, as the Loom grows each cycle.",
+        "ru": "Схема, которая растёт с каждым прочтением, как растёт Стан с каждым циклом."
+      },
+      "kind": "trial",
+      "type": "mastery",
+      "params": {
+        "minigame": "rune_circuit",
+        "score": 75,
+        "difficulty": 5,
+        "variant": "growth"
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 98,
+      "name": {
+        "en": "All Rules at Once",
+        "ru": "Все правила сразу"
+      },
+      "intro": {
+        "en": "The Tower tests everything it taught you. No potions.",
+        "ru": "Башня проверяет всё, чему научила. Без зелий."
+      },
+      "kind": "waves",
+      "type": "combat",
+      "params": {
+        "rule": "no_potions",
+        "waves": 4
+      },
+      "secret": null,
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 99,
+      "name": {
+        "en": "The Threshold of the Loom",
+        "ru": "Порог Стана"
+      },
+      "intro": {
+        "en": "Three voices from three of your past lives speak about three doors. One of you lies.",
+        "ru": "Три голоса из трёх твоих прошлых жизней говорят о трёх дверях. Один из тебя лжёт."
+      },
+      "kind": "liar",
+      "type": "logic",
+      "params": {},
+      "secret": {
+        "type": "no_mistakes",
+        "relic": "last_thread"
+      },
+      "event": null,
+      "after": null,
+      "memory": null,
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    },
+    {
+      "floor": 100,
+      "name": {
+        "en": "The Loom",
+        "ru": "Стан"
+      },
+      "intro": {
+        "en": "The Loom fills the top of the Tower. In its middle is a knot, and the knot is you.",
+        "ru": "Стан занимает вершину Башни. В его середине узел, и этот узел — ты."
+      },
+      "kind": "guardian",
+      "type": "combat",
+      "params": {
+        "guardian": {
+          "id": "the_knot",
+          "name": {
+            "en": "The Knot",
+            "ru": "Узел"
+          },
+          "sprite": "shadow",
+          "dtype": "shadow",
+          "hp_mult": 14,
+          "dmg_mult": 1.8,
+          "phases": [
+            {
+              "threshold": 0.75,
+              "name": {
+                "en": "First Thread",
+                "ru": "Первая нить"
+              }
+            },
+            {
+              "threshold": 0.5,
+              "name": {
+                "en": "Hundredth Thread",
+                "ru": "Сотая нить"
+              }
+            },
+            {
+              "threshold": 0.25,
+              "name": {
+                "en": "The Anchor's Thread",
+                "ru": "Нить якоря"
+              }
+            }
+          ],
+          "rewards": {
+            "xp": 0,
+            "gold": 0
+          }
+        },
+        "parley": {
+          "condition": "endings_seen >= 6 & relic:last_thread & flag:index_read",
+          "title": {
+            "en": "The knot",
+            "ru": "Узел"
+          },
+          "flag": "loom_unknotted",
+          "options": [
+            {
+              "text": {
+                "en": "Untie it. Not cut: untie, thread by thread, the way it was tied.",
+                "ru": "Развязать. Не разрубить: развязать, нить за нитью, так, как завязывали."
+              },
+              "reply": {
+                "en": "It takes a long time. When the last thread comes loose, the Loom stops.",
+                "ru": "Это занимает много времени. Когда последняя нить отходит, Стан останавливается."
+              },
+              "ends": true
+            },
+            {
+              "text": {
+                "en": "Cut it.",
+                "ru": "Разрубить."
+              },
+              "reply": {
+                "en": "Every cut ties a new knot.",
+                "ru": "Каждый удар завязывает новый узел."
+              },
+              "ends": false
+            }
+          ]
+        }
+      },
+      "secret": null,
+      "event": null,
+      "after": "ev_loom_after",
+      "memory": "mem_100",
+      "haven": false,
+      "masters": [],
+      "stratum": "unwritten"
+    }
+  ]
+}

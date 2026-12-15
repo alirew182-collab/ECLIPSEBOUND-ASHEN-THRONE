@@ -1,0 +1,1557 @@
+{
+  "dialogues": [
+    {
+      "dialogue_id": "d_master_odran",
+      "npc": "odran",
+      "lines": [
+        {
+          "speaker": "odran",
+          "text": {
+            "en": "Breathe out before you speak. There. Now you're listening.",
+            "ru": "Выдохни, прежде чем говорить. Вот. Теперь ты слушаешь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:odran.trust+2",
+          "next": "d_master_odran_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_odran_story",
+      "npc": "odran",
+      "lines": [
+        {
+          "speaker": "odran",
+          "text": {
+            "en": "I stopped here forty years ago. Every climber who came back down passed through my hands. Fewer every year.",
+            "ru": "Я остановился здесь сорок лет назад. Каждый, кто спускался, проходил через мои руки. С каждым годом их меньше."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:odran.trust+3, mem:odran:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_brannoch",
+      "npc": "brannoch",
+      "lines": [
+        {
+          "speaker": "brannoch",
+          "text": {
+            "en": "Another post. Stand there. Don't talk.",
+            "ru": "Ещё один столб. Встань туда. Не разговаривай."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:brannoch.trust+2",
+          "next": "d_master_brannoch_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_brannoch_story",
+      "npc": "brannoch",
+      "lines": [
+        {
+          "speaker": "brannoch",
+          "text": {
+            "en": "I had a student once who could cut a falling hair. He works for the Registry now. Smiles a lot. I don't like how he smiles.",
+            "ru": "Был у меня ученик, разрезал падающий волос. Теперь работает на Реестр. Много улыбается. Мне не нравится, как он улыбается."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:brannoch.trust+3, mem:brannoch:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_tamsin",
+      "npc": "tamsin",
+      "lines": [
+        {
+          "speaker": "tamsin",
+          "text": {
+            "en": "Mind the roots. They mind you.",
+            "ru": "Осторожно с корнями. Они осторожны с тобой."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:tamsin.trust+2",
+          "next": "d_master_tamsin_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_tamsin_story",
+      "npc": "tamsin",
+      "lines": [
+        {
+          "speaker": "tamsin",
+          "text": {
+            "en": "The first grey seed came from the top of this Tower. I carried it down in my mouth. I was nine.",
+            "ru": "Первое серое семя пришло с вершины этой Башни. Я снесла его вниз во рту. Мне было девять."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:tamsin.trust+3, mem:tamsin:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_hollin",
+      "npc": "hollin",
+      "lines": [
+        {
+          "speaker": "hollin",
+          "text": {
+            "en": "Passage is eight silver. Lessons are dearer.",
+            "ru": "Переправа — восемь серебра. Уроки дороже."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:hollin.trust+2",
+          "next": "d_master_hollin_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_hollin_story",
+      "npc": "hollin",
+      "lines": [
+        {
+          "speaker": "hollin",
+          "text": {
+            "en": "My boy rings the bell on Tide Day. Every year I tell him not to. Every year he does.",
+            "ru": "Мой сын бьёт в колокол в День прилива. Каждый год я говорю ему не делать этого. Каждый год он делает."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:hollin.trust+3, mem:hollin:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_kain",
+      "npc": "kain",
+      "lines": [
+        {
+          "speaker": "kain",
+          "text": {
+            "en": "Ah. A student. Sit, sit. Everything I tell you will be true.",
+            "ru": "А. Ученик. Садись, садись. Всё, что я скажу, будет правдой."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:kain.trust+2",
+          "next": "d_master_kain_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_kain_story",
+      "npc": "kain",
+      "lines": [
+        {
+          "speaker": "kain",
+          "text": {
+            "en": "The Choir held one note for three hundred years. I held it for one. That year I learned that people believe a confident voice. Don't.",
+            "ru": "Хор тянул одну ноту триста лет. Я тянул её год. За этот год я понял, что люди верят уверенному голосу. Не верь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:kain.trust+3, mem:kain:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_saelis",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "You are standing in my light. And you're Bronze at best. Prove otherwise or move.",
+            "ru": "Ты стоишь в моём свете. И ты в лучшем случае бронза. Докажи обратное или отойди."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:saelis.trust+2",
+          "next": "d_master_saelis_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_saelis_story",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "My grandfather is the thing burning on the fiftieth floor. Everyone here knows. Nobody says it.",
+            "ru": "Мой дед — то, что горит на пятидесятом этаже. Все здесь знают. Никто не говорит."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:saelis.trust+3, mem:saelis:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_aurel",
+      "npc": "aurel",
+      "lines": [
+        {
+          "speaker": "aurel",
+          "text": {
+            "en": "Child. You let me stop. Sit by the candle.",
+            "ru": "Дитя. Ты дал мне остановиться. Сядь у свечи."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:aurel.trust+2",
+          "next": "d_master_aurel_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_aurel_story",
+      "npc": "aurel",
+      "lines": [
+        {
+          "speaker": "aurel",
+          "text": {
+            "en": "I was like you. Three times. The third time I asked the Tower to let me guard something instead of climbing it. It agreed too fast.",
+            "ru": "Я был как ты. Трижды. В третий раз я попросил Башню дать мне что-то стеречь вместо того, чтобы восходить. Она согласилась слишком быстро."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:aurel.trust+3, mem:aurel:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_dara",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "Look who climbed. Want a lesson, or a rematch?",
+            "ru": "Смотри-ка, кто поднялся. Урок или реванш?"
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:dara.trust+2",
+          "next": "d_master_dara_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_dara_story",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "I used to work for the Hand. I quit. You don't quit the Hand, so I jumped off an isle and the Kite Clans caught me.",
+            "ru": "Я работала на Руку. Ушла. От Руки не уходят, поэтому я прыгнула с острова, и меня поймали Воздушные кланы."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:dara.trust+3, mem:dara:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_vey",
+      "npc": "vey",
+      "lines": [
+        {
+          "speaker": "vey",
+          "text": {
+            "en": "You read it. Your own name. Most cannot.",
+            "ru": "Ты прочёл. Своё имя. Большинство не может."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:vey.trust+2",
+          "next": "d_master_vey_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_vey_story",
+      "npc": "vey",
+      "lines": [
+        {
+          "speaker": "vey",
+          "text": {
+            "en": "I am one of the Ten. We built the Loom so the world would not end. We did not think about what it would cost the one who holds the knot.",
+            "ru": "Я один из Десяти. Мы построили Стан, чтобы мир не кончился. Мы не подумали, во что это обойдётся тому, кто держит узел."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:vey.trust+3, mem:vey:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_ysolde",
+      "npc": "ysolde",
+      "lines": [
+        {
+          "speaker": "ysolde",
+          "text": {
+            "en": "Floor 65, haven, east corner. You're on my map now.",
+            "ru": "Этаж 65, приют, восточный угол. Теперь ты на моей карте."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about yourself.",
+            "ru": "Расскажи о себе."
+          },
+          "result": "rel:ysolde.trust+2",
+          "next": "d_master_ysolde_story",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_master_ysolde_story",
+      "npc": "ysolde",
+      "lines": [
+        {
+          "speaker": "ysolde",
+          "text": {
+            "en": "I drew floors 91 to 99 from memory. I've never been there. I'd like to know whose memory it is.",
+            "ru": "Этажи с 91-го по 99-й я нарисовала по памяти. Я там никогда не была. Хотела бы знать, чья это память."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you for telling me.",
+            "ru": "Спасибо, что рассказал."
+          },
+          "result": "rel:ysolde.trust+3, mem:ysolde:told_story",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_corvin",
+      "npc": "corvin",
+      "lines": [
+        {
+          "speaker": "corvin",
+          "text": {
+            "en": "Friend. The Registry is proud of you. I am too.",
+            "ru": "Друг. Реестр тобой гордится. И я тоже."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "corvin",
+          "text": {
+            "en": "Climb carefully. Some of us remember how it ends.",
+            "ru": "Поднимайся осторожно. Кое-кто из нас помнит, чем это кончается."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "How does it end, Corvin?",
+            "ru": "Чем это кончается, Корвин?"
+          },
+          "result": "rel:corvin.trust+3, mem:corvin:asked_end",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I remember the gate.",
+            "ru": "Я помню ворота."
+          },
+          "result": "rel:corvin.rivalry+20, mem:corvin:remembered_gate",
+          "next": null,
+          "conditions": [
+            "flag:index_read"
+          ],
+          "lock_hint": {
+            "en": "Read the Index first.",
+            "ru": "Сначала прочти Указатель."
+          }
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_ivo",
+      "npc": "ivo",
+      "lines": [
+        {
+          "speaker": "ivo",
+          "text": {
+            "en": "You're still climbing. Good. Somebody should.",
+            "ru": "Ты всё ещё поднимаешься. Хорошо. Кто-то же должен."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Lira is waiting for you.",
+            "ru": "Лира тебя ждёт."
+          },
+          "result": "rel:ivo.trust+5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_nadira",
+      "npc": "nadira",
+      "lines": [
+        {
+          "speaker": "nadira",
+          "text": {
+            "en": "Tea? It's terrible. It's the only tea on this floor.",
+            "ru": "Чаю? Он ужасный. Другого на этом этаже нет."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Gladly.",
+            "ru": "С радостью."
+          },
+          "result": "rel:nadira.trust+3, rel:nadira.affection+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "No time.",
+            "ru": "Некогда."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_hask",
+      "npc": "hask",
+      "lines": [
+        {
+          "speaker": "hask",
+          "text": {
+            "en": "This is my rock.",
+            "ru": "Это моя скала."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I know.",
+            "ru": "Знаю."
+          },
+          "result": "rel:hask.respect+2",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "d_mirela",
+      "npc": "mirela",
+      "lines": [
+        {
+          "speaker": "mirela",
+          "text": {
+            "en": "Name, floor, rank. Then talk.",
+            "ru": "Имя, этаж, ранг. Потом говори."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Corvin Vale is Hand of Ashar.",
+            "ru": "Корвин Вейл — Рука Ашара."
+          },
+          "result": "faction:registry+5, mem:mirela:corvin_reported",
+          "next": null,
+          "conditions": [
+            "relic:corvin_seal"
+          ],
+          "lock_hint": {
+            "en": "You need proof.",
+            "ru": "Нужны доказательства."
+          }
+        },
+        {
+          "text": {
+            "en": "Nothing to report.",
+            "ru": "Докладывать нечего."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_lira_1",
+      "npc": "lira",
+      "lines": [
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "You look at me like you've seen me die. Stop it, it's creepy.",
+            "ru": "Ты смотришь на меня так, будто видел, как я умираю. Перестань, это жутко."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "...Unless you're going to tell me why.",
+            "ru": "...Если только не расскажешь почему."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm just glad you're here.",
+            "ru": "Я просто рад, что ты здесь."
+          },
+          "result": "romance:lira:interest, rel:lira.affection+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "A bad dream. Forget it.",
+            "ru": "Дурной сон. Забудь."
+          },
+          "result": "rel:lira.trust+5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_lira_2",
+      "npc": "lira",
+      "lines": [
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "Elena says you came down from the tenth floor with a gatekeeper's ledger page. Show me?",
+            "ru": "Елена говорит, ты спустился с десятого этажа со страницей из книги Привратника. Покажешь?"
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Walk with me and I'll tell you the whole climb.",
+            "ru": "Пройдись со мной, и я расскажу весь подъём."
+          },
+          "result": "romance:lira:courting, rel:lira.trust+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Maybe later.",
+            "ru": "Может, позже."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_lira_3",
+      "npc": "lira",
+      "lines": [
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "I'm not good at this. I want you to come back. Every time. And I want it to be me you come back to.",
+            "ru": "Я в этом не сильна. Я хочу, чтобы ты возвращался. Каждый раз. И чтобы возвращался ко мне."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "It will be you.",
+            "ru": "Это будешь ты."
+          },
+          "result": "romance:lira:partner",
+          "next": null,
+          "conditions": [
+            "partners == 0"
+          ]
+        },
+        {
+          "text": {
+            "en": "There is someone else. I won't hide it from you.",
+            "ru": "У меня есть другая. Я не стану это скрывать."
+          },
+          "result": "romance:lira:partner, rel:lira.trust+5",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "(Say nothing about the others.)",
+            "ru": "(Промолчать о других.)"
+          },
+          "result": "romance:lira:partner:hide",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "rel:lira.affection-5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_lira_4",
+      "npc": "lira",
+      "lines": [
+        {
+          "speaker": "lira",
+          "text": {
+            "en": "The thirtieth floor is behind you. I keep thinking: what if we didn't wait for the end of the world?",
+            "ru": "Тридцатый этаж позади. Я всё думаю: а что, если не ждать конца света?"
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Marry me. Here, in the capital, in front of Marcus.",
+            "ru": "Выходи за меня. Здесь, в столице, при Маркусе."
+          },
+          "result": "romance:lira:married, mem:lira:married",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "After the Tower.",
+            "ru": "После Башни."
+          },
+          "result": "rel:lira.affection-3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_merchant_elena_1",
+      "npc": "merchant_elena",
+      "lines": [
+        {
+          "speaker": "merchant_elena",
+          "text": {
+            "en": "You keep coming back to my stall without buying anything. I'm starting to think it isn't the potions.",
+            "ru": "Ты всё ходишь к моему прилавку и ничего не покупаешь. Я начинаю думать, что дело не в зельях."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "It isn't the potions.",
+            "ru": "Дело не в зельях."
+          },
+          "result": "romance:merchant_elena:interest, rel:merchant_elena.affection+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I was comparing prices.",
+            "ru": "Я сравнивал цены."
+          },
+          "result": "rel:merchant_elena.trust+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_merchant_elena_2",
+      "npc": "merchant_elena",
+      "lines": [
+        {
+          "speaker": "merchant_elena",
+          "text": {
+            "en": "Dinner. My house. You bring nothing, I'll know if you paid for it.",
+            "ru": "Ужин. У меня. Ничего не приноси, я узнаю, если ты за это заплатил."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll be there.",
+            "ru": "Я приду."
+          },
+          "result": "romance:merchant_elena:courting, rel:merchant_elena.trust+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I can't.",
+            "ru": "Не могу."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_merchant_elena_3",
+      "npc": "merchant_elena",
+      "lines": [
+        {
+          "speaker": "merchant_elena",
+          "text": {
+            "en": "Let's be honest, I keep books. If there's anyone else in yours, I want it written down. I can live with a lot. Not with a lie.",
+            "ru": "Давай честно, я веду книги. Если в твоих есть ещё кто-то, я хочу, чтобы это было записано. Я многое могу принять. Но не ложь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "There's only you in my books.",
+            "ru": "В моих книгах только ты."
+          },
+          "result": "romance:merchant_elena:partner",
+          "next": null,
+          "conditions": [
+            "partners == 0"
+          ]
+        },
+        {
+          "text": {
+            "en": "There is someone else. I won't hide it from you.",
+            "ru": "У меня есть другая. Я не стану это скрывать."
+          },
+          "result": "romance:merchant_elena:partner, rel:merchant_elena.trust+5",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "(Say nothing about the others.)",
+            "ru": "(Промолчать о других.)"
+          },
+          "result": "romance:merchant_elena:partner:hide",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "rel:merchant_elena.affection-5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_merchant_elena_4",
+      "npc": "merchant_elena",
+      "lines": [
+        {
+          "speaker": "merchant_elena",
+          "text": {
+            "en": "I've drawn up a contract. It has one clause.",
+            "ru": "Я составила договор. В нём один пункт."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll sign it.",
+            "ru": "Я подпишу."
+          },
+          "result": "romance:merchant_elena:married, mem:merchant_elena:married",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Let me read it first.",
+            "ru": "Дай сначала прочитать."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_dara_1",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "You fight like someone who's done this before. A lot. Buy me a drink and lie about where you learned.",
+            "ru": "Ты дерёшься как тот, кто делал это раньше. Много раз. Угости меня и соври, где научился."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Deal.",
+            "ru": "Договорились."
+          },
+          "result": "romance:dara:interest, rel:dara.affection+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I don't drink.",
+            "ru": "Я не пью."
+          },
+          "result": "rel:dara.rivalry+5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_dara_2",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "Rematch on the rope bridge. Loser carries the winner's kite for a week. Or, you know. Something else.",
+            "ru": "Реванш на верёвочном мосту. Проигравший неделю носит змея победителя. Или, знаешь. Что-нибудь другое."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Something else.",
+            "ru": "Что-нибудь другое."
+          },
+          "result": "romance:dara:courting, rel:dara.trust+8",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "The kite.",
+            "ru": "Змея."
+          },
+          "result": "rel:dara.respect+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_dara_3",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "I'm not jealous. I'm not built that way. If there are others, there are others. I just want to be one of the ones you come back to.",
+            "ru": "Я не ревнивая. Не так устроена. Есть другие — значит, есть. Я просто хочу быть одной из тех, к кому ты возвращаешься."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You will be.",
+            "ru": "Будешь."
+          },
+          "result": "romance:dara:partner",
+          "next": null,
+          "conditions": [
+            "partners == 0"
+          ]
+        },
+        {
+          "text": {
+            "en": "There is someone else. I won't hide it from you.",
+            "ru": "У меня есть другая. Я не стану это скрывать."
+          },
+          "result": "romance:dara:partner, rel:dara.trust+5",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "(Say nothing about the others.)",
+            "ru": "(Промолчать о других.)"
+          },
+          "result": "romance:dara:partner:hide",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "rel:dara.affection-5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_dara_4",
+      "npc": "dara",
+      "lines": [
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "Kite Clan weddings happen in the air. You up for that?",
+            "ru": "Свадьбы Воздушных кланов играют в воздухе. Готов?"
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tie the rope.",
+            "ru": "Вяжи верёвку."
+          },
+          "result": "romance:dara:married, mem:dara:married",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I'm scared of heights.",
+            "ru": "Я боюсь высоты."
+          },
+          "result": "rel:dara.affection-2",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_saelis_1",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "Your circuit was clean. I hate that. Sit down, I want to see you do it again.",
+            "ru": "Твоя схема была чистой. Терпеть этого не могу. Садись, хочу посмотреть ещё раз."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "For you, again.",
+            "ru": "Для тебя — ещё раз."
+          },
+          "result": "romance:saelis:interest, rel:saelis.affection+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I'm busy.",
+            "ru": "Я занят."
+          },
+          "result": "rel:saelis.respect-2",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_saelis_2",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "You didn't burn him. My grandfather. Everyone else wanted to.",
+            "ru": "Ты его не сжёг. Моего деда. Все остальные хотели."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I wanted to know who he was.",
+            "ru": "Я хотел знать, кем он был."
+          },
+          "result": "romance:saelis:courting, rel:saelis.trust+12",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_saelis_3",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "I don't share my furnace, my notes or my people. If you're mine, you're mine. Say it straight.",
+            "ru": "Я не делюсь печью, записями и своими людьми. Если ты мой, то мой. Скажи прямо."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Only yours.",
+            "ru": "Только твой."
+          },
+          "result": "romance:saelis:partner",
+          "next": null,
+          "conditions": [
+            "partners == 0"
+          ]
+        },
+        {
+          "text": {
+            "en": "There is someone else. I won't hide it from you.",
+            "ru": "У меня есть другая. Я не стану это скрывать."
+          },
+          "result": "romance:saelis:partner, rel:saelis.trust+5",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "(Say nothing about the others.)",
+            "ru": "(Промолчать о других.)"
+          },
+          "result": "romance:saelis:partner:hide",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "rel:saelis.affection-5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_saelis_4",
+      "npc": "saelis",
+      "lines": [
+        {
+          "speaker": "saelis",
+          "text": {
+            "en": "Glasswrights marry by blowing one glass together. If it cracks, it was a bad idea.",
+            "ru": "Стеклодувы женятся, выдувая одно стекло вдвоём. Если треснет — идея была плохая."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "It won't crack.",
+            "ru": "Не треснет."
+          },
+          "result": "romance:saelis:married, mem:saelis:married",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_nadira_1",
+      "npc": "nadira",
+      "lines": [
+        {
+          "speaker": "nadira",
+          "text": {
+            "en": "Sit. Terrible tea, good company. I'm the good company.",
+            "ru": "Садись. Чай ужасный, компания хорошая. Хорошая компания — это я."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I can see that.",
+            "ru": "Это видно."
+          },
+          "result": "romance:nadira:interest, rel:nadira.affection+10",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Just the tea.",
+            "ru": "Только чай."
+          },
+          "result": "rel:nadira.trust+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_nadira_2",
+      "npc": "nadira",
+      "lines": [
+        {
+          "speaker": "nadira",
+          "text": {
+            "en": "Fifty floors. Let's celebrate. I've been saving a bottle for someone who wasn't boring.",
+            "ru": "Пятьдесят этажей. Отпразднуем. Я берегла бутылку для кого-нибудь не скучного."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm honoured.",
+            "ru": "Почту за честь."
+          },
+          "result": "romance:nadira:courting, rel:nadira.trust+8",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_nadira_3",
+      "npc": "nadira",
+      "lines": [
+        {
+          "speaker": "nadira",
+          "text": {
+            "en": "In the desert a tent holds everyone who needs it. I'm not asking you to be only mine. I'm asking you to come in out of the cold.",
+            "ru": "В пустыне шатёр вмещает всех, кому нужно. Я не прошу, чтобы ты был только моим. Я прошу войти с холода."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm coming in.",
+            "ru": "Я вхожу."
+          },
+          "result": "romance:nadira:partner",
+          "next": null,
+          "conditions": [
+            "partners == 0"
+          ]
+        },
+        {
+          "text": {
+            "en": "There is someone else. I won't hide it from you.",
+            "ru": "У меня есть другая. Я не стану это скрывать."
+          },
+          "result": "romance:nadira:partner, rel:nadira.trust+5",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "(Say nothing about the others.)",
+            "ru": "(Промолчать о других.)"
+          },
+          "result": "romance:nadira:partner:hide",
+          "next": null,
+          "conditions": [
+            "partners >= 1"
+          ]
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "rel:nadira.affection-5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "r_nadira_4",
+      "npc": "nadira",
+      "lines": [
+        {
+          "speaker": "nadira",
+          "text": {
+            "en": "Floor eighty-five. I said I'd open a teahouse here. I want your name on the sign next to mine.",
+            "ru": "Восемьдесят пятый этаж. Я говорила, что открою здесь чайную. Хочу твоё имя на вывеске рядом со своим."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Paint it.",
+            "ru": "Пиши."
+          },
+          "result": "romance:nadira:married, mem:nadira:married",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Пока нет."
+          },
+          "result": "",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,9 @@ from story.story_flags import StoryFlags
 from story.routes import RouteManager
 from story.endings import EndingManager
 from story.secret_journal import SecretJournal
+from progression.rankers import Ranking
+from progression.relations import Relations
+from progression.world_state import Factions
 from story.ngplus import NGPlusSystem
 
 
@@ -65,6 +68,11 @@ class Player:
         self.ngplus = NGPlusSystem()
         # Data of the removed story/mechanics.py systems from old saves, kept unchanged.
         self.legacy_mechanics = {}
+        # 0.11: people, climber rank, factions; notes waiting to be shown as notifications
+        self.relations = Relations()
+        self.ranking = Ranking()
+        self.factions = Factions()
+        self.pending_notes = []
         self._initialize_class(class_name)
         self.skill_tree = SkillTree(class_name, os.path.join(data_path, "skills.json"))
         self.skill_tree.build_for_class(class_name)
@@ -143,7 +151,15 @@ class Player:
         syn = getattr(self, "synergies", None)
         if syn:
             total += syn.get_active_bonuses().get(stat, 0)
+        if getattr(self, "story_flags", None) is not None:
+            from progression import relics
+            total += relics.bonus(self, stat)
         return total
+
+    def practice(self, skill, field):
+        """A technique hit an enemy: mastery grows with use (progression/techniques.py)."""
+        from progression import techniques
+        techniques.practice(self, skill, field)
 
     def attr(self, name):
         return self.stats.attr(name)
@@ -349,6 +365,9 @@ class Player:
             "secret_journal": self.secret_journal.as_dict(),
             "ngplus": self.ngplus.as_dict(),
             "mechanics": self.legacy_mechanics,
+            "relations": self.relations.as_dict(),
+            "ranking": self.ranking.as_dict(),
+            "factions": self.factions.as_dict(),
         }
 
     @classmethod
@@ -391,4 +410,8 @@ class Player:
         # variables world_corruption, ancient_truth, hidden_reputation and timeline_stability to 0/100.
         mechanics = data.get("mechanics")
         player.legacy_mechanics = mechanics if isinstance(mechanics, dict) else {}
+        # saves before 0.11 have none of these: they start empty
+        player.relations = Relations.from_dict(data.get("relations"))
+        player.ranking = Ranking.from_dict(data.get("ranking"))
+        player.factions = Factions.from_dict(data.get("factions"))
         return player

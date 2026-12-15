@@ -62,6 +62,11 @@ STATE_NG_PLUS = "ng_plus"
 STATE_LANGUAGE = "language_select"
 STATE_SHOP = "shop"
 STATE_GAME_OVER = "game_over"
+STATE_TRAINING = "training"
+STATE_MASTER = "master"
+STATE_TOWER_MAP = "tower_map"
+STATE_CODEX = "codex"
+STATE_ARTS = "arts"
 
 # Attribute names
 ATTRIBUTES = ["STR", "AGI", "VIT", "INT", "WIS", "LUCK"]

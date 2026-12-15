@@ -1,0 +1,244 @@
+{
+  "factions": {
+    "registry": {
+      "name": {
+        "en": "Registry of Climbers",
+        "ru": "Реестр восходящих"
+      },
+      "leader": "mirela",
+      "description": {
+        "en": "Writes down every climber, ranks them, sells contracts.",
+        "ru": "Записывает каждого восходящего, присваивает ранги, продаёт контракты."
+      },
+      "history": {
+        "en": "Founded by the Ten after the Eclipse to count who went up and who came down. Now it counts money too.",
+        "ru": "Основан Десятью после Затмения, чтобы считать, кто ушёл наверх и кто спустился. Теперь считает и деньги."
+      },
+      "goal": {
+        "en": "Keep the Tower open and the climbers paying.",
+        "ru": "Держать Башню открытой, а восходящих — платящими."
+      },
+      "enemies": [
+        "hand_of_ashar",
+        "cult_of_deep"
+      ],
+      "join": "rank >= 1",
+      "join_standing": 15
+    },
+    "hand_of_ashar": {
+      "name": {
+        "en": "The Hand of Ashar",
+        "ru": "Рука Ашара"
+      },
+      "leader": "corvin",
+      "description": {
+        "en": "The Registry's secret enforcers. They kill anchors who get too close to the Loom.",
+        "ru": "Тайные исполнители Реестра. Убивают якорей, которые подходят слишком близко к Стану."
+      },
+      "history": {
+        "en": "Formed when the first anchor, Ashar, went mad. They swore no anchor would reach the top again.",
+        "ru": "Созданы, когда первый якорь, Ашар, сошёл с ума. Они поклялись, что ни один якорь больше не дойдёт до вершины."
+      },
+      "goal": {
+        "en": "Keep the cycle turning. A loop is safer than an ending.",
+        "ru": "Чтобы цикл продолжался. Петля безопаснее конца."
+      },
+      "enemies": [
+        "registry",
+        "wardens_of_loom"
+      ],
+      "join": "flag:index_read & !flag:corvin_exposed",
+      "join_standing": 30
+    },
+    "cult_of_deep": {
+      "name": {
+        "en": "Cult of the Deep",
+        "ru": "Культ Глубин"
+      },
+      "leader": "ivo",
+      "description": {
+        "en": "They pray to the water under the Tower and want the seal on Ashron broken.",
+        "ru": "Молятся воде под Башней и хотят, чтобы печать на Ашроне пала."
+      },
+      "history": {
+        "en": "Drowned climbers' families who decided the Tower owed them. Ivo joined them after his sister died.",
+        "ru": "Семьи утонувших восходящих, решившие, что Башня им должна. Иво пришёл к ним после смерти сестры."
+      },
+      "goal": {
+        "en": "Let the ash take everything, so nobody climbs again.",
+        "ru": "Чтобы пепел забрал всё и больше никто не поднимался."
+      },
+      "enemies": [
+        "registry",
+        "brine_compact"
+      ],
+      "join": "flag:ivo_cult",
+      "join_standing": 25
+    },
+    "brine_compact": {
+      "name": {
+        "en": "Brine Compact",
+        "ru": "Солёный договор"
+      },
+      "leader": "hollin",
+      "description": {
+        "en": "Boat people of the Drowned Stair. They sell passage and remember every debt.",
+        "ru": "Лодочники Затопленной лестницы. Продают переправу и помнят каждый долг."
+      },
+      "history": {
+        "en": "Climbers who got stuck on the flooded floors and stayed. Third generation now.",
+        "ru": "Восходящие, застрявшие на затопленных этажах и оставшиеся там. Уже третье поколение."
+      },
+      "goal": {
+        "en": "Keep the water calm and the toll paid.",
+        "ru": "Чтобы вода была спокойной, а пошлина — уплаченной."
+      },
+      "enemies": [
+        "cult_of_deep"
+      ],
+      "join": "floor >= 25",
+      "join_standing": 20
+    },
+    "seedwardens": {
+      "name": {
+        "en": "Seedwardens",
+        "ru": "Хранители Семян"
+      },
+      "leader": "tamsin",
+      "description": {
+        "en": "Keepers of the Grey Orchard. Slow to trust, never forget a cut branch.",
+        "ru": "Хранители Серого сада. Медленно доверяют, не забывают ни одной срезанной ветки."
+      },
+      "history": {
+        "en": "They planted the orchard from seeds carried out of the old sun's last summer.",
+        "ru": "Они вырастили сад из семян, вынесенных из последнего лета старого солнца."
+      },
+      "goal": {
+        "en": "Keep the last living things of the old world alive.",
+        "ru": "Сохранить последнее живое из старого мира."
+      },
+      "enemies": [],
+      "join": "flag:orchard_spared",
+      "join_standing": 20
+    },
+    "hour_choir": {
+      "name": {
+        "en": "Hour Choir",
+        "ru": "Часовой хор"
+      },
+      "leader": "kain",
+      "description": {
+        "en": "Singers who stopped every clock in the Clockless City.",
+        "ru": "Певцы, остановившие все часы в Городе без часов."
+      },
+      "history": {
+        "en": "They believe a stopped minute cannot end badly. Kain left them and still lives in their cellar.",
+        "ru": "Верят, что остановленная минута не может кончиться плохо. Каин ушёл от них и всё ещё живёт в их подвале."
+      },
+      "goal": {
+        "en": "Hold the moment still forever.",
+        "ru": "Держать мгновение неподвижным вечно."
+      },
+      "enemies": [
+        "quiet_order"
+      ],
+      "join": "flag:choir_released | rel:kain.trust >= 30",
+      "join_standing": 20
+    },
+    "glasswrights": {
+      "name": {
+        "en": "Glasswrights",
+        "ru": "Стеклодувы"
+      },
+      "leader": "saelis",
+      "description": {
+        "en": "Furnace guild of Ember Reach. Their lenses show lies as smoke.",
+        "ru": "Печная гильдия Тлеющего предела. Их линзы показывают ложь дымом."
+      },
+      "history": {
+        "en": "Aurel the healer founded them; the Tower made him their guardian and they never forgave it.",
+        "ru": "Их основал лекарь Аурел; Башня сделала его стражем, и они ей этого не простили."
+      },
+      "goal": {
+        "en": "Get Aurel back.",
+        "ru": "Вернуть Аурела."
+      },
+      "enemies": [
+        "hand_of_ashar"
+      ],
+      "join": "rank >= 2",
+      "join_standing": 20
+    },
+    "kite_clans": {
+      "name": {
+        "en": "Kite Clans",
+        "ru": "Воздушные кланы"
+      },
+      "leader": "dara",
+      "description": {
+        "en": "Flyers of the Hanging Isles. Loyal to the rope, not to any lord.",
+        "ru": "Лётчики Висячих островов. Верны верёвке, а не господам."
+      },
+      "history": {
+        "en": "They lost the name of their wind a century ago and have been searching for it since.",
+        "ru": "Столетие назад потеряли имя своего ветра и с тех пор его ищут."
+      },
+      "goal": {
+        "en": "Name the wind again.",
+        "ru": "Снова назвать ветер."
+      },
+      "enemies": [],
+      "join": "floor >= 55",
+      "join_standing": 20
+    },
+    "quiet_order": {
+      "name": {
+        "en": "Quiet Order",
+        "ru": "Тихий орден"
+      },
+      "leader": "vey",
+      "description": {
+        "en": "Monks who copy what burns in the Archive of Ash.",
+        "ru": "Монахи, переписывающие то, что горит в Пепельном архиве."
+      },
+      "history": {
+        "en": "Vey is the last of the original scribes. He has copied the Index three hundred times.",
+        "ru": "Вей — последний из первых писцов. Он переписал Указатель триста раз."
+      },
+      "goal": {
+        "en": "Keep the truth readable.",
+        "ru": "Чтобы правду можно было прочесть."
+      },
+      "enemies": [
+        "hour_choir",
+        "hand_of_ashar"
+      ],
+      "join": "flag:index_read",
+      "join_standing": 20
+    },
+    "wardens_of_loom": {
+      "name": {
+        "en": "Wardens of the Loom",
+        "ru": "Стражи Стана"
+      },
+      "leader": "sorrow",
+      "description": {
+        "en": "They keep the last stair and decide who reaches the Loom.",
+        "ru": "Держат последнюю лестницу и решают, кто дойдёт до Стана."
+      },
+      "history": {
+        "en": "The Ten's own guards. Few are left; one has been bought.",
+        "ru": "Собственная стража Десяти. Осталось немного; одного купили."
+      },
+      "goal": {
+        "en": "Let only someone who wants to end the cycle reach the top.",
+        "ru": "Пропустить наверх только того, кто хочет закончить цикл."
+      },
+      "enemies": [
+        "hand_of_ashar"
+      ],
+      "join": "floor >= 85",
+      "join_standing": 25
+    }
+  }
+}

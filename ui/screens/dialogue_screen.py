@@ -10,7 +10,7 @@ import math
 import pygame
 
 from config import COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, \
-    STATE_BOSS_SCREEN, STATE_SHOP
+    STATE_BOSS_SCREEN, STATE_MASTER, STATE_SHOP
 from engine import art, session
 from localization.localization_manager import loc_text, safe_format, t
 from story import content, director
@@ -64,6 +64,8 @@ class DialogueScreen(BaseScreen):
     # ------------------------------------------------------------ flow
     def on_enter(self):
         self.npc_id = self.game.pending_dialogue
+        scene = getattr(self.game, "pending_dialogue_id", None)  # a scripted scene (Tower events, memories)
+        self.game.pending_dialogue_id = None
         self.actions = []
         self.consequences = []
         self.log = []
@@ -71,7 +73,7 @@ class DialogueScreen(BaseScreen):
         self.show_log = False
         self.speaker = None
         self.time = 0.0
-        self._open(director.dialogue_for_npc(self.player, self.npc_id))
+        self._open(scene or director.dialogue_for_npc(self.player, self.npc_id))
 
     def _open(self, dialogue_id):
         self.dialogue = content.dialogues().get(dialogue_id) if dialogue_id else None
@@ -176,6 +178,9 @@ class DialogueScreen(BaseScreen):
         elif "open_tower" in self.actions:
             self.game.arena_request = {"mode": "tower"}
             self.state_machine.replace(STATE_BOSS_SCREEN)
+        elif any(a.startswith("open_master:") for a in self.actions):
+            self.game.master_request = next(a for a in self.actions if a.startswith("open_master:"))[12:]
+            self.state_machine.replace(STATE_MASTER)
         else:
             self.state_machine.pop()
 
@@ -389,7 +394,8 @@ class DialogueScreen(BaseScreen):
             if choice.get("_locked"):
                 ending = next((e for e in content.load("story_endings").get("endings", [])
                                if e["ending_id"] == choice.get("locked_ending")), {})
-                self.ui.draw_text(surface, t("dialogue.locked", hint=self._text(ending.get("secret_hint"))),
+                hint = choice.get("lock_hint") or ending.get("secret_hint")
+                self.ui.draw_text(surface, t("dialogue.locked", hint=self._text(hint)),
                                   rect.x + 18, rect.y + 16, size=15, color=(150, 140, 135), width=rect.width - 36,
                                   max_lines=1)
                 continue

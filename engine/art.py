@@ -69,6 +69,8 @@ def has_portrait(char_id):
 def portrait(char_id, emotion="neutral", height=None):
     """Painted portrait for a character/emotion, falling back to neutral, then a silhouette."""
     emotion = emotion or "neutral"
+    from story import content  # Tower characters may reuse a painted portrait (``portrait`` in characters.json)
+    char_id = (content.characters().get(char_id) or {}).get("portrait", char_id)
     key = ("portrait", char_id, emotion, height)
     if key in _cache:
         return _cache[key]

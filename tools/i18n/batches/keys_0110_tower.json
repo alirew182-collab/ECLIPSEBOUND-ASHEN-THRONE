@@ -1,0 +1,1162 @@
+{
+ "train.kind_energy_hold": {
+  "en": "Energy control",
+  "ru": "Контроль энергии"
+ },
+ "train.howto_energy_hold": {
+  "en": "Hold Space (or hold the screen) to raise the energy, release to let it fall. Keep the level inside the green band; the band drifts and jumps.",
+  "ru": "Держи Пробел (или палец на экране), чтобы поднять энергию, отпусти — она опустится. Держи уровень в зелёной полосе; полоса плывёт и прыгает."
+ },
+ "train.tip_energy_hold": {
+  "en": "Short taps hold the level better than long presses.",
+  "ru": "Короткие нажатия держат уровень лучше длинных."
+ },
+ "train.bonus_energy_hold": {
+  "en": "Hidden bonus: you ended clean, with no mistakes, inside the band.",
+  "ru": "Скрытый бонус: ты закончил чисто, без ошибок, внутри полосы."
+ },
+ "train.kind_sword_rhythm": {
+  "en": "Sword rhythm",
+  "ru": "Ритм меча"
+ },
+ "train.howto_sword_rhythm": {
+  "en": "Press the arrow of each mark (or tap that side of the screen) when it reaches the gold line.",
+  "ru": "Нажимай стрелку каждой метки (или касайся той стороны экрана), когда она доходит до золотой черты."
+ },
+ "train.tip_sword_rhythm": {
+  "en": "Watch the line, not the marks. Strike on the line.",
+  "ru": "Смотри на черту, а не на метки. Бей по черте."
+ },
+ "train.bonus_sword_rhythm": {
+  "en": "Hidden bonus: not a single mistake.",
+  "ru": "Скрытый бонус: ни одной ошибки."
+ },
+ "train.kind_reaction_dodge": {
+  "en": "Reaction and dodge",
+  "ru": "Реакция и уклонение"
+ },
+ "train.howto_reaction_dodge": {
+  "en": "Three lanes. A red lane is about to be struck: step out of it with Left/Right (or tap the left/right half).",
+  "ru": "Три дорожки. По красной сейчас ударят: уйди с неё влево/вправо (или коснись левой/правой половины)."
+ },
+ "train.tip_reaction_dodge": {
+  "en": "Move as the colour deepens, not when it first appears.",
+  "ru": "Уходи, когда цвет густеет, а не когда он только появился."
+ },
+ "train.bonus_reaction_dodge": {
+  "en": "Hidden bonus: untouched, with five close calls.",
+  "ru": "Скрытый бонус: без единого попадания и с пятью уходами в последний миг."
+ },
+ "train.kind_rune_circuit": {
+  "en": "Rune circuit",
+  "ru": "Рунная схема"
+ },
+ "train.howto_rune_circuit": {
+  "en": "Watch the circuit light up, then trace the same nodes in order: tap them, or move with arrows and press Space.",
+  "ru": "Смотри, как загорается схема, затем пройди те же узлы по порядку: касанием или стрелками и Пробелом."
+ },
+ "train.tip_rune_circuit": {
+  "en": "Say the positions to yourself: top, right, bottom...",
+  "ru": "Проговаривай позиции: верх, право, низ..."
+ },
+ "train.bonus_rune_circuit": {
+  "en": "Hidden bonus: every circuit on the first try.",
+  "ru": "Скрытый бонус: каждая схема с первой попытки."
+ },
+ "train.kind_meditation": {
+  "en": "Meditation",
+  "ru": "Медитация"
+ },
+ "train.howto_meditation": {
+  "en": "Keep the dot in the green zone with Left/Right (or hold the left/right half). Answer the true bell (gold) with Space or a tap on it; let grey bells pass.",
+  "ru": "Держи точку в зелёной зоне стрелками (или удерживая левую/правую половину). На настоящий колокол (золотой) отвечай Пробелом или касанием; серые пропускай."
+ },
+ "train.tip_meditation": {
+  "en": "Small corrections. The drift pulls harder the further you are.",
+  "ru": "Мелкие поправки. Чем дальше точка, тем сильнее её тянет."
+ },
+ "train.bonus_meditation": {
+  "en": "Hidden bonus: no false answer, no missed bell.",
+  "ru": "Скрытый бонус: ни одного ложного ответа, ни одного пропущенного колокола."
+ },
+ "train.kind_tactics": {
+  "en": "Tactics",
+  "ru": "Тактика"
+ },
+ "train.howto_tactics": {
+  "en": "Read the opponent's intent and answer: Strike, Guard, Counter, or Break (costs focus). The opponent repeats a pattern.",
+  "ru": "Прочитай намерение противника и ответь: Удар, Защита, Контрудар или Пролом (тратит концентрацию). Противник повторяет схему."
+ },
+ "train.tip_tactics": {
+  "en": "Write the pattern down in your head. A 'strike' may be a feint.",
+  "ru": "Запоминай схему. «Удар» может оказаться финтом."
+ },
+ "train.bonus_tactics": {
+  "en": "Hidden bonus: you won taking at most one hit.",
+  "ru": "Скрытый бонус: победа, пропущено не больше одного удара."
+ },
+ "train.howto_meditation_kain": {
+  "en": "Kain's exercise. Keep your balance and listen to the bells.",
+  "ru": "Упражнение Каина. Держи равновесие и слушай колокола."
+ },
+ "train.tip_meditation_kain": {
+  "en": "Kain told you to answer every bell. Did any of them sound true?",
+  "ru": "Каин велел отвечать на каждый колокол. Хоть один звучал по-настоящему?"
+ },
+ "train.bonus_meditation_kain": {
+  "en": "Hidden bonus: you did not do what Kain said. That was the lesson.",
+  "ru": "Скрытый бонус: ты не сделал того, что сказал Каин. В этом и был урок."
+ },
+ "train.howto_meditation_twofold": {
+  "en": "Two balances: Left/Right for breath, Up/Down for pulse. Answer the true bells.",
+  "ru": "Два равновесия: влево/вправо — дыхание, вверх/вниз — пульс. Отвечай на настоящие колокола."
+ },
+ "train.howto_energy_hold_twin": {
+  "en": "Two channels: Space (or the left half) and Shift (or the right half). Keep both in their bands.",
+  "ru": "Два канала: Пробел (или левая половина) и Shift (или правая). Держи оба в своих полосах."
+ },
+ "train.howto_energy_hold_heat": {
+  "en": "Keep the energy in the band. Staying above it overheats the flow and drops it to nothing.",
+  "ru": "Держи энергию в полосе. Если долго держать выше, поток перегреется и упадёт до нуля."
+ },
+ "train.howto_sword_rhythm_feint": {
+  "en": "Strike each white mark on the line. Red marks are feints: let them pass.",
+  "ru": "Бей каждую белую метку на черте. Красные — финты: пропускай их."
+ },
+ "train.howto_sword_rhythm_mirror": {
+  "en": "Strike each mark on the line, but left and right are swapped.",
+  "ru": "Бей каждую метку на черте, но лево и право поменяны местами."
+ },
+ "train.howto_reaction_dodge_shadow": {
+  "en": "Step out of struck lanes. Flickering blows are illusions: they cannot hurt you.",
+  "ru": "Уходи с дорожек под ударом. Мерцающие удары — иллюзии: они не ранят."
+ },
+ "train.howto_rune_circuit_unstable": {
+  "en": "Trace the circuit from memory. When it goes dark the nodes start turning.",
+  "ru": "Пройди схему по памяти. Когда она гаснет, узлы начинают вращаться."
+ },
+ "train.howto_rune_circuit_growth": {
+  "en": "One circuit that grows by a node each round. Trace it all each time.",
+  "ru": "Одна схема, которая растёт на узел каждый раунд. Проходи её целиком каждый раз."
+ },
+ "train.ready": {
+  "en": "Ready...",
+  "ru": "Приготовься..."
+ },
+ "train.passed": {
+  "en": "Passed",
+  "ru": "Пройдено"
+ },
+ "train.failed": {
+  "en": "Not yet",
+  "ru": "Пока нет"
+ },
+ "train.retry": {
+  "en": "Try again",
+  "ru": "Ещё раз"
+ },
+ "train.leave": {
+  "en": "Leave",
+  "ru": "Уйти"
+ },
+ "train.status": {
+  "en": "Score {score} / {need}   Mistakes {mistakes}",
+  "ru": "Очки {score} / {need}   Ошибки {mistakes}"
+ },
+ "train.result": {
+  "en": "Score {score} (needed {need}), mistakes: {mistakes}",
+  "ru": "Очки: {score} (нужно {need}), ошибок: {mistakes}"
+ },
+ "train.bonus": {
+  "en": "Hidden bonus found!",
+  "ru": "Найден скрытый бонус!"
+ },
+ "train.overheat": {
+  "en": "Overheated!",
+  "ru": "Перегрев!"
+ },
+ "train.pressure": {
+  "en": "Pressure change",
+  "ru": "Скачок давления"
+ },
+ "train.heat": {
+  "en": "Heat",
+  "ru": "Жар"
+ },
+ "train.early": {
+  "en": "Too early",
+  "ru": "Рано"
+ },
+ "train.feint": {
+  "en": "That was a feint",
+  "ru": "Это был финт"
+ },
+ "train.wrong_dir": {
+  "en": "Wrong side",
+  "ru": "Не та сторона"
+ },
+ "train.perfect": {
+  "en": "Perfect",
+  "ru": "Точно"
+ },
+ "train.good": {
+  "en": "Good",
+  "ru": "Хорошо"
+ },
+ "train.combo": {
+  "en": "Combo {n}",
+  "ru": "Серия {n}"
+ },
+ "train.hit": {
+  "en": "Hit!",
+  "ru": "Попадание!"
+ },
+ "train.close_call": {
+  "en": "Close!",
+  "ru": "На волосок!"
+ },
+ "train.wrong_node": {
+  "en": "Wrong node",
+  "ru": "Не тот узел"
+ },
+ "train.circuit_ok": {
+  "en": "Circuit closed",
+  "ru": "Схема замкнута"
+ },
+ "train.watch": {
+  "en": "Watch...",
+  "ru": "Смотри..."
+ },
+ "train.trace": {
+  "en": "Trace: {done} / {total}",
+  "ru": "Пройдено: {done} / {total}"
+ },
+ "train.round": {
+  "en": "Round {n} of {total}",
+  "ru": "Раунд {n} из {total}"
+ },
+ "train.bell_true": {
+  "en": "True bell",
+  "ru": "Настоящий колокол"
+ },
+ "train.bell_false": {
+  "en": "False bell",
+  "ru": "Ложный колокол"
+ },
+ "train.foe_intent": {
+  "en": "Opponent: {intent}",
+  "ru": "Противник: {intent}"
+ },
+ "train.you": {
+  "en": "You: {hp}",
+  "ru": "Ты: {hp}"
+ },
+ "train.foe": {
+  "en": "Opponent: {hp}",
+  "ru": "Противник: {hp}"
+ },
+ "train.focus": {
+  "en": "Focus {n}",
+  "ru": "Концентрация {n}"
+ },
+ "train.turn": {
+  "en": "Turn {n}/{total}",
+  "ru": "Ход {n}/{total}"
+ },
+ "train.log": {
+  "en": "{intent} → {move}: dealt {dealt}, took {taken}",
+  "ru": "{intent} → {move}: нанесено {dealt}, получено {taken}"
+ },
+ "train.no_focus": {
+  "en": "No focus left",
+  "ru": "Нет концентрации"
+ },
+ "train.too_slow": {
+  "en": "Too slow: you only guarded",
+  "ru": "Слишком медленно: успел только защититься"
+ },
+ "train.intent_strike": {
+  "en": "strike",
+  "ru": "удар"
+ },
+ "train.intent_guard": {
+  "en": "guard",
+  "ru": "защита"
+ },
+ "train.intent_charge": {
+  "en": "charge",
+  "ru": "натиск"
+ },
+ "train.intent_feint": {
+  "en": "feint",
+  "ru": "финт"
+ },
+ "train.move_strike": {
+  "en": "Strike",
+  "ru": "Удар"
+ },
+ "train.move_guard": {
+  "en": "Guard",
+  "ru": "Защита"
+ },
+ "train.move_counter": {
+  "en": "Counter",
+  "ru": "Контрудар"
+ },
+ "train.move_break": {
+  "en": "Break",
+  "ru": "Пролом"
+ },
+ "master.train": {
+  "en": "Train",
+  "ru": "Тренироваться"
+ },
+ "master.learn": {
+  "en": "Learn this technique",
+  "ru": "Выучить технику"
+ },
+ "master.talk": {
+  "en": "Talk",
+  "ru": "Поговорить"
+ },
+ "master.leave": {
+  "en": "Leave",
+  "ru": "Уйти"
+ },
+ "master.teaches": {
+  "en": "Teaches:",
+  "ru": "Учит:"
+ },
+ "master.not_learned": {
+  "en": "not learned",
+  "ru": "не изучено"
+ },
+ "master.not_open": {
+  "en": "Will not teach you yet.",
+  "ru": "Пока не станет тебя учить."
+ },
+ "master.refuses": {
+  "en": "Refuses to teach you.",
+  "ru": "Отказывается тебя учить."
+ },
+ "master.not_yet": {
+  "en": "Not good enough yet: {need} needed.",
+  "ru": "Пока недостаточно: нужно {need}."
+ },
+ "master.attitude": {
+  "en": "Attitude: {attitude}",
+  "ru": "Отношение: {attitude}"
+ },
+ "master.hint": {
+  "en": "Up/Down: technique   Enter: act   Esc: back",
+  "ru": "Вверх/вниз: техника   Enter: действие   Esc: назад"
+ },
+ "req.mastery": {
+  "en": "{name}: {stage}",
+  "ru": "{name}: {stage}"
+ },
+ "req.knows": {
+  "en": "Know {name}",
+  "ru": "Знать «{name}»"
+ },
+ "req.floor": {
+  "en": "Reach floor {n}",
+  "ru": "Дойти до {n}-го этажа"
+ },
+ "req.rank": {
+  "en": "Rank: {rank}",
+  "ru": "Ранг: {rank}"
+ },
+ "req.relic": {
+  "en": "Have {name}",
+  "ru": "Иметь «{name}»"
+ },
+ "req.var": {
+  "en": "{var} at least {n}",
+  "ru": "{var} не меньше {n}"
+ },
+ "req.secret": {
+  "en": "A condition you have not discovered",
+  "ru": "Условие, которое ты ещё не раскрыл"
+ },
+ "req.rel_trust": {
+  "en": "{name} trusts you",
+  "ru": "{name} тебе доверяет"
+ },
+ "req.rel_respect": {
+  "en": "{name} respects you",
+  "ru": "{name} тебя уважает"
+ },
+ "req.rel_affection": {
+  "en": "{name} is fond of you",
+  "ru": "{name} к тебе привязана"
+ },
+ "req.rel_rivalry": {
+  "en": "Rivalry with {name}",
+  "ru": "Соперничество с {name}"
+ },
+ "req.rel_debt": {
+  "en": "{name} owes you",
+  "ru": "{name} у тебя в долгу"
+ },
+ "arts.title": {
+  "en": "Arts",
+  "ru": "Искусства"
+ },
+ "arts.recipes_title": {
+  "en": "Fusion recipes",
+  "ru": "Рецепты слияния"
+ },
+ "arts.stage_acquaintance": {
+  "en": "1 · Acquaintance",
+  "ru": "1 · Знакомство"
+ },
+ "arts.stage_first_grasp": {
+  "en": "2 · First grasp",
+  "ru": "2 · Первое понимание"
+ },
+ "arts.stage_basic_use": {
+  "en": "3 · Basic use",
+  "ru": "3 · Базовое владение"
+ },
+ "arts.stage_confident": {
+  "en": "4 · Confident use",
+  "ru": "4 · Уверенное владение"
+ },
+ "arts.stage_advanced": {
+  "en": "5 · Advanced",
+  "ru": "5 · Продвинутое"
+ },
+ "arts.stage_mastery": {
+  "en": "6 · Mastery",
+  "ru": "6 · Мастерство"
+ },
+ "arts.stage_adaptation": {
+  "en": "7 · Personal adaptation",
+  "ru": "7 · Личная адаптация"
+ },
+ "arts.stage_evolution": {
+  "en": "8 · Evolution",
+  "ru": "8 · Эволюция"
+ },
+ "arts.stage_unique_form": {
+  "en": "9 · Unique form",
+  "ru": "9 · Уникальная форма"
+ },
+ "arts.stage_up": {
+  "en": "{name}: {stage}",
+  "ru": "{name}: {stage}"
+ },
+ "arts.trained": {
+  "en": "{name}: mastery {points}",
+  "ru": "{name}: мастерство {points}"
+ },
+ "arts.adapted": {
+  "en": "{name}: hidden property revealed",
+  "ru": "{name}: раскрыто скрытое свойство"
+ },
+ "arts.learned": {
+  "en": "Learned: {name}",
+  "ru": "Изучено: {name}"
+ },
+ "arts.backlash": {
+  "en": "{a} and {b} tore each other apart. Mastery lost.",
+  "ru": "{a} и {b} разорвали друг друга. Мастерство потеряно."
+ },
+ "arts.fusion_new": {
+  "en": "New fusion: {name}",
+  "ru": "Новое слияние: {name}"
+ },
+ "arts.fusion_title": {
+  "en": "Fusion: {a} + {b}",
+  "ru": "Слияние: {a} + {b}"
+ },
+ "arts.fusion_failed": {
+  "en": "The fusion did not hold.",
+  "ru": "Слияние не удержалось."
+ },
+ "arts.fusion_nothing": {
+  "en": "Nothing happens. These two do not combine.",
+  "ru": "Ничего не происходит. Эти двое не сочетаются."
+ },
+ "arts.fusion_low_stage": {
+  "en": "Both techniques need stage 4 (Confident use).",
+  "ru": "Обеим техникам нужна 4-я ступень (уверенное владение)."
+ },
+ "arts.fusion_known": {
+  "en": "You already know what these two make.",
+  "ru": "Ты уже знаешь, что дают эти двое."
+ },
+ "arts.mark": {
+  "en": "Mark for fusion",
+  "ru": "Отметить для слияния"
+ },
+ "arts.unmark": {
+  "en": "Remove the mark",
+  "ru": "Снять отметку"
+ },
+ "arts.fuse": {
+  "en": "Fuse {a} + {b}",
+  "ru": "Слить {a} + {b}"
+ },
+ "arts.marked": {
+  "en": "Marked: {name}",
+  "ru": "Отмечено: {name}"
+ },
+ "arts.recipes": {
+  "en": "Fusion recipes",
+  "ru": "Рецепты слияния"
+ },
+ "arts.back_to_arts": {
+  "en": "Back to arts",
+  "ru": "К искусствам"
+ },
+ "arts.rank": {
+  "en": "rank {rank}",
+  "ru": "ранг {rank}"
+ },
+ "arts.hidden": {
+  "en": "Hidden property",
+  "ru": "Скрытое свойство"
+ },
+ "arts.hidden_locked": {
+  "en": "??? (reach stage 6 and earn a training exercise's hidden bonus)",
+  "ru": "??? (дойди до 6-й ступени и получи скрытый бонус в тренировке)"
+ },
+ "arts.evolution": {
+  "en": "Evolution: {name} — {cond}",
+  "ru": "Эволюция: {name} — {cond}"
+ },
+ "arts.evolved": {
+  "en": "evolved",
+  "ru": "свершилась"
+ },
+ "arts.how_to_grow": {
+  "en": "Using a technique in fights raises it to stage 4. Masters' exercises raise it to 6. Stages 7-9 need hidden bonuses, conditions and later cycles.",
+  "ru": "Применение в бою поднимает технику до 4-й ступени. Упражнения наставников — до 6-й. Ступени 7–9 требуют скрытых бонусов, условий и следующих циклов."
+ },
+ "arts.recipe_found": {
+  "en": "Found",
+  "ru": "Найдено"
+ },
+ "arts.recipe_unknown": {
+  "en": "Not yet found",
+  "ru": "Ещё не найдено"
+ },
+ "arts.none": {
+  "en": "You know no techniques yet.",
+  "ru": "Ты пока не знаешь ни одной техники."
+ },
+ "arts.no_recipes": {
+  "en": "No fusion recipe is known yet. Learn techniques from masters: a recipe shows up once you know one of its parts. Hidden recipes have to be found.",
+  "ru": "Пока не известно ни одного рецепта слияния. Учись у наставников: рецепт появляется, когда знаешь одну из его частей. Скрытые рецепты нужно найти."
+ },
+ "arts.hint": {
+  "en": "Up/Down: choose   Enter: act   Tab: recipes   Esc: back",
+  "ru": "Вверх/вниз: выбор   Enter: действие   Tab: рецепты   Esc: назад"
+ },
+ "tower.rule_no_skills": {
+  "en": "Techniques sealed",
+  "ru": "Техники запечатаны"
+ },
+ "tower.rule_no_potions": {
+  "en": "No potions",
+  "ru": "Без зелий"
+ },
+ "tower.rule_no_dash": {
+  "en": "No dashing",
+  "ru": "Без рывков"
+ },
+ "tower.rule_no_basic": {
+  "en": "Techniques only",
+  "ru": "Только техники"
+ },
+ "tower.rule_untouched": {
+  "en": "Do not get hit",
+  "ru": "Не попадайся под удары"
+ },
+ "tower.hits_left": {
+  "en": "hits left: {n}",
+  "ru": "осталось ударов: {n}"
+ },
+ "tower.fail_touched": {
+  "en": "You were hit too many times.",
+  "ru": "Тебя задели слишком много раз."
+ },
+ "tower.failed": {
+  "en": "Trial failed",
+  "ru": "Испытание провалено"
+ },
+ "tower.retry": {
+  "en": "Try the floor again",
+  "ru": "Пройти этаж заново"
+ },
+ "tower.enemies_left": {
+  "en": "Enemies: {n}",
+  "ru": "Врагов: {n}"
+ },
+ "tower.survive": {
+  "en": "Hold out: {seconds} s",
+  "ru": "Продержись: {seconds} с"
+ },
+ "tower.drain_hint": {
+  "en": "stand near a lit ward",
+  "ru": "стой у зажжённого оберега"
+ },
+ "tower.prop_ward": {
+  "en": "Ward stone",
+  "ru": "Обережный камень"
+ },
+ "tower.ward_lit": {
+  "en": "The ward is lit",
+  "ru": "Оберег зажжён"
+ },
+ "tower.prop_sigil": {
+  "en": "Mark",
+  "ru": "Метка"
+ },
+ "tower.sigil_found": {
+  "en": "Mark found. Left: {left}",
+  "ru": "Метка найдена. Осталось: {left}"
+ },
+ "tower.sigils_left": {
+  "en": "Find the hidden marks: {left} left",
+  "ru": "Найди спрятанные метки: осталось {left}"
+ },
+ "tower.prop_tablet": {
+  "en": "Tablet",
+  "ru": "Табличка"
+ },
+ "tower.runes_progress": {
+  "en": "Runes: {done} / {total}",
+  "ru": "Руны: {done} / {total}"
+ },
+ "tower.runes_solved": {
+  "en": "The runes are in order",
+  "ru": "Руны в нужном порядке"
+ },
+ "tower.runes_wrong": {
+  "en": "Wrong rune. They go dark.",
+  "ru": "Не та руна. Они гаснут."
+ },
+ "tower.rune_rule_ascending": {
+  "en": "Light the runes from the smallest number to the largest.",
+  "ru": "Зажги руны от меньшего числа к большему."
+ },
+ "tower.rune_rule_descending": {
+  "en": "Light the runes from the largest number to the smallest.",
+  "ru": "Зажги руны от большего числа к меньшему."
+ },
+ "tower.rune_rule_odd_even": {
+  "en": "Odd numbers first, smallest to largest, then the even ones the same way.",
+  "ru": "Сначала нечётные, от меньшего к большему, потом чётные так же."
+ },
+ "tower.rune_rule_echo": {
+  "en": "Watch which runes flash, then light them in the same order.",
+  "ru": "Посмотри, какие руны вспыхнут, и зажги их в том же порядке."
+ },
+ "tower.rune_rule_mirror": {
+  "en": "Watch the flashes, then light them in reverse order.",
+  "ru": "Посмотри на вспышки и зажги руны в обратном порядке."
+ },
+ "tower.prop_statue": {
+  "en": "Statue {n}",
+  "ru": "Статуя {n}"
+ },
+ "tower.prop_door": {
+  "en": "Door {n}",
+  "ru": "Дверь {n}"
+ },
+ "tower.liar_safe": {
+  "en": "Door {door} is safe.",
+  "ru": "Дверь {door} безопасна."
+ },
+ "tower.liar_unsafe": {
+  "en": "Door {door} is not safe.",
+  "ru": "Дверь {door} небезопасна."
+ },
+ "tower.liar_rule": {
+  "en": "Exactly one statue lies. Exactly one door is safe.",
+  "ru": "Лжёт ровно одна статуя. Безопасна ровно одна дверь."
+ },
+ "tower.liar_goal": {
+  "en": "Talk to the statues, then open the safe door",
+  "ru": "Выслушай статуи и открой безопасную дверь"
+ },
+ "tower.door_right": {
+  "en": "The door opens onto the stair.",
+  "ru": "Дверь открывается на лестницу."
+ },
+ "tower.door_wrong": {
+  "en": "Wrong door. Something comes out.",
+  "ru": "Не та дверь. Оттуда что-то выходит."
+ },
+ "tower.prop_altar": {
+  "en": "Altar",
+  "ru": "Алтарь"
+ },
+ "tower.trial_goal": {
+  "en": "Reach {need} points at the altar (best: {best})",
+  "ru": "Набери {need} очков у алтаря (лучшее: {best})"
+ },
+ "tower.trial_retry": {
+  "en": "{score} of {need}. Try again at the altar.",
+  "ru": "{score} из {need}. Попробуй ещё раз у алтаря."
+ },
+ "tower.trial_bonus": {
+  "en": "The altar noticed something more.",
+  "ru": "Алтарь заметил нечто большее."
+ },
+ "tower.duel_goal": {
+  "en": "Find what gets through the ward",
+  "ru": "Найди, что пробивает защиту"
+ },
+ "tower.ward_hint_skills": {
+  "en": "Plain blows do nothing. Try a technique.",
+  "ru": "Обычные удары не действуют. Попробуй технику."
+ },
+ "tower.ward_hint_after_dash": {
+  "en": "It only opens up right after you dodge.",
+  "ru": "Он открывается только сразу после твоего рывка."
+ },
+ "tower.ward_hint_back": {
+  "en": "It guards its front. Get behind it.",
+  "ru": "Он прикрывает грудь. Зайди сзади."
+ },
+ "tower.ward_hint_element": {
+  "en": "It is warded against this kind of damage.",
+  "ru": "Он защищён от такого урона."
+ },
+ "tower.listen": {
+  "en": "Listen",
+  "ru": "Выслушать"
+ },
+ "tower.accuse": {
+  "en": "Accuse",
+  "ru": "Обвинить"
+ },
+ "tower.leave_be": {
+  "en": "Leave",
+  "ru": "Отойти"
+ },
+ "tower.traitor_listen": {
+  "en": "Listen to the residents: {n} more",
+  "ru": "Выслушай жителей: ещё {n}"
+ },
+ "tower.traitor_goal": {
+  "en": "Accuse the one who lies",
+  "ru": "Обвини того, кто лжёт"
+ },
+ "tower.traitor_right": {
+  "en": "Caught. The others breathe out.",
+  "ru": "Пойман. Остальные выдыхают."
+ },
+ "tower.traitor_wrong": {
+  "en": "Wrong person. The real one runs.",
+  "ru": "Не тот человек. Настоящий бежит."
+ },
+ "tower.traitor_escaped": {
+  "en": "The traitor escaped. Someone will remember that.",
+  "ru": "Предатель ушёл. Кто-то это запомнит."
+ },
+ "tower.prop_lantern": {
+  "en": "Lantern",
+  "ru": "Фонарь"
+ },
+ "tower.lantern_lit": {
+  "en": "Lantern lit",
+  "ru": "Фонарь зажжён"
+ },
+ "tower.lanterns_left": {
+  "en": "Light the lanterns: {left} left",
+  "ru": "Зажги фонари: осталось {left}"
+ },
+ "tower.clear_dark": {
+  "en": "Clear the floor",
+  "ru": "Очисти этаж"
+ },
+ "tower.prop_warden": {
+  "en": "Warden",
+  "ru": "Привратник"
+ },
+ "tower.haven_goal": {
+  "en": "Ask the residents, then give the warden the right words",
+  "ru": "Расспроси жителей и скажи привратнику верные слова"
+ },
+ "tower.warden_ok": {
+  "en": "The warden steps aside.",
+  "ru": "Привратник отходит в сторону."
+ },
+ "tower.warden_no": {
+  "en": "'No.' He turns away for a while.",
+  "ru": "«Нет». Он на время отворачивается."
+ },
+ "tower.warden_wait": {
+  "en": "The warden is not listening yet.",
+  "ru": "Привратник пока не слушает."
+ },
+ "tower.prop_parley": {
+  "en": "Speak",
+  "ru": "Заговорить"
+ },
+ "tower.guardian_goal": {
+  "en": "Defeat the guardian",
+  "ru": "Победи стража"
+ },
+ "tower.guardian_parley": {
+  "en": "Defeat the guardian — or speak to it",
+  "ru": "Победи стража — или заговори с ним"
+ },
+ "tower.guardian_spared": {
+  "en": "The guardian stands aside. It will remember.",
+  "ru": "Страж отступает. Он запомнит."
+ },
+ "tower.prop_secret": {
+  "en": "?",
+  "ru": "?"
+ },
+ "tower.secret_found": {
+  "en": "A hidden condition was met",
+  "ru": "Выполнено скрытое условие"
+ },
+ "rank.promoted": {
+  "en": "New rank: {rank}",
+  "ru": "Новый ранг: {rank}"
+ },
+ "rank.renown": {
+  "en": "+{n} renown",
+  "ru": "+{n} славы"
+ },
+ "rank.title": {
+  "en": "Title: {name}",
+  "ru": "Титул: {name}"
+ },
+ "rank.contract_done": {
+  "en": "Contract fulfilled: {name}",
+  "ru": "Контракт выполнен: {name}"
+ },
+ "relic.found": {
+  "en": "Relic: {name} ({rarity})",
+  "ru": "Реликвия: {name} ({rarity})"
+ },
+ "relic.known_before": {
+  "en": "You have held this in another life.",
+  "ru": "Ты держал это в другой жизни."
+ },
+ "relic.rarity_common": {
+  "en": "common",
+  "ru": "обычная"
+ },
+ "relic.rarity_rare": {
+  "en": "rare",
+  "ru": "редкая"
+ },
+ "relic.rarity_epic": {
+  "en": "epic",
+  "ru": "эпическая"
+ },
+ "relic.rarity_legendary": {
+  "en": "legendary",
+  "ru": "легендарная"
+ },
+ "relic.rarity_mythic": {
+  "en": "mythic",
+  "ru": "мифическая"
+ },
+ "relic.rarity_ancient": {
+  "en": "ancient",
+  "ru": "древняя"
+ },
+ "relic.rarity_sealed": {
+  "en": "sealed",
+  "ru": "запечатанная"
+ },
+ "relic.rarity_unique": {
+  "en": "unique",
+  "ru": "уникальная"
+ },
+ "world.news": {
+  "en": "While you climbed: {news}",
+  "ru": "Пока ты поднимался: {news}"
+ },
+ "romance.accepts": {
+  "en": "{name} knows about the others, and stays.",
+  "ru": "{name} знает о других и остаётся."
+ },
+ "romance.declined": {
+  "en": "{name} will not share you. She said no.",
+  "ru": "{name} не станет тебя делить. Она отказала."
+ },
+ "romance.left": {
+  "en": "{name} has left you.",
+  "ru": "{name} ушла от тебя."
+ },
+ "romance.stage_interest": {
+  "en": "{name} is interested in you.",
+  "ru": "{name} тобой заинтересовалась."
+ },
+ "romance.stage_close": {
+  "en": "You and {name} are close.",
+  "ru": "Вы с {name} сблизились."
+ },
+ "romance.stage_courting": {
+  "en": "You are courting {name}.",
+  "ru": "Ты ухаживаешь за {name}."
+ },
+ "romance.stage_partner": {
+  "en": "{name} is with you now.",
+  "ru": "{name} теперь с тобой."
+ },
+ "romance.stage_betrothed": {
+  "en": "You and {name} are betrothed.",
+  "ru": "Вы с {name} помолвлены."
+ },
+ "romance.stage_married": {
+  "en": "You and {name} are married.",
+  "ru": "Вы с {name} поженились."
+ },
+ "romance.label_none": {
+  "en": "nothing between you",
+  "ru": "между вами ничего нет"
+ },
+ "romance.label_interest": {
+  "en": "interest",
+  "ru": "интерес"
+ },
+ "romance.label_close": {
+  "en": "close",
+  "ru": "близость"
+ },
+ "romance.label_courting": {
+  "en": "courting",
+  "ru": "ухаживание"
+ },
+ "romance.label_partner": {
+  "en": "together",
+  "ru": "вместе"
+ },
+ "romance.label_betrothed": {
+  "en": "betrothed",
+  "ru": "помолвлены"
+ },
+ "romance.label_married": {
+  "en": "married",
+  "ru": "женаты"
+ },
+ "romance.ended_left_for_another": {
+  "en": "left when you chose another",
+  "ru": "ушла, когда ты выбрал другую"
+ },
+ "romance.ended_betrayed": {
+  "en": "left: you hid the others from her",
+  "ru": "ушла: ты скрывал от неё других"
+ },
+ "romance.ended_declined": {
+  "en": "refused to share you",
+  "ru": "отказалась тебя делить"
+ },
+ "romance.ended_ended_by_hero": {
+  "en": "you ended it",
+  "ru": "ты сам всё закончил"
+ },
+ "codex.title": {
+  "en": "Codex",
+  "ru": "Кодекс"
+ },
+ "codex.tab_people": {
+  "en": "People",
+  "ru": "Люди"
+ },
+ "codex.tab_factions": {
+  "en": "Factions",
+  "ru": "Фракции"
+ },
+ "codex.tab_ranking": {
+  "en": "Ranking",
+  "ru": "Рейтинг"
+ },
+ "codex.tab_contracts": {
+  "en": "Contracts",
+  "ru": "Контракты"
+ },
+ "codex.tab_relics": {
+  "en": "Relics",
+  "ru": "Реликвии"
+ },
+ "codex.tab_news": {
+  "en": "World",
+  "ru": "Мир"
+ },
+ "codex.empty": {
+  "en": "Nothing here yet.",
+  "ru": "Здесь пока пусто."
+ },
+ "codex.hint": {
+  "en": "Left/Right: tab   Up/Down: choose   Enter: take a contract   Esc: back",
+  "ru": "Влево/вправо: вкладка   Вверх/вниз: выбор   Enter: взять контракт   Esc: назад"
+ },
+ "codex.attitude_devoted": {
+  "en": "devoted",
+  "ru": "предан"
+ },
+ "codex.attitude_friendly": {
+  "en": "friendly",
+  "ru": "дружелюбен"
+ },
+ "codex.attitude_neutral": {
+  "en": "neutral",
+  "ru": "нейтрален"
+ },
+ "codex.attitude_wary": {
+  "en": "wary",
+  "ru": "насторожен"
+ },
+ "codex.attitude_hostile": {
+  "en": "hostile",
+  "ru": "враждебен"
+ },
+ "codex.attitude_rival": {
+  "en": "rival",
+  "ru": "соперник"
+ },
+ "codex.attitude_dead": {
+  "en": "dead",
+  "ru": "мёртв"
+ },
+ "codex.attitude_missing": {
+  "en": "missing",
+  "ru": "пропал"
+ },
+ "codex.attitude_gone": {
+  "en": "gone",
+  "ru": "ушёл"
+ },
+ "codex.axis_trust": {
+  "en": "Trust",
+  "ru": "Доверие"
+ },
+ "codex.axis_respect": {
+  "en": "Respect",
+  "ru": "Уважение"
+ },
+ "codex.axis_rivalry": {
+  "en": "Rivalry",
+  "ru": "Соперничество"
+ },
+ "codex.axis_debt": {
+  "en": "Debt",
+  "ru": "Долг"
+ },
+ "codex.axis_affection": {
+  "en": "Affection",
+  "ru": "Привязанность"
+ },
+ "codex.romance": {
+  "en": "Romance: {state}",
+  "ru": "Отношения: {state}"
+ },
+ "codex.personality": {
+  "en": "Character",
+  "ru": "Характер"
+ },
+ "codex.goal": {
+  "en": "Wants",
+  "ru": "Хочет"
+ },
+ "codex.philosophy": {
+  "en": "Believes",
+  "ru": "Верит"
+ },
+ "codex.status_dead": {
+  "en": "Dead.",
+  "ru": "Мёртв."
+ },
+ "codex.status_missing": {
+  "en": "Missing.",
+  "ru": "Пропал."
+ },
+ "codex.status_gone": {
+  "en": "Gone.",
+  "ru": "Ушёл."
+ },
+ "codex.member": {
+  "en": "You are a member.",
+  "ru": "Ты в её рядах."
+ },
+ "codex.standing": {
+  "en": "Your standing: {n}",
+  "ru": "Твоё положение: {n}"
+ },
+ "codex.your_rank": {
+  "en": "Your rank: {rank} · renown {renown}",
+  "ru": "Твой ранг: {rank} · слава {renown}"
+ },
+ "codex.next_rank": {
+  "en": "Next: {rank} — {renown} renown and the exam on floor {floor}",
+  "ru": "Дальше: {rank} — {renown} славы и экзамен на {floor}-м этаже"
+ },
+ "codex.titles": {
+  "en": "Titles",
+  "ru": "Титулы"
+ },
+ "codex.hidden_ledger": {
+  "en": "The Loom's ledger: anchors and their cycles",
+  "ru": "Книга Стана: якоря и их циклы"
+ },
+ "codex.cycles": {
+  "en": "{n} cycles",
+  "ru": "циклов: {n}"
+ },
+ "codex.contract_active": {
+  "en": "taken",
+  "ru": "взят"
+ },
+ "codex.contract_open": {
+  "en": "open",
+  "ru": "открыт"
+ },
+ "codex.contract_terms": {
+  "en": "Floor {floor} · {renown} renown · {gold} gold",
+  "ru": "Этаж {floor} · {renown} славы · {gold} золота"
+ },
+ "codex.contract_accept": {
+  "en": "Enter or tap again: take it (three at most)",
+  "ru": "Enter или повторное касание: взять (не больше трёх)"
+ },
+ "codex.contract_taken": {
+  "en": "Contract taken",
+  "ru": "Контракт взят"
+ },
+ "codex.contract_limit": {
+  "en": "You already carry three contracts",
+  "ru": "У тебя уже три контракта"
+ },
+ "codex.relic_unknown": {
+  "en": "Not found in any of your lives.",
+  "ru": "Не найдено ни в одной из твоих жизней."
+ },
+ "codex.relic_owned": {
+  "en": "In your hands.",
+  "ru": "У тебя в руках."
+ },
+ "codex.relic_past_cycle": {
+  "en": "Found in an earlier cycle.",
+  "ru": "Найдено в одном из прошлых циклов."
+ },
+ "codex.relic_carry": {
+  "en": "Comes back to you in every new cycle.",
+  "ru": "Возвращается к тебе в каждом новом цикле."
+ },
+ "codex.news_floor": {
+  "en": "After floor {floor}",
+  "ru": "После {floor}-го этажа"
+ },
+ "pause.arts": {
+  "en": "Arts",
+  "ru": "Искусства"
+ },
+ "pause.codex": {
+  "en": "Codex",
+  "ru": "Кодекс"
+ }
+}

@@ -256,7 +256,6 @@
  "story_endings/endings/end_true/name": "再創造",
  "story_endings/endings/end_true/description": "英雄は世界の真の姿を知り、円環の運命を決める。",
  "story_endings/endings/end_true/epilogue_text": "{player_name} は車輪を砕いた。円環は続く――だが今度は、生きた手によって紡がれる。",
- "story_endings/endings/end_true/secret_hint": "他の六つの結末を見届け、神託者のもとへ戻る。",
  "story_endings/endings/end_secret_lira/name": "最初の狩人の記憶",
  "story_endings/endings/end_secret_lira/description": "リラは新たな世界で狩りを続け、すべてを覚えている。",
  "story_endings/endings/end_secret_lira/epilogue_text": "リラは {player_name} の記憶を次の円環へと運ぶ。彼女は新たな世界の伝説となる。",
@@ -325,5 +324,7 @@
  "story_dialogues/dialogues/d_oracle_final/choices/7/text": "円環を断ち切りたい。",
  "story_endings/endings/end_false/name": "偽りの平和",
  "story_endings/endings/end_false/description": "世界は救われたと信じている。だがそれは無数の可能性のひとつにすぎない。",
- "story_endings/endings/end_false/epilogue_text": "破局は防がれたのではなく、先送りされただけだ。静寂は再び訪れる。"
+ "story_endings/endings/end_false/epilogue_text": "破局は防がれたのではなく、先送りされただけだ。静寂は再び訪れる。",
+ "story_dialogues/dialogues/d_oracle_final/choices/5/text": "まず深淵の教団を全ての街から焼き払う。",
+ "story_dialogues/dialogues/d_oracle_final/choices/6/text": "心臓をリラに託す。彼女には最初の狩人の血が流れている。"
 }

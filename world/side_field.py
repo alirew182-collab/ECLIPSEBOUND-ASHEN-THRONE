@@ -143,6 +143,9 @@ class SideBattlefield(Battlefield):
         stats = self.player.stats
         if self.dash_cd > 0 or self.dash_time > 0 or stats.stamina < DASH_COST or self.player_dead:
             return False
+        if self.rules.get("no_dash"):
+            self.emit("message", "tower.rule_no_dash", {})
+            return False
         stats.stamina -= DASH_COST
         sign = self.move[0] or (1.0 if math.cos(self.facing) >= 0 else -1.0)
         self.dash_dir = (sign, 0.0)

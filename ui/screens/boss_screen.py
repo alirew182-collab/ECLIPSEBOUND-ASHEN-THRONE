@@ -1,17 +1,25 @@
-"""Arena screen: boss fights (with phases) and the Tower of Trials."""
+"""Arena screen: boss fights (with phases) and the Tower of Trials.
 
+In the Tower every floor runs a challenge from tower/challenges.py; this screen is its arena
+adapter (spawning, notifications, inscription panels, choice menus, minigames, masters).
+"""
+
+import math
 import random
 
 import pygame
 
 from config import (
-    COLOR_GOLD, COLOR_HEALTH, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_ENDINGS, STATE_PAUSE,
+    COLOR_GOLD, COLOR_HEALTH, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_DIALOGUE, STATE_ENDINGS,
+    STATE_MASTER, STATE_PAUSE, STATE_TRAINING,
 )
+from characters.boss import Boss
 from characters.enemy import Enemy
 from engine import session
-from localization.localization_manager import t
+from localization.localization_manager import loc_text, t
 from progression.class_evolution import TOWER_FLOORS
-from story import director
+from story import content, director
+from tower import challenges, floors
 from ui.field_view import FieldInput, draw_hud
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import MenuList
@@ -39,7 +47,13 @@ class BossScreen(BaseScreen):
         self.banner = ""
         self.banner_timer = 0.0
         self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 380, width=320, height=50)
+        self.choice_menu = MenuList(game, [], LOGICAL_WIDTH // 2, 330, width=520, height=46, size=20)
         self.rng = random.Random()
+        self.challenge = None
+        self.guardian = None
+        self.reading = None  # (title, text) inscription panel
+        self.asking = None  # (prop, title) choice menu
+        self.after_scene = None  # dialogue id shown when the floor result is closed
 
     # ------------------------------------------------------------ setup
     def on_enter(self):
@@ -58,13 +72,19 @@ class BossScreen(BaseScreen):
 
     def on_resume(self):
         self.input.reset()
+        for text in self.player.pending_notes:  # relics, techniques, romance notes from a dialogue or master
+            self.game.toast(text, COLOR_TEXT, 3.5)
+        self.player.pending_notes.clear()
 
-    def _new_field(self, biome):
+    def _new_field(self, biome, backdrop=None):
         self.field = SideBattlefield(self.player, ARENA_W, 900, rng=self.rng)
         build_level(self.field, 0, flat=True)  # a flat arena with two ledges
         self.field.place_player(ARENA_W * 0.3)
         region = self.world_manager.get_current_region()
-        self.view.set_region(region.id if region and biome != "tower" else None, biome)
+        if self.mode == "tower":
+            self.view.set_region(backdrop, biome)
+        else:
+            self.view.set_region(region.id if region and biome != "tower" else None, biome)
         self.view.set_field(self.field, biome)
         self.state = "fight"
         self.timer = 0.0
@@ -84,14 +104,103 @@ class BossScreen(BaseScreen):
 
     def _setup_tower(self, floor):
         self.floor = max(1, min(TOWER_FLOORS, floor))
-        self._new_field("tower")
+        data = floors.floor_data(self.floor)
+        stratum = floors.stratum_of(self.floor) or {}
+        self.stratum = stratum
+        self._new_field(stratum.get("biome", "tower"), stratum.get("backdrop"))
         self.boss = None
+        self.guardian = None
+        self.reading = self.asking = None
+        self.after_scene = None
         self.waves = self.player.tower.floor_waves(self.floor)
         self.view.prewarm(self.player, (), sorted({etype for wave in self.waves for etype in wave}))
-        self.wave_index = -1
-        self._next_wave()
-        self.banner, self.banner_timer = t("arena.floor", floor=self.floor, total=TOWER_FLOORS), 2.0
-        self.sound.play_music("dungeon")
+        self.challenge = challenges.create(self.floor, data, self.player)
+        self.challenge.setup(self)
+        name = floors.floor_name(self.floor)
+        self.banner, self.banner_timer = f"{t('arena.floor', floor=self.floor, total=TOWER_FLOORS)} · {name}", 2.4
+        self.sound.play_music("boss" if self.challenge.kind == "guardian" else "dungeon")
+        first_visit = self.floor not in self.player.tower.completed_floors
+        if data and first_visit and data.get("intro"):
+            self.read(name, loc_text(data["intro"], ""))
+        event = data.get("event") if data else None
+        if event and first_visit and not self.player.story_flags.has_flag(f"scene_{event}"):
+            self.player.story_flags.set_flag(f"scene_{event}")
+            self.game.pending_dialogue_id = event
+            self.game.pending_dialogue = None
+            self.state_machine.push(STATE_DIALOGUE)
+
+    # ------------------------------------------------------------ arena adapter (used by tower challenges)
+    def level(self):
+        return self.player.tower.floor_enemy_level(self.floor)
+
+    def spawn(self, etype, x=None, elite=False):
+        diff = session.difficulty_for(self.player)
+        enemy = Enemy.create(etype, self.level(), elite=elite, difficulty=diff * (1.6 if elite else 1.0))
+        if x is None:
+            x = self.field.spawn_point(self.rng)
+        return self.field.add_enemy(enemy, min(max(60, x), ARENA_W - 60))
+
+    def spawn_boss(self, boss_id, data):
+        level = max(int(data.get("level", 1)), self.level() + 2)
+        boss = Boss(boss_id, data.get("name", boss_id), level=level, data=data,
+                    difficulty=session.difficulty_for(self.player))
+        self.guardian = boss
+        self.view.prewarm(self.player, (), (), [boss.enemy_type])
+        self.field.add_enemy(boss, ARENA_W * 0.72)
+        return boss
+
+    def say(self, text, color=None):
+        self.game.toast(text, color or COLOR_TEXT, 2.6)
+
+    def sound_fx(self, sid):
+        self.sound.play_sfx(sid)
+
+    sound_play = sound_fx
+
+    def read(self, title, text):
+        self.reading = (title, text)
+
+    def ask(self, prop, title, options):
+        self.asking = (prop, title)
+        self.choice_menu.set_items(options)
+
+    def start_minigame(self, kind, variant, difficulty, threshold, callback):
+        self.game.training_request = {"kind": kind, "variant": variant, "difficulty": difficulty,
+                                      "threshold": threshold, "callback": callback, "mode": "trial"}
+        self.state_machine.push(STATE_TRAINING)
+
+    def open_master(self, master_id):
+        self.game.master_request = master_id
+        self.state_machine.push(STATE_MASTER)
+
+    def people_here(self):
+        """Characters whose schedule puts them on this floor (masters of a haven stand apart)."""
+        from progression import world_state
+        data = floors.floor_data(self.floor) or {}
+        return [cid for cid in world_state.people_on_floor(self.player, self.floor) if cid not in data.get("masters", [])]
+
+    def person_name(self, cid):
+        return self.master_name(cid)
+
+    def talk(self, cid):
+        self.game.pending_dialogue = cid
+        self.game.pending_dialogue_id = None
+        self.state_machine.push(STATE_DIALOGUE)
+
+    def master_name(self, master_id):
+        return loc_text((content.characters().get(master_id) or {}).get("name"), master_id)
+
+    def secret_found(self, data):
+        from progression import relics
+        notes = relics.grant_secret(self.player, self.game, data, self.floor)
+        for text, color in notes:
+            self.game.toast(text, color, 4.5)
+        self.challenge.notes.extend(notes)
+        self.sound.play_sfx("item_get")
+
+    @property
+    def potions_used(self):
+        return self.field.potions_used if self.field else 0
 
     def _next_wave(self):
         self.wave_index += 1
@@ -123,7 +232,15 @@ class BossScreen(BaseScreen):
             self.game.save_slot(0)
 
     def _floor_cleared(self):
+        ch = self.challenge
+        for flag in ch.choice_flags:
+            self.player.story_flags.set_flag(flag)
+        data = floors.floor_data(self.floor) or {}
+        if data.get("after") and not self.player.story_flags.has_flag(f"scene_{data['after']}"):
+            self.after_scene = data["after"]
         ok, reward = self.player.tower.complete_floor(self.floor, self.player)
+        for text, color in ch.notes:
+            self.game.toast(text, color, 4.0)
         if ok:
             self.game.toast(t("notify.floor_cleared", floor=self.floor, xp=reward["xp"], gold=reward["gold"]),
                             (120, 230, 140), 4.0)
@@ -131,6 +248,13 @@ class BossScreen(BaseScreen):
                 for var in ("knowledge", "ancient_truth", "forgotten_memories"):
                     self.player.story_flags.add(var, 5)
                 self.game.toast(t("notify.tower_memory", floor=self.floor), (200, 160, 255), 4.5)
+                if data.get("memory"):
+                    self.after_scene = self.after_scene or data["memory"]
+            from progression import rankers, relics
+            for text, color in rankers.on_floor_cleared(self.player, self.floor, ch):
+                self.game.toast(text, color, 4.0)
+            for text, color in relics.check_auto(self.player, self.game):
+                self.game.toast(text, color, 4.5)
         if self.quest_system:
             self.quest_system.notify(self.player, "tower", str(len(self.player.tower.completed_floors)))
         for text, color in session.progression_notes(self.player):
@@ -202,14 +326,52 @@ class BossScreen(BaseScreen):
         self.state_machine.pop()
 
     def _menu_select(self, action):
+        if self.after_scene and action in ("next", "leave"):
+            # the memory / story scene of this floor plays before moving on
+            scene, self.after_scene = self.after_scene, None
+            self.player.story_flags.set_flag(f"scene_{scene}")
+            self.game.pending_dialogue_id = scene
+            self.game.pending_dialogue = None
+            self.state_machine.push(STATE_DIALOGUE)
+            return
         if action == "next":
             self._setup_tower(self.floor + 1)
+        elif action == "retry":
+            self._setup_tower(self.floor)
         else:
             self.leave()
 
     # ------------------------------------------------------------ events
+    def _overlay_event(self, event):
+        """Inscription panel and choice menu take the input while open."""
+        if self.reading:
+            close = (event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_e,
+                                                                     pygame.K_ESCAPE, pygame.K_KP_ENTER)) or \
+                event.type in (pygame.MOUSEBUTTONDOWN, pygame.FINGERDOWN)
+            if close:
+                self.reading = None
+                self.input.reset()
+            return True
+        if self.asking:
+            if self.is_back(event):
+                self.asking = None
+                return True
+            prop, _title = self.asking
+
+            def picked(action):
+                self.asking = None
+                self.input.reset()
+                if action != "leave":
+                    self.challenge.choose(prop, action, self)
+
+            self.choice_menu.handle_event(event, picked)
+            return True
+        return False
+
     def handle_event(self, event):
-        if self.state in ("floor_done", "tower_done"):
+        if self.state == "fight" and self.mode == "tower" and self._overlay_event(event):
+            return
+        if self.state in ("floor_done", "tower_done", "failed"):
             if self.is_back(event):
                 self.leave()
                 return
@@ -234,15 +396,23 @@ class BossScreen(BaseScreen):
                                 COLOR_TEXT_DIM, 1.5)
         elif action == "pause":
             self.state_machine.push(STATE_PAUSE)
+        elif action == "interact" and self.mode == "tower" and self.challenge is not None:
+            prop = self.challenge.prop_at(self.field)
+            if prop is not None:
+                self.challenge.interact(prop, self)
 
     def update(self, dt):
         if self.field is None:
             return
         self.banner_timer = max(0.0, self.banner_timer - dt)
-        if self.state == "fight":
+        overlay = self.reading is not None or self.asking is not None
+        if self.state == "fight" and not overlay:
             self.input.apply(self.field)
         else:
             self.field.set_move(0, 0)
+        if overlay:  # reading an inscription or choosing pauses the floor
+            self.view.update(dt)
+            return
         hp_before = self.player.stats.hp
         self.field.update(dt)
         if self.state == "fight":
@@ -252,8 +422,12 @@ class BossScreen(BaseScreen):
         for ev in self.view.consume(self.field.drain_events()):
             self._event(ev)
         self.view.update(dt)
-        if self.state == "fight" and self.mode == "tower" and not self.field.alive_enemies():
-            if not self._next_wave():
+        if self.state == "fight" and self.mode == "tower" and self.challenge is not None:
+            self.challenge.update(dt, self)
+            if self.challenge.failed:
+                self.state = "failed"
+                self.menu.set_items([(t("tower.retry"), "retry"), (t("arena.leave"), "leave")])
+            elif self.challenge.done:
                 self._floor_cleared()
         if self.state in ("won", "dead"):
             self.timer = max(0.0, self.timer - dt)
@@ -262,8 +436,12 @@ class BossScreen(BaseScreen):
 
     def _event(self, ev):
         kind = ev[0]
+        if kind == "damage" and ev[6] and self.challenge is not None and self.state == "fight":
+            self.challenge.on_player_hit(self)
         if kind == "kill":
             enemy = ev[1]
+            if self.challenge is not None:
+                self.challenge.on_kill(enemy, self)
             notes = session.grant_kill(self.player, self.quest_system, enemy, self.rng)
             if enemy is self.boss and self.state == "fight":
                 # rewards go into the result panel; as notifications they covered it
@@ -308,7 +486,13 @@ class BossScreen(BaseScreen):
         self.view.draw(surface)
         self.grade(surface, "tower" if self.boss is None else getattr(self.view, "region_id", None) or "black_castle")
         touch = self.game.touch_controls_enabled()
+        if self.mode == "tower" and self.challenge is not None:
+            self._draw_props(surface)
+            if self.challenge.kind == "dark" and not self.challenge.done:
+                self._draw_darkness(surface, self.challenge.light_radius())
         title = self.boss.display_name if self.boss else t("arena.floor", floor=self.floor, total=TOWER_FLOORS)
+        if self.mode == "tower":
+            title = f"{title} · {floors.floor_name(self.floor)}"
         draw_hud(self.ui, surface, self.player, self.field, title, "", show_keys=not touch)
         if self.boss is not None:
             w = 620
@@ -321,20 +505,136 @@ class BossScreen(BaseScreen):
             if self.boss.phase > 1:
                 self.ui.draw_text(surface, self.boss.phase_name(), LOGICAL_WIDTH // 2, 66, size=16,
                                   color=(240, 120, 100), center=True, shadow=True)
-        elif self.mode == "tower":
-            left = len(self.field.alive_enemies())
-            self.ui.draw_text(surface, t("arena.wave_status", wave=max(1, min(len(self.waves), self.wave_index + 1)),
-                                         total=len(self.waves), left=left),
-                              LOGICAL_WIDTH // 2, 18, size=18, color=COLOR_TEXT, center=True, shadow=True)
+        elif self.mode == "tower" and self.challenge is not None:
+            if self.guardian is not None and self.guardian.alive and not self.challenge.done:
+                w = 620
+                x = LOGICAL_WIDTH // 2 - w // 2
+                pct = self.guardian.stats.hp / self.guardian.stats.max_hp()
+                self.ui.draw_text(surface, self.guardian.display_name, LOGICAL_WIDTH // 2, 14, size=20,
+                                  color=COLOR_GOLD, center=True, shadow=True)
+                self.ui.draw_bar(surface, x, 42, w, 16, pct, COLOR_HEALTH)
+                if self.guardian.phase > 1:
+                    self.ui.draw_text(surface, self.guardian.phase_name(), LOGICAL_WIDTH // 2, 64, size=15,
+                                      color=(240, 120, 100), center=True, shadow=True)
+            y = 88 if self.guardian is not None else 18
+            self.ui.draw_text(surface, self.challenge.objective(), LOGICAL_WIDTH // 2, y, size=18,
+                              color=COLOR_TEXT, center=True, shadow=True)
+            enemies = len(self.field.alive_enemies())
+            if enemies and self.challenge.kind not in ("waves", "guardian", "duel"):
+                self.ui.draw_text(surface, t("tower.enemies_left", n=enemies), LOGICAL_WIDTH // 2, y + 26,
+                                  size=15, color=COLOR_TEXT_DIM, center=True, shadow=True)
         self.input.draw(self.ui, surface, self.player, self.field)
         if self.banner_timer > 0 and self.banner and self.state == "fight":
             self.ui.draw_text(surface, self.banner, LOGICAL_WIDTH // 2, 200, size=40, color=(255, 210, 120),
                               center=True, shadow=True)
+        if self.reading:
+            self._draw_reading(surface)
+        elif self.asking:
+            self.dim(surface, 160)
+            self.ui.draw_text(surface, self.asking[1], LOGICAL_WIDTH // 2, 290, size=26, color=COLOR_GOLD,
+                              center=True, shadow=True)
+            self.choice_menu.draw(surface, self.ui)
         if self.state in ("won", "dead") and self.result is not None:
             self._draw_result(surface)
+        elif self.state == "failed":
+            self.dim(surface, 170)
+            self.ui.draw_text(surface, t("tower.failed"), LOGICAL_WIDTH // 2, 250, size=40, color=(214, 74, 64),
+                              center=True, shadow=True)
+            self.ui.draw_text(surface, t(self.challenge.failed), LOGICAL_WIDTH // 2, 305, size=19,
+                              color=COLOR_TEXT, center=True, shadow=True)
+            self.menu.draw(surface, self.ui)
         elif self.state in ("floor_done", "tower_done"):
             self.dim(surface, 150)
             key = "arena.tower_complete" if self.state == "tower_done" else "arena.floor_cleared"
             self.ui.draw_text(surface, t(key, floor=self.floor), LOGICAL_WIDTH // 2, 300, size=40,
                               color=COLOR_GOLD, center=True, shadow=True)
             self.menu.draw(surface, self.ui)
+
+    # ------------------------------------------------------------ tower drawing
+    PROP_COLORS = {"rune": (150, 130, 255), "tablet": (200, 180, 140), "statue": (190, 190, 200),
+                   "door": (170, 120, 80), "sigil": (255, 220, 120), "ward": (120, 190, 255),
+                   "lantern": (255, 190, 90), "altar": (230, 120, 255), "resident": (210, 200, 170),
+                   "master": (255, 210, 120), "warden": (220, 200, 160), "parley": (140, 230, 200),
+                   "secret": (255, 255, 255)}
+
+    def _draw_props(self, surface):
+        ox, oy = self.view.cam_x, self.view.cam_y
+        near = self.challenge.prop_at(self.field)
+        clock = self.stats["time"]
+        for p in self.challenge.props:
+            if p.hidden and not p.near(self.field, 220) and not p.lit:
+                continue
+            x, y = int(p.x - ox), int(p.y - oy)
+            if x < -80 or x > LOGICAL_WIDTH + 80:
+                continue
+            color = self.PROP_COLORS.get(p.kind, (220, 220, 220))
+            glow = 0.5 + 0.5 * math.sin(clock * 3 + p.x * 0.01)
+            if p.lit or p.highlight > 0:
+                color = tuple(min(255, c + 60) for c in color)
+            if not p.active and not p.lit:
+                color = tuple(c // 3 for c in color)
+            self._prop_shape(surface, p, x, y, color, glow)
+            if p.label and (p is near or p.kind in ("rune", "door", "statue")):
+                self.ui.draw_text(surface, p.label, x, y - 92, size=16 if p.kind != "rune" else 24,
+                                  color=color, center=True, shadow=True)
+            if p is near:
+                self.ui.draw_text(surface, "E", x, y - 118, size=18, color=COLOR_GOLD, center=True, shadow=True)
+
+    def _prop_shape(self, surface, p, x, y, color, glow):
+        base = y + 60  # props stand on the ground (y is the centre, 60 px above the floor)
+        if p.kind in ("rune", "sigil", "secret"):
+            r = 16 if p.kind == "rune" else 12
+            halo = pygame.Surface((r * 6, r * 6), pygame.SRCALPHA)
+            pygame.draw.circle(halo, (*color, int(60 + 80 * glow if p.active or p.lit else 30)), (r * 3, r * 3), r * 3)
+            surface.blit(halo, (x - r * 3, y - r * 3 - 10))
+            pts = [(x, y - r - 10), (x + r, y - 10), (x, y + r - 10), (x - r, y - 10)]
+            pygame.draw.polygon(surface, color, pts)
+            pygame.draw.polygon(surface, (30, 24, 40), pts, 2)
+            if p.kind == "rune":
+                pygame.draw.rect(surface, (60, 54, 70), (x - 22, y + 20, 44, base - y - 20))
+        elif p.kind in ("statue", "warden", "resident", "master"):
+            body = pygame.Rect(0, 0, 40, 92)
+            body.midbottom = (x, base)
+            pygame.draw.ellipse(surface, color, (x - 15, body.y - 22, 30, 30))
+            pygame.draw.rect(surface, color, body, border_radius=14)
+            pygame.draw.rect(surface, (30, 24, 40), body, 2, border_radius=14)
+            if p.kind == "master":
+                pygame.draw.circle(surface, COLOR_GOLD, (x, body.y - 34), 5)
+        elif p.kind == "door":
+            rect = pygame.Rect(0, 0, 70, 130)
+            rect.midbottom = (x, base)
+            pygame.draw.rect(surface, color, rect, border_top_left_radius=35, border_top_right_radius=35)
+            pygame.draw.rect(surface, (30, 24, 40), rect, 3, border_top_left_radius=35, border_top_right_radius=35)
+        else:  # tablet, ward, lantern, altar, parley: a lit pillar
+            rect = pygame.Rect(0, 0, 34, 70)
+            rect.midbottom = (x, base)
+            pygame.draw.rect(surface, (70, 62, 80), rect, border_radius=4)
+            if p.lit or p.kind in ("tablet", "altar", "parley"):
+                flame = pygame.Surface((80, 80), pygame.SRCALPHA)
+                pygame.draw.circle(flame, (*color, int(90 + 90 * glow)), (40, 40), 26)
+                surface.blit(flame, (x - 40, rect.y - 60))
+            pygame.draw.circle(surface, color, (x, rect.y - 20), 9)
+
+    def _draw_darkness(self, surface, radius):
+        dark = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
+        dark.fill((4, 3, 8, 238))
+        cx = int(self.field.px - self.view.cam_x)
+        cy = int(self.field.py - self.view.cam_y)
+        for k in range(8, 0, -1):  # soft edge
+            pygame.draw.circle(dark, (4, 3, 8, int(238 * (k - 1) / 8)), (cx, cy), int(radius * (0.6 + 0.05 * k)))
+        for p in self.challenge.props:
+            if p.kind == "lantern" and p.lit:
+                pygame.draw.circle(dark, (0, 0, 0, 0), (int(p.x - self.view.cam_x), int(p.y - self.view.cam_y)), 150)
+        surface.blit(dark, (0, 0))
+
+    def _draw_reading(self, surface):
+        title, text = self.reading
+        self.dim(surface, 150)
+        panel = pygame.Rect(0, 0, 760, 300)
+        panel.center = (LOGICAL_WIDTH // 2, LOGICAL_HEIGHT // 2 - 20)
+        self.ui.draw_panel(surface, panel.x, panel.y, panel.w, panel.h, alpha=240)
+        pygame.draw.rect(surface, COLOR_GOLD, (panel.x, panel.y, panel.w, 3))
+        self.ui.draw_text(surface, title, panel.centerx, panel.y + 34, size=26, color=COLOR_GOLD, center=True)
+        self.ui.draw_text(surface, text, panel.x + 40, panel.y + 74, size=19, width=panel.w - 80, max_lines=8)
+        self.ui.draw_text(surface, t("result.continue"), panel.centerx, panel.bottom - 26, size=15,
+                          color=COLOR_TEXT_DIM, center=True)

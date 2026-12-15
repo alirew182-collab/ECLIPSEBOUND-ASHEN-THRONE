@@ -1,0 +1,1979 @@
+{
+  "techniques": {
+    "steady_breath": {
+      "name": {
+        "en": "Steady Breath",
+        "ru": "Ровное дыхание"
+      },
+      "description": {
+        "en": "Odran's first lesson: breathe in four, hold four, out four. +4 WIS, +3 VIT.",
+        "ru": "Первый урок Одрана: вдох на четыре, задержка на четыре, выдох на четыре. +4 МДР, +3 ВЫН."
+      },
+      "discipline": "flow",
+      "rank": "E",
+      "type": "passive",
+      "source": "master:odran",
+      "requires": [],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 50
+      },
+      "hidden": {
+        "en": "Held breath steadies the hands: +3% critical chance.",
+        "ru": "Задержанное дыхание успокаивает руки: +3% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "CRIT": 3
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 30",
+        "name": {
+          "en": "Tidal Breath",
+          "ru": "Приливное дыхание"
+        },
+        "effect": {
+          "stats": {
+            "MP": 25
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "WIS": 4,
+          "VIT": 3
+        }
+      },
+      "compatible": [
+        "river_palm"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Tidal Breath",
+        "ru": "Приливное дыхание"
+      }
+    },
+    "river_palm": {
+      "name": {
+        "en": "River Palm",
+        "ru": "Ладонь реки"
+      },
+      "description": {
+        "en": "A palm strike that pushes the breath out through the hand and staggers the target.",
+        "ru": "Удар ладонью: дыхание выходит через руку и сбивает цель с ног."
+      },
+      "discipline": "flow",
+      "rank": "D",
+      "type": "active",
+      "source": "master:odran",
+      "requires": [
+        "mastery:steady_breath >= 2"
+      ],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 60,
+        "variant": "heat"
+      },
+      "hidden": {
+        "en": "Pushed at the right moment it carries through: the stagger lasts twice as long.",
+        "ru": "Если толкнуть вовремя, удар проходит насквозь: оглушение вдвое дольше."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.5
+        }
+      },
+      "evolve": {
+        "condition": "rel:odran.respect >= 25",
+        "name": {
+          "en": "Sluice Palm",
+          "ru": "Шлюзовая ладонь"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2 & relic:drowned_lantern"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 12,
+        "cooldown": 3.0,
+        "damage_multiplier": 1.7,
+        "damage_type": "physical",
+        "aoe": false,
+        "stagger": 0.5
+      },
+      "compatible": [
+        "iron_line",
+        "kiln_spark"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Sluice Palm",
+        "ru": "Шлюзовая ладонь"
+      },
+      "branches": [
+        "f_current_blade",
+        "f_scalding_mist"
+      ]
+    },
+    "iron_line": {
+      "name": {
+        "en": "Iron Line",
+        "ru": "Железная линия"
+      },
+      "description": {
+        "en": "One straight cut, taught on a wooden post a thousand times. Cheap and fast.",
+        "ru": "Один прямой разрез, отработанный на деревянном столбе тысячу раз. Дешёвый и быстрый."
+      },
+      "discipline": "blade",
+      "rank": "E",
+      "type": "active",
+      "source": "master:brannoch",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 55
+      },
+      "hidden": {
+        "en": "A line drawn twice in the same place bites deeper: +10% execute damage.",
+        "ru": "Линия, проведённая дважды по одному месту, режет глубже: +10% к добиванию."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.1
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 20",
+        "name": {
+          "en": "Plumb Line",
+          "ru": "Отвес"
+        },
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2 & rel:brannoch.respect >= 40"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 6,
+        "cooldown": 1.6,
+        "damage_multiplier": 1.5,
+        "damage_type": "physical",
+        "aoe": false
+      },
+      "compatible": [
+        "river_palm",
+        "tide_of_blood"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Plumb Line",
+        "ru": "Отвес"
+      },
+      "branches": [
+        "f_current_blade",
+        "f_red_edge",
+        "f_falling_line"
+      ]
+    },
+    "three_count_cut": {
+      "name": {
+        "en": "Three-Count Cut",
+        "ru": "Разрез на три счёта"
+      },
+      "description": {
+        "en": "Feint on one, step on two, cut on three. Lands as a critical more often.",
+        "ru": "Финт на раз, шаг на два, разрез на три. Чаще проходит критом."
+      },
+      "discipline": "blade",
+      "rank": "C",
+      "type": "active",
+      "source": "master:brannoch",
+      "requires": [
+        "mastery:iron_line >= 3",
+        "rel:brannoch.respect >= 10"
+      ],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 65,
+        "variant": "feint"
+      },
+      "hidden": {
+        "en": "If the count is perfect the third cut cannot be blocked: +15% critical chance.",
+        "ru": "Если счёт точен, третий разрез не заблокировать: +15% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.15
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 40",
+        "name": {
+          "en": "Count of Seven",
+          "ru": "Счёт до семи"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 18,
+        "cooldown": 4.0,
+        "damage_multiplier": 2.1,
+        "damage_type": "physical",
+        "aoe": false,
+        "crit_bonus": 0.2
+      },
+      "compatible": [
+        "knife_between_breaths"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Count of Seven",
+        "ru": "Счёт до семи"
+      },
+      "branches": [
+        "f_seven_count"
+      ]
+    },
+    "root_stance": {
+      "name": {
+        "en": "Root Stance",
+        "ru": "Стойка корня"
+      },
+      "description": {
+        "en": "Stand like the orchard's old trees. +6 VIT.",
+        "ru": "Стоять, как старые деревья сада. +6 ВЫН."
+      },
+      "discipline": "ward",
+      "rank": "E",
+      "type": "passive",
+      "source": "master:tamsin",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 50
+      },
+      "hidden": {
+        "en": "Roots hold what falls on them: +4 to all resistances.",
+        "ru": "Корни держат то, что на них падает: +4 ко всем сопротивлениям."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "RESIST_ALL": 4
+          }
+        }
+      },
+      "evolve": {
+        "condition": "flag:orchard_spared",
+        "name": {
+          "en": "Heartwood Stance",
+          "ru": "Стойка сердцевины"
+        },
+        "effect": {
+          "stats": {
+            "HP": 60
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "VIT": 6
+        }
+      },
+      "compatible": [
+        "grafted_ward"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Heartwood Stance",
+        "ru": "Стойка сердцевины"
+      }
+    },
+    "grafted_ward": {
+      "name": {
+        "en": "Grafted Ward",
+        "ru": "Привитый оберег"
+      },
+      "description": {
+        "en": "Bark grows over the arm for a moment; the next strike from it stuns.",
+        "ru": "На миг рука покрывается корой; следующий удар ею оглушает."
+      },
+      "discipline": "bond",
+      "rank": "D",
+      "type": "active",
+      "source": "master:tamsin",
+      "requires": [
+        "mastery:root_stance >= 2"
+      ],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 60
+      },
+      "hidden": {
+        "en": "The graft takes: the blow also strikes everything near.",
+        "ru": "Прививка приживается: удар задевает всех рядом."
+      },
+      "adapted": {
+        "effect": {
+          "aoe": true
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 30",
+        "name": {
+          "en": "Living Bulwark",
+          "ru": "Живой бастион"
+        },
+        "effect": {
+          "stagger": 0.6
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 16,
+        "cooldown": 6.0,
+        "damage_multiplier": 1.5,
+        "damage_type": "physical",
+        "aoe": false,
+        "stagger": 0.9
+      },
+      "compatible": [
+        "salt_seal"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Living Bulwark",
+        "ru": "Живой бастион"
+      },
+      "branches": [
+        "f_tidewall"
+      ]
+    },
+    "tide_of_blood": {
+      "name": {
+        "en": "Tide of Blood",
+        "ru": "Кровяной прилив"
+      },
+      "description": {
+        "en": "A cut that opens the enemy and pulls some of it back into you. Brine Compact technique.",
+        "ru": "Разрез, который открывает врага и тянет часть его крови в тебя. Техника Солёного договора."
+      },
+      "discipline": "blood",
+      "rank": "C",
+      "type": "active",
+      "source": "master:hollin",
+      "requires": [
+        "floor >= 21"
+      ],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 60,
+        "variant": "twofold"
+      },
+      "hidden": {
+        "en": "When the tide turns it drags: the wound bleeds like poison.",
+        "ru": "Когда прилив поворачивает, он тянет: рана кровоточит, как от яда."
+      },
+      "adapted": {
+        "effect": {
+          "status": "poison"
+        }
+      },
+      "evolve": {
+        "condition": "flag:tide_bell_silenced",
+        "name": {
+          "en": "Neap Tide",
+          "ru": "Квадратурный прилив"
+        },
+        "effect": {
+          "execute_bonus": 0.3
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2 & alive:lira"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 14,
+        "cooldown": 4.0,
+        "damage_multiplier": 1.8,
+        "damage_type": "physical",
+        "aoe": false,
+        "execute_bonus": 0.2
+      },
+      "compatible": [
+        "iron_line"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Neap Tide",
+        "ru": "Квадратурный прилив"
+      },
+      "branches": [
+        "f_red_edge"
+      ]
+    },
+    "salt_seal": {
+      "name": {
+        "en": "Salt Seal",
+        "ru": "Соляная печать"
+      },
+      "description": {
+        "en": "Salt rubbed into the old wounds. +5 VIT, +3 WIS.",
+        "ru": "Соль, втёртая в старые раны. +5 ВЫН, +3 МДР."
+      },
+      "discipline": "ward",
+      "rank": "D",
+      "type": "passive",
+      "source": "master:hollin",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 55
+      },
+      "hidden": {
+        "en": "Salt keeps: 3% of damage dealt returns as health.",
+        "ru": "Соль сохраняет: 3% нанесённого урона возвращается здоровьем."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "LIFESTEAL": 3
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 40",
+        "name": {
+          "en": "Brine Seal",
+          "ru": "Рассольная печать"
+        },
+        "effect": {
+          "stats": {
+            "RESIST_ALL": 6
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "VIT": 5,
+          "WIS": 3
+        }
+      },
+      "compatible": [
+        "grafted_ward"
+      ],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Brine Seal",
+        "ru": "Рассольная печать"
+      },
+      "branches": [
+        "f_tidewall"
+      ]
+    },
+    "false_hour": {
+      "name": {
+        "en": "False Hour",
+        "ru": "Ложный час"
+      },
+      "description": {
+        "en": "Kain shows a minute that did not happen. The enemy reacts to it and freezes.",
+        "ru": "Каин показывает минуту, которой не было. Враг реагирует на неё и застывает."
+      },
+      "discipline": "veil",
+      "rank": "C",
+      "type": "active",
+      "source": "master:kain",
+      "requires": [
+        "floor >= 31"
+      ],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 60,
+        "variant": "kain"
+      },
+      "hidden": {
+        "en": "Learned the wrong way round it works the right way: the frozen enemy takes critical hits.",
+        "ru": "Выученная наоборот, она работает как надо: застывший враг получает криты."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.15
+        }
+      },
+      "evolve": {
+        "condition": "flag:kain_unmasked",
+        "name": {
+          "en": "Honest Hour",
+          "ru": "Честный час"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 20,
+        "cooldown": 7.0,
+        "damage_multiplier": 1.4,
+        "damage_type": "shadow",
+        "aoe": false,
+        "stagger": 1.2
+      },
+      "compatible": [
+        "rewound_wound"
+      ],
+      "incompatible": [
+        "steady_breath"
+      ],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Honest Hour",
+        "ru": "Честный час"
+      },
+      "branches": [
+        "f_stopped_second"
+      ]
+    },
+    "quiet_step": {
+      "name": {
+        "en": "Quiet Step",
+        "ru": "Тихий шаг"
+      },
+      "description": {
+        "en": "Walk on the outside edge of the foot. +6 AGI.",
+        "ru": "Ходить на внешней стороне стопы. +6 ЛОВ."
+      },
+      "discipline": "veil",
+      "rank": "D",
+      "type": "passive",
+      "source": "master:kain",
+      "requires": [],
+      "learn": {
+        "minigame": "reaction_dodge",
+        "threshold": 55
+      },
+      "hidden": {
+        "en": "Quiet feet, quiet blade: +5% critical chance.",
+        "ru": "Тихие ноги, тихий клинок: +5% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "CRIT": 5
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 50",
+        "name": {
+          "en": "Absent Step",
+          "ru": "Отсутствующий шаг"
+        },
+        "effect": {
+          "stats": {
+            "AGI": 4
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "AGI": 6
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 1,
+      "evolved_name": {
+        "en": "Absent Step",
+        "ru": "Отсутствующий шаг"
+      }
+    },
+    "kiln_spark": {
+      "name": {
+        "en": "Kiln Spark",
+        "ru": "Искра печи"
+      },
+      "description": {
+        "en": "A coal thrown from the palm. Small, hot, sets the target burning.",
+        "ru": "Уголь, брошенный с ладони. Маленький, горячий, поджигает цель."
+      },
+      "discipline": "ember",
+      "rank": "C",
+      "type": "active",
+      "source": "master:saelis",
+      "requires": [
+        "rank >= 2"
+      ],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 60
+      },
+      "hidden": {
+        "en": "A coal that hits twice in one place cracks it: +15% execute.",
+        "ru": "Уголь, дважды попавший в одно место, раскалывает его: +15% к добиванию."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.15
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 50",
+        "name": {
+          "en": "Kiln Mouth",
+          "ru": "Устье печи"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 14,
+        "cooldown": 2.2,
+        "damage_multiplier": 1.7,
+        "damage_type": "fire",
+        "aoe": false,
+        "range": 330,
+        "status": "burn"
+      },
+      "compatible": [
+        "arc_lattice"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Kiln Mouth",
+        "ru": "Устье печи"
+      },
+      "branches": [
+        "f_storm_kiln",
+        "f_scalding_mist"
+      ]
+    },
+    "arc_lattice": {
+      "name": {
+        "en": "Arc Lattice",
+        "ru": "Решётка дуг"
+      },
+      "description": {
+        "en": "A net of lightning drawn like a rune circuit. Hits everything near.",
+        "ru": "Сеть молний, начерченная как рунная схема. Бьёт всех рядом."
+      },
+      "discipline": "storm",
+      "rank": "B",
+      "type": "active",
+      "source": "master:saelis",
+      "requires": [
+        "mastery:kiln_spark >= 3",
+        "rank >= 2"
+      ],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 70,
+        "variant": "unstable"
+      },
+      "hidden": {
+        "en": "A closed circuit holds its charge: targets are stunned.",
+        "ru": "Замкнутая схема держит заряд: цели оглушены."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.7
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 60",
+        "name": {
+          "en": "Storm Lattice",
+          "ru": "Грозовая решётка"
+        },
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 30,
+        "cooldown": 8.0,
+        "damage_multiplier": 1.6,
+        "damage_type": "lightning",
+        "aoe": true
+      },
+      "compatible": [
+        "kiln_spark"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Storm Lattice",
+        "ru": "Грозовая решётка"
+      },
+      "branches": [
+        "f_storm_kiln"
+      ]
+    },
+    "slow_fire": {
+      "name": {
+        "en": "Slow Fire",
+        "ru": "Медленный огонь"
+      },
+      "description": {
+        "en": "The Kiln Saint's discipline: never let the flame go higher than needed. +5 INT, +5 WIS.",
+        "ru": "Дисциплина Святого Печи: не давать огню подниматься выше нужного. +5 ИНТ, +5 МДР."
+      },
+      "discipline": "ember",
+      "rank": "B",
+      "type": "passive",
+      "source": "master:aurel",
+      "requires": [
+        "flag:guardian_spared_50"
+      ],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 70,
+        "variant": "heat"
+      },
+      "hidden": {
+        "en": "Patience is fuel: +40 MP.",
+        "ru": "Терпение — это топливо: +40 маны."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "MP": 40
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Banked Fire",
+          "ru": "Присыпанный огонь"
+        },
+        "effect": {
+          "stats": {
+            "INT": 4
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "INT": 5,
+          "WIS": 5
+        }
+      },
+      "compatible": [
+        "glass_heart"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Banked Fire",
+        "ru": "Присыпанный огонь"
+      },
+      "branches": [
+        "f_kiln_saint_form"
+      ]
+    },
+    "glass_heart": {
+      "name": {
+        "en": "Glass Heart",
+        "ru": "Стеклянное сердце"
+      },
+      "description": {
+        "en": "All the heat at once, in one blow. Glasswrights use it to crack a furnace that will not open.",
+        "ru": "Весь жар сразу, одним ударом. Стеклодувы так раскалывают печь, которая не открывается."
+      },
+      "discipline": "ember",
+      "rank": "A",
+      "type": "active",
+      "source": "master:aurel",
+      "requires": [
+        "mastery:slow_fire >= 3"
+      ],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 75,
+        "variant": "growth"
+      },
+      "hidden": {
+        "en": "Glass breaks cleanly: +25% execute.",
+        "ru": "Стекло ломается чисто: +25% к добиванию."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.25
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 80",
+        "name": {
+          "en": "Annealed Heart",
+          "ru": "Отожжённое сердце"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2 & ending_seen:end_good"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 42,
+        "cooldown": 12.0,
+        "damage_multiplier": 3.0,
+        "damage_type": "fire",
+        "aoe": false,
+        "range": 300,
+        "status": "burn"
+      },
+      "compatible": [
+        "slow_fire"
+      ],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Annealed Heart",
+        "ru": "Отожжённое сердце"
+      },
+      "branches": [
+        "f_kiln_saint_form"
+      ]
+    },
+    "knife_between_breaths": {
+      "name": {
+        "en": "Knife Between Breaths",
+        "ru": "Нож между вдохами"
+      },
+      "description": {
+        "en": "Dara's trade: the cut lands in the half-second the enemy breathes in.",
+        "ru": "Ремесло Дары: удар приходит в те полсекунды, когда враг вдыхает."
+      },
+      "discipline": "step",
+      "rank": "B",
+      "type": "active",
+      "source": "master:dara",
+      "requires": [
+        "rel:dara.respect >= 10"
+      ],
+      "learn": {
+        "minigame": "reaction_dodge",
+        "threshold": 65,
+        "variant": "shadow"
+      },
+      "hidden": {
+        "en": "A breath held too long betrays: +20% critical chance.",
+        "ru": "Слишком долго задержанный вдох выдаёт: +20% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.2
+        }
+      },
+      "evolve": {
+        "condition": "romance:dara >= 3",
+        "name": {
+          "en": "Shared Breath",
+          "ru": "Общее дыхание"
+        },
+        "effect": {
+          "execute_bonus": 0.3
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 20,
+        "cooldown": 4.5,
+        "damage_multiplier": 2.3,
+        "damage_type": "physical",
+        "aoe": false,
+        "crit_bonus": 0.25
+      },
+      "compatible": [
+        "three_count_cut",
+        "vanishing_line"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Shared Breath",
+        "ru": "Общее дыхание"
+      },
+      "branches": [
+        "f_seven_count"
+      ]
+    },
+    "vanishing_line": {
+      "name": {
+        "en": "Vanishing Line",
+        "ru": "Исчезающая линия"
+      },
+      "description": {
+        "en": "Cross the room in a step that is not quite there and cut everything on the way.",
+        "ru": "Пересечь зал шагом, которого почти нет, и разрезать всё по пути."
+      },
+      "discipline": "void",
+      "rank": "B",
+      "type": "active",
+      "source": "master:dara",
+      "requires": [
+        "mastery:knife_between_breaths >= 3"
+      ],
+      "learn": {
+        "minigame": "reaction_dodge",
+        "threshold": 70
+      },
+      "hidden": {
+        "en": "The space closes behind you: enemies on the line are stunned.",
+        "ru": "Пространство смыкается за тобой: враги на линии оглушены."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.6
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Unmade Line",
+          "ru": "Отменённая линия"
+        },
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 28,
+        "cooldown": 9.0,
+        "damage_multiplier": 1.7,
+        "damage_type": "shadow",
+        "aoe": true
+      },
+      "compatible": [
+        "map_of_absence"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Unmade Line",
+        "ru": "Отменённая линия"
+      },
+      "branches": [
+        "f_door_in_the_air"
+      ]
+    },
+    "rewound_wound": {
+      "name": {
+        "en": "Rewound Wound",
+        "ru": "Отмотанная рана"
+      },
+      "description": {
+        "en": "Vey reads a wound back to the moment before it closed, and opens it again.",
+        "ru": "Вей перечитывает рану до мига, когда она ещё не закрылась, и открывает её снова."
+      },
+      "discipline": "hour",
+      "rank": "A",
+      "type": "active",
+      "source": "master:vey",
+      "requires": [
+        "flag:index_read"
+      ],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 70,
+        "variant": "twofold"
+      },
+      "hidden": {
+        "en": "The older the wound, the deeper: +30% execute.",
+        "ru": "Чем старше рана, тем глубже: +30% к добиванию."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.3
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 90",
+        "name": {
+          "en": "Unwritten Wound",
+          "ru": "Ненаписанная рана"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 32,
+        "cooldown": 9.0,
+        "damage_multiplier": 2.4,
+        "damage_type": "holy",
+        "aoe": false,
+        "execute_bonus": 0.4
+      },
+      "compatible": [
+        "false_hour"
+      ],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Unwritten Wound",
+        "ru": "Ненаписанная рана"
+      },
+      "branches": [
+        "f_stopped_second"
+      ]
+    },
+    "unwritten_minute": {
+      "name": {
+        "en": "The Unwritten Minute",
+        "ru": "Ненаписанная минута"
+      },
+      "description": {
+        "en": "A minute the Loom has not recorded yet. +8 WIS, +4 LUCK.",
+        "ru": "Минута, которую Ткацкий стан ещё не записал. +8 МДР, +4 УДЧ."
+      },
+      "discipline": "hour",
+      "rank": "B",
+      "type": "passive",
+      "source": "master:vey",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 60
+      },
+      "hidden": {
+        "en": "Unrecorded moments cannot be taken: +6 to all resistances.",
+        "ru": "Незаписанные мгновения нельзя отнять: +6 ко всем сопротивлениям."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "RESIST_ALL": 6
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 95",
+        "name": {
+          "en": "Blank Page",
+          "ru": "Чистая страница"
+        },
+        "effect": {
+          "stats": {
+            "WIS": 6
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "WIS": 8,
+          "LUCK": 4
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Blank Page",
+        "ru": "Чистая страница"
+      }
+    },
+    "map_of_absence": {
+      "name": {
+        "en": "Map of Absence",
+        "ru": "Карта отсутствия"
+      },
+      "description": {
+        "en": "Ysolde draws where things are not, and the floor folds there. Pulls enemies together.",
+        "ru": "Изольда рисует, где вещей нет, и пол складывается там. Стягивает врагов вместе."
+      },
+      "discipline": "void",
+      "rank": "A",
+      "type": "active",
+      "source": "master:ysolde",
+      "requires": [
+        "rank >= 4"
+      ],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 70
+      },
+      "hidden": {
+        "en": "Folded ground holds: the pulled enemies stay stunned.",
+        "ru": "Сложенная земля держит: стянутые враги остаются оглушены."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.8
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 85",
+        "name": {
+          "en": "Atlas of Absence",
+          "ru": "Атлас отсутствия"
+        },
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 34,
+        "cooldown": 10.0,
+        "damage_multiplier": 1.8,
+        "damage_type": "shadow",
+        "aoe": true,
+        "range": 340,
+        "stagger": 0.4
+      },
+      "compatible": [
+        "vanishing_line"
+      ],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Atlas of Absence",
+        "ru": "Атлас отсутствия"
+      },
+      "branches": [
+        "f_door_in_the_air"
+      ]
+    },
+    "read_the_field": {
+      "name": {
+        "en": "Read the Field",
+        "ru": "Читать поле"
+      },
+      "description": {
+        "en": "Count exits, enemies and seconds before moving. +6 LUCK, +3 INT.",
+        "ru": "Сосчитать выходы, врагов и секунды прежде, чем двигаться. +6 УДЧ, +3 ИНТ."
+      },
+      "discipline": "void",
+      "rank": "C",
+      "type": "passive",
+      "source": "master:ysolde",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 60
+      },
+      "hidden": {
+        "en": "Nothing surprises a reader: +5% critical chance.",
+        "ru": "Читающего ничем не удивить: +5% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "CRIT": 5
+          }
+        }
+      },
+      "evolve": {
+        "condition": "rank >= 6",
+        "name": {
+          "en": "Read the War",
+          "ru": "Читать войну"
+        },
+        "effect": {
+          "stats": {
+            "LUCK": 6
+          }
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "LUCK": 6,
+          "INT": 3
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Read the War",
+        "ru": "Читать войну"
+      }
+    },
+    "kite_cut": {
+      "name": {
+        "en": "Kite Cut",
+        "ru": "Разрез змея"
+      },
+      "description": {
+        "en": "A Kite Clan arc thrown from a thread: reaches far, strikes twice in the air.",
+        "ru": "Дуга Воздушных кланов, брошенная с нити: летит далеко, бьёт дважды в воздухе."
+      },
+      "discipline": "gale",
+      "rank": "C",
+      "type": "active",
+      "source": "relic:kite_spool",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 60,
+        "variant": "mirror"
+      },
+      "hidden": {
+        "en": "Wind remembers the throw: +10% critical chance.",
+        "ru": "Ветер помнит бросок: +10% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 60",
+        "name": {
+          "en": "Storm Kite",
+          "ru": "Грозовой змей"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 16,
+        "cooldown": 3.0,
+        "damage_multiplier": 1.8,
+        "damage_type": "physical",
+        "aoe": false,
+        "range": 380
+      },
+      "compatible": [
+        "iron_line"
+      ],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Storm Kite",
+        "ru": "Грозовой змей"
+      },
+      "branches": [
+        "f_falling_line"
+      ]
+    },
+    "bell_hum": {
+      "name": {
+        "en": "Bell Hum",
+        "ru": "Гул колокола"
+      },
+      "description": {
+        "en": "The note of the Tide-Bell, hummed low. Everything near loses its footing.",
+        "ru": "Нота Колокола Прилива, взятая низко. Всё рядом теряет опору."
+      },
+      "discipline": "hour",
+      "rank": "B",
+      "type": "active",
+      "source": "relic:bell_tongue",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 65
+      },
+      "hidden": {
+        "en": "A bell heard twice is a warning: stunned enemies take critical hits.",
+        "ru": "Колокол, услышанный дважды, — предупреждение: оглушённые получают криты."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "evolve": {
+        "condition": "alive:lira & floor >= 40",
+        "name": {
+          "en": "Lira's Bell",
+          "ru": "Колокол Лиры"
+        },
+        "effect": {
+          "stagger": 0.6
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 26,
+        "cooldown": 9.0,
+        "damage_multiplier": 1.3,
+        "damage_type": "holy",
+        "aoe": true,
+        "stagger": 1.0
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Lira's Bell",
+        "ru": "Колокол Лиры"
+      }
+    },
+    "current_blade": {
+      "name": {
+        "en": "Current Blade",
+        "ru": "Клинок течения"
+      },
+      "description": {
+        "en": "Iron Line carried on River Palm's breath: the cut pushes and staggers.",
+        "ru": "Железная линия на дыхании Ладони реки: разрез толкает и сбивает с ног."
+      },
+      "discipline": "blade",
+      "rank": "B",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 65
+      },
+      "hidden": {
+        "en": "The current keeps going: the cut hits everything in front.",
+        "ru": "Течение не останавливается: разрез задевает всех впереди."
+      },
+      "adapted": {
+        "effect": {
+          "aoe": true
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 60",
+        "name": {
+          "en": "Floodgate Blade",
+          "ru": "Клинок-шлюз"
+        },
+        "effect": {
+          "execute_bonus": 0.2
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 16,
+        "cooldown": 2.6,
+        "damage_multiplier": 2.1,
+        "damage_type": "physical",
+        "aoe": false,
+        "stagger": 0.6
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Floodgate Blade",
+        "ru": "Клинок-шлюз"
+      }
+    },
+    "seven_count": {
+      "name": {
+        "en": "Seven Count",
+        "ru": "Семь счетов"
+      },
+      "description": {
+        "en": "Brannoch's count and Dara's breath: seven cuts in the time of three.",
+        "ru": "Счёт Бранноха и дыхание Дары: семь разрезов за время трёх."
+      },
+      "discipline": "blade",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 75,
+        "variant": "feint"
+      },
+      "hidden": {
+        "en": "At seven the enemy stops counting: +20% critical chance.",
+        "ru": "На семи враг перестаёт считать: +20% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.2
+        }
+      },
+      "evolve": {
+        "condition": "rel:brannoch.respect >= 30 & rel:dara.respect >= 30",
+        "name": {
+          "en": "Teachers' Count",
+          "ru": "Счёт учителей"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 30,
+        "cooldown": 7.0,
+        "damage_multiplier": 2.9,
+        "damage_type": "physical",
+        "aoe": false,
+        "crit_bonus": 0.25
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Teachers' Count",
+        "ru": "Счёт учителей"
+      }
+    },
+    "storm_kiln": {
+      "name": {
+        "en": "Storm Kiln",
+        "ru": "Грозовая печь"
+      },
+      "description": {
+        "en": "A kiln spark fed with lightning until it bursts.",
+        "ru": "Искра печи, накормленная молнией, пока не лопнет."
+      },
+      "discipline": "storm",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "The burst leaves embers: burning targets are stunned.",
+        "ru": "Взрыв оставляет угли: горящие цели оглушены."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.6
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 80",
+        "name": {
+          "en": "Thunder Kiln",
+          "ru": "Громовая печь"
+        },
+        "effect": {
+          "execute_bonus": 0.2
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 36,
+        "cooldown": 9.0,
+        "damage_multiplier": 2.4,
+        "damage_type": "lightning",
+        "aoe": true,
+        "status": "burn"
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Thunder Kiln",
+        "ru": "Громовая печь"
+      }
+    },
+    "scalding_mist": {
+      "name": {
+        "en": "Scalding Mist",
+        "ru": "Обжигающий туман"
+      },
+      "description": {
+        "en": "Water and fire should cancel. Held in the breath they do not: a cloud of steam that burns.",
+        "ru": "Вода и огонь должны гасить друг друга. Удержанные в дыхании, они не гасят: облако пара, которое жжёт."
+      },
+      "discipline": "flow",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 75,
+        "variant": "twin"
+      },
+      "hidden": {
+        "en": "Steam gets into armour: +20% execute.",
+        "ru": "Пар проходит под доспех: +20% к добиванию."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.2
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Geyser",
+          "ru": "Гейзер"
+        },
+        "effect": {
+          "stagger": 0.8
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 30,
+        "cooldown": 8.0,
+        "damage_multiplier": 2.0,
+        "damage_type": "fire",
+        "aoe": true,
+        "status": "burn"
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Geyser",
+        "ru": "Гейзер"
+      }
+    },
+    "tidewall": {
+      "name": {
+        "en": "Tidewall",
+        "ru": "Стена прилива"
+      },
+      "description": {
+        "en": "Bark and salt together: a strike from behind a living wall.",
+        "ru": "Кора и соль вместе: удар из-за живой стены."
+      },
+      "discipline": "ward",
+      "rank": "B",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 65
+      },
+      "hidden": {
+        "en": "The wall drinks: the strike heals you a little.",
+        "ru": "Стена пьёт: удар немного лечит тебя."
+      },
+      "adapted": {
+        "effect": {
+          "stats": {
+            "LIFESTEAL": 4
+          }
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 50",
+        "name": {
+          "en": "Seawall",
+          "ru": "Мол"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 20,
+        "cooldown": 6.0,
+        "damage_multiplier": 1.9,
+        "damage_type": "physical",
+        "aoe": false,
+        "stagger": 1.0
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Seawall",
+        "ru": "Мол"
+      }
+    },
+    "stopped_second": {
+      "name": {
+        "en": "Stopped Second",
+        "ru": "Остановленная секунда"
+      },
+      "description": {
+        "en": "Kain's false hour and Vey's rewound wound: one second is taken out of the enemy's life.",
+        "ru": "Ложный час Каина и отмотанная рана Вея: из жизни врага вынимают одну секунду."
+      },
+      "discipline": "hour",
+      "rank": "S",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 80,
+        "variant": "kain"
+      },
+      "hidden": {
+        "en": "A second taken is a second owed: +30% critical chance.",
+        "ru": "Взятая секунда — секунда в долг: +30% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.3
+        }
+      },
+      "evolve": {
+        "condition": "flag:index_read & cycle >= 2",
+        "name": {
+          "en": "The Anchor's Second",
+          "ru": "Секунда якоря"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 40,
+        "cooldown": 14.0,
+        "damage_multiplier": 3.2,
+        "damage_type": "shadow",
+        "aoe": false,
+        "execute_bonus": 0.3,
+        "stagger": 1.5
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "The Anchor's Second",
+        "ru": "Секунда якоря"
+      }
+    },
+    "door_in_the_air": {
+      "name": {
+        "en": "Door in the Air",
+        "ru": "Дверь в воздухе"
+      },
+      "description": {
+        "en": "Map and line together: open a door where there was a wall, step through, cut.",
+        "ru": "Карта и линия вместе: открыть дверь там, где была стена, шагнуть, ударить."
+      },
+      "discipline": "void",
+      "rank": "S",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 75
+      },
+      "hidden": {
+        "en": "The door stays open a moment: everything that passes is stunned.",
+        "ru": "Дверь стоит открытой миг: всё, что проходит, оглушено."
+      },
+      "adapted": {
+        "effect": {
+          "stagger": 0.8
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 95",
+        "name": {
+          "en": "Door of the Loom",
+          "ru": "Дверь Стана"
+        },
+        "effect": {
+          "execute_bonus": 0.3
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 38,
+        "cooldown": 11.0,
+        "damage_multiplier": 2.6,
+        "damage_type": "shadow",
+        "aoe": true,
+        "range": 360
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Door of the Loom",
+        "ru": "Дверь Стана"
+      }
+    },
+    "red_edge": {
+      "name": {
+        "en": "Red Edge",
+        "ru": "Красная кромка"
+      },
+      "description": {
+        "en": "Iron Line wet with Tide of Blood: every cut drinks.",
+        "ru": "Железная линия, смоченная Кровяным приливом: каждый разрез пьёт."
+      },
+      "discipline": "blood",
+      "rank": "B",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 65
+      },
+      "hidden": {
+        "en": "The edge remembers whom it cut: poisoned wounds.",
+        "ru": "Кромка помнит, кого резала: раны отравлены."
+      },
+      "adapted": {
+        "effect": {
+          "status": "poison"
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 60",
+        "name": {
+          "en": "Black Edge",
+          "ru": "Чёрная кромка"
+        },
+        "effect": {
+          "execute_bonus": 0.25
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 14,
+        "cooldown": 2.4,
+        "damage_multiplier": 2.0,
+        "damage_type": "physical",
+        "aoe": false,
+        "execute_bonus": 0.25
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Black Edge",
+        "ru": "Чёрная кромка"
+      }
+    },
+    "kiln_saint_form": {
+      "name": {
+        "en": "Kiln Saint Form",
+        "ru": "Облик Святого Печи"
+      },
+      "description": {
+        "en": "What Aurel was before the Tower made a guardian of him. A fire that refuses to burn more than it must.",
+        "ru": "Тем, кем Аурел был, прежде чем Башня сделала его стражем. Огонь, который отказывается жечь больше нужного."
+      },
+      "discipline": "ember",
+      "rank": "S",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 85,
+        "variant": "heat"
+      },
+      "hidden": {
+        "en": "Mercy in fire: the strike leaves the weakest standing and burns the strongest.",
+        "ru": "Милость в огне: удар оставляет слабых стоять и сжигает сильных."
+      },
+      "adapted": {
+        "effect": {
+          "execute_bonus": 0.4
+        }
+      },
+      "evolve": {
+        "condition": "rel:aurel.trust >= 40",
+        "name": {
+          "en": "Saint Unburnt",
+          "ru": "Несгоревший святой"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2 & ending_seen:end_good"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 50,
+        "cooldown": 15.0,
+        "damage_multiplier": 3.6,
+        "damage_type": "fire",
+        "aoe": true,
+        "status": "burn"
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "evolved_name": {
+        "en": "Saint Unburnt",
+        "ru": "Несгоревший святой"
+      }
+    },
+    "falling_line": {
+      "name": {
+        "en": "Falling Line",
+        "ru": "Падающая линия"
+      },
+      "description": {
+        "en": "A kite cut dropped straight down along an iron line.",
+        "ru": "Разрез змея, опущенный вниз по железной линии."
+      },
+      "discipline": "gale",
+      "rank": "B",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 65,
+        "variant": "mirror"
+      },
+      "hidden": {
+        "en": "Falling from height it splits armour: +15% critical chance.",
+        "ru": "Падая с высоты, рассекает доспех: +15% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.15
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Plummet",
+          "ru": "Отвесное падение"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "cost": 18,
+        "cooldown": 3.5,
+        "damage_multiplier": 2.2,
+        "damage_type": "physical",
+        "aoe": false,
+        "range": 360
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 2,
+      "evolved_name": {
+        "en": "Plummet",
+        "ru": "Отвесное падение"
+      }
+    }
+  }
+}

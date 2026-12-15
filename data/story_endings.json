@@ -53,26 +53,17 @@
         "ar": "{player_name} يحطّم العجلة. تستمر الدورة — لكنها هذه المرة تُكتب بأيدٍ حيّة."
       },
       "secret_hint": {
-        "en": "See the six other endings, then return to the Oracle.",
-        "ru": "Увидьте остальные шесть концовок и вернитесь к Оракулу.",
-        "kk": "Қалған алты соңды көріп, Әулиеге қайта оралыңыз.",
-        "de": "Sieh die sechs anderen Enden und kehre dann zum Orakel zurück.",
-        "fr": "Voyez les six autres fins, puis revenez à l'Oracle.",
-        "es": "Ve los otros seis finales y vuelve al Oráculo.",
-        "pt": "Veja os outros seis finais e volte ao Oráculo.",
-        "it": "Vedi gli altri sei finali, poi torna dall'Oracolo.",
-        "pl": "Zobacz pozostałe sześć zakończeń i wróć do Wyroczni.",
-        "tr": "Diğer altı sonu gör, sonra Kâhin'e dön.",
-        "zh": "看过其余六个结局后，再回到神谕者面前。",
-        "ja": "他の六つの結末を見届け、神託者のもとへ戻る。",
-        "ko": "나머지 여섯 결말을 본 뒤 신탁자에게 돌아간다.",
-        "ar": "شاهد النهايات الست الأخرى، ثم عد إلى العرّافة."
+        "en": "Six endings seen, and the Knot on floor 100 untied. The Knot listens only to someone holding the Last Thread who has read the Index.",
+        "ru": "Шесть концовок увидены, и Узел на сотом этаже развязан. Узел слушает только того, кто держит Последнюю нить и прочёл Указатель."
       },
       "unlock_conditions": {
         "ending_flags": [
           "end_true_unlock"
         ],
-        "endings_seen": 6
+        "endings_seen": 6,
+        "flags": [
+          "loom_unknotted"
+        ]
       },
       "requires_ng_plus": false
     },
@@ -588,6 +579,170 @@
         ]
       },
       "requires_ng_plus": false
+    }
+  ],
+  "codas": [
+    {
+      "id": "ivo_lived",
+      "if": "flag:ivo_spared | flag:ivo_saved",
+      "endings": [
+        "end_good",
+        "end_neutral",
+        "end_true",
+        "end_secret_lira",
+        "end_false",
+        "end_bad"
+      ],
+      "text": {
+        "en": "Ivo kept the stair-house on the twenty-seventh floor. Climbers who could not go on slept there for free, and he never asked which of them had thought about pushing someone.",
+        "ru": "Иво остался смотрителем дома на двадцать седьмом этаже. Те, кто не мог идти дальше, ночевали там бесплатно, и он никогда не спрашивал, кто из них думал столкнуть другого."
+      }
+    },
+    {
+      "id": "ivo_dead",
+      "if": "!alive:ivo",
+      "endings": [],
+      "text": {
+        "en": "Nobody keeps the stair-house any more. The door is open, and the climbers who pass it do not stop.",
+        "ru": "Дом на лестнице больше некому держать. Дверь открыта, и те, кто проходит мимо, не останавливаются."
+      }
+    },
+    {
+      "id": "corvin_trusted",
+      "if": "flag:corvin_trusted & alive:corvin",
+      "endings": [],
+      "text": {
+        "en": "Corvin went back to the Registry and asked for the lowest post they had. He audits the ledgers now. Twice a year he finds an entry that should not be there, and crosses it out himself.",
+        "ru": "Корвин вернулся в Реестр и попросил самую низкую должность. Теперь он сверяет книги. Дважды в год он находит запись, которой там быть не должно, и вычёркивает её сам."
+      }
+    },
+    {
+      "id": "corvin_missing",
+      "if": "!alive:corvin",
+      "endings": [],
+      "text": {
+        "en": "Corvin's name stayed on the public board for a season after he vanished. Then someone scraped it off, and the space was left blank.",
+        "ru": "Имя Корвина ещё сезон висело на общей доске после того, как он исчез. Потом кто-то его соскоблил, и место осталось пустым."
+      }
+    },
+    {
+      "id": "lira_lived",
+      "if": "alive:lira & flag:lira_saved | alive:lira & !flag:lira_died_again",
+      "endings": [
+        "end_good",
+        "end_neutral",
+        "end_true",
+        "end_false"
+      ],
+      "text": {
+        "en": "Lira went back to the forest road with a sword she had not had before. She does not talk about the Tower. When a traveller asks her the way to it, she gives the wrong one.",
+        "ru": "Лира вернулась на лесную дорогу с мечом, которого у неё прежде не было. О Башне она не говорит. Когда путник спрашивает у неё дорогу туда, она показывает неверную."
+      }
+    },
+    {
+      "id": "lira_dead",
+      "if": "!alive:lira",
+      "endings": [],
+      "text": {
+        "en": "{player_name} carried a ribbon that was not his for the rest of that life. In the next one he would carry it again.",
+        "ru": "{player_name} до конца той жизни носил ленту, которая ему не принадлежала. В следующей он понесёт её снова."
+      }
+    },
+    {
+      "id": "orchard",
+      "if": "flag:orchard_spared",
+      "endings": [],
+      "text": {
+        "en": "The grey orchard on the eleventh stratum fruited the next spring. Nobody has eaten the fruit yet. Everyone is waiting for someone else to try.",
+        "ru": "Серый сад на одиннадцатом ярусе следующей весной дал плоды. Их ещё никто не ел: все ждут, когда попробует кто-то другой."
+      }
+    },
+    {
+      "id": "bell",
+      "if": "flag:tide_bell_silenced",
+      "endings": [],
+      "text": {
+        "en": "The Drowned Stair is quiet now. People who lived there say they sleep worse without the bell.",
+        "ru": "На Затопленной лестнице теперь тихо. Те, кто там живёт, говорят, что без колокола спят хуже."
+      }
+    },
+    {
+      "id": "rom_alone",
+      "if": "partners == 0",
+      "endings": [
+        "end_good",
+        "end_neutral",
+        "end_true",
+        "end_secret_lira",
+        "end_false"
+      ],
+      "text": {
+        "en": "{player_name} walked home alone. It was his choice, and on most evenings it still felt like one.",
+        "ru": "{player_name} возвращался домой один. Он сам так решил, и почти каждый вечер это всё ещё казалось решением."
+      }
+    },
+    {
+      "id": "rom_partner",
+      "if": "partners == 1 & spouses == 0",
+      "endings": [],
+      "text": {
+        "en": "{partners} was waiting at the foot of the Tower. Neither of them said anything clever. They went to find somewhere to eat.",
+        "ru": "У подножия Башни его ждала {partners}. Никто из них не сказал ничего умного. Они пошли искать, где поесть."
+      }
+    },
+    {
+      "id": "rom_married",
+      "if": "spouses == 1 & partners <= 2",
+      "endings": [],
+      "text": {
+        "en": "{player_name} and {partners} were married in the capital, in a small room, with more witnesses than chairs.",
+        "ru": "{player_name} и {partners} поженились в столице, в маленькой комнате, где свидетелей было больше, чем стульев."
+      }
+    },
+    {
+      "id": "rom_two_wives",
+      "if": "spouses == 2 & partners == 2",
+      "endings": [],
+      "text": {
+        "en": "{partners} both married him, on the same day, after a long evening of terms he was not invited to. The house has two kitchens. He is allowed in neither without asking.",
+        "ru": "{partners} вышли за него в один день, после долгого вечера переговоров, на которые его не позвали. В доме две кухни. Ни в одну он не входит без спроса."
+      }
+    },
+    {
+      "id": "rom_household",
+      "if": "partners >= 3",
+      "endings": [],
+      "text": {
+        "en": "The house that {partners} share with him is loud, and it is never empty. Each of them chose it, knowing about the others. He tries every day to deserve that.",
+        "ru": "Дом, где с ним живут {partners}, шумный и никогда не пустует. Каждая выбрала его, зная о других. Он каждый день старается этого заслуживать."
+      }
+    },
+    {
+      "id": "rom_left",
+      "if": "romance_ended:lira | romance_ended:saelis | romance_ended:dara | romance_ended:nadira | romance_ended:merchant_elena",
+      "endings": [],
+      "text": {
+        "en": "Not everyone who once waited for him stayed. He remembers which promises he broke, and to whom.",
+        "ru": "Не все, кто когда-то его ждал, остались. Он помнит, какие обещания нарушил и кому."
+      }
+    },
+    {
+      "id": "knot",
+      "if": "flag:loom_unknotted",
+      "endings": [],
+      "text": {
+        "en": "On the hundredth floor the Knot hangs loose. The Tower still stands. It no longer starts the year over.",
+        "ru": "На сотом этаже Узел висит развязанным. Башня по-прежнему стоит. Но год она больше не начинает заново."
+      }
+    },
+    {
+      "id": "index",
+      "if": "flag:index_read & !flag:loom_unknotted",
+      "endings": [],
+      "text": {
+        "en": "He knows what the Index said: how many times this has happened, and to whom. He has not told anyone. He is not sure who would believe it.",
+        "ru": "Он знает, что сказано в Указателе: сколько раз это уже было и с кем. Он никому не рассказал. Он не уверен, что ему бы поверили."
+      }
     }
   ]
 }

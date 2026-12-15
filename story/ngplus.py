@@ -65,6 +65,22 @@ class NGPlusSystem:
         self.persistent_variables = {}  # переменные, сохраняющиеся между прохождениями
         self.unlocked_routes_across_playthroughs = set()
         self.new_game_plus_active = False
+        # What the hero carries between cycles (0.11): relics found, fusions discovered, Tower
+        # memories seen, characters met, lore read, masters who trusted him. Lists of ids.
+        self.archive = {kind: [] for kind in self.ARCHIVE_KINDS}
+
+    ARCHIVE_KINDS = ("relics", "fusions", "memories", "characters", "lore", "masters", "romances")
+
+    def remember(self, kind, item_id):
+        """Add ``item_id`` to the cross-cycle archive; True if it is new."""
+        bucket = self.archive.setdefault(kind, [])
+        if item_id in bucket:
+            return False
+        bucket.append(item_id)
+        return True
+
+    def remembers(self, kind, item_id):
+        return item_id in self.archive.get(kind, [])
 
     def record_playthrough(self, playthrough_id, ending_id, route_id, story_flags, play_time_seconds):
         """Завершает текущее прохождение и записывает его в историю."""
@@ -140,6 +156,7 @@ class NGPlusSystem:
             "persistent_variables": self.persistent_variables,
             "unlocked_routes_across_playthroughs": list(self.unlocked_routes_across_playthroughs),
             "new_game_plus_active": self.new_game_plus_active,
+            "archive": self.archive,
         }
 
     @classmethod
@@ -153,4 +170,6 @@ class NGPlusSystem:
         ng.persistent_variables = data.get("persistent_variables", {})
         ng.unlocked_routes_across_playthroughs = set(data.get("unlocked_routes_across_playthroughs", []))
         ng.new_game_plus_active = data.get("new_game_plus_active", ng.playthrough_count > 0)
+        for kind, ids in (data.get("archive") or {}).items():
+            ng.archive[kind] = list(ids)
         return ng

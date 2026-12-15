@@ -155,6 +155,8 @@ def test_true_ending_needs_every_main_ending():
     assert director.choose_ending(player).ending_id != "end_true"
     endings.set_seen(endings.normal_ending_ids())
     try:
+        assert director.choose_ending(player).ending_id != "end_true"  # six endings, but the Knot is still tied
+        player.story_flags.set_flag("loom_unknotted")  # floor 100: the Knot untied
         assert _pick_ending(player, "end_true") == "end_true"
     finally:
         endings.set_seen([])
@@ -368,6 +370,9 @@ def test_true_ending_locked_until_all_main_endings():
         assert not any(c["text"]["en"].startswith("I want to break") and not c.get("_locked") for c in
                        director.visible_choices(r.player, content.dialogues()["d_oracle_final"]))
         endings.set_seen(endings.normal_ending_ids())
+        assert any(c["text"]["en"].startswith("I want to break") and c.get("_locked") for c in
+                   director.visible_choices(r.player, content.dialogues()["d_oracle_final"]))
+        r.player.story_flags.set_flag("loom_unknotted")
         r.talk("d_oracle_final", "I want to break the cycle")
         assert r.ending() == "end_true"
     finally:

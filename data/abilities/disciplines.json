@@ -1,0 +1,156 @@
+{
+  "disciplines": {
+    "blade": {
+      "name": {
+        "en": "Blade",
+        "ru": "Клинок"
+      },
+      "description": {
+        "en": "Cuts that are counted, not swung.",
+        "ru": "Удары, которые считают, а не машут."
+      },
+      "opposes": [
+        "void"
+      ]
+    },
+    "flow": {
+      "name": {
+        "en": "Flow",
+        "ru": "Течение"
+      },
+      "description": {
+        "en": "Breath moved through the body like water through a sluice.",
+        "ru": "Дыхание, проведённое через тело, как вода через шлюз."
+      },
+      "opposes": [
+        "blood"
+      ]
+    },
+    "ember": {
+      "name": {
+        "en": "Ember",
+        "ru": "Тлен-огонь"
+      },
+      "description": {
+        "en": "Fire kept small and patient until it is needed.",
+        "ru": "Огонь, который держат маленьким, пока он не понадобится."
+      },
+      "opposes": [
+        "flow",
+        "gale"
+      ]
+    },
+    "gale": {
+      "name": {
+        "en": "Gale",
+        "ru": "Порыв"
+      },
+      "description": {
+        "en": "Range, wind and the patience of kite-flyers.",
+        "ru": "Дальность, ветер и терпение воздушных змеев."
+      },
+      "opposes": [
+        "ember"
+      ]
+    },
+    "ward": {
+      "name": {
+        "en": "Ward",
+        "ru": "Оберег"
+      },
+      "description": {
+        "en": "Standing where the blow lands and staying there.",
+        "ru": "Стоять там, куда падает удар, и не сходить с места."
+      },
+      "opposes": [
+        "void"
+      ]
+    },
+    "void": {
+      "name": {
+        "en": "Void",
+        "ru": "Пустота"
+      },
+      "description": {
+        "en": "Bending the space between things.",
+        "ru": "Сгибать пространство между вещами."
+      },
+      "opposes": [
+        "ward",
+        "blade"
+      ]
+    },
+    "hour": {
+      "name": {
+        "en": "Hour",
+        "ru": "Час"
+      },
+      "description": {
+        "en": "A second taken from one place and spent in another.",
+        "ru": "Секунда, взятая в одном месте и потраченная в другом."
+      },
+      "opposes": [
+        "veil"
+      ]
+    },
+    "blood": {
+      "name": {
+        "en": "Blood",
+        "ru": "Кровь"
+      },
+      "description": {
+        "en": "Paying with your own life and taking back more.",
+        "ru": "Платить своей жизнью и забирать больше."
+      },
+      "opposes": [
+        "flow"
+      ]
+    },
+    "veil": {
+      "name": {
+        "en": "Veil",
+        "ru": "Пелена"
+      },
+      "description": {
+        "en": "Being where the enemy is not looking.",
+        "ru": "Быть там, куда враг не смотрит."
+      },
+      "opposes": [
+        "hour"
+      ]
+    },
+    "bond": {
+      "name": {
+        "en": "Bond",
+        "ru": "Узы"
+      },
+      "description": {
+        "en": "Strength borrowed from what grows and what is owed.",
+        "ru": "Сила, взятая в долг у того, что растёт."
+      },
+      "opposes": []
+    },
+    "storm": {
+      "name": {
+        "en": "Storm",
+        "ru": "Гроза"
+      },
+      "description": {
+        "en": "Steel and lightning in one motion.",
+        "ru": "Сталь и молния в одном движении."
+      },
+      "opposes": []
+    },
+    "step": {
+      "name": {
+        "en": "Step",
+        "ru": "Шаг"
+      },
+      "description": {
+        "en": "Footwork that ends fights before they start.",
+        "ru": "Работа ног, которая кончает бой до его начала."
+      },
+      "opposes": []
+    }
+  }
+}
