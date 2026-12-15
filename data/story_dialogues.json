@@ -500,7 +500,7 @@
           },
           "next": null,
           "conditions": [],
-          "result": "betrayal_add_5, moral_alignment_add_-5, give_quest:q_forest"
+          "result": "betrayal_add_5, world_corruption_add_5, moral_alignment_add_-5, give_quest:q_forest"
         }
       ]
     },
@@ -757,7 +757,7 @@
           "conditions": [
             "knowledge >= 20"
           ],
-          "result": "flag:lira_forbidden_known, world_corruption_add_5, moral_alignment_add_-10, give_quest:q_lira"
+          "result": "flag:lira_forbidden_known, world_corruption_add_10, moral_alignment_add_-10, give_quest:q_lira"
         }
       ]
     },
@@ -1370,9 +1370,9 @@
           },
           "next": null,
           "conditions": [
-            "world_corruption >= 40"
+            "world_corruption >= 15"
           ],
-          "result": "end_worst_unlock, world_corruption_add_40, moral_alignment_add_-40"
+          "result": "end_worst_unlock, world_corruption_add_45, moral_alignment_add_-40"
         },
         {
           "text": {
@@ -1393,7 +1393,7 @@
           },
           "next": null,
           "conditions": [],
-          "result": "flag:oracle_refused"
+          "result": "flag:oracle_refused, betrayal_add_30, moral_alignment_add_-20"
         }
       ]
     },

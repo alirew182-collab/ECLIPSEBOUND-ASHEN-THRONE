@@ -202,3 +202,163 @@ def test_settings_persist(save_manager):
     save_manager.set_setting("language", "kk")
     assert save_manager.get_setting("text_speed") == "fast"
     assert save_manager.get_setting("language") == "kk"
+
+
+# ------------------------------------------------------------------ endings reachable through real play
+class Run:
+    """Plays a cycle using only real game content: dialogue choices, quests, bosses, regions, kills."""
+
+    def __init__(self, previous_cycles=0):
+        self.player, self.world, self.quests = session.new_game("Tester", "Warrior")
+        self.player.ngplus.playthrough_count = previous_cycles
+        self.player.stats.level = 50  # quests have level requirements; levels are not what is tested
+
+    def talk(self, dialogue_id, *choices):
+        """Open a dialogue and pick choices by the start of their English text (fails if not offered)."""
+        d = content.dialogues()[dialogue_id]
+        for wanted in choices:
+            offered = director.visible_choices(self.player, d)
+            pick = [c for c in offered if c["text"]["en"].startswith(wanted)]
+            assert pick, f"{dialogue_id}: '{wanted}' not offered; offered {[c['text']['en'] for c in offered]}"
+            director.apply_result(self.player, pick[0].get("result"), self.quests)
+            d = content.dialogues().get(pick[0].get("next")) if pick[0].get("next") else d
+        self.player.story_flags.set_flag(f"talked_{d.get('npc', '')}")
+
+    def quest(self, *ids):
+        log = self.quests.quest_log
+        for qid in ids:
+            if qid in log.completed_quests:  # e.g. finished automatically by a boss kill
+                continue
+            if qid not in log.active_quests:
+                self.quests.give_quest(qid, self.player)  # no-op if the quest is already known
+                if qid in log.available_quests:
+                    log.accept_quest(qid, self.player)
+            quest = log.active_quests.get(qid)
+            assert quest is not None, qid
+            for obj in quest.objectives:  # objectives are done in play (kills, talks); fill them here
+                obj.update(obj.amount)
+            self.quests._finish(quest, self.player)
+            assert qid in log.completed_quests, qid
+
+    def boss(self, *ids):
+        for bid in ids:
+            session._boss_rewards(self.player, self.quests, session.create_boss(self.player, bid))
+
+    def visit(self, *regions):
+        for rid in regions:
+            director.on_region_first_visit(self.player, rid)
+
+    def kill(self, enemy_type, n):
+        for _ in range(n):
+            director.on_enemy_killed(self.player, enemy_type)
+
+    def secrets(self):
+        director.refresh_secrets(self.player)
+
+    def ending(self):
+        self.secrets()
+        return director.choose_ending(self.player).ending_id
+
+    def main_story(self):
+        self.visit("ashen_forest", "sunken_ruins", "scar_desert", "iron_peak_mountains", "black_castle")
+        self.quest("q_forest", "q_ruins")
+        self.boss("drowned_warden")
+        self.quest("q_warden")
+        self.boss("iron_colossus")
+        self.quest("q_colossus")
+
+
+def test_route_good_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I don't remember", "I just want")
+    r.quest("q_wolves", "q_bones", "q_scorpions", "q_golems")
+    r.main_story()
+    r.talk("d_oracle_final", "I want to strengthen the seal")
+    assert r.ending() == "end_good"
+
+
+def test_route_worst_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I don't need your help", "I'm leaving")
+    r.main_story()
+    r.talk("d_kain_secret", "Tell me more")  # knowledge for Lira's forbidden option
+    assert r.player.story_flags.get("knowledge") >= 20
+    r.talk("d_lira_brother", "Forbidden magic")
+    r.talk("d_oracle_final", "Let the world burn")
+    assert r.ending() == "end_worst"
+
+
+def test_route_bad_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I don't need your help", "I'm leaving")
+    r.main_story()
+    r.talk("d_oracle_final", "I choose nothing")
+    assert r.ending() == "end_bad"
+
+
+def test_route_lira_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I am ready", "I'll go")
+    r.talk("d_lira_brother", "I'll help you")
+    r.kill("cultist", 33)  # q_lira (8) + q_cult (25)
+    r.quest("q_lira", "q_cult", "q_wolves", "q_bones")
+    r.main_story()
+    r.talk("d_oracle_final", "I want to strengthen the seal")
+    assert r.ending() == "end_secret_lira"  # outranks the good ending
+
+
+def test_route_eradicated_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I am ready", "I'll go")
+    r.main_story()
+    r.talk("d_kain_secret", "Tell me more")
+    r.kill("cultist", 25)
+    r.quest("q_cult")
+    r.talk("d_oracle_final", "I choose nothing")
+    assert r.ending() == "end_eradicated"
+
+
+def test_route_guardian_ending():
+    r = Run()
+    r.talk("d_intro_marcus", "I am ready", "I'll go")
+    r.main_story()
+    for floor in range(1, 31):
+        r.player.tower.complete_floor(floor, r.player)
+    r.talk("d_oracle_final", "I choose nothing")
+    assert r.ending() == "end_secret_guardian"
+
+
+def test_route_veil_ending_second_cycle():
+    r = Run(previous_cycles=1)
+    r.talk("d_intro_marcus", "I am ready", "I'll go")
+    r.main_story()
+    r.talk("d_kain_secret", "Tell me more")
+    r.talk("d_nexus_void", "You're not human")
+    r.talk("d_nexus_repeat", "Show me more")
+    r.kill("shadow", 30)  # shadow spawn kills recover memories
+    r.talk("d_oracle_final", "I choose nothing")
+    assert r.ending() == "end_secret_veil"
+
+
+def test_route_true_ending_second_cycle():
+    r = Run(previous_cycles=1)
+    r.talk("d_intro_marcus", "I don't remember", "I just want")
+    r.main_story()
+    r.talk("d_kain_secret", "Tell me more")
+    r.talk("d_nexus_void", "You're not human")
+    r.talk("d_nexus_repeat", "Show me more")
+    r.talk("d_oracle_final", "I want to break the cycle")
+    assert r.ending() == "end_true"
+
+
+def test_true_ending_locked_in_first_cycle():
+    r = Run()
+    r.talk("d_intro_marcus", "I don't remember", "I just want")
+    r.main_story()
+    r.talk("d_kain_secret", "Tell me more")
+    r.talk("d_nexus_void", "You're not human")
+    r.talk("d_nexus_repeat", "Show me more")
+    if any(c["text"]["en"].startswith("I want to break") for c in
+           director.visible_choices(r.player, content.dialogues()["d_oracle_final"])):
+        r.talk("d_oracle_final", "I want to break the cycle")
+    assert r.ending() != "end_true"
