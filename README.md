@@ -70,7 +70,7 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 68 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 69 tests: gameplay, story routes, saves, localization, fonts
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```

@@ -547,3 +547,18 @@ def test_every_skill_icon_is_distinct():
         tree.add_class_skills(cls)
     pixels = {sid: pygame.image.tobytes(skill_icon(n, 48), "RGBA") for sid, n in tree.nodes.items()}
     assert len(set(pixels.values())) == len(pixels) == 48
+
+
+def test_day_night_cycle():
+    from world.scheduler import Scheduler
+
+    s = Scheduler()
+    s.game_hour, s.minutes = 12, 0.0
+    assert s.daylight() > 0.99
+    s.game_hour = 0
+    assert s.daylight() < 0.01
+    s.update(60.0)  # one real minute = one game hour at time_scale 1
+    assert s.game_hour == 1
+    s.game_hour, s.minutes = 23, 59.0
+    s.update(1.0)
+    assert s.game_hour == 0 and s.day == 2
