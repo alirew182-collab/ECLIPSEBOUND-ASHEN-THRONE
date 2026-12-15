@@ -18,6 +18,7 @@ First build that can be played start to finish and is checked by automated tests
 - Weather per region on two parallax depths and a vignette tinted per biome.
 - Skill icons drawn from what each skill does (damage type, how it hits, heavy skills marked).
 - Main menu over the painted Black Castle with its ember weather.
+- Berserker rage: up to +60% damage as health runs out (it was described but not implemented).
 - A 0.3 s cross-fade when the scene changes (field, dialogue, arena, ending, region travel);
   menus open instantly.
 - Boss result panel: fight time, damage taken, best combo, potions, rewards; after a defeat the
@@ -35,6 +36,9 @@ First build that can be played start to finish and is checked by automated tests
 - Notifications covered open menus; they now wait for the screen they belong to.
 - Arabic letters were not joined and ran left to right; Korean and Japanese showed empty boxes.
 - Elder Marcus greeted the hero twice in one line.
+- Class descriptions promised summons, traps, healing, stealth and allies that the game does not
+  have; 10 classes rewritten from their actual skills, in 14 languages.
+- The character creation button "Begin the Journey" is now "Rise": the hero is one of the Returned.
 - Dialogue scenes always showed the capital background: they read a region attribute that does not exist.
 - Russian story text used the word "Пеленка" (swaddling cloth) for the Veil.
 

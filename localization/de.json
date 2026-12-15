@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Ritter",
-   "description": "Ritter in schwerer Rüstung, Meister der Verteidigung und Kontrolle.",
-   "playstyle": "Tank-Stil, Blocken, Schutz von Verbündeten."
+   "description": "Ritter in schwerer Rüstung, der Schläge mit Schild und heiligem Licht beantwortet.",
+   "playstyle": "Zäher Nahkämpfer: viel Vitalität, Schildschlag, heilige Hiebe."
   },
   "Assassin": {
    "name": "Assassine",
-   "description": "Schatten in der Nacht, kritische Treffer und Tarnung.",
-   "playstyle": "Hoher Schaden aus dem Hinterhalt, Ausweichen, schnelle Angriffe."
+   "description": "Eine Klinge aus dem Schatten: wenige Hiebe, jeder soll töten.",
+   "playstyle": "Kritische Treffer, Gift über Zeit, ein Wirbel aus Schattenschnitten ringsum."
   },
   "Mage": {
    "name": "Magier",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Nekromant",
-   "description": "Meister der Toten, beschwört Skelette und nutzt Blutmagie.",
-   "playstyle": "Beschwörung von Untoten, Lebensentzug, Gifte."
+   "description": "Schöpft aus der Macht der Toten: Knochen und Fäulnis aus der Ferne.",
+   "playstyle": "Schattenmagie auf Distanz und eine Todeswelle, wenn Feinde umzingeln."
   },
   "Summoner": {
    "name": "Beschwörer",
-   "description": "Beschwört Kreaturen aus anderen Dimensionen.",
-   "playstyle": "Beschwörungen, Begleiter, Unterstützung."
+   "description": "Lenkt Geister von jenseits des Schleiers in Blitze aus Licht und Sturm.",
+   "playstyle": "Heilige und Blitzgeschosse auf Distanz, ein Sturm auf einer Fläche."
   },
   "Ranger": {
    "name": "Waldläufer",
-   "description": "Meister des Bogens, präzise Schüsse und Fallen.",
-   "playstyle": "Fernkampf, Fallen, Mobilität."
+   "description": "Meister des Bogens, präzise Schüsse aus der Distanz.",
+   "playstyle": "Große Reichweite, Giftpfeile, ein Pfeilregen auf einer Fläche."
   },
   "Paladin": {
    "name": "Paladin",
-   "description": "Heiliger Krieger, vereint Kampfkraft und Heilung.",
-   "playstyle": "Hybrid aus Schaden und Heilung, heilige Magie."
+   "description": "Heiliger Krieger, der mit Stahl und Licht kämpft.",
+   "playstyle": "Heiliger Nahkampfschaden, geweihter Boden ringsum, ein blendender Strahl."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Wilder Krieger, Stärke wächst bei sinkender Gesundheit.",
-   "playstyle": "Berserker-Modus, je niedriger die HP, desto höher der Schaden."
+   "description": "Wilder Krieger, dessen Kraft wächst, je weniger Leben bleibt.",
+   "playstyle": "Je weniger Leben, desto härter die Schläge: bis zu +60 % Schaden."
   },
   "Spellblade": {
    "name": "Zauberklinge",
-   "description": "Magier-Ritter, vereint Stahl und Magie.",
-   "playstyle": "Abwechselnde Angriffe und Zauber, verzauberte Waffe."
+   "description": "Magierritter, der Stahl und Magie verbindet.",
+   "playstyle": "Nahkampfschläge aus Blitz und Frost, ein Sturm ringsum."
   },
   "Shadow Hunter": {
    "name": "Schattenjäger",
-   "description": "Jäger der Schatten, Dunkle Magie und Bogenschießen.",
-   "playstyle": "Schattenpfeile, Durchdringung, Täuschung."
+   "description": "Schattenjäger: dunkle Magie und Bogenschießen.",
+   "playstyle": "Schattenpfeile auf Distanz, eine Salve auf einer Fläche, Geschick und Krits."
   },
   "Arcane Sovereign": {
    "name": "Arkan-Herrscher",
-   "description": "Meister der Arkana, manipuliert die Realität selbst.",
-   "playstyle": "Hohe Magie, Kontrolle von Zeit und Raum."
+   "description": "Meister der Arkana, der die Kraft selbst beugt.",
+   "playstyle": "Arkane Geschosse auf Distanz, ein Schwerkraftbrunnen, fallende Sterne."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Verbleibende Bonuspunkte: {points}",
   "attr_hint": "Verteile die Bonuspunkte vor dem Start.",
   "evolves": "Entwickelt sich zu",
-  "start": "Die Reise beginnen",
+  "start": "Auferstehen",
   "role_melee": "Nahkämpfer",
   "role_ranged": "Fernkämpfer",
   "role_caster": "Zauberwirker",

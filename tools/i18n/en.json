@@ -36,7 +36,7 @@
   "points_left": "Bonus points left: {points}",
   "attr_hint": "Distribute bonus points before you begin.",
   "evolves": "Evolves into",
-  "start": "Begin the Journey",
+  "start": "Rise",
   "role_melee": "Melee fighter",
   "role_ranged": "Ranged fighter",
   "role_caster": "Spellcaster",
@@ -470,5 +470,57 @@
   "hint_points": "You have unspent points: hero (C) and skills (K).",
   "hint_potion": "You did not drink a potion: H heals.",
   "hint_gear": "Gear from the shop and the Tower raises your damage."
+ },
+ "classes": {
+  "Knight": {
+   "name": "Knight",
+   "description": "Knight in heavy armour who answers blows with shield and holy light.",
+   "playstyle": "Tough melee fighter: high vitality, shield bash, holy strikes."
+  },
+  "Assassin": {
+   "name": "Assassin",
+   "description": "A blade from the shadows: few strikes, each meant to kill.",
+   "playstyle": "Critical hits, poison over time, a flurry of shadow cuts all around."
+  },
+  "Necromancer": {
+   "name": "Necromancer",
+   "description": "Draws on the power of the dead: bone and blight from afar.",
+   "playstyle": "Ranged shadow magic and a nova of death when surrounded."
+  },
+  "Summoner": {
+   "name": "Summoner",
+   "description": "Channels spirits from beyond the Veil into bolts of light and storm.",
+   "playstyle": "Ranged holy and lightning bolts, a storm that strikes an area."
+  },
+  "Ranger": {
+   "name": "Ranger",
+   "description": "Master of the bow, precise shots from a distance.",
+   "playstyle": "Long range, poison arrows, a rain of arrows over an area."
+  },
+  "Paladin": {
+   "name": "Paladin",
+   "description": "Holy warrior who fights with steel and light.",
+   "playstyle": "Holy melee damage, consecrated ground all around, a blinding beam."
+  },
+  "Berserker": {
+   "name": "Berserker",
+   "description": "Wild warrior whose strength grows as health runs out.",
+   "playstyle": "The lower the health, the harder the hits: up to +60% damage."
+  },
+  "Spellblade": {
+   "name": "Spellblade",
+   "description": "Mage-knight who joins steel and magic.",
+   "playstyle": "Melee strikes of lightning and frost, a tempest all around."
+  },
+  "Shadow Hunter": {
+   "name": "Shadow Hunter",
+   "description": "Hunter of shadows, dark magic and archery.",
+   "playstyle": "Ranged shadow arrows, a volley over an area, agility and crits."
+  },
+  "Arcane Sovereign": {
+   "name": "Arcane Sovereign",
+   "description": "Master of arcana who bends force itself.",
+   "playstyle": "Ranged arcane bolts, a gravity well over an area, falling stars."
+  }
  }
 }

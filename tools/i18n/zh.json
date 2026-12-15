@@ -36,7 +36,7 @@
   "points_left": "剩余奖励点数：{points}",
   "attr_hint": "开始前请分配奖励点数。",
   "evolves": "进阶为",
-  "start": "踏上旅程",
+  "start": "苏醒",
   "role_melee": "近战",
   "role_ranged": "远程",
   "role_caster": "法系",
@@ -470,5 +470,57 @@
   "hint_points": "你还有未分配的点数：英雄 (C) 和技能 (K)。",
   "hint_potion": "你没有喝药水：H 可以治疗。",
   "hint_gear": "商店和高塔的装备能提高伤害。"
+ },
+ "classes": {
+  "Knight": {
+   "name": "骑士",
+   "description": "身披重甲的骑士，以盾牌与圣光回应每一次攻击。",
+   "playstyle": "坚韧的近战者：高体质、盾击、神圣打击。"
+  },
+  "Assassin": {
+   "name": "刺客",
+   "description": "来自阴影的利刃：出手不多，招招致命。",
+   "playstyle": "暴击、持续中毒、周身的暗影斩旋风。"
+  },
+  "Necromancer": {
+   "name": "死灵法师",
+   "description": "借用亡者之力：远程施放骨刺与枯萎。",
+   "playstyle": "远程暗影魔法，被包围时释放死亡新星。"
+  },
+  "Summoner": {
+   "name": "召唤师",
+   "description": "把帷幕彼岸的灵魂化为光与雷暴的弹矢。",
+   "playstyle": "远程神圣与闪电弹，范围雷暴。"
+  },
+  "Ranger": {
+   "name": "游侠",
+   "description": "弓术大师，远距离精准射击。",
+   "playstyle": "远射程、毒箭、范围箭雨。"
+  },
+  "Paladin": {
+   "name": "圣骑士",
+   "description": "以钢铁与圣光作战的神圣战士。",
+   "playstyle": "近战神圣伤害、周身圣化之地、致盲光束。"
+  },
+  "Berserker": {
+   "name": "狂战士",
+   "description": "狂野的战士，生命越少力量越强。",
+   "playstyle": "生命越低，打击越重：伤害最多 +60%。"
+  },
+  "Spellblade": {
+   "name": "魔剑士",
+   "description": "融合钢铁与魔法的魔剑士。",
+   "playstyle": "近战雷电与冰霜打击，周身风暴。"
+  },
+  "Shadow Hunter": {
+   "name": "暗影猎手",
+   "description": "暗影猎手：黑暗魔法与弓术。",
+   "playstyle": "远程暗影箭、范围齐射、敏捷与暴击。"
+  },
+  "Arcane Sovereign": {
+   "name": "奥术君主",
+   "description": "驾驭奥术、令力量本身屈服的大师。",
+   "playstyle": "远程奥术弹、引力井、坠落群星。"
+  }
  }
 }

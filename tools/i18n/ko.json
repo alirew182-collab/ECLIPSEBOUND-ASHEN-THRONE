@@ -36,7 +36,7 @@
   "points_left": "남은 보너스 포인트: {points}",
   "attr_hint": "시작하기 전에 보너스 포인트를 분배하세요.",
   "evolves": "전직",
-  "start": "여정 시작",
+  "start": "일어서기",
   "role_melee": "근접",
   "role_ranged": "원거리",
   "role_caster": "마법",
@@ -470,5 +470,57 @@
   "hint_points": "분배하지 않은 포인트가 있습니다: 영웅 (C), 스킬 (K).",
   "hint_potion": "물약을 마시지 않았습니다: H로 회복합니다.",
   "hint_gear": "상점과 탑의 장비가 피해량을 높입니다."
+ },
+ "classes": {
+  "Knight": {
+   "name": "기사",
+   "description": "방패와 성스러운 빛으로 공격에 맞서는 중갑 기사.",
+   "playstyle": "튼튼한 근접 전사: 높은 활력, 방패 강타, 신성한 일격."
+  },
+  "Assassin": {
+   "name": "암살자",
+   "description": "그림자에서 나온 칼날. 공격은 적지만 하나하나가 치명적이다.",
+   "playstyle": "치명타, 지속 독, 주위를 베는 그림자 회오리."
+  },
+  "Necromancer": {
+   "name": "네크로맨서",
+   "description": "죽은 자의 힘을 빌려 멀리서 뼈와 역병을 날린다.",
+   "playstyle": "원거리 그림자 마법, 포위당했을 때 죽음의 파동."
+  },
+  "Summoner": {
+   "name": "소환사",
+   "description": "장막 너머의 영혼을 빛과 폭풍의 화살로 바꾼다.",
+   "playstyle": "원거리 신성·번개 탄, 범위에 내리치는 폭풍."
+  },
+  "Ranger": {
+   "name": "레인저",
+   "description": "활의 달인. 먼 거리에서 정확히 쏜다.",
+   "playstyle": "긴 사거리, 독화살, 범위 화살비."
+  },
+  "Paladin": {
+   "name": "성기사",
+   "description": "강철과 빛으로 싸우는 성스러운 전사.",
+   "playstyle": "근접 신성 피해, 주위의 축성된 땅, 눈부신 광선."
+  },
+  "Berserker": {
+   "name": "광전사",
+   "description": "체력이 줄수록 힘이 커지는 야성의 전사.",
+   "playstyle": "체력이 낮을수록 공격이 강해진다: 피해 최대 +60%."
+  },
+  "Spellblade": {
+   "name": "스펠블레이드",
+   "description": "강철과 마법을 함께 다루는 마검사.",
+   "playstyle": "번개와 서리의 근접 공격, 주위의 폭풍."
+  },
+  "Shadow Hunter": {
+   "name": "섀도우 헌터",
+   "description": "그림자 사냥꾼. 어둠의 마법과 궁술.",
+   "playstyle": "원거리 그림자 화살, 범위 일제 사격, 민첩과 치명타."
+  },
+  "Arcane Sovereign": {
+   "name": "아케인 소버린",
+   "description": "힘 그 자체를 굴복시키는 비전의 주인.",
+   "playstyle": "원거리 비전 탄, 중력 우물, 떨어지는 별."
+  }
  }
 }

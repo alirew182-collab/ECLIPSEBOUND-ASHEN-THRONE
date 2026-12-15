@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Rycerz",
-   "description": "Rycerz w ciężkiej zbroi, mistrz obrony i kontroli.",
-   "playstyle": "Styl tanka, blokowanie, ochrona sojuszników."
+   "description": "Rycerz w ciężkiej zbroi, który odpowiada na ciosy tarczą i świętym światłem.",
+   "playstyle": "Wytrzymały wojownik do walki wręcz: dużo witalności, uderzenie tarczą, święte ciosy."
   },
   "Assassin": {
    "name": "Zabójca",
-   "description": "Cień w nocy, krytyczne ciosy i skradanie się.",
-   "playstyle": "Wysokie obrażenia z ukrycia, uniki, szybkie ataki."
+   "description": "Ostrze z cienia: mało ciosów, każdy ma zabić.",
+   "playstyle": "Trafienia krytyczne, trucizna w czasie, wir cięć cienia dookoła."
   },
   "Mage": {
    "name": "Mag",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Nekromanta",
-   "description": "Paniłumar umarłych, wzywa szkielety i używa krwi.",
-   "playstyle": "Przyzywania umarłych, pochłanianie życia, trucizny."
+   "description": "Czerpie z mocy umarłych: kość i zaraza z daleka.",
+   "playstyle": "Magia cienia z dystansu i fala śmierci, gdy wrogowie otoczą."
   },
   "Summoner": {
    "name": "Przyzywalca",
-   "description": "Przyzywa istoty z innych wymiarów.",
-   "playstyle": "Przyzywania, zwierzęta, wsparcie."
+   "description": "Przekuwa duchy zza Zasłony w pociski światła i burzy.",
+   "playstyle": "Święte i błyskawiczne pociski z dystansu, burza na obszarze."
   },
   "Ranger": {
    "name": "Tropiciel",
-   "description": "Mistrz łuku, precyzyjne strzały i pułapki.",
-   "playstyle": "Walka dystansowa, pułapki, mobilność."
+   "description": "Mistrz łuku, celne strzały z dystansu.",
+   "playstyle": "Duży zasięg, zatrute strzały, deszcz strzał na obszarze."
   },
   "Paladin": {
    "name": "Paladyn",
-   "description": "Święty wojownik, łączy siłę walki i uzdrawianie.",
-   "playstyle": "Hybryda obrażeń i leczenia, magia święta."
+   "description": "Święty wojownik walczący stalą i światłem.",
+   "playstyle": "Święte obrażenia wręcz, uświęcona ziemia dookoła, oślepiający promień."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Dziki wojownik, siła rośnie wraz ze spadkiem zdrowia.",
-   "playstyle": "Berserk, im niższe HP tym większe obrażenia."
+   "description": "Dziki wojownik, którego siła rośnie, gdy ubywa zdrowia.",
+   "playstyle": "Im mniej zdrowia, tym mocniejsze ciosy: do +60% obrażeń."
   },
   "Spellblade": {
    "name": "Miecznik-czarodziej",
-   "description": "Mag-wojownik, łączy stal i magię.",
-   "playstyle": "Naporzemiennie ataki i czary, zaczarowana broń."
+   "description": "Rycerz-mag łączący stal i magię.",
+   "playstyle": "Ciosy błyskawicą i mrozem z bliska, burza dookoła."
   },
   "Shadow Hunter": {
    "name": "Łowca Cieni",
-   "description": "Łowca cieni, ciemna magia i łucznictwo.",
-   "playstyle": "Strzały cieni, penetracja, oszustwo."
+   "description": "Łowca cieni: mroczna magia i łucznictwo.",
+   "playstyle": "Strzały cienia z dystansu, salwa na obszarze, zręczność i krytyki."
   },
   "Arcane Sovereign": {
    "name": "Władca Arkanów",
-   "description": "Mistrz arkanów, manipulujący rzeczywistością.",
-   "playstyle": "Wysoka magia, kontrola czasu i przestrzeni."
+   "description": "Mistrz arkanów, który nagina samą siłę.",
+   "playstyle": "Arkaniczne pociski z dystansu, studnia grawitacji, spadające gwiazdy."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Pozostałe punkty premii: {points}",
   "attr_hint": "Rozdziel punkty premii przed rozpoczęciem.",
   "evolves": "Ewoluuje w",
-  "start": "Rozpocznij podróż",
+  "start": "Powstań",
   "role_melee": "Walka wręcz",
   "role_ranged": "Walka dystansowa",
   "role_caster": "Czarodziej",

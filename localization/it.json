@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Cavaliere",
-   "description": "Cavaliere in armatura pesante, maestro della difesa e del controllo.",
-   "playstyle": "Stile tank, blocco, protezione alleati."
+   "description": "Cavaliere in armatura pesante che risponde ai colpi con scudo e luce sacra.",
+   "playstyle": "Combattente da mischia resistente: molta vitalità, colpo di scudo, colpi sacri."
   },
   "Assassin": {
    "name": "Assassino",
-   "description": "Ombra della notte, colpi critici e furtività.",
-   "playstyle": "Alto danno da imboscata, schivate, attacchi rapidi."
+   "description": "Una lama dall'ombra: pochi colpi, ognuno per uccidere.",
+   "playstyle": "Colpi critici, veleno nel tempo, un vortice di tagli d'ombra intorno."
   },
   "Mage": {
    "name": "Mago",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Necromante",
-   "description": "Maestro dei morti, evoca scheletri e usa magia del sangue.",
-   "playstyle": "Evocazione non-morti, drenaggio vita, veleni."
+   "description": "Attinge al potere dei morti: ossa e piaga a distanza.",
+   "playstyle": "Magia d'ombra a distanza e un'onda di morte quando circondato."
   },
   "Summoner": {
    "name": "Evocatore",
-   "description": "Evoca creature da altre dimensioni.",
-   "playstyle": "Evocazioni, famigli, supporto."
+   "description": "Incanala gli spiriti oltre il Velo in dardi di luce e tempesta.",
+   "playstyle": "Dardi sacri e fulminei a distanza, una tempesta su un'area."
   },
   "Ranger": {
    "name": "Ranger",
-   "description": "Maestro dell'arco, tiri precisi e trappole.",
-   "playstyle": "Combattimento a distanza, trappole, mobilità."
+   "description": "Maestro dell'arco, tiri precisi a distanza.",
+   "playstyle": "Lunga gittata, frecce avvelenate, pioggia di frecce su un'area."
   },
   "Paladin": {
    "name": "Paladino",
-   "description": "Guerriero santo, combina potenza di combattimento e cura.",
-   "playstyle": "Ibrido danno e cura, magia sacra."
+   "description": "Guerriero sacro che combatte con acciaio e luce.",
+   "playstyle": "Danni sacri in mischia, terreno consacrato intorno, un raggio accecante."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Guerriero selvaggio, forza cresce con perdita salute.",
-   "playstyle": "Berserk, più basso HP più danno."
+   "description": "Guerriero selvaggio la cui forza cresce mentre la salute cala.",
+   "playstyle": "Meno salute, colpi più duri: fino a +60% di danni."
   },
   "Spellblade": {
    "name": "Spadaccino Magico",
-   "description": "Mago-guerriero, combina acciaio e magia.",
-   "playstyle": "Alternanza attacchi e incantesimi, arma incantata."
+   "description": "Cavaliere mago che unisce acciaio e magia.",
+   "playstyle": "Colpi di fulmine e gelo in mischia, una tempesta intorno."
   },
   "Shadow Hunter": {
    "name": "Cacciatore d'Ombre",
-   "description": "Cacciatore d'ombre, magia oscura e tiro con l'arco.",
-   "playstyle": "Frecce d'ombra, penetrazione, inganno."
+   "description": "Cacciatore d'ombre: magia oscura e arco.",
+   "playstyle": "Frecce d'ombra a distanza, una raffica su un'area, agilità e critici."
   },
   "Arcane Sovereign": {
    "name": "Sovrano degli Arcani",
-   "description": "Maestro degli arcani, manipola la realtà stessa.",
-   "playstyle": "Alta magia, controllo tempo e spazio."
+   "description": "Maestro degli arcani che piega la forza stessa.",
+   "playstyle": "Dardi arcani a distanza, un pozzo gravitazionale, stelle cadenti."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Punti bonus rimasti: {points}",
   "attr_hint": "Distribuisci i punti bonus prima di iniziare.",
   "evolves": "Si evolve in",
-  "start": "Inizia il viaggio",
+  "start": "Risorgere",
   "role_melee": "Combattente in mischia",
   "role_ranged": "Combattente a distanza",
   "role_caster": "Incantatore",

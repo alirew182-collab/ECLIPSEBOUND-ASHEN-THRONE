@@ -36,7 +36,7 @@
   "points_left": "Verbleibende Bonuspunkte: {points}",
   "attr_hint": "Verteile die Bonuspunkte vor dem Start.",
   "evolves": "Entwickelt sich zu",
-  "start": "Die Reise beginnen",
+  "start": "Auferstehen",
   "role_melee": "Nahkämpfer",
   "role_ranged": "Fernkämpfer",
   "role_caster": "Zauberwirker",
@@ -470,5 +470,57 @@
   "hint_points": "Du hast unverteilte Punkte: Held (C) und Fertigkeiten (K).",
   "hint_potion": "Du hast keinen Trank getrunken: H heilt.",
   "hint_gear": "Ausrüstung aus dem Laden und dem Turm erhöht deinen Schaden."
+ },
+ "classes": {
+  "Knight": {
+   "name": "Ritter",
+   "description": "Ritter in schwerer Rüstung, der Schläge mit Schild und heiligem Licht beantwortet.",
+   "playstyle": "Zäher Nahkämpfer: viel Vitalität, Schildschlag, heilige Hiebe."
+  },
+  "Assassin": {
+   "name": "Assassine",
+   "description": "Eine Klinge aus dem Schatten: wenige Hiebe, jeder soll töten.",
+   "playstyle": "Kritische Treffer, Gift über Zeit, ein Wirbel aus Schattenschnitten ringsum."
+  },
+  "Necromancer": {
+   "name": "Nekromant",
+   "description": "Schöpft aus der Macht der Toten: Knochen und Fäulnis aus der Ferne.",
+   "playstyle": "Schattenmagie auf Distanz und eine Todeswelle, wenn Feinde umzingeln."
+  },
+  "Summoner": {
+   "name": "Beschwörer",
+   "description": "Lenkt Geister von jenseits des Schleiers in Blitze aus Licht und Sturm.",
+   "playstyle": "Heilige und Blitzgeschosse auf Distanz, ein Sturm auf einer Fläche."
+  },
+  "Ranger": {
+   "name": "Waldläufer",
+   "description": "Meister des Bogens, präzise Schüsse aus der Distanz.",
+   "playstyle": "Große Reichweite, Giftpfeile, ein Pfeilregen auf einer Fläche."
+  },
+  "Paladin": {
+   "name": "Paladin",
+   "description": "Heiliger Krieger, der mit Stahl und Licht kämpft.",
+   "playstyle": "Heiliger Nahkampfschaden, geweihter Boden ringsum, ein blendender Strahl."
+  },
+  "Berserker": {
+   "name": "Berserker",
+   "description": "Wilder Krieger, dessen Kraft wächst, je weniger Leben bleibt.",
+   "playstyle": "Je weniger Leben, desto härter die Schläge: bis zu +60 % Schaden."
+  },
+  "Spellblade": {
+   "name": "Zauberklinge",
+   "description": "Magierritter, der Stahl und Magie verbindet.",
+   "playstyle": "Nahkampfschläge aus Blitz und Frost, ein Sturm ringsum."
+  },
+  "Shadow Hunter": {
+   "name": "Schattenjäger",
+   "description": "Schattenjäger: dunkle Magie und Bogenschießen.",
+   "playstyle": "Schattenpfeile auf Distanz, eine Salve auf einer Fläche, Geschick und Krits."
+  },
+  "Arcane Sovereign": {
+   "name": "Arkan-Herrscher",
+   "description": "Meister der Arkana, der die Kraft selbst beugt.",
+   "playstyle": "Arkane Geschosse auf Distanz, ein Schwerkraftbrunnen, fallende Sterne."
+  }
  }
 }

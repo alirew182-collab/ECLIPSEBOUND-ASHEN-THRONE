@@ -1,4 +1,14 @@
 {
- "classes": {"Ranger": {"name": "Tropiciel"}, "Arcane Sovereign": {"name": "Władca Arkanów"}},
- "item_types": {"staff": "Laska", "rune": "Runa"}
+ "classes": {
+  "Ranger": {
+   "name": "Tropiciel"
+  },
+  "Arcane Sovereign": {
+   "name": "Władca Arkanów"
+  }
+ },
+ "item_types": {
+  "staff": "Laska",
+  "rune": "Runa"
+ }
 }

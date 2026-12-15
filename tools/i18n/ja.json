@@ -36,7 +36,7 @@
   "points_left": "残りボーナスポイント：{points}",
   "attr_hint": "開始前にボーナスポイントを割り振ってください。",
   "evolves": "進化先",
-  "start": "旅に出る",
+  "start": "目覚める",
   "role_melee": "近接",
   "role_ranged": "遠距離",
   "role_caster": "魔法",
@@ -470,5 +470,57 @@
   "hint_points": "未使用のポイントがあります：英雄 (C) とスキル (K)。",
   "hint_potion": "ポーションを飲んでいません：H で回復。",
   "hint_gear": "店と塔の装備で与ダメージが上がります。"
+ },
+ "classes": {
+  "Knight": {
+   "name": "騎士",
+   "description": "重装の騎士。盾と聖なる光で攻撃に応える。",
+   "playstyle": "打たれ強い近接職：高い体力、シールドバッシュ、聖なる打撃。"
+  },
+  "Assassin": {
+   "name": "暗殺者",
+   "description": "影から放たれる刃。手数は少なく、一撃ごとに命を狙う。",
+   "playstyle": "クリティカル、時間経過の毒、周囲を切り裂く影の嵐。"
+  },
+  "Necromancer": {
+   "name": "ネクロマンサー",
+   "description": "死者の力を借りる。遠くから骨と枯死を放つ。",
+   "playstyle": "遠距離の闇魔法と、囲まれた時の死の波動。"
+  },
+  "Summoner": {
+   "name": "召喚師",
+   "description": "帳の彼方の霊を光と嵐の矢に変える。",
+   "playstyle": "遠距離の聖・雷の矢と、範囲を打つ嵐。"
+  },
+  "Ranger": {
+   "name": "レンジャー",
+   "description": "弓の達人。遠距離から正確に射抜く。",
+   "playstyle": "長射程、毒矢、範囲の矢の雨。"
+  },
+  "Paladin": {
+   "name": "聖騎士",
+   "description": "鋼と光で戦う聖なる戦士。",
+   "playstyle": "近接の聖属性ダメージ、周囲の聖域、目を眩ます光線。"
+  },
+  "Berserker": {
+   "name": "ベルセルク",
+   "description": "体力が減るほど力が増す荒々しい戦士。",
+   "playstyle": "体力が低いほど一撃が重くなる：ダメージ最大 +60%。"
+  },
+  "Spellblade": {
+   "name": "スペルブレード",
+   "description": "鋼と魔法を併せ持つ魔法騎士。",
+   "playstyle": "雷と氷の近接攻撃、周囲の嵐。"
+  },
+  "Shadow Hunter": {
+   "name": "シャドウハンター",
+   "description": "影の狩人。闇魔法と弓術を操る。",
+   "playstyle": "遠距離の影の矢、範囲の一斉射撃、敏捷とクリティカル。"
+  },
+  "Arcane Sovereign": {
+   "name": "アルケイン・ソブリン",
+   "description": "力そのものを従える秘術の主。",
+   "playstyle": "遠距離の秘術弾、重力井戸、降り注ぐ星。"
+  }
  }
 }

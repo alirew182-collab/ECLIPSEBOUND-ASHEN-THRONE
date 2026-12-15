@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Caballero",
-   "description": "Caballero en armadura pesada, maestro de la defensa y el control.",
-   "playstyle": "Estilo tanque, bloqueo, protección de aliados."
+   "description": "Caballero de armadura pesada que responde a los golpes con escudo y luz sagrada.",
+   "playstyle": "Luchador cuerpo a cuerpo resistente: mucha vitalidad, golpe de escudo, golpes sagrados."
   },
   "Assassin": {
    "name": "Asesino",
-   "description": "Sombra en la noche, golpes críticos y sigilo.",
-   "playstyle": "Alto daño desde emboscada, esquivas, ataques rápidos."
+   "description": "Una hoja desde las sombras: pocos golpes, cada uno para matar.",
+   "playstyle": "Críticos, veneno con el tiempo, un torbellino de cortes de sombra alrededor."
   },
   "Mage": {
    "name": "Mago",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Nigromante",
-   "description": "Maestro de los muertos, invoca esqueletos y usa magia de sangre.",
-   "playstyle": "Invocación de no-muertos, drenaje de vida, venenos."
+   "description": "Toma el poder de los muertos: hueso y plaga a distancia.",
+   "playstyle": "Magia de sombra a distancia y una onda de muerte al quedar rodeado."
   },
   "Summoner": {
    "name": "Invocador",
-   "description": "Invoca criaturas de otras dimensiones.",
-   "playstyle": "Invocaciones, mascotas, apoyo."
+   "description": "Canaliza espíritus de más allá del Velo en rayos de luz y tormenta.",
+   "playstyle": "Rayos sagrados y eléctricos a distancia, una tormenta en un área."
   },
   "Ranger": {
    "name": "Cazador",
-   "description": "Maestro del arco, disparos precisos y trampas.",
-   "playstyle": "Combate a distancia, trampas, movilidad."
+   "description": "Maestro del arco, disparos precisos a distancia.",
+   "playstyle": "Largo alcance, flechas envenenadas, lluvia de flechas en un área."
   },
   "Paladin": {
    "name": "Paladín",
-   "description": "Guerrero sagrado, combina poder de combate y curación.",
-   "playstyle": "Híbrido de daño y curación, magia sagrada."
+   "description": "Guerrero sagrado que lucha con acero y luz.",
+   "playstyle": "Daño sagrado cuerpo a cuerpo, suelo consagrado alrededor, un rayo cegador."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Guerrero salvaje, la fuerza crece con la pérdida de salud.",
-   "playstyle": "Berserk, cuanto menos HP más daño."
+   "description": "Guerrero salvaje cuya fuerza crece cuando la salud se agota.",
+   "playstyle": "Cuanta menos salud, más duros los golpes: hasta +60 % de daño."
   },
   "Spellblade": {
    "name": "Espadamago",
-   "description": "Mago-guerrero, combina acero y magia.",
-   "playstyle": "Alternancia de ataques y hechizos, arma encantada."
+   "description": "Caballero mago que une acero y magia.",
+   "playstyle": "Golpes de rayo y escarcha cuerpo a cuerpo, una tempestad alrededor."
   },
   "Shadow Hunter": {
    "name": "Cazador de Sombras",
-   "description": "Cazador de sombras, magia oscura y arquería.",
-   "playstyle": "Flechas de sombra, penetración, engaño."
+   "description": "Cazador de sombras: magia oscura y arco.",
+   "playstyle": "Flechas de sombra a distancia, una ráfaga en un área, agilidad y críticos."
   },
   "Arcane Sovereign": {
    "name": "Soberano Arcano",
-   "description": "Maestro de las arcanas, manipulando la realidad misma.",
-   "playstyle": "Alta magia, control del tiempo y el espacio."
+   "description": "Maestro de lo arcano que doblega la fuerza misma.",
+   "playstyle": "Rayos arcanos a distancia, un pozo de gravedad, estrellas que caen."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Puntos extra restantes: {points}",
   "attr_hint": "Reparte los puntos extra antes de empezar.",
   "evolves": "Evoluciona a",
-  "start": "Comenzar el viaje",
+  "start": "Levantarse",
   "role_melee": "Cuerpo a cuerpo",
   "role_ranged": "A distancia",
   "role_caster": "Hechicero",

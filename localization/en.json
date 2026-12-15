@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Knight",
-   "description": "Knight in heavy armor, master of defense and control.",
-   "playstyle": "Tank style, blocking, protecting allies."
+   "description": "Knight in heavy armour who answers blows with shield and holy light.",
+   "playstyle": "Tough melee fighter: high vitality, shield bash, holy strikes."
   },
   "Assassin": {
    "name": "Assassin",
-   "description": "Shadow in the night, critical strikes and stealth.",
-   "playstyle": "High damage from ambush, dodges, fast attacks."
+   "description": "A blade from the shadows: few strikes, each meant to kill.",
+   "playstyle": "Critical hits, poison over time, a flurry of shadow cuts all around."
   },
   "Mage": {
    "name": "Mage",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Necromancer",
-   "description": "Master of the dead, summons skeletons and uses blood magic.",
-   "playstyle": "Summoning undead, life drain, poisons."
+   "description": "Draws on the power of the dead: bone and blight from afar.",
+   "playstyle": "Ranged shadow magic and a nova of death when surrounded."
   },
   "Summoner": {
    "name": "Summoner",
-   "description": "Summons creatures from other dimensions.",
-   "playstyle": "Summons, pets, support."
+   "description": "Channels spirits from beyond the Veil into bolts of light and storm.",
+   "playstyle": "Ranged holy and lightning bolts, a storm that strikes an area."
   },
   "Ranger": {
    "name": "Ranger",
-   "description": "Master of the bow, precise shots and traps.",
-   "playstyle": "Ranged combat, traps, mobility."
+   "description": "Master of the bow, precise shots from a distance.",
+   "playstyle": "Long range, poison arrows, a rain of arrows over an area."
   },
   "Paladin": {
    "name": "Paladin",
-   "description": "Holy warrior, combines combat power and healing.",
-   "playstyle": "Hybrid damage and healing, holy magic."
+   "description": "Holy warrior who fights with steel and light.",
+   "playstyle": "Holy melee damage, consecrated ground all around, a blinding beam."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Wild warrior, strength grows as health decreases.",
-   "playstyle": "Berserk, the lower HP the higher damage."
+   "description": "Wild warrior whose strength grows as health runs out.",
+   "playstyle": "The lower the health, the harder the hits: up to +60% damage."
   },
   "Spellblade": {
    "name": "Spellblade",
-   "description": "Mage-knight, combines steel and magic.",
-   "playstyle": "Alternating attacks and spells, enchanted weapon."
+   "description": "Mage-knight who joins steel and magic.",
+   "playstyle": "Melee strikes of lightning and frost, a tempest all around."
   },
   "Shadow Hunter": {
    "name": "Shadow Hunter",
    "description": "Hunter of shadows, dark magic and archery.",
-   "playstyle": "Shadow arrows, penetration, deception."
+   "playstyle": "Ranged shadow arrows, a volley over an area, agility and crits."
   },
   "Arcane Sovereign": {
    "name": "Arcane Sovereign",
-   "description": "Master of arcana, manipulating reality itself.",
-   "playstyle": "High magic, time and space control."
+   "description": "Master of arcana who bends force itself.",
+   "playstyle": "Ranged arcane bolts, a gravity well over an area, falling stars."
   }
  },
  "attributes": {
@@ -311,7 +311,7 @@
   "points_left": "Bonus points left: {points}",
   "attr_hint": "Distribute bonus points before you begin.",
   "evolves": "Evolves into",
-  "start": "Begin the Journey",
+  "start": "Rise",
   "role_melee": "Melee fighter",
   "role_ranged": "Ranged fighter",
   "role_caster": "Spellcaster",

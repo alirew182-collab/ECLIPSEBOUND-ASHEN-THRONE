@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Şövalye",
-   "description": "Ağır zırkta savaşçı, savunma ve kontrolde ustalık.",
-   "playstyle": "Tank stili, engelleme, müttefikleri koruma."
+   "description": "Darbelere kalkan ve kutsal ışıkla karşılık veren ağır zırhlı şövalye.",
+   "playstyle": "Dayanıklı yakın dövüşçü: yüksek canlılık, kalkan darbesi, kutsal vuruşlar."
   },
   "Assassin": {
    "name": "Suikastçı",
-   "description": "Gece gölgesi, Kritik vuruşlar ve gizlilik.",
-   "playstyle": "Emboscada'dan yüksek hasar, kaçınmalar, hızlı saldırılar."
+   "description": "Gölgeden gelen bir bıçak: az vuruş, her biri öldürmek için.",
+   "playstyle": "Kritik vuruşlar, zamanla işleyen zehir, çevrede gölge kesikleri girdabı."
   },
   "Mage": {
    "name": "Büyücü",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Nekromanser",
-   "description": "Ölülerin ustası, iskeletler çağırır ve kan büyüleri kullanır.",
-   "playstyle": "Ölüleri çağırma, yaşam emme, zehirler."
+   "description": "Ölülerin gücünden beslenir: uzaktan kemik ve veba.",
+   "playstyle": "Uzaktan gölge büyüsü ve kuşatıldığında ölüm dalgası."
   },
   "Summoner": {
    "name": "Çağırıcı",
-   "description": "Diğer boyutlardan yaratıkları çağırır.",
-   "playstyle": "Çağrılar, evcil hayvanlar, destek."
+   "description": "Perde'nin ötesindeki ruhları ışık ve fırtına oklarına dönüştürür.",
+   "playstyle": "Uzaktan kutsal ve şimşek okları, bir alana fırtına."
   },
   "Ranger": {
    "name": "Korucu",
-   "description": "Ok ustası, keskin vurmalar ve tuzaklar.",
-   "playstyle": "Uzak mesafe savaş, tuzaklar, hareketçilik."
+   "description": "Yay ustası, uzaktan isabetli atışlar.",
+   "playstyle": "Uzun menzil, zehirli oklar, bir alana ok yağmuru."
   },
   "Paladin": {
    "name": "Paladin",
-   "description": "Kutsal savaşçı, savaş gücü ile iyileştirmeyi birleştirir.",
-   "playstyle": "Hasar ve iyileştirme hibriti, kutsal büyü."
+   "description": "Çelik ve ışıkla savaşan kutsal savaşçı.",
+   "playstyle": "Yakın dövüşte kutsal hasar, çevrede kutsanmış toprak, kör eden bir ışın."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Vahşi savaşçı, güç can kaybıyla artar.",
-   "playstyle": "Berserk, can azaldıkça hasar artar."
+   "description": "Canı azaldıkça gücü artan vahşi savaşçı.",
+   "playstyle": "Can ne kadar azsa vuruşlar o kadar sert: +%60'a kadar hasar."
   },
   "Spellblade": {
    "name": "Büyü Kılıcı",
-   "description": "Büyücü-savaşçı, çelik ve büyüyi birleştirir.",
-   "playstyle": "Saldırı ve büyüleri birbirleriyle değiştirir, büyülü kılıç."
+   "description": "Çeliği ve büyüyü birleştiren büyücü şövalye.",
+   "playstyle": "Yakın dövüşte şimşek ve buz vuruşları, çevrede fırtına."
   },
   "Shadow Hunter": {
    "name": "Gölge Avcısı",
-   "description": "Gölge avcısı, karanlık büyü ve okçuluk.",
-   "playstyle": "Gölge okları, penetrasyon, aldatma."
+   "description": "Gölge avcısı: kara büyü ve okçuluk.",
+   "playstyle": "Uzaktan gölge okları, bir alana yaylım, çeviklik ve kritikler."
   },
   "Arcane Sovereign": {
    "name": "Gizem Hükümdarı",
-   "description": "Gizli stlerin ustası, gerçekliği kendi başına manipüle eder.",
-   "playstyle": "Yüksek büyü, zaman ve uzay kontrolü."
+   "description": "Gücün kendisini büken gizem ustası.",
+   "playstyle": "Uzaktan gizemli oklar, yerçekimi kuyusu, düşen yıldızlar."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Kalan bonus puan: {points}",
   "attr_hint": "Başlamadan önce bonus puanları dağıt.",
   "evolves": "Dönüşür:",
-  "start": "Yolculuğa başla",
+  "start": "Diril",
   "role_melee": "Yakın dövüşçü",
   "role_ranged": "Uzak dövüşçü",
   "role_caster": "Büyücü",

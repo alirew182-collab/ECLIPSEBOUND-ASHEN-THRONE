@@ -1,4 +1,17 @@
 {
- "classes": {"Necromancer": {"name": "مستحضر الموتى"}, "Ranger": {"name": "الجوّال"}, "Arcane Sovereign": {"name": "سيد الأسرار"}},
- "item_types": {"shield": "ترس", "accessory": "حلية"}
+ "classes": {
+  "Necromancer": {
+   "name": "مستحضر الموتى"
+  },
+  "Ranger": {
+   "name": "الجوّال"
+  },
+  "Arcane Sovereign": {
+   "name": "سيد الأسرار"
+  }
+ },
+ "item_types": {
+  "shield": "ترس",
+  "accessory": "حلية"
+ }
 }

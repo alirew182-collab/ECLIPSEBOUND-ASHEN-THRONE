@@ -26,6 +26,7 @@ STATUS_RULES = {
 }
 
 CRIT_MULTIPLIER = 1.75
+RAGE_BONUS = 0.6
 BLOCK_REDUCTION = 0.7  # normal block removes 70% of damage
 PERFECT_BLOCK_WINDOW = 0.22  # seconds after pressing block
 
@@ -55,11 +56,20 @@ def combo_multiplier(combo):
     return 1.0 + 0.04 * min(max(combo - 1, 0), 10)
 
 
+def rage_multiplier(player):
+    """Berserker: up to +60% damage as health runs out (linear in missing health)."""
+    if getattr(player, "class_name", None) != "Berserker":
+        return 1.0
+    missing = 1.0 - player.stats.hp / max(1, player.stats.max_hp())
+    return 1.0 + RAGE_BONUS * max(0.0, min(1.0, missing))
+
+
 def player_hit(player, target, skill=None, combo=1, rng=random):
     """Damage the player deals to ``target`` (an Enemy/Boss) with a basic attack or skill."""
     mult = skill.effective_multiplier() if skill else 1.0
     dtype = (skill.damage_type if skill and skill.damage_type else "physical")
-    amount = player.attack_power() * mult * combo_multiplier(combo) * rng.uniform(0.9, 1.1)
+    amount = (player.attack_power() * mult * combo_multiplier(combo) * rage_multiplier(player)
+              * rng.uniform(0.9, 1.1))
     crit = rng.random() < player.crit_chance()
     if crit:
         amount *= CRIT_MULTIPLIER

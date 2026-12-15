@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "騎士",
-   "description": "重装甲の騎士。防御と制御の達人。",
-   "playstyle": "タンクスタイル。ガード、味方保護。"
+   "description": "重装の騎士。盾と聖なる光で攻撃に応える。",
+   "playstyle": "打たれ強い近接職：高い体力、シールドバッシュ、聖なる打撃。"
   },
   "Assassin": {
    "name": "暗殺者",
-   "description": "夜の影。クリティカルヒットとステルス。",
-   "playstyle": "待ち伏せからの高ダメージ。回避と高速攻撃。"
+   "description": "影から放たれる刃。手数は少なく、一撃ごとに命を狙う。",
+   "playstyle": "クリティカル、時間経過の毒、周囲を切り裂く影の嵐。"
   },
   "Mage": {
    "name": "魔法使い",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "ネクロマンサー",
-   "description": "死者の支配者。骸骨を召喚し血の魔法を使う。",
-   "playstyle": "アンデッド召喚。生命吸収。毒。"
+   "description": "死者の力を借りる。遠くから骨と枯死を放つ。",
+   "playstyle": "遠距離の闇魔法と、囲まれた時の死の波動。"
   },
   "Summoner": {
    "name": "召喚師",
-   "description": "他次元からの生物を召喚する。",
-   "playstyle": "召喚。ペット。サポート。"
+   "description": "帳の彼方の霊を光と嵐の矢に変える。",
+   "playstyle": "遠距離の聖・雷の矢と、範囲を打つ嵐。"
   },
   "Ranger": {
    "name": "レンジャー",
-   "description": "弓の達人。正確な射撃と罠。",
-   "playstyle": "遠距離戦闘。罠。機動性。"
+   "description": "弓の達人。遠距離から正確に射抜く。",
+   "playstyle": "長射程、毒矢、範囲の矢の雨。"
   },
   "Paladin": {
    "name": "聖騎士",
-   "description": "聖なる戦士。戦闘力と治療を併せ持つ。",
-   "playstyle": "ダメージと治療のハイブリッド。聖魔法。"
+   "description": "鋼と光で戦う聖なる戦士。",
+   "playstyle": "近接の聖属性ダメージ、周囲の聖域、目を眩ます光線。"
   },
   "Berserker": {
    "name": "ベルセルク",
-   "description": "荒くれ戦士。HPが減るほど力が増す。",
-   "playstyle": "ベルセルク。HPが低いほどダメージ増大。"
+   "description": "体力が減るほど力が増す荒々しい戦士。",
+   "playstyle": "体力が低いほど一撃が重くなる：ダメージ最大 +60%。"
   },
   "Spellblade": {
    "name": "スペルブレード",
-   "description": "魔導騎士。鋼と魔法を融合。",
-   "playstyle": "攻撃と呪文を交互に。魔法付き武器。"
+   "description": "鋼と魔法を併せ持つ魔法騎士。",
+   "playstyle": "雷と氷の近接攻撃、周囲の嵐。"
   },
   "Shadow Hunter": {
    "name": "シャドウハンター",
-   "description": "闇の狩人。闇の魔法と弓術。",
-   "playstyle": "シャドウアロー。貫通。欺瞞。"
+   "description": "影の狩人。闇魔法と弓術を操る。",
+   "playstyle": "遠距離の影の矢、範囲の一斉射撃、敏捷とクリティカル。"
   },
   "Arcane Sovereign": {
    "name": "アルケイン・ソブリン",
-   "description": "魔術の支配者。現実そのものを操る。",
-   "playstyle": "高度な魔法。時間と空間の制御。"
+   "description": "力そのものを従える秘術の主。",
+   "playstyle": "遠距離の秘術弾、重力井戸、降り注ぐ星。"
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "残りボーナスポイント：{points}",
   "attr_hint": "開始前にボーナスポイントを割り振ってください。",
   "evolves": "進化先",
-  "start": "旅に出る",
+  "start": "目覚める",
   "role_melee": "近接",
   "role_ranged": "遠距離",
   "role_caster": "魔法",

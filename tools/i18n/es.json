@@ -36,7 +36,7 @@
   "points_left": "Puntos extra restantes: {points}",
   "attr_hint": "Reparte los puntos extra antes de empezar.",
   "evolves": "Evoluciona a",
-  "start": "Comenzar el viaje",
+  "start": "Levantarse",
   "role_melee": "Cuerpo a cuerpo",
   "role_ranged": "A distancia",
   "role_caster": "Hechicero",
@@ -470,5 +470,57 @@
   "hint_points": "Tienes puntos sin gastar: héroe (C) y habilidades (K).",
   "hint_potion": "No bebiste ninguna poción: H cura.",
   "hint_gear": "El equipo de la tienda y de la Torre aumenta tu daño."
+ },
+ "classes": {
+  "Knight": {
+   "name": "Caballero",
+   "description": "Caballero de armadura pesada que responde a los golpes con escudo y luz sagrada.",
+   "playstyle": "Luchador cuerpo a cuerpo resistente: mucha vitalidad, golpe de escudo, golpes sagrados."
+  },
+  "Assassin": {
+   "name": "Asesino",
+   "description": "Una hoja desde las sombras: pocos golpes, cada uno para matar.",
+   "playstyle": "Críticos, veneno con el tiempo, un torbellino de cortes de sombra alrededor."
+  },
+  "Necromancer": {
+   "name": "Nigromante",
+   "description": "Toma el poder de los muertos: hueso y plaga a distancia.",
+   "playstyle": "Magia de sombra a distancia y una onda de muerte al quedar rodeado."
+  },
+  "Summoner": {
+   "name": "Invocador",
+   "description": "Canaliza espíritus de más allá del Velo en rayos de luz y tormenta.",
+   "playstyle": "Rayos sagrados y eléctricos a distancia, una tormenta en un área."
+  },
+  "Ranger": {
+   "name": "Cazador",
+   "description": "Maestro del arco, disparos precisos a distancia.",
+   "playstyle": "Largo alcance, flechas envenenadas, lluvia de flechas en un área."
+  },
+  "Paladin": {
+   "name": "Paladín",
+   "description": "Guerrero sagrado que lucha con acero y luz.",
+   "playstyle": "Daño sagrado cuerpo a cuerpo, suelo consagrado alrededor, un rayo cegador."
+  },
+  "Berserker": {
+   "name": "Berserker",
+   "description": "Guerrero salvaje cuya fuerza crece cuando la salud se agota.",
+   "playstyle": "Cuanta menos salud, más duros los golpes: hasta +60 % de daño."
+  },
+  "Spellblade": {
+   "name": "Espadamago",
+   "description": "Caballero mago que une acero y magia.",
+   "playstyle": "Golpes de rayo y escarcha cuerpo a cuerpo, una tempestad alrededor."
+  },
+  "Shadow Hunter": {
+   "name": "Cazador de Sombras",
+   "description": "Cazador de sombras: magia oscura y arco.",
+   "playstyle": "Flechas de sombra a distancia, una ráfaga en un área, agilidad y críticos."
+  },
+  "Arcane Sovereign": {
+   "name": "Soberano Arcano",
+   "description": "Maestro de lo arcano que doblega la fuerza misma.",
+   "playstyle": "Rayos arcanos a distancia, un pozo de gravedad, estrellas que caen."
+  }
  }
 }

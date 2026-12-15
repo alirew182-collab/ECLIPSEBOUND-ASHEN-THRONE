@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "Chevalier",
-   "description": "Chevalier en armure lourde, maître de la défense et du contrôle.",
-   "playstyle": "Style tank, blocage, protection des alliés."
+   "description": "Chevalier en armure lourde qui répond aux coups par le bouclier et la lumière sacrée.",
+   "playstyle": "Combattant de mêlée robuste : grande vitalité, coup de bouclier, frappes sacrées."
   },
   "Assassin": {
    "name": "Assassin",
-   "description": "Ombre de la nuit, coups critiques et furtivité.",
-   "playstyle": "Dégâts élevés depuis une embuscade, esquives, attaques rapides."
+   "description": "Une lame venue de l'ombre : peu de coups, chacun fait pour tuer.",
+   "playstyle": "Coups critiques, poison dans la durée, tourbillon de lames d'ombre autour."
   },
   "Mage": {
    "name": "Mage",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "Nécromancien",
-   "description": "Maître des morts, invoque des squelettes et utilise la magie du sang.",
-   "playstyle": "Invocation de morts-vivants, drain de vie, poisons."
+   "description": "Puise dans la puissance des morts : os et fléau à distance.",
+   "playstyle": "Magie d'ombre à distance et onde de mort quand les ennemis encerclent."
   },
   "Summoner": {
    "name": "Invocateur",
-   "description": "Invoque des créatures d'autres dimensions.",
-   "playstyle": "Invocations, familiers, soutien."
+   "description": "Canalise les esprits d'au-delà du Voile en traits de lumière et d'orage.",
+   "playstyle": "Traits sacrés et de foudre à distance, une tempête sur une zone."
   },
   "Ranger": {
    "name": "Rôdeur",
-   "description": "Maître de l'arc, tirs précis et pièges.",
-   "playstyle": "Combat à distance, pièges, mobilité."
+   "description": "Maître de l'arc, tirs précis à distance.",
+   "playstyle": "Longue portée, flèches empoisonnées, pluie de flèches sur une zone."
   },
   "Paladin": {
    "name": "Paladin",
-   "description": "Guerrier saint, allie puissance de combat et soin.",
-   "playstyle": "Hybride dégâts et soin, magie sacrée."
+   "description": "Guerrier sacré qui combat par l'acier et la lumière.",
+   "playstyle": "Dégâts sacrés en mêlée, sol consacré autour, rayon aveuglant."
   },
   "Berserker": {
    "name": "Berserker",
-   "description": "Guerrier sauvage, la force augmente quand la santé diminue.",
-   "playstyle": "Berserk, plus les PV sont bas, plus les dégâts sont élevés."
+   "description": "Guerrier sauvage dont la force grandit quand la vie s'épuise.",
+   "playstyle": "Moins de vie, coups plus durs : jusqu'à +60 % de dégâts."
   },
   "Spellblade": {
    "name": "Épémage",
-   "description": "Mage-chevalier, allie acier et magie.",
-   "playstyle": "Alternance attaques et sorts, arme enchantée."
+   "description": "Chevalier-mage qui unit l'acier et la magie.",
+   "playstyle": "Frappes de foudre et de givre en mêlée, tempête autour."
   },
   "Shadow Hunter": {
    "name": "Chasseur d'Ombres",
-   "description": "Chasseur d'ombres, magie noire et archerie.",
-   "playstyle": "Flèches d'ombre, pénétration, tromperie."
+   "description": "Chasseur d'ombres : magie noire et tir à l'arc.",
+   "playstyle": "Flèches d'ombre à distance, salve sur une zone, agilité et critiques."
   },
   "Arcane Sovereign": {
    "name": "Souverain des Arcanes",
-   "description": "Maître des arcanes, manipulant la réalité elle-même.",
-   "playstyle": "Haute magie, contrôle du temps et de l'espace."
+   "description": "Maître des arcanes qui plie la force elle-même.",
+   "playstyle": "Traits arcaniques à distance, puits de gravité, chute d'étoiles."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "Points bonus restants : {points}",
   "attr_hint": "Répartissez les points bonus avant de commencer.",
   "evolves": "Évolue en",
-  "start": "Commencer le voyage",
+  "start": "Se relever",
   "role_melee": "Combattant au corps à corps",
   "role_ranged": "Combattant à distance",
   "role_caster": "Lanceur de sorts",

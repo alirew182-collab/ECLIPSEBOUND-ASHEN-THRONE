@@ -14,13 +14,13 @@
   },
   "Knight": {
    "name": "기사",
-   "description": "중장갑을 입은 기사. 방어와 제어의 달인.",
-   "playstyle": "탱커 스타일. 방어, 아군 보호."
+   "description": "방패와 성스러운 빛으로 공격에 맞서는 중갑 기사.",
+   "playstyle": "튼튼한 근접 전사: 높은 활력, 방패 강타, 신성한 일격."
   },
   "Assassin": {
    "name": "암살자",
-   "description": "밤의 그림자. 치명타와 은신.",
-   "playstyle": "매복으로 인한 높은 데미지. 회피와 빠른 공격."
+   "description": "그림자에서 나온 칼날. 공격은 적지만 하나하나가 치명적이다.",
+   "playstyle": "치명타, 지속 독, 주위를 베는 그림자 회오리."
   },
   "Mage": {
    "name": "마법사",
@@ -29,43 +29,43 @@
   },
   "Necromancer": {
    "name": "네크로맨서",
-   "description": "죽은 자의 지배자. 해골을 소환하고 피 마법을 사용.",
-   "playstyle": "언데드 소환. 생명력 흡수. 독."
+   "description": "죽은 자의 힘을 빌려 멀리서 뼈와 역병을 날린다.",
+   "playstyle": "원거리 그림자 마법, 포위당했을 때 죽음의 파동."
   },
   "Summoner": {
    "name": "소환사",
-   "description": "다른 차원에서 생물을 소환하는 자.",
-   "playstyle": "소환수. 펫. 서포터."
+   "description": "장막 너머의 영혼을 빛과 폭풍의 화살로 바꾼다.",
+   "playstyle": "원거리 신성·번개 탄, 범위에 내리치는 폭풍."
   },
   "Ranger": {
    "name": "레인저",
-   "description": "활의 달인. 정확한 사격과 덫.",
-   "playstyle": "원거리 전투. 덫. 기동성."
+   "description": "활의 달인. 먼 거리에서 정확히 쏜다.",
+   "playstyle": "긴 사거리, 독화살, 범위 화살비."
   },
   "Paladin": {
    "name": "성기사",
-   "description": "성스러운 전사. 전투 능력과 치유를 결합.",
-   "playstyle": "데미지와 치유의 하이브리드. 신성 마법."
+   "description": "강철과 빛으로 싸우는 성스러운 전사.",
+   "playstyle": "근접 신성 피해, 주위의 축성된 땅, 눈부신 광선."
   },
   "Berserker": {
    "name": "광전사",
-   "description": "야만적인 전사. 체력이 낮을수록 힘이 강해짐.",
-   "playstyle": "광전사. 체력이 낮을수록 데미지 증가."
+   "description": "체력이 줄수록 힘이 커지는 야성의 전사.",
+   "playstyle": "체력이 낮을수록 공격이 강해진다: 피해 최대 +60%."
   },
   "Spellblade": {
    "name": "스펠블레이드",
-   "description": "마법 기사. 강철과 마법을 결합.",
-   "playstyle": "공격과 주문을 번갈아 사용. 마법 무기."
+   "description": "강철과 마법을 함께 다루는 마검사.",
+   "playstyle": "번개와 서리의 근접 공격, 주위의 폭풍."
   },
   "Shadow Hunter": {
    "name": "섀도우 헌터",
-   "description": "어둠의 사냥꾼. 암흑 마법과 궁술.",
-   "playstyle": "어둠 화살. 관통력. 속임수."
+   "description": "그림자 사냥꾼. 어둠의 마법과 궁술.",
+   "playstyle": "원거리 그림자 화살, 범위 일제 사격, 민첩과 치명타."
   },
   "Arcane Sovereign": {
    "name": "아케인 소버린",
-   "description": "비전의 지배자. 현실 자체를 조작.",
-   "playstyle": "고급 마법. 시간과 공간 제어."
+   "description": "힘 그 자체를 굴복시키는 비전의 주인.",
+   "playstyle": "원거리 비전 탄, 중력 우물, 떨어지는 별."
   }
  },
  "attributes": {
@@ -143,7 +143,7 @@
   "points_left": "남은 보너스 포인트: {points}",
   "attr_hint": "시작하기 전에 보너스 포인트를 분배하세요.",
   "evolves": "전직",
-  "start": "여정 시작",
+  "start": "일어서기",
   "role_melee": "근접",
   "role_ranged": "원거리",
   "role_caster": "마법",

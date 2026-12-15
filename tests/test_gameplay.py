@@ -478,3 +478,19 @@ def test_dialogue_uses_the_current_region_background():
     screen = DialogueScreen.__new__(DialogueScreen)
     screen.game = type("G", (), {"world_manager": World()})()
     assert screen._region() == "forest-region"
+
+
+def test_berserker_hits_harder_when_wounded():
+    from characters.player import Player
+    from combat.combat_engine import rage_multiplier
+
+    p = Player("B", "Berserker")
+    p.stats.hp = p.stats.max_hp()
+    assert rage_multiplier(p) == 1.0
+    p.stats.hp = p.stats.max_hp() // 2
+    assert 1.29 < rage_multiplier(p) < 1.31
+    p.stats.hp = 1
+    assert rage_multiplier(p) > 1.59
+    w = Player("W", "Warrior")
+    w.stats.hp = 1
+    assert rage_multiplier(w) == 1.0
