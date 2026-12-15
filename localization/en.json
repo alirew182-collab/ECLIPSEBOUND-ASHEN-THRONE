@@ -1,577 +1,707 @@
 {
-  "meta": {
-    "language": "en",
-    "name": "English",
-    "native": "English",
-    "rtl": false,
-    "font": "default"
+ "meta": {
+  "language": "en",
+  "name": "English",
+  "native": "English",
+  "rtl": false,
+  "font": "default"
+ },
+ "classes": {
+  "Warrior": {
+   "name": "Warrior",
+   "description": "Master of melee combat, strong physical power and endurance.",
+   "playstyle": "Aggressive melee combat, high damage and defense."
   },
-  "ui": {
-    "menu": {
-      "title": "ECLIPSEBOUND",
-      "subtitle": "Ashen Throne",
-      "new_game": "New Game",
-      "new_game_plus": "New Game +",
-      "load_game": "Load Game",
-      "settings": "Settings",
-      "language": "Language",
-      "exit": "Exit",
-      "continue": "Continue",
-      "back": "Back",
-      "quit_to_menu": "Quit to Main Menu"
-    },
-    "character_creation": {
-      "title": "CHARACTER CREATION",
-      "name": "Name:",
-      "class": "Class:",
-      "attributes": "Attributes (points: {points})",
-      "attribute_points": "Attribute points: {points}",
-      "skill_points": "Skill points: {points}",
-      "hint": "LEFT/RIGHT - Class   UP/DOWN - Attributes   ENTER - Start   ESC - Back",
-      "error_empty_name": "Name cannot be empty!",
-      "error_name_too_long": "Name is too long (max {max} characters)",
-      "button_start": "Start Adventure",
-      "button_back": "Back to Menu"
-    },
-    "game": {
-      "player": "Player: {name}",
-      "class": "Class: {class}",
-      "level": "Level: {level}",
-      "hp": "HP: {current}/{max}",
-      "mp": "MP: {current}/{max}",
-      "stamina": "Stamina: {current}/{max}",
-      "attributes": "STR {str}  AGI {agi}  VIT {vit}  INT {int}  WIS {wis}  LUCK {luck}",
-      "skill_points": "Skill points: {points}  Attribute points: {points}",
-      "gold": "Gold: {gold}",
-      "region": "Region: {name}",
-      "region_info": "{type}  •  Biome: {biome}  •  Level: {min}-{max}",
-      "discovered": "Discovered: {status}",
-      "visited": "Visited: {status}",
-      "enemy": "Enemy: {name}",
-      "enemy_level": "Level: {level}",
-      "enemy_hp": "HP: {current}/{max}",
-      "enemy_type": "Type: {type}",
-      "save_slot": "Save {slot}",
-      "auto_save_slot": "Auto-save {slot}",
-      "ng_plus_unavailable": "New Game Plus unavailable. Complete a playthrough first.",
-      "player_dodge": "You prepare to dodge!",
-      "no_enemy": "Enemy not found. Press R for a new one.",
-      "type": "Type: {type}",
-      "combat_log": "Combat Log:",
-      "controls": "WASD-Move  |  Space-Attack  |  Shift-Dodge  |  Ctrl-Block  |  R-New Enemy  |  B-Boss",
-      "controls2": "I-Inventory  C-Character  K-Skills  Q-Quests  W-World Map  O-Settings  S-Save  M-Region Map  ESC-Pause",
-      "controls3": "J-Secret Journal  Y-Endings  N-NG+  B-Boss",
-      "inventory_empty": "Enemy not found. Press R for a new one.",
-      "save_message": "Game saved!",
-      "new_enemy_message": "New enemy spawned!",
-      "enemy_dead": "Enemy defeated! Press R for a new one.",
-      "player_defeated": "You were defeated!",
-      "boss_defeated": "Boss defeated!",
-      "quest_complete": "Quest completed: {name}!",
-      "quest_objective_complete": "Quest objective completed: {description}",
-      "xp_gained": "+{xp} XP",
-      "gold_gained": "+{gold} gold",
-      "level_up": "Level Up! You are now level {level}!",
-      "auto_save": "Auto-save every 5 minutes",
-      "auto_saving": "Saving game..."
-    },
-    "combat": {
-      "attack": "{player} deals {damage} damage to {enemy}",
-      "crit": "{player} deals {damage} damage to {enemy} [CRIT]",
-      "combo": "{player} deals {damage} damage to {enemy} [Combo x{count}]",
-      "dodged_enemy": "{enemy} dodged your attack!",
-      "dodged_player": "You dodged {enemy}'s attack!",
-      "blocked": "You blocked the attack! Damage reduced.",
-      "perfect_block": "Perfect block! Damage greatly reduced.",
-      "countered": "{player} counterattacks for {damage} damage!",
-      "enemy_attack": "{enemy} deals {damage} damage to {player}",
-      "enemy_crit": "{enemy} deals a critical hit! {damage} damage",
-      "block_label": "Block",
-      "dodge_label": "Dodge",
-      "attack_label": "Attack"
-    },
-    "inventory": {
-      "title": "INVENTORY",
-      "items": "ITEMS",
-      "empty": "Inventory is empty",
-      "equip": "Press E to equip selected item",
-      "slot_count": "Slots: {current}/{max}",
-      "equip_message": "Equipped: {name}",
-      "unequip_message": "Unequipped: {name}",
-      "cannot_equip": "This item cannot be equipped.",
-      "item_level": "Level {level}  {type}",
-      "rarity_common": "Common",
-      "rarity_uncommon": "Uncommon",
-      "rarity_rare": "Rare",
-      "rarity_epic": "Epic",
-      "rarity_legendary": "Legendary",
-      "rarity_mythic": "Mythic",
-      "rarity_divine": "Divine",
-      "rarity_ancient": "Ancient"
-    },
-    "character": {
-      "title": "CHARACTER",
-      "attributes_title": "ATTRIBUTES",
-      "equipment_title": "EQUIPMENT",
-      "tabs": "[1] Attributes   [2] Equipment   TAB - Switch   ESC - Back",
-      "strength": "Strength (STR)",
-      "agility": "Agility (AGI)",
-      "vitality": "Vitality (VIT)",
-      "intellect": "Intellect (INT)",
-      "wisdom": "Wisdom (WIS)",
-      "luck": "Luck (LUCK)",
-      "derived_stats": "DERIVED STATS",
-      "health": "Health: {current}/{max}",
-      "mana": "Mana: {current}/{max}",
-      "stamina_full": "Stamina: {current}/{max}",
-      "attribute_points": "Available attribute points: {points}",
-      "attribute_hint": "Distribute points during character creation and level up.",
-      "equipment_slots": "EQUIPPED ITEMS",
-      "weapon": "Weapon",
-      "shield": "Shield",
-      "armor": "Armor",
-      "accessory": "Accessory",
-      "artifact": "Artifact",
-      "rune": "Rune",
-      "empty_slot": "Empty",
-      "item_level": "Level {level}",
-      "equipment_bonuses": "EQUIPMENT BONUSES",
-      "no_bonuses": "No active bonuses",
-      "awakening": "AWAKENING",
-      "awakened": "Awakened: Yes",
-      "not_awakened": "Awakened: No",
-      "awakening_level": "Awakening Level: {level}"
-    },
-    "skill_tree": {
-      "title": "SKILL TREE",
-      "class": "Class: {class}",
-      "unlocked_skills": "UNLOCKED SKILLS",
-      "no_skills": "No unlocked skills",
-      "description": "DESCRIPTION",
-      "type": "Type: {type}  Level: {level}/{max}",
-      "damage_type": "Damage Type: {type}",
-      "damage_multiplier": "Damage Multiplier: {multiplier}x",
-      "cooldown": "Cooldown: {cooldown}s  Cost: {cost}",
-      "description_label": "Description:",
-      "passive_bonuses": "Passive Bonuses:",
-      "controls": "UP/DOWN - Select   U - Upgrade Skill   ESC - Back",
-      "skill_points": "Skill Points: {points}",
-      "upgrade_success": "Skill {name} upgraded to level {level}!",
-      "upgrade_fail": "Not enough skill points or skill at maximum level."
-    },
-    "quest_log": {
-      "title": "QUEST LOG",
-      "available_active": "AVAILABLE / ACTIVE QUESTS",
-      "no_quests": "No available quests",
-      "details": "QUEST DETAILS",
-      "select_quest": "Select a quest on the left",
-      "type": "Type: {type}  Level: {level}",
-      "objectives": "Objectives:",
-      "objective_format": "- {description}",
-      "rewards": "Rewards:",
-      "reward_format": "XP: {xp}  Gold: {gold}",
-      "controls": "UP/DOWN - Select   A - Accept Quest   ESC - Back",
-      "accept_success": "Quest accepted: {name}",
-      "accept_fail": "Insufficient level for this quest.",
-      "type_available": "[AVAILABLE]",
-      "type_active": "[ACTIVE]"
-    },
-    "world_map": {
-      "title": "WORLD MAP",
-      "regions": "REGIONS",
-      "details": "REGION DETAILS",
-      "no_regions": "No regions found",
-      "select_region": "Select a region on the left",
-      "current": "[current]",
-      "connected": "",
-      "locked": " [locked]",
-      "type": "Type: {type}  Biome: {biome}",
-      "level_range": "Recommended Level: {min}–{max}",
-      "discovered": "Discovered: {status}",
-      "visited": "Visited: {status}",
-      "npcs": "NPCs:",
-      "npc_format": "- {name} ({role})",
-      "travel_prompt": "Press ENTER to travel",
-      "already_here": "You are already in this region.",
-      "cannot_travel": "This region is not accessible for travel.",
-      "travel_success": "Traveling to {name}.",
-      "controls": "UP/DOWN - Select   ENTER - Travel   ESC - Back"
-    },
-    "dialogue": {
-      "title": "DIALOGUE",
-      "controls": "SPACE/ENTER - Continue   ESC - Leave",
-      "controls_choices": "UP/DOWN - Select   ENTER - Respond   ESC - Leave",
-      "continue_prompt": "...",
-      "quest_received": "Quest received: {name}"
-    },
-    "settings": {
-      "title": "SETTINGS",
-      "graphics": "Graphics",
-      "sound": "Sound",
-      "controls": "Controls",
-      "back": "Back",
-      "fullscreen": "Fullscreen: {status}",
-      "music_volume": "Music: {volume}%  SFX: {volume}%",
-      "volume_hint": "(← → to adjust)",
-      "controls_desc": "WASD/Arrows - Move   Space - Attack   Shift - Dodge   Ctrl - Block",
-      "language": "Language: {language}",
-      "language_changed": "Language changed to {language}",
-      "quality": "Quality: {quality}",
-      "controls_desc2": "Press ESC to return to menu"
-    },
-    "save_load": {
-      "title_load": "LOAD GAME",
-      "title_save": "SAVE GAME",
-      "mode_hint": "L - Load   S - Save   DEL - Delete Slot",
-      "controls": "UP/DOWN - Slot   ENTER - Confirm   ESC - Back",
-      "slot_empty": "Slot {slot}: Empty",
-      "slot_info": "{name}  ({class_name})  Level {level}",
-      "slot_region": "Region: {region}  Time: {time}",
-      "save_success": "Game saved to slot {slot}.",
-      "save_fail": "Failed to save game.",
-      "load_fail": "Save not found.",
-      "delete_success": "Slot {slot} cleared.",
-      "time_format_hours": "{h}h {m}m {s}s",
-      "time_format_minutes": "{m}m {s}s"
-    },
-    "secret_journal": {
-      "title": "SECRET JOURNAL",
-      "stats": "Revealed: {revealed}/{total}",
-      "tab_hint": "Tab: {tab}   R - Reveal   ESC - Back",
-      "controls": "↑↓ - Select   R - Reveal   TAB - Tab   ESC - Back",
-      "entries": "ENTRIES",
-      "content": "CONTENT",
-      "revealed_prefix": "[+] ",
-      "hidden_prefix": "[?] ",
-      "no_entries": "No entries",
-      "category_lore": "lore",
-      "category_character": "character",
-      "category_world": "world",
-      "category_ending": "ending",
-      "category_route": "route",
-      "category_artifact": "artifact",
-      "category_memory": "memory",
-      "category": "Category: {category}",
-      "hidden_text": "Entry hidden. Press R to reveal (if conditions met).",
-      "revealed_text": "Revealed: {title}"
-    },
-    "endings": {
-      "title": "ENDINGS",
-      "stats": "Unlocked: {unlocked}   Seen: {seen}",
-      "controls": "↑↓ - Select   ESC - Back",
-      "unlocked": "UNLOCKED ENDINGS",
-      "no_endings": "No endings yet",
-      "description": "DESCRIPTION",
-      "category": "Category: {category}",
-      "status": "Status: {status}",
-      "status_seen": "Seen",
-      "status_unseen": "Not seen",
-      "hint": "Hint:",
-      "epilogue": "Epilogue:",
-      "select_ending": "Select an ending on the left",
-      "category_true": "true",
-      "category_good": "good",
-      "category_bad": "bad",
-      "category_worst": "worst",
-      "category_false": "false",
-      "category_eradicated": "eradicated",
-      "category_neutral": "neutral",
-      "category_secret": "secret"
-    },
-    "ng_plus": {
-      "title": "NEW GAME +",
-      "stats": "CYCLE INFORMATION",
-      "cycles_completed": "Completed Cycles: {count}",
-      "echoes": "Memory Echoes: {revealed}/{total}",
-      "stability": "Timeline Stability: {stability}",
-      "ancient_truth": "Ancient Truth: {truth}/100",
-      "knowledge": "Knowledge of Truths: {knowledge}/100",
-      "options": "OPTIONS",
-      "start_new_cycle": "Start New Cycle (NG+)",
-      "start_new_cycle_desc": "Begin a new playthrough with memory carryover",
-      "secret_journal": "Secret Journal",
-      "secret_journal_desc": "View revealed secrets",
-      "endings": "Endings",
-      "endings_desc": "View unlocked finales",
-      "controls": "↑↓ - Select   ENTER - Confirm   ESC - Back"
-    },
-    "pause": {
-      "title": "PAUSE",
-      "resume": "Resume",
-      "main_menu": "Main Menu",
-      "controls": "ESC - Resume"
-    },
-    "boss": {
-      "title": "BOSS: {name}",
-      "level": "Level: {level}  Phase: {phase}/{max}",
-      "hp": "HP: {current}/{max}",
-      "controls": "Space - Attack  |  Shift - Dodge  |  Ctrl - Block  |  ESC - Menu",
-      "phase_message": "PHASE {phase}: {name}",
-      "boss_defeated": "Boss {name} defeated!",
-      "player_defeated": "You were defeated by the boss!",
-      "crit": "CRIT! {damage} damage to boss",
-      "boss_crit": "Boss crits! {damage} damage",
-      "dodged": "You dodged the boss's attack!",
-      "blocked": "You blocked the boss's attack!",
-      "phase1": "Ashron's Fury",
-      "phase2": "Abyss Flame",
-      "phase3": "Final Apocalypse",
-      "dodge_ready": "Preparing to dodge boss attack!",
-      "block": "Block! Damage reduced by {reduction}%",
-      "enemy_attack": "Boss deals {damage} damage",
-      "phase_transition": "Boss enters Phase {phase}!"
-    }
+  "Knight": {
+   "name": "Knight",
+   "description": "Knight in heavy armor, master of defense and control.",
+   "playstyle": "Tank style, blocking, protecting allies."
   },
-  "classes": {
-    "Warrior": {
-      "name": "Warrior",
-      "description": "Master of melee combat, strong physical power and endurance.",
-      "playstyle": "Aggressive melee combat, high damage and defense."
-    },
-    "Knight": {
-      "name": "Knight",
-      "description": "Knight in heavy armor, master of defense and control.",
-      "playstyle": "Tank style, blocking, protecting allies."
-    },
-    "Assassin": {
-      "name": "Assassin",
-      "description": "Shadow in the night, critical strikes and stealth.",
-      "playstyle": "High damage from ambush, dodges, fast attacks."
-    },
-    "Mage": {
-      "name": "Mage",
-      "description": "Elemental mage, powerful ranged magic.",
-      "playstyle": "Elemental spells, AoE damage, range."
-    },
-    "Necromancer": {
-      "name": "Necromancer",
-      "description": "Master of the dead, summons skeletons and uses blood magic.",
-      "playstyle": "Summoning undead, life drain, poisons."
-    },
-    "Summoner": {
-      "name": "Summoner",
-      "description": "Summons creatures from other dimensions.",
-      "playstyle": "Summons, pets, support."
-    },
-    "Ranger": {
-      "name": "Ranger",
-      "description": "Master of the bow, precise shots and traps.",
-      "playstyle": "Ranged combat, traps, mobility."
-    },
-    "Paladin": {
-      "name": "Paladin",
-      "description": "Holy warrior, combines combat power and healing.",
-      "playstyle": "Hybrid damage and healing, holy magic."
-    },
-    "Berserker": {
-      "name": "Berserker",
-      "description": "Wild warrior, strength grows as health decreases.",
-      "playstyle": "Berserk, the lower HP the higher damage."
-    },
-    "Spellblade": {
-      "name": "Spellblade",
-      "description": "Mage-knight, combines steel and magic.",
-      "playstyle": "Alternating attacks and spells, enchanted weapon."
-    },
-    "Shadow Hunter": {
-      "name": "Shadow Hunter",
-      "description": "Hunter of shadows, dark magic and archery.",
-      "playstyle": "Shadow arrows, penetration, deception."
-    },
-    "Arcane Sovereign": {
-      "name": "Arcane Sovereign",
-      "description": "Master of arcana, manipulating reality itself.",
-      "playstyle": "High magic, time and space control."
-    }
+  "Assassin": {
+   "name": "Assassin",
+   "description": "Shadow in the night, critical strikes and stealth.",
+   "playstyle": "High damage from ambush, dodges, fast attacks."
   },
-  "attributes": {
-    "STR": "Strength",
-    "AGI": "Agility",
-    "VIT": "Vitality",
-    "INT": "Intellect",
-    "WIS": "Wisdom",
-    "LUCK": "Luck"
+  "Mage": {
+   "name": "Mage",
+   "description": "Elemental mage, powerful ranged magic.",
+   "playstyle": "Elemental spells, AoE damage, range."
   },
-  "item_types": {
-    "sword": "Sword",
-    "dagger": "Dagger",
-    "staff": "Staff",
-    "bow": "Bow",
-    "shield": "Shield",
-    "armor": "Armor",
-    "accessory": "Accessory",
-    "artifact": "Artifact",
-    "rune": "Rune"
+  "Necromancer": {
+   "name": "Necromancer",
+   "description": "Master of the dead, summons skeletons and uses blood magic.",
+   "playstyle": "Summoning undead, life drain, poisons."
   },
-  "endings": {
-    "end_true": {
-      "name": "Transcendence",
-      "description": "The hero learns the true nature of the world and decides the fate of the simulation.",
-      "category": "true",
-      "epilogue": "You make a decision about the fate of the world. The cycle continues, but differently.",
-      "secret_hint": "Find all memory echoes and talk to the Oracle about cycles."
-    },
-    "end_good": {
-      "name": "Seal Guardian",
-      "description": "The hero strengthens the seal, the Eclipse retreats, the world is saved but the secret remains unrevealed.",
-      "category": "good",
-      "epilogue": "The world is saved. The Towers remain under protection. You become a legend.",
-      "secret_hint": ""
-    },
-    "end_bad": {
-      "name": "Federation Split",
-      "description": "The world is not saved. The Federation collapses, cities fall under the Eclipse.",
-      "category": "bad",
-      "epilogue": "The seal is weakened. The Eclipse returns. You survive alone.",
-      "secret_hint": ""
-    },
-    "end_worst": {
-      "name": "Fall of the Veils",
-      "description": "The seal is completely destroyed. The Abyss consumes the world.",
-      "category": "worst",
-      "epilogue": "The world of Ashar ceases to exist as physical reality. Survivors become part of the Abyss.",
-      "secret_hint": ""
-    },
-    "end_false": {
-      "name": "False Peace",
-      "description": "The player thinks the world is saved, but this is only one of many versions.",
-      "category": "false",
-      "epilogue": "Catastrophe is postponed, not prevented. The Eclipse will return.",
-      "secret_hint": "After this ending, new hints open for the next playthrough."
-    },
-    "end_eradicated": {
-      "name": "Cult Eradication",
-      "description": "The Cult of the Abyss is completely eradicated, its leader is dead.",
-      "category": "eradicated",
-      "epilogue": "The Order establishes control. The Cult no longer exists.",
-      "secret_hint": ""
-    },
-    "end_neutral": {
-      "name": "Elemental Balance",
-      "description": "The world is neither saved nor destroyed. Fragile equilibrium.",
-      "category": "neutral",
-      "epilogue": "The Eclipse is paused for an indefinite time. Life continues.",
-      "secret_hint": ""
-    },
-    "end_secret_veil": {
-      "name": "Voice from the Veil",
-      "description": "The hero leaves the world of Ashar through the Veil of Fulfillment.",
-      "category": "secret",
-      "epilogue": "You leave the world of Ashar. The fate of the world is unknown.",
-      "secret_hint": "Find all memory echoes and the secret location."
-    },
-    "end_secret_lira": {
-      "name": "Memory of the First Hunter",
-      "description": "Lira continues the hunt in a new world, remembering everything.",
-      "category": "secret",
-      "epilogue": "Lira becomes a legend of the new world.",
-      "secret_hint": "Complete all of Lira's personal quests in playthrough 2."
-    },
-    "end_secret_guardian": {
-      "name": "Eternal Guardian",
-      "description": "The hero remains in the Tower as its new Guardian.",
-      "category": "secret",
-      "epilogue": "The Tower continues to exist. You become its eternal guardian.",
-      "secret_hint": "Complete all 100 floors of the Tower."
-    }
+  "Summoner": {
+   "name": "Summoner",
+   "description": "Summons creatures from other dimensions.",
+   "playstyle": "Summons, pets, support."
   },
-  "dialogues": {
-    "d_intro_marcus": {
-      "lines": [
-        "Welcome, hunter. You have returned to us.",
-        "The Eclipse changed everything... But you are here. Alive.",
-        "Are you ready for the Tower trials?"
-      ],
-      "choices": [
-        "I am ready. Tell me about the base.",
-        "I don't remember how I got here.",
-        "I don't need your help."
-      ]
-    },
-    "d_intro_marcus_2": {
-      "lines": [
-        "The Towers of Trials are our protection. They test those who seek Artifacts.",
-        "But be careful. Not everyone returns unchanged."
-      ],
-      "choices": [
-        "I will go to the Tower.",
-        "I need to think."
-      ]
-    },
-    "d_intro_marcus_3": {
-      "lines": [
-        "You were found dead on the outskirts of the city. But after three days you returned.",
-        "I have seen this only in old chronicles. The Returned...",
-        "But do not tell anyone about this. The Hand of Ashar seeks those like you."
-      ],
-      "choices": [
-        "Who are the Returned?",
-        "I just want to know the truth."
-      ]
-    },
-    "d_intro_marcus_3b": {
-      "lines": [
-        "Those who die and return with memory from another cycle. Very rare.",
-        "They remember things they never saw. Madness... or truth?"
-      ],
-      "choices": [
-        "Am I one of them?",
-        "This sounds like a fairy tale."
-      ]
-    },
-    "d_intro_marcus_4": {
-      "lines": [
-        "As you wish. But remember: the world is changing, and you will need allies."
-      ],
-      "choices": [
-        "Alright, I'll help you.",
-        "I'm leaving."
-      ]
-    },
-    "d_lira_brother": {
-      "lines": [
-        "My brother disappeared in the Tower a month ago.",
-        "I am looking for a way to bring him back. At any cost."
-      ],
-      "choices": [
-        "I will help you.",
-        "This is dangerous. Go home.",
-        "Forbidden magic can bring him back."
-      ]
-    },
-    "d_kain_secret": {
-      "lines": [
-        "The Towers are not what they seem.",
-        "The Order of Silence knows more than they show."
-      ],
-      "choices": [
-        "You work for the Cult?",
-        "Tell me more.",
-        "I don't believe you."
-      ]
-    },
-    "d_nexus_void": {
-      "lines": [
-        "I came from the Abyss, but I am not hostile.",
-        "Do you remember something from the past? I feel it."
-      ],
-      "choices": [
-        "I see dreams about the Tower.",
-        "You are not human, are you?",
-        "Leave me alone."
-      ]
-    },
-    "d_oracle_final": {
-      "lines": [
-        "The world is a cycle. You have already walked this path before.",
-        "The Eclipse is a reboot, not an end.",
-        "Your choice will determine whether the next cycle will be better than this one."
-      ],
-      "choices": [
-        "I want to break the cycle.",
-        "I want to strengthen the seal.",
-        "I want to destroy the world."
-      ]
-    }
+  "Ranger": {
+   "name": "Ranger",
+   "description": "Master of the bow, precise shots and traps.",
+   "playstyle": "Ranged combat, traps, mobility."
+  },
+  "Paladin": {
+   "name": "Paladin",
+   "description": "Holy warrior, combines combat power and healing.",
+   "playstyle": "Hybrid damage and healing, holy magic."
+  },
+  "Berserker": {
+   "name": "Berserker",
+   "description": "Wild warrior, strength grows as health decreases.",
+   "playstyle": "Berserk, the lower HP the higher damage."
+  },
+  "Spellblade": {
+   "name": "Spellblade",
+   "description": "Mage-knight, combines steel and magic.",
+   "playstyle": "Alternating attacks and spells, enchanted weapon."
+  },
+  "Shadow Hunter": {
+   "name": "Shadow Hunter",
+   "description": "Hunter of shadows, dark magic and archery.",
+   "playstyle": "Shadow arrows, penetration, deception."
+  },
+  "Arcane Sovereign": {
+   "name": "Arcane Sovereign",
+   "description": "Master of arcana, manipulating reality itself.",
+   "playstyle": "High magic, time and space control."
   }
+ },
+ "attributes": {
+  "STR": "Strength",
+  "AGI": "Agility",
+  "VIT": "Vitality",
+  "INT": "Intellect",
+  "WIS": "Wisdom",
+  "LUCK": "Luck"
+ },
+ "item_types": {
+  "sword": "Sword",
+  "dagger": "Dagger",
+  "staff": "Staff",
+  "bow": "Bow",
+  "shield": "Shield",
+  "armor": "Armor",
+  "accessory": "Accessory",
+  "artifact": "Artifact",
+  "rune": "Rune"
+ },
+ "endings": {
+  "end_true": {
+   "name": "Transcendence",
+   "description": "The hero learns the true nature of the world and decides the fate of the simulation.",
+   "category": "true",
+   "epilogue": "You make a decision about the fate of the world. The cycle continues, but differently.",
+   "secret_hint": "Find all memory echoes and talk to the Oracle about cycles."
+  },
+  "end_good": {
+   "name": "Seal Guardian",
+   "description": "The hero strengthens the seal, the Eclipse retreats, the world is saved but the secret remains unrevealed.",
+   "category": "good",
+   "epilogue": "The world is saved. The Towers remain under protection. You become a legend.",
+   "secret_hint": ""
+  },
+  "end_bad": {
+   "name": "Federation Split",
+   "description": "The world is not saved. The Federation collapses, cities fall under the Eclipse.",
+   "category": "bad",
+   "epilogue": "The seal is weakened. The Eclipse returns. You survive alone.",
+   "secret_hint": ""
+  },
+  "end_worst": {
+   "name": "Fall of the Veils",
+   "description": "The seal is completely destroyed. The Abyss consumes the world.",
+   "category": "worst",
+   "epilogue": "The world of Ashar ceases to exist as physical reality. Survivors become part of the Abyss.",
+   "secret_hint": ""
+  },
+  "end_false": {
+   "name": "False Peace",
+   "description": "The player thinks the world is saved, but this is only one of many versions.",
+   "category": "false",
+   "epilogue": "Catastrophe is postponed, not prevented. The Eclipse will return.",
+   "secret_hint": "After this ending, new hints open for the next playthrough."
+  },
+  "end_eradicated": {
+   "name": "Cult Eradication",
+   "description": "The Cult of the Abyss is completely eradicated, its leader is dead.",
+   "category": "eradicated",
+   "epilogue": "The Order establishes control. The Cult no longer exists.",
+   "secret_hint": ""
+  },
+  "end_neutral": {
+   "name": "Elemental Balance",
+   "description": "The world is neither saved nor destroyed. Fragile equilibrium.",
+   "category": "neutral",
+   "epilogue": "The Eclipse is paused for an indefinite time. Life continues.",
+   "secret_hint": ""
+  },
+  "end_secret_veil": {
+   "name": "Voice from the Veil",
+   "description": "The hero leaves the world of Ashar through the Veil of Fulfillment.",
+   "category": "secret",
+   "epilogue": "You leave the world of Ashar. The fate of the world is unknown.",
+   "secret_hint": "Find all memory echoes and the secret location."
+  },
+  "end_secret_lira": {
+   "name": "Memory of the First Hunter",
+   "description": "Lira continues the hunt in a new world, remembering everything.",
+   "category": "secret",
+   "epilogue": "Lira becomes a legend of the new world.",
+   "secret_hint": "Complete all of Lira's personal quests in playthrough 2."
+  },
+  "end_secret_guardian": {
+   "name": "Eternal Guardian",
+   "description": "The hero remains in the Tower as its new Guardian.",
+   "category": "secret",
+   "epilogue": "The Tower continues to exist. You become its eternal guardian.",
+   "secret_hint": "Complete all 100 floors of the Tower."
+  },
+  "title": "Endings",
+  "reached": "Ending reached",
+  "count": "Endings seen: {seen}/{total}",
+  "locked": "??? Locked",
+  "hint_label": "Hint",
+  "new_cycle": "Begin a new cycle (NG+)",
+  "to_menu": "Main menu",
+  "cat_true": "True",
+  "cat_good": "Good",
+  "cat_bad": "Bad",
+  "cat_worst": "Worst",
+  "cat_false": "False",
+  "cat_neutral": "Neutral",
+  "cat_secret": "Secret",
+  "cat_eradicated": "Eradicated",
+  "hint": "↑↓ choose · Esc — back"
+ },
+ "dialogues": {
+  "d_intro_marcus": {
+   "lines": [
+    "Welcome, hunter. You have returned to us.",
+    "The Eclipse changed everything... But you are here. Alive.",
+    "Are you ready for the Tower trials?"
+   ],
+   "choices": [
+    "I am ready. Tell me about the base.",
+    "I don't remember how I got here.",
+    "I don't need your help."
+   ]
+  },
+  "d_intro_marcus_2": {
+   "lines": [
+    "The Towers of Trials are our protection. They test those who seek Artifacts.",
+    "But be careful. Not everyone returns unchanged."
+   ],
+   "choices": [
+    "I will go to the Tower.",
+    "I need to think."
+   ]
+  },
+  "d_intro_marcus_3": {
+   "lines": [
+    "You were found dead on the outskirts of the city. But after three days you returned.",
+    "I have seen this only in old chronicles. The Returned...",
+    "But do not tell anyone about this. The Hand of Ashar seeks those like you."
+   ],
+   "choices": [
+    "Who are the Returned?",
+    "I just want to know the truth."
+   ]
+  },
+  "d_intro_marcus_3b": {
+   "lines": [
+    "Those who die and return with memory from another cycle. Very rare.",
+    "They remember things they never saw. Madness... or truth?"
+   ],
+   "choices": [
+    "Am I one of them?",
+    "This sounds like a fairy tale."
+   ]
+  },
+  "d_intro_marcus_4": {
+   "lines": [
+    "As you wish. But remember: the world is changing, and you will need allies."
+   ],
+   "choices": [
+    "Alright, I'll help you.",
+    "I'm leaving."
+   ]
+  },
+  "d_lira_brother": {
+   "lines": [
+    "My brother disappeared in the Tower a month ago.",
+    "I am looking for a way to bring him back. At any cost."
+   ],
+   "choices": [
+    "I will help you.",
+    "This is dangerous. Go home.",
+    "Forbidden magic can bring him back."
+   ]
+  },
+  "d_kain_secret": {
+   "lines": [
+    "The Towers are not what they seem.",
+    "The Order of Silence knows more than they show."
+   ],
+   "choices": [
+    "You work for the Cult?",
+    "Tell me more.",
+    "I don't believe you."
+   ]
+  },
+  "d_nexus_void": {
+   "lines": [
+    "I came from the Abyss, but I am not hostile.",
+    "Do you remember something from the past? I feel it."
+   ],
+   "choices": [
+    "I see dreams about the Tower.",
+    "You are not human, are you?",
+    "Leave me alone."
+   ]
+  },
+  "d_oracle_final": {
+   "lines": [
+    "The world is a cycle. You have already walked this path before.",
+    "The Eclipse is a reboot, not an end.",
+    "Your choice will determine whether the next cycle will be better than this one."
+   ],
+   "choices": [
+    "I want to break the cycle.",
+    "I want to strengthen the seal.",
+    "I want to destroy the world."
+   ]
+  }
+ },
+ "menu": {
+  "title": "Eclipsebound",
+  "tagline": "When the sun went dark, the dead began to wake.",
+  "continue": "Continue",
+  "new_game": "New Game",
+  "new_game_plus": "New Game+",
+  "load_game": "Load Game",
+  "settings": "Settings",
+  "language": "Language",
+  "exit": "Exit",
+  "hint": "Arrows / mouse — choose · Enter — confirm · F11 — fullscreen"
+ },
+ "common": {
+  "back": "Back",
+  "cancel": "Cancel",
+  "on": "On",
+  "off": "Off",
+  "press_any_key": "Press any key to close",
+  "yes": "Yes",
+  "no": "No",
+  "confirm": "Confirm",
+  "close": "Close",
+  "loading": "Loading…"
+ },
+ "create": {
+  "title": "Create Your Hero",
+  "title_ngplus": "A New Cycle Begins",
+  "name": "Hero name",
+  "name_placeholder": "Type a name…",
+  "error_empty": "Please enter a name for your hero.",
+  "error_long": "The name is too long (max {max} characters).",
+  "error_chars": "The name contains unsupported characters.",
+  "class": "Class",
+  "attributes": "Attributes",
+  "points_left": "Bonus points left: {points}",
+  "attr_hint": "Distribute bonus points before you begin.",
+  "evolves": "Evolves into",
+  "start": "Begin the Journey",
+  "role_melee": "Melee fighter",
+  "role_ranged": "Ranged fighter",
+  "role_caster": "Spellcaster",
+  "hint": "Type a name · ↑↓ class · Enter — begin · Esc — back"
+ },
+ "hud": {
+  "level": "Lv. {level}",
+  "gold_potions": "Gold {gold} · Potions {potions}",
+  "points": "Points: skills {skill}, attributes {attr}",
+  "combo": "{count} HIT COMBO",
+  "controls": "WASD move · Space/LMB attack · 1-4 skills · Shift dash · Ctrl/RMB block · H potion · E talk · I C K Q M J menus · Esc pause",
+  "you_died": "You have fallen",
+  "respawn": "Press any key to rise again in the capital"
+ },
+ "combat": {
+  "miss": "Miss",
+  "block": "Block",
+  "perfect_block": "Perfect block!",
+  "elite": "Elite {name}",
+  "no_mana": "Not enough mana",
+  "critical": "Critical!",
+  "dodge": "Dodge!",
+  "victory": "Victory",
+  "defeat": "Defeat",
+  "boss_phase": "Phase {phase}"
+ },
+ "notify": {
+  "entered": "Entered {name}",
+  "level_up": "Level up! You are now level {level}",
+  "xp_gold": "+{xp} XP · +{gold} gold",
+  "loot": "Found: {name} ({rarity})",
+  "bag_full_sold": "Bag full — sold {name} for {gold} gold",
+  "quest_started": "Quest started: {name}",
+  "quest_available": "New quest available: {name}",
+  "quest_complete": "Quest complete: {name} (+{xp} XP, +{gold} gold)",
+  "objective": "{name}: {progress}",
+  "secret": "Secret discovered: {name}",
+  "boss_defeated": "{name} has been defeated!",
+  "death": "You died and lost {gold} gold",
+  "potion_found": "Found a healing potion",
+  "no_potion": "No potions left",
+  "hp_full": "Health is already full",
+  "travel_blocked": "You cannot travel there yet",
+  "region_sealed": "{name} is sealed by a dark power",
+  "lair_cleared": "The lair is quiet now",
+  "floor_cleared": "Floor {floor} cleared! +{xp} XP, +{gold} gold",
+  "achievement": "Achievement unlocked: {name}",
+  "title": "New title: {name}",
+  "awakening": "Awakening: {name}",
+  "hidden_class": "Hidden class awakened: {name}",
+  "synergy": "Skill synergy active: {name}",
+  "relation_up": "{name} will remember this.",
+  "relation_down": "{name} did not like that.",
+  "choice_recorded": "Your choice has consequences…"
+ },
+ "save": {
+  "title_save": "Save Game",
+  "title_load": "Load Game",
+  "slot": "Slot {slot}",
+  "autosave_slot": "Autosave",
+  "autosave_name": "Autosave",
+  "autosave_readonly": "The autosave slot cannot be overwritten manually",
+  "empty_slot": "— empty —",
+  "saved": "Game saved",
+  "autosaved": "Autosaved",
+  "failed": "Saving failed",
+  "loaded": "Game loaded",
+  "empty": "This slot is empty",
+  "corrupted": "This save is damaged and cannot be loaded",
+  "delete": "Delete",
+  "deleted": "Save deleted",
+  "confirm_delete": "Delete this save? Press Delete again to confirm.",
+  "confirm_overwrite": "Overwrite this save? Press Enter again to confirm.",
+  "hint": "↑↓ choose · Enter — confirm · Del — delete · Esc — back"
+ },
+ "settings": {
+  "title": "Settings",
+  "volume_music": "Music volume",
+  "volume_sfx": "Effects volume",
+  "sound_enabled": "Sound",
+  "graphics_quality": "Graphics quality",
+  "quality_low": "Low",
+  "quality_medium": "Medium",
+  "quality_high": "High",
+  "quality_ultra": "Ultra",
+  "fullscreen": "Fullscreen",
+  "touch_controls": "Touch controls",
+  "touch_auto": "Auto",
+  "touch_on": "On",
+  "touch_off": "Off",
+  "language": "Language",
+  "controls": "Controls",
+  "back": "Back",
+  "text_speed": "Text speed",
+  "speed_slow": "Slow",
+  "speed_normal": "Normal",
+  "speed_fast": "Fast",
+  "speed_instant": "Instant",
+  "controls_keyboard": "Keyboard & mouse:\nWASD / arrows — move\nSpace / left click — attack\n1–4 — skills\nShift — dash (invulnerable)\nCtrl / right button — block\nH — potion · E — talk / travel\nI inventory · C hero · K skills · Q quests · M map · J journal\nF5 — quick save · Esc — pause",
+  "controls_touch": "Touch screen:\nLeft half — virtual joystick\nATK — attack · 1–4 — skills\nDASH — dash · BLK — hold to block\n+HP — potion · E — talk / travel\nII — pause menu\nIn dialogues tap to advance the text.",
+  "hint": "↑↓ choose · ←→ change · Enter — toggle · Esc — back"
+ },
+ "pause": {
+  "title": "Paused",
+  "resume": "Resume",
+  "inventory": "Inventory",
+  "character": "Hero",
+  "skills": "Skills",
+  "quests": "Quests",
+  "world_map": "World Map",
+  "journal": "Secret Journal",
+  "save": "Save Game",
+  "settings": "Settings",
+  "main_menu": "Main Menu",
+  "playtime": "Play time: {time}",
+  "quit_confirm": "Return to the main menu? Progress is autosaved.",
+  "quit_confirm_yes": "Yes, return to menu"
+ },
+ "inventory": {
+  "title": "Inventory",
+  "slots": "Bag {current}/{max}",
+  "empty": "Your bag is empty",
+  "select": "Select an item",
+  "equip": "Equip",
+  "unequip": "Unequip",
+  "equipped": "Equipped: {name}",
+  "unequipped": "Removed: {name}",
+  "cannot_equip": "Requires level {level}",
+  "requires": "Requires level {level}",
+  "value": "Value: {gold} gold",
+  "upgrade": "Upgrade ({gold} g)",
+  "upgraded": "{name} upgraded to +{level}",
+  "salvage": "Salvage",
+  "salvaged": "Salvaged {name} for {gold} gold",
+  "drink": "Drink potion ({count})",
+  "healed": "Restored {hp} HP",
+  "bag_full": "Your bag is full",
+  "summary": "Equipment",
+  "hint": "↑↓ choose · Enter — equip · U — upgrade · X — salvage · H — potion · Esc — back"
+ },
+ "char": {
+  "tab_stats": "Attributes",
+  "tab_progress": "Progress",
+  "points": "Attribute points: {points}",
+  "no_points": "No attribute points",
+  "point_added": "+1 {attr}",
+  "evolution": "Class evolution",
+  "evolution_req": "Reach level {level} to evolve",
+  "evolved": "You have become a {cls}!",
+  "no_evolution": "No evolution available",
+  "title": "Title",
+  "no_title": "No title",
+  "title_button": "Title: {name}",
+  "titles": "Titles",
+  "achievements": "Achievements",
+  "hidden_achievement": "??? Hidden achievement",
+  "awakening": "Awakening {level} · next at level {next}",
+  "synergies": "Active synergies",
+  "no_synergies": "No synergies yet",
+  "aspect_button": "Aspect: {name}",
+  "no_aspect": "No hidden aspect",
+  "progress": "Progress",
+  "bosses": "Bosses defeated: {count}",
+  "tower": "Tower floors cleared: {floors}",
+  "cycle": "Cycle: {count}",
+  "hint": "Tab — switch page · ↑↓ choose · Enter — spend point · Esc — back",
+  "hp": "Health",
+  "mp": "Mana",
+  "stamina": "Stamina",
+  "attack": "Attack power",
+  "defense": "Defense",
+  "crit": "Critical chance",
+  "evade": "Evasion",
+  "attack_speed": "Attack interval",
+  "mp_regen": "Mana regeneration",
+  "xp": "Experience",
+  "kills": "Enemies slain",
+  "deaths": "Deaths"
+ },
+ "evolution": {
+  "done": "Class evolution complete!",
+  "secondary_done": "Secondary specialization learned!",
+  "already": "You have already evolved",
+  "invalid": "This evolution is not available",
+  "level": "Your level is too low",
+  "stats": "Your attributes are too low"
+ },
+ "skills": {
+  "title": "Skills",
+  "points": "Skill points: {points}",
+  "active": "Active",
+  "passive": "Passive",
+  "tier": "Tier {tier}",
+  "level": "Level {level}/{max}",
+  "learn": "Learn",
+  "upgrade": "Upgrade",
+  "max_level": "Maximum level",
+  "locked": "Locked",
+  "need_prereq": "Learn the previous skill first",
+  "no_points": "No skill points",
+  "requires": "Requires: {names}",
+  "cooldown": "Cooldown {cd}s · Mana {cost}",
+  "damage": "Damage ×{mult} · {type}",
+  "range": "Range {range}",
+  "area": "Area attack",
+  "single": "Single target",
+  "status": "Inflicts: {status}",
+  "passive_bonus": "Passive bonus",
+  "assigned": "{name} → slot {slot}",
+  "cannot_assign": "Only learned active skills can be assigned",
+  "hint": "↑↓ choose · Enter — learn/upgrade · 1-4 — assign to hotbar · Esc — back",
+  "learned": "Learned: {name}",
+  "upgraded": "{name} upgraded to level {level}"
+ },
+ "quests": {
+  "title": "Quest Log",
+  "tab_active": "Active",
+  "tab_available": "Available",
+  "tab_completed": "Completed",
+  "none": "No quests here",
+  "objectives": "Objectives",
+  "rewards": "Reward: {xp} XP, {gold} gold",
+  "main": "Main story",
+  "side": "Side quest",
+  "accept": "Accept quest",
+  "accepted": "Accepted: {name}",
+  "level_required": "Requires level {level}",
+  "hint": "Tab — switch list · ↑↓ choose · Enter — accept · Esc — back"
+ },
+ "map": {
+  "title": "World Map",
+  "here": "You are here",
+  "travel": "Travel",
+  "safe": "Safe zone",
+  "level_range": "Levels {min}–{max}",
+  "enemies": "Enemies: {names}",
+  "boss": "Guardian",
+  "lair": "Lair",
+  "defeated": "Defeated",
+  "not_connected": "No road leads there from here",
+  "sealed_hint": "Sealed — defeat the Iron Colossus first",
+  "gate": "{name} ({min}–{max})",
+  "hint": "↑↓ choose region · Enter — travel · Esc — back"
+ },
+ "dialogue": {
+  "continue": "▼ Click or press Enter",
+  "skip": "Skip",
+  "auto": "Auto",
+  "log": "Log",
+  "log_title": "Dialogue history",
+  "hint": "Enter/click — next · Ctrl — skip read text · A — auto · L — history · Esc — close"
+ },
+ "shop": {
+  "title": "Merchant",
+  "tab_buy": "Buy",
+  "tab_sell": "Sell",
+  "buy": "Buy",
+  "sell": "Sell",
+  "bought": "Bought {name} for {gold} gold",
+  "sold": "Sold {name} for {gold} gold",
+  "no_gold": "Not enough gold",
+  "bag_full": "Your bag is full",
+  "potion": "Healing potion",
+  "potion_desc": "Restores 45% of maximum health.",
+  "hint": "Tab — buy/sell · ↑↓ choose · Enter — confirm · Esc — leave"
+ },
+ "journal": {
+  "title": "Secret Journal",
+  "tab_secrets": "Secrets",
+  "tab_echoes": "Memory Echoes",
+  "empty": "Nothing recorded yet",
+  "unknown": "??? Unknown secret",
+  "unknown_hint": "Explore, talk and choose to uncover it.",
+  "knowledge": "Knowledge: {value}",
+  "endings": "Endings seen",
+  "cat_lore": "Lore",
+  "cat_character": "Character",
+  "cat_world": "World",
+  "cat_secret": "Secret",
+  "cat_ending": "Ending",
+  "hint": "Tab — switch page · ↑↓ choose · Esc — back"
+ },
+ "ngplus": {
+  "title": "New Game+",
+  "cycles": "Completed cycles: {count}",
+  "endings": "Endings you have seen",
+  "explain": "Enemies grow {percent}% stronger. Memories, journal secrets and endings carry over.",
+  "none": "Finish the story once to unlock New Game+",
+  "start": "Begin the next cycle",
+  "run": "Cycle {n}: {ending} · {minutes} min"
+ },
+ "lang": {
+  "title": "Choose your language",
+  "subtitle": "You can change it later in Settings",
+  "hint": "↑↓ choose · Enter — confirm"
+ },
+ "prompt": {
+  "talk": "[{key}] Talk to {name}",
+  "travel": "[{key}] Travel to {name}",
+  "lair": "[{key}] Enter the lair"
+ },
+ "arena": {
+  "wave": "Wave {wave}/{total}",
+  "wave_status": "Wave {wave}/{total} · enemies left: {left}",
+  "floor": "Floor {floor}/{total}",
+  "next_floor": "Next floor ({floor})",
+  "leave": "Leave the tower",
+  "victory": "Victory!",
+  "flee": "Flee",
+  "fled": "You fled the battle",
+  "phase": "Phase {phase}",
+  "floor_cleared": "Floor {floor} cleared!",
+  "tower_complete": "The tower is conquered! (floor {floor})"
+ },
+ "rarity": {
+  "Common": "Common",
+  "Uncommon": "Uncommon",
+  "Rare": "Rare",
+  "Epic": "Epic",
+  "Legendary": "Legendary",
+  "Mythic": "Mythic",
+  "Divine": "Divine",
+  "Ancient": "Ancient"
+ },
+ "slot": {
+  "empty": "— empty —",
+  "weapon": "Weapon",
+  "shield": "Shield",
+  "armor": "Armor",
+  "accessory": "Accessory",
+  "artifact": "Artifact",
+  "rune": "Rune"
+ },
+ "stat": {
+  "ATTACK": "Attack",
+  "DEFENSE": "Defense",
+  "HP": "Health",
+  "MP": "Mana",
+  "STR": "Strength",
+  "AGI": "Agility",
+  "VIT": "Vitality",
+  "INT": "Intellect",
+  "WIS": "Wisdom",
+  "LUCK": "Luck",
+  "ALL_ATTR": "All attributes",
+  "CRIT": "Critical chance",
+  "ALL_DMG": "All damage",
+  "RESIST_ALL": "All resistances",
+  "EXP": "Experience",
+  "FIRE_DMG": "Fire damage",
+  "ICE_DMG": "Ice damage",
+  "LIGHTNING_DMG": "Lightning damage",
+  "HEAL": "Healing",
+  "LIFESTEAL": "Lifesteal",
+  "EVADE": "Evasion",
+  "SPEED": "Speed"
+ },
+ "element": {
+  "physical": "Physical",
+  "fire": "Fire",
+  "ice": "Ice",
+  "lightning": "Lightning",
+  "poison": "Poison",
+  "shadow": "Shadow",
+  "holy": "Holy"
+ },
+ "status": {
+  "burn": "Burn",
+  "chill": "Chill",
+  "poison": "Poison",
+  "shadow_blight": "Shadow blight"
+ },
+ "emotion": {
+  "neutral": "Neutral",
+  "happy": "Happy",
+  "sad": "Sad",
+  "angry": "Angry",
+  "surprised": "Surprised",
+  "serious": "Serious",
+  "scared": "Scared",
+  "embarrassed": "Embarrassed",
+  "confident": "Confident",
+  "crying": "Crying"
+ },
+ "loading": {
+  "title": "Loading",
+  "tip1": "A perfect block right before a hit reflects the strike and costs no stamina.",
+  "tip2": "Dashing makes you invulnerable for a moment.",
+  "tip3": "Your choices in conversations shape which ending awaits you.",
+  "tip4": "Memory Echoes from past cycles reveal the true story.",
+  "tip5": "Elite enemies glow violet — they drop better loot."
+ }
 }

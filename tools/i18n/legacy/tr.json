@@ -1,0 +1,7 @@
+{
+ "classes": {
+  "Knight": {"name": "Şövalye"}, "Summoner": {"name": "Çağırıcı"}, "Ranger": {"name": "Korucu"},
+  "Arcane Sovereign": {"name": "Gizem Hükümdarı"}
+ },
+ "item_types": {"staff": "Asa", "rune": "Rün"}
+}
