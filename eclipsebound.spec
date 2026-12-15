@@ -1,4 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Build: python -m PyInstaller --noconfirm eclipsebound.spec   (see build_windows.bat)
 
 
 a = Analysis(
@@ -6,11 +7,11 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[('assets', 'assets'), ('data', 'data'), ('localization', 'localization')],
-    hiddenimports=[],
+    hiddenimports=['arabic_reshaper'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['tkinter', 'unittest', 'pytest', 'numpy'],
     noarchive=False,
     optimize=0,
 )
