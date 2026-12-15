@@ -8,6 +8,7 @@ from config import (
     COLOR_PANEL, COLOR_PANEL_HOVER, COLOR_GOLD, COLOR_GOLD_DARK, COLOR_TEXT, COLOR_TEXT_DIM, COLOR_BORDER,
 )
 from localization.localization_manager import get_localization, t
+from localization.rtl import visual
 
 TEXT_CACHE_SIZE = 600
 
@@ -29,7 +30,7 @@ class UIManager:
         key = (text, size, color, self.loc.current_language)
         surf = self._text_cache.get(key)
         if surf is None:
-            surf = self.get_font(size).render(text, True, color)
+            surf = self.loc.font_for_text(text, size).render(visual(text), True, color)
             self._text_cache[key] = surf
             if len(self._text_cache) > TEXT_CACHE_SIZE:
                 self._text_cache.popitem(last=False)
@@ -84,6 +85,8 @@ class UIManager:
                 rect.midtop = (x, ly)
             elif align == "right":
                 rect.topright = (x, ly)
+            elif width and self.loc.is_rtl():
+                rect.topright = (x + width, ly)  # right-to-left languages align to the right edge
             else:
                 rect.topleft = (x, ly)
             if shadow:
@@ -93,7 +96,8 @@ class UIManager:
         return bounds or pygame.Rect(x, y, 0, 0)
 
     def text_width(self, text, size):
-        return self.get_font(size).size(str(text))[0]
+        text = str(text)
+        return self.loc.font_for_text(text, size).size(visual(text))[0]
 
     # --------------------------------------------------------------- shapes
     def draw_panel(self, surface, x, y, w, h, border=True, alpha=None, color=COLOR_PANEL):

@@ -53,8 +53,8 @@ class LocalizationManager:
         "pl": {"name": "Polski", "native": "Polski", "rtl": False, "font": "default"},
         "tr": {"name": "Türkçe", "native": "Türkçe", "rtl": False, "font": "default"},
         "zh": {"name": "中文", "native": "简体中文", "rtl": False, "font": "cjk"},
-        "ja": {"name": "日本語", "native": "日本語", "rtl": False, "font": "cjk"},
-        "ko": {"name": "한국어", "native": "한국어", "rtl": False, "font": "cjk"},
+        "ja": {"name": "日本語", "native": "日本語", "rtl": False, "font": "japanese"},
+        "ko": {"name": "한국어", "native": "한국어", "rtl": False, "font": "korean"},
         "ar": {"name": "العربية", "native": "العربية", "rtl": True, "font": "arabic"},
     }
 
@@ -84,6 +84,24 @@ class LocalizationManager:
             "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
             "/System/Library/Fonts/PingFang.ttc",
+        ],
+        "japanese": [
+            resource_path("assets", "fonts", "japanese.ttf"),
+            "C:/Windows/Fonts/YuGothM.ttc",
+            "C:/Windows/Fonts/meiryo.ttc",
+            "C:/Windows/Fonts/msgothic.ttc",
+            "/system/fonts/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+        ],
+        "korean": [
+            resource_path("assets", "fonts", "korean.ttf"),
+            "C:/Windows/Fonts/malgun.ttf",
+            "C:/Windows/Fonts/gulim.ttc",
+            "/system/fonts/NotoSansCJK-Regular.ttc",
+            "/system/fonts/NotoSansKR-Regular.otf",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/System/Library/Fonts/AppleSDGothicNeo.ttc",
         ],
         "arabic": [
             resource_path("assets", "fonts", "arabic.ttf"),
@@ -210,6 +228,58 @@ class LocalizationManager:
             if os.path.exists(path):
                 return path
         return None
+
+    # Text in another script than the UI language (e.g. a Korean hero name in the English UI)
+    # is rendered with the first installed font that has all of its glyphs.
+    def _font_covers(self, path, text):
+        key = ("cover", path)
+        known = self.fonts.setdefault(key, {})
+        missing_ref = self.fonts.get(("notdef", path))
+        font = self.get_font_by_path(path, 20)
+        if missing_ref is None:
+            missing_ref = pygame.image.tobytes(font.render("\U000F0000", True, (255, 255, 255)), "RGBA")
+            self.fonts[("notdef", path)] = missing_ref
+        for ch in text:
+            if ch.isspace() or ord(ch) < 128:
+                continue
+            ok = known.get(ch)
+            if ok is None:
+                ok = pygame.image.tobytes(font.render(ch, True, (255, 255, 255)), "RGBA") != missing_ref
+                known[ch] = ok
+            if not ok:
+                return False
+        return True
+
+    def get_font_by_path(self, path, size):
+        cache_key = (path, size)
+        font = self.fonts.get(cache_key)
+        if font is None:
+            try:
+                font = pygame.font.Font(path, size) if path else pygame.font.Font(None, int(size * 1.3))
+            except (OSError, pygame.error):
+                font = pygame.font.Font(None, int(size * 1.3))
+            self.fonts[cache_key] = font
+        return font
+
+    def font_for_text(self, text, size):
+        """Font for ``text``: the UI language font, or a fallback that has all its glyphs."""
+        primary = self._get_font_path()
+        if not primary or self.font_override or all(ord(ch) < 128 for ch in text):
+            return self.get_font(size)
+        if self._font_covers(primary, text):
+            return self.get_font(size)
+        for group in ("default", "cjk", "japanese", "korean", "arabic"):
+            for path in self.FONT_CANDIDATES[group]:
+                if os.path.exists(path) and path != primary and self._font_covers(path, text):
+                    return self.get_font_by_path(path, size)
+        return self.get_font(size)
+
+    def missing_glyphs(self, text, lang=None):
+        """Characters of ``text`` the font of ``lang`` cannot draw (used by tests/selftest)."""
+        path = self._get_font_path(lang)
+        if not path:
+            return [ch for ch in text if ord(ch) >= 128 and not ch.isspace()]
+        return [ch for ch in dict.fromkeys(text) if not self._font_covers(path, ch)]
 
     def set_custom_font(self, font_path):
         self.font_override = font_path

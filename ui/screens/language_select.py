@@ -2,6 +2,7 @@ import pygame
 
 from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_MENU
 from localization.localization_manager import get_localization, t
+from localization.rtl import visual
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import ListView
 
@@ -58,7 +59,7 @@ class LanguageSelectScreen(BaseScreen):
                 pygame.draw.rect(surface, COLOR_GOLD, row, width=1, border_radius=6)
             font = self.loc.get_font(22, lang=code)
             color = COLOR_GOLD if i == self.list.index else COLOR_TEXT
-            label = font.render(info["native"], True, color)
+            label = font.render(visual(info["native"]), True, color)
             surface.blit(label, (row.x + 16, row.centery - label.get_height() // 2))
             tag = ("* " if code == current else "") + code.upper()
             self.ui.draw_text(surface, tag, row.right - 16, row.centery - 9, size=16, color=COLOR_TEXT_DIM, align="right")

@@ -87,3 +87,43 @@ def test_story_content_translated_everywhere():
                 text = node.get(lang)
                 assert isinstance(text, str) and text.strip(), f"{lang} missing in data: {ident}"
                 assert _placeholders(text) == _placeholders(node["en"]), f"{lang}:{ident} placeholders"
+
+
+def test_fonts_cover_every_language():
+    """The font chosen for each language must draw all characters of its UI table (no tofu).
+
+    Runs where the target fonts exist (Windows desktop / CI windows runner)."""
+    import os
+    import pytest
+
+    if sys.platform != "win32":
+        pytest.skip("font coverage is checked against Windows system fonts")
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    import pygame
+
+    sys.path.insert(0, str(ROOT))
+    from localization.localization_manager import LocalizationManager
+
+    pygame.init()
+    loc = LocalizationManager()
+    for lang in LANGS:
+        table = json.loads((ROOT / "localization" / f"{lang}.json").read_text(encoding="utf-8"))
+        chars = "".join(sorted({ch for _, v in _flatten(table) if isinstance(v, str) for ch in v}))
+        missing = loc.missing_glyphs(chars, lang)
+        # box drawing / arrows used in hints are allowed to fall back
+        missing = [c for c in missing if not ("←" <= c <= "◿")]
+        assert not missing, f"{lang}: font {loc._get_font_path(lang)} lacks {''.join(missing[:30])!r}"
+
+
+def test_rtl_visual_order():
+    sys.path.insert(0, str(ROOT))
+    from localization.rtl import has_rtl, visual
+
+    assert visual("Hello 123") == "Hello 123"
+    out = visual("عاصمة الرماد")
+    assert has_rtl(out) and out != "عاصمة الرماد"
+    # numbers and Latin words keep their own left-to-right order inside RTL text
+    mixed = visual("المستوى 10 Tester")
+    assert "10" in mixed and "Tester" in mixed
+    assert mixed.startswith("10 Tester")  # one LTR run, placed at the visual left of the RTL line
+    assert visual("(نص)")[0] == "("  # brackets are mirrored

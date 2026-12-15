@@ -1,6 +1,7 @@
 import math
 import random
 import pygame
+from localization.rtl import visual
 from config import COLOR_GOLD
 
 
@@ -95,7 +96,7 @@ class DamageNumber:
 
     def draw(self, surface, font, offset=(0, 0)):
         alpha = int(255 * (self.life / self.max_life))
-        surf = font.render(self.text, True, self.color)
+        surf = font.render(visual(self.text), True, self.color)
         surf.set_alpha(alpha)
         rect = surf.get_rect(center=(int(self.x - offset[0]), int(self.y - offset[1])))
         surface.blit(surf, rect)
@@ -117,7 +118,7 @@ class FloatingText:
 
     def draw(self, surface, font):
         alpha = int(255 * (self.life / self.max_life))
-        surf = font.render(self.text, True, self.color)
+        surf = font.render(visual(self.text), True, self.color)
         surf.set_alpha(alpha)
         rect = surf.get_rect(center=(int(self.x), int(self.y)))
         surface.blit(surf, rect)

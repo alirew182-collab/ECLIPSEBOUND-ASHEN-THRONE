@@ -1,1 +1,2 @@
 pygame>=2.5.0
+arabic-reshaper>=3.0  # MIT; joins Arabic letters (SDL_ttf in pygame shapes RTL incorrectly)

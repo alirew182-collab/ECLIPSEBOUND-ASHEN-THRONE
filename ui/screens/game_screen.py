@@ -148,6 +148,7 @@ class GameScreen(BaseScreen):
 
     def _refresh_labels(self):
         """(Re)build world-space labels in the current language (also after a language change)."""
+        self._labels_lang = self.game.loc.get_language()
         for npc in self.npcs:
             npc["label"] = loc_text((content.npc_data(npc["id"]) or {}).get("name"), npc["id"])
         for gate in self.gates:
@@ -341,6 +342,8 @@ class GameScreen(BaseScreen):
         return f"{main.title}: {obj.text} {obj.current}/{obj.amount}"
 
     def draw(self, surface):
+        if getattr(self, "_labels_lang", None) != self.game.loc.get_language() and self.field is not None:
+            self._refresh_labels()
         if self.field is None:
             return
         self.view.draw(surface, self.npcs, self.gates, self.lair)

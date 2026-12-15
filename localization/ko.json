@@ -44,7 +44,7 @@
   },
   "Paladin": {
    "name": "성기사",
-   "description": "성스러운戦士. 전투 능력과 치유를 결합.",
+   "description": "성스러운 전사. 전투 능력과 치유를 결합.",
    "playstyle": "데미지와 치유의 하이브리드. 신성 마법."
   },
   "Berserker": {

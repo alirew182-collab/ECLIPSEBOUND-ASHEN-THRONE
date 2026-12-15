@@ -279,7 +279,7 @@ class SelfTest:
         def languages():
             loc = self.game.loc
             done = []
-            for code in ("ru", "zh", "ar", "en"):
+            for code in ("ru", "zh", "ja", "ko", "ar", "kk", "en"):
                 loc.set_language(code)
                 self.game.apply_settings()
                 self.game.state_machine.push("pause")
