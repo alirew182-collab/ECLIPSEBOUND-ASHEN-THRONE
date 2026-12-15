@@ -45,7 +45,17 @@ jobs:
           path: ~/.buildozer
           key: buildozer-${{ hashFiles('buildozer.spec') }}
       - name: Build debug APK
-        run: yes | buildozer -v android debug
+        run: |
+          set -o pipefail
+          yes | buildozer -v android debug 2>&1 | tee buildozer.log
+      - name: Show the end of the build log (failures only)
+        if: failure()
+        run: |
+          # Annotations are readable without signing in, unlike the raw log.
+          grep -nE "Error|error:|ERROR|Exception|Traceback|failed|No such" buildozer.log | tail -n 40 > tail.txt || true
+          tail -n 60 buildozer.log >> tail.txt
+          msg=$(sed -e 's/%/%25/g' -e 's/\r//g' tail.txt | awk '{printf "%s%%0A", $0}')
+          echo "::error title=buildozer log tail::${msg}"
       - uses: actions/upload-artifact@v4
         with:
           name: eclipsebound-android-debug-UNVERIFIED
