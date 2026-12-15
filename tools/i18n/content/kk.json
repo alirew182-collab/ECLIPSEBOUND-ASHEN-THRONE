@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 АҚЫЛ және +4 ДАН.",
  "skills/skills/sovereign_starfall/name": "Жұлдыз жаңбыры",
  "skills/skills/sovereign_starfall/description": "Жауыңыздың үстіне жұлдыздар құлайды.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Қайта келуіңмен, аңшы. Қайта келуіңмен, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Қайта келуіңмен, аңшы.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "Тұтылу бәрін өзгертті… бірақ сен осындасың. Тірісің.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Алдағы сынақтарға дайынсың ба?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Дайынмын. Не істеу керектігін айт.",

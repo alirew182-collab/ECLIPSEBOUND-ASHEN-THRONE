@@ -535,5 +535,16 @@
   "tip3": "Deine Entscheidungen in Gesprächen bestimmen, welches Ende dich erwartet.",
   "tip4": "Erinnerungsechos vergangener Zyklen enthüllen die wahre Geschichte.",
   "tip5": "Elitegegner leuchten violett — sie lassen bessere Beute fallen."
+ },
+ "consequence": {
+  "trust": "Vertrauen",
+  "lira_trust": "Liras Vertrauen",
+  "knowledge": "Wissen",
+  "world_corruption": "Verderbnis der Welt",
+  "betrayal": "Verrat",
+  "moral_alignment": "Moral",
+  "hidden_reputation": "Verborgener Ruf",
+  "forgotten_memories": "Vergessene Erinnerungen",
+  "ancient_truth": "Uralte Wahrheit"
  }
 }

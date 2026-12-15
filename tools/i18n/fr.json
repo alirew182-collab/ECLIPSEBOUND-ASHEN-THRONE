@@ -446,5 +446,16 @@
   "tip3": "Vos choix dans les conversations décident de la fin qui vous attend.",
   "tip4": "Les échos de mémoire des cycles passés révèlent la vraie histoire.",
   "tip5": "Les ennemis d'élite brillent en violet — ils lâchent un meilleur butin."
+ },
+ "consequence": {
+  "trust": "Confiance",
+  "lira_trust": "Confiance de Lira",
+  "knowledge": "Savoir",
+  "world_corruption": "Corruption du monde",
+  "betrayal": "Trahison",
+  "moral_alignment": "Morale",
+  "hidden_reputation": "Réputation cachée",
+  "forgotten_memories": "Souvenirs oubliés",
+  "ancient_truth": "Vérité ancienne"
  }
 }

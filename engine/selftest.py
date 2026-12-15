@@ -115,6 +115,11 @@ class SelfTest:
                 if self.top().state_name != "dialogue" or self.top().showing_choices:
                     break
             self.shot("dialogue_choices")
+            if self.top().state_name == "dialogue" and self.top().showing_choices:
+                self.frames(1, _key(pygame.K_RETURN))  # first choice ("I'm ready": trust and morality up)
+                self.frames(20)
+                if self.top().state_name == "dialogue" and self.top().consequences:
+                    self.shot("dialogue_consequence")
             for _ in range(10):
                 if self.top().state_name != "dialogue":
                     break

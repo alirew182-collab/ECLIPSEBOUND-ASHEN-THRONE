@@ -703,5 +703,16 @@
   "tip3": "Your choices in conversations shape which ending awaits you.",
   "tip4": "Memory Echoes from past cycles reveal the true story.",
   "tip5": "Elite enemies glow violet — they drop better loot."
+ },
+ "consequence": {
+  "trust": "Trust",
+  "lira_trust": "Lira's trust",
+  "knowledge": "Knowledge",
+  "world_corruption": "World corruption",
+  "betrayal": "Betrayal",
+  "moral_alignment": "Morality",
+  "hidden_reputation": "Hidden reputation",
+  "forgotten_memories": "Forgotten memories",
+  "ancient_truth": "Ancient truth"
  }
 }

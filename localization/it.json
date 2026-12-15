@@ -535,5 +535,16 @@
   "tip3": "Le tue scelte nei dialoghi decidono quale finale ti attende.",
   "tip4": "Gli echi della memoria dei cicli passati rivelano la vera storia.",
   "tip5": "I nemici d'élite brillano di viola: lasciano bottini migliori."
+ },
+ "consequence": {
+  "trust": "Fiducia",
+  "lira_trust": "Fiducia di Lira",
+  "knowledge": "Conoscenza",
+  "world_corruption": "Corruzione del mondo",
+  "betrayal": "Tradimento",
+  "moral_alignment": "Morale",
+  "hidden_reputation": "Reputazione nascosta",
+  "forgotten_memories": "Ricordi dimenticati",
+  "ancient_truth": "Verità antica"
  }
 }

@@ -48,6 +48,23 @@ def check_all(player, conditions):
     return all(check_condition(player, c) for c in (conditions or []))
 
 
+# Variables whose change is shown to the player after a choice (direction only, not the number).
+CONSEQUENCE_VARS = ("trust", "lira_trust", "knowledge", "world_corruption", "betrayal", "moral_alignment",
+                    "hidden_reputation", "forgotten_memories", "ancient_truth")
+DARK_VARS = ("world_corruption", "betrayal")
+
+
+def result_deltas(result):
+    """``[(variable, delta), ...]`` for the visible story variables a choice result changes."""
+    totals = {}
+    for token in (t.strip() for t in (result or "").split(",")):
+        m = _VAR_RE.match(token)
+        if m and m.group(1) in CONSEQUENCE_VARS:
+            delta = int(m.group(3)) * (-1 if m.group(2) == "subtract" else 1)
+            totals[m.group(1)] = totals.get(m.group(1), 0) + delta
+    return [(var, d) for var, d in totals.items() if d]
+
+
 def apply_result(player, result, quest_system=None):
     """Apply a choice result. Returns a list of UI actions (``open_shop``...)."""
     actions = []

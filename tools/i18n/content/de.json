@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 INT und +4 WEI.",
  "skills/skills/sovereign_starfall/name": "Sternenfall",
  "skills/skills/sovereign_starfall/description": "Sterne fallen auf deinen Feind.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Willkommen zurück, Jäger. Willkommen zurück, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Willkommen zurück, Jäger.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "Die Finsternis hat alles verändert… aber du bist hier. Am Leben.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Bist du bereit für die Prüfungen, die vor dir liegen?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Ich bin bereit. Sag mir, was zu tun ist.",

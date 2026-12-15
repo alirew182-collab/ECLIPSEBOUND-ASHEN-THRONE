@@ -446,5 +446,16 @@
   "tip3": "Twoje wybory w rozmowach decydują, jakie zakończenie cię czeka.",
   "tip4": "Echa pamięci z poprzednich cykli odsłaniają prawdziwą historię.",
   "tip5": "Elitarni wrogowie świecą na fioletowo — zostawiają lepsze łupy."
+ },
+ "consequence": {
+  "trust": "Zaufanie",
+  "lira_trust": "Zaufanie Liry",
+  "knowledge": "Wiedza",
+  "world_corruption": "Skażenie świata",
+  "betrayal": "Zdrada",
+  "moral_alignment": "Moralność",
+  "hidden_reputation": "Ukryta reputacja",
+  "forgotten_memories": "Zapomniane wspomnienia",
+  "ancient_truth": "Pradawna prawda"
  }
 }

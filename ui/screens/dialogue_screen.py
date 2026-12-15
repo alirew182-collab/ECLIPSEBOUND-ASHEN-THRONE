@@ -22,6 +22,13 @@ PORTRAIT_H = 600
 TEXT_SPEEDS = {"slow": 28, "normal": 55, "fast": 110, "instant": 100000}
 SKIP_INTERVAL = 0.06
 AUTO_DELAY = 1.4
+CONSEQUENCE_TIME = 3.2
+
+
+def _consequence_color(var, delta):
+    """Gold when the hero gains standing or insight, red when the world gets darker."""
+    darker = (delta > 0) == (var in director.DARK_VARS)
+    return (232, 110, 96) if darker else (236, 200, 120)
 LOG_LIMIT = 80
 
 
@@ -40,6 +47,7 @@ class DialogueScreen(BaseScreen):
         self.line_index = 0
         self.choice_index = 0
         self.actions = []
+        self.consequences = []
         self.chars = 0.0
         self.auto = False
         self.skip_held = False
@@ -56,6 +64,7 @@ class DialogueScreen(BaseScreen):
     def on_enter(self):
         self.npc_id = self.game.pending_dialogue
         self.actions = []
+        self.consequences = []
         self.log = []
         self.auto = False
         self.show_log = False
@@ -139,11 +148,15 @@ class DialogueScreen(BaseScreen):
         self._remember(self.speaker_name(), self.current_line())
         self._remember(self.player.name, self._text(choice.get("text")))
         self.actions += director.apply_result(self.player, choice.get("result"), self.quest_system)
+        deltas = director.result_deltas(choice.get("result"))
         nxt = choice.get("next")
         if nxt:
+            self.consequences = [[var, d, CONSEQUENCE_TIME] for var, d in deltas]
             self._open(nxt)
         else:
             self._finish()
+            for var, d in deltas:  # the scene is over: carry the consequence to the field as a notification
+                self.game.toast(f"{t('consequence.' + var)} {'↑' if d > 0 else '↓'}", _consequence_color(var, d), 3.5)
 
     def _finish(self):
         if self.npc_id:
@@ -241,6 +254,9 @@ class DialogueScreen(BaseScreen):
     # ------------------------------------------------------------ update
     def update(self, dt):
         self.time += dt
+        for item in self.consequences:
+            item[2] -= dt
+        self.consequences = [c for c in self.consequences if c[2] > 0]
         self.portrait_t = min(1.0, self.portrait_t + dt * 3.5)
         if self.show_log or self.dialogue is None:
             return
@@ -273,8 +289,31 @@ class DialogueScreen(BaseScreen):
         self._draw_text_box(surface)
         if self.showing_choices:
             self._draw_choices(surface)
+        self._draw_consequences(surface)
         if self.show_log:
             self._draw_log(surface)
+
+    def _draw_consequences(self, surface):
+        """Top-right ribbons: which hidden variable moved and which way, fading out."""
+        y = 36
+        for var, delta, left in self.consequences:
+            label = t("consequence." + var)
+            alpha = 255 if left > 0.6 else int(255 * left / 0.6)
+            color = _consequence_color(var, delta)
+            w = self.ui.text_width(label, 18) + 58
+            ribbon = pygame.Surface((w, 34), pygame.SRCALPHA)
+            pygame.draw.rect(ribbon, (14, 10, 22, min(220, alpha)), ribbon.get_rect(), border_radius=8)
+            pygame.draw.rect(ribbon, (*color, alpha), (0, 6, 4, 22), border_radius=2)
+            cx, cy = w - 22, 17
+            tri = [(cx - 7, cy + 4), (cx + 7, cy + 4), (cx, cy - 6)] if delta > 0 else \
+                [(cx - 7, cy - 4), (cx + 7, cy - 4), (cx, cy + 6)]
+            pygame.draw.polygon(ribbon, (*color, alpha), tri)
+            x = LOGICAL_WIDTH - 40 - w
+            text = self.ui.render_text(label, 18, color)
+            text.set_alpha(alpha)
+            ribbon.blit(text, (16, 17 - text.get_height() // 2))
+            surface.blit(ribbon, (x, y))
+            y += 42
 
     def _vignette(self, surface):
         shade = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
@@ -307,14 +346,16 @@ class DialogueScreen(BaseScreen):
         name = self.speaker_name()
         role = loc_text((content.npc_data(self.line_speaker()) or {}).get("role"), "")
         plate = NAME_PLATE.copy()
-        plate.width = max(220, self.ui.text_width(name, 24) + 60)
+        name_w = self.ui.text_width(name, 24)
+        role_w = self.ui.text_width(role, 16) + 18 if role else 0
+        plate.width = max(220, name_w + role_w + 60)
         color = art.CHARACTER_COLORS.get(self.line_speaker(), COLOR_GOLD)
         pygame.draw.rect(surface, (24, 18, 34), plate, border_radius=10)
         pygame.draw.rect(surface, color, plate, 2, border_radius=10)
         pygame.draw.rect(surface, color, (plate.x, plate.y + 8, 6, plate.height - 16), border_radius=3)
         self.ui.draw_text(surface, name, plate.x + 22, plate.y + 8, size=24, color=COLOR_GOLD)
-        if role:
-            self.ui.draw_text(surface, role, plate.right + 14, plate.y + 2, size=16, color=COLOR_TEXT_DIM, shadow=True)
+        if role:  # inside the plate: outside it the text landed on the portrait and was hard to read
+            self.ui.draw_text(surface, role, plate.x + 22 + name_w + 18, plate.y + 14, size=16, color=COLOR_TEXT_DIM)
         # text
         line = self.current_line()[:int(self.chars)]
         self.ui.draw_text(surface, line, TEXT_BOX.x + 36, TEXT_BOX.y + 46, size=22, color=COLOR_TEXT,

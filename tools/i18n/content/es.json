@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 INT y +4 SAB.",
  "skills/skills/sovereign_starfall/name": "Lluvia de estrellas",
  "skills/skills/sovereign_starfall/description": "Las estrellas caen sobre tu enemigo.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Bienvenido de nuevo, cazador. Bienvenido de nuevo, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Bienvenido de nuevo, cazador.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "El Eclipse lo cambió todo… pero estás aquí. Vivo.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "¿Estás listo para las pruebas que te esperan?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Estoy listo. Dime qué hacer.",

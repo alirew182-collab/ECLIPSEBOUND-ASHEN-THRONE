@@ -28,9 +28,10 @@ def _load(path):
         return json.load(fh)
 
 
-def _dump(path, data):
+def _dump(path, data, indent=2):
+    # data/*.json use indent 2; the translation tables in content/ use indent 1
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=2)
+        json.dump(data, fh, ensure_ascii=False, indent=indent)
         fh.write("\n")
 
 
@@ -71,7 +72,7 @@ def _fields(text):
 def export():
     os.makedirs(OUT, exist_ok=True)
     snapshot = {ident: node["en"] for _, (_, nodes) in collect().items() for ident, node in nodes}
-    _dump(os.path.join(OUT, "en.json"), snapshot)
+    _dump(os.path.join(OUT, "en.json"), snapshot, indent=1)
     print(f"exported {len(snapshot)} strings")
 
 

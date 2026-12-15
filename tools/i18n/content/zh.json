@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 智力和 +4 智慧。",
  "skills/skills/sovereign_starfall/name": "星辰陨落",
  "skills/skills/sovereign_starfall/description": "群星坠向你的敌人。",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "欢迎回来，猎人。欢迎回来，{player_name}。",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}。欢迎回来，猎人。",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "日蚀改变了一切……但你在这里。还活着。",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "你准备好面对前方的试炼了吗？",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "我准备好了。告诉我该做什么。",

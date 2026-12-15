@@ -535,5 +535,16 @@
   "tip3": "대화에서의 선택이 당신을 기다리는 엔딩을 정한다.",
   "tip4": "지난 회차의 기억의 메아리가 진짜 이야기를 드러낸다.",
   "tip5": "보랏빛으로 빛나는 정예 적은 더 좋은 전리품을 떨어뜨린다."
+ },
+ "consequence": {
+  "trust": "신뢰",
+  "lira_trust": "리라의 신뢰",
+  "knowledge": "지식",
+  "world_corruption": "세계의 타락",
+  "betrayal": "배신",
+  "moral_alignment": "도덕",
+  "hidden_reputation": "숨겨진 평판",
+  "forgotten_memories": "잊힌 기억",
+  "ancient_truth": "태고의 진실"
  }
 }

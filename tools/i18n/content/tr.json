@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 ZEK ve +4 BİL.",
  "skills/skills/sovereign_starfall/name": "Yıldız yağmuru",
  "skills/skills/sovereign_starfall/description": "Düşmanının üzerine yıldızlar düşer.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Tekrar hoş geldin, avcı. Tekrar hoş geldin, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Tekrar hoş geldin, avcı.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "Tutulma her şeyi değiştirdi… ama sen buradasın. Hayattasın.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Önündeki sınavlara hazır mısın?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Hazırım. Ne yapmam gerektiğini söyle.",

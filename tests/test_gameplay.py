@@ -445,3 +445,24 @@ def test_skill_icons_follow_mechanics():
         elif node.range:
             assert mechanic(node) in ("shot", "burst_shot")
     assert {"passive", "nova", "sweep"} <= kinds
+
+
+def test_choice_consequences_are_reported():
+    assert director.result_deltas("quest_progress:talk:elder_marcus, trust_add_5, moral_alignment_add_5") == [
+        ("trust", 5), ("moral_alignment", 5)]
+    assert director.result_deltas("flag:oracle_refused, betrayal_add_30, moral_alignment_add_-20") == [
+        ("betrayal", 30), ("moral_alignment", -20)]
+    assert director.result_deltas("open_shop") == []
+    # every variable a choice can move has a label in every language
+    import json
+    langs = ["ru", "en", "kk", "de", "fr", "es", "pt", "it", "pl", "tr", "zh", "ja", "ko", "ar"]
+    for lang in langs:
+        table = json.load(open(os.path.join(ROOT, "localization", f"{lang}.json"), encoding="utf-8"))
+        for var in director.CONSEQUENCE_VARS:
+            assert table["consequence"][var].strip(), (lang, var)
+    for d in content.dialogues().values():
+        for ch in d.get("choices", []):
+            for token in (ch.get("result") or "").split(","):
+                m = director._VAR_RE.match(token.strip())
+                if m and m.group(1) not in ("quest",):
+                    assert m.group(1) in director.CONSEQUENCE_VARS, m.group(1)

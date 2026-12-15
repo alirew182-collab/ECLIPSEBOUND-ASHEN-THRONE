@@ -446,5 +446,16 @@
   "tip3": "会話での選択が、待ち受けるエンディングを決める。",
   "tip4": "過去の周回の記憶の残響が、真の物語を明かす。",
   "tip5": "紫に光るエリートの敵は、より良い戦利品を落とす。"
+ },
+ "consequence": {
+  "trust": "信頼",
+  "lira_trust": "リラの信頼",
+  "knowledge": "知識",
+  "world_corruption": "世界の穢れ",
+  "betrayal": "裏切り",
+  "moral_alignment": "道徳",
+  "hidden_reputation": "影の名声",
+  "forgotten_memories": "忘れられた記憶",
+  "ancient_truth": "太古の真実"
  }
 }

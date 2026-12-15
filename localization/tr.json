@@ -535,5 +535,16 @@
   "tip3": "Konuşmalardaki seçimlerin seni hangi sonun beklediğini belirler.",
   "tip4": "Geçmiş döngülerin hafıza yankıları gerçek hikâyeyi ortaya çıkarır.",
   "tip5": "Seçkin düşmanlar mor parlar — daha iyi ganimet bırakırlar."
+ },
+ "consequence": {
+  "trust": "Güven",
+  "lira_trust": "Lira'nın güveni",
+  "knowledge": "Bilgi",
+  "world_corruption": "Dünyanın yozlaşması",
+  "betrayal": "İhanet",
+  "moral_alignment": "Ahlak",
+  "hidden_reputation": "Gizli itibar",
+  "forgotten_memories": "Unutulmuş anılar",
+  "ancient_truth": "Kadim gerçek"
  }
 }

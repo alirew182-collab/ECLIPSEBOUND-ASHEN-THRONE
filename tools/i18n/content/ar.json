@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 ذكاء و+4 حكمة.",
  "skills/skills/sovereign_starfall/name": "سقوط النجوم",
  "skills/skills/sovereign_starfall/description": "تتساقط النجوم على عدوك.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "مرحبًا بعودتك أيها الصياد. مرحبًا بعودتك يا {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. مرحبًا بعودتك أيها الصياد.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "غيّر الكسوف كل شيء… لكنك هنا. حيّ.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "هل أنت مستعد للاختبارات القادمة؟",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "أنا مستعد. أخبرني بما عليّ فعله.",

@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "지능 +4, 지혜 +4.",
  "skills/skills/sovereign_starfall/name": "별똥별",
  "skills/skills/sovereign_starfall/description": "별들이 적 위로 쏟아진다.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "돌아왔구나, 사냥꾼. 돌아왔구나, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. 돌아왔구나, 사냥꾼.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "일식이 모든 것을 바꿔 놓았다… 하지만 너는 여기 있다. 살아서.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "앞으로의 시련에 맞설 준비가 되었느냐?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "준비됐습니다. 무엇을 하면 됩니까?",

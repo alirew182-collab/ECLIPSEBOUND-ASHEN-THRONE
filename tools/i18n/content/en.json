@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 INT and +4 WIS.",
  "skills/skills/sovereign_starfall/name": "Starfall",
  "skills/skills/sovereign_starfall/description": "Stars fall upon your enemy.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Welcome back, hunter. Welcome back, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Welcome back, hunter.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "The Eclipse changed everything... but you are here. Alive.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Are you ready for the trials ahead?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "I am ready. Tell me what to do.",

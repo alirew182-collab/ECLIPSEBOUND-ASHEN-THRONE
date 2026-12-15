@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 INT i +4 MĄD.",
  "skills/skills/sovereign_starfall/name": "Gwiezdny deszcz",
  "skills/skills/sovereign_starfall/description": "Gwiazdy spadają na twojego wroga.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Witaj z powrotem, łowco. Witaj z powrotem, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Witaj z powrotem, łowco.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "Zaćmienie zmieniło wszystko… ale ty tu jesteś. Żywy.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Czy jesteś gotów na próby, które cię czekają?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Jestem gotów. Powiedz mi, co robić.",

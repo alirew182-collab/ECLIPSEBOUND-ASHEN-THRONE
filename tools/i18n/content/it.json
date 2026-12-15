@@ -192,7 +192,7 @@
  "skills/skills/sovereign_dominion/description": "+4 INT e +4 SAG.",
  "skills/skills/sovereign_starfall/name": "Pioggia di stelle",
  "skills/skills/sovereign_starfall/description": "Le stelle cadono sul tuo nemico.",
- "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "Bentornato, cacciatore. Bentornato, {player_name}.",
+ "story_dialogues/dialogues/d_intro_marcus/lines/0/text": "{player_name}. Bentornato, cacciatore.",
  "story_dialogues/dialogues/d_intro_marcus/lines/1/text": "L'Eclissi ha cambiato tutto… ma tu sei qui. Vivo.",
  "story_dialogues/dialogues/d_intro_marcus/lines/2/text": "Sei pronto per le prove che ti attendono?",
  "story_dialogues/dialogues/d_intro_marcus/choices/0/text": "Sono pronto. Dimmi cosa fare.",

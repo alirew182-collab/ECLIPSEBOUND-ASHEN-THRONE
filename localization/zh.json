@@ -535,5 +535,16 @@
   "tip3": "对话中的选择决定了等待你的结局。",
   "tip4": "过往轮回的记忆回响会揭示真正的故事。",
   "tip5": "精英敌人会发出紫光 —— 它们掉落更好的战利品。"
+ },
+ "consequence": {
+  "trust": "信任",
+  "lira_trust": "莉拉的信任",
+  "knowledge": "知识",
+  "world_corruption": "世界腐化",
+  "betrayal": "背叛",
+  "moral_alignment": "道德",
+  "hidden_reputation": "隐秘声望",
+  "forgotten_memories": "遗忘的记忆",
+  "ancient_truth": "远古真相"
  }
 }
