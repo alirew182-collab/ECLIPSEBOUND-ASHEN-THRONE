@@ -16,7 +16,9 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['tkinter', 'unittest', 'pytest', 'numpy'],
+    # Packages installed for tools (art pipeline, font subsetting, docs) that the game never imports.
+    excludes=['tkinter', 'unittest', 'pytest', 'numpy', 'PIL', 'fontTools', 'brotli', 'lxml', 'Cython', 'cython',
+              'pygments', 'setuptools', 'pkg_resources', 'IPython', 'matplotlib', 'docutils', 'jinja2'],
     noarchive=False,
     optimize=0,
 )

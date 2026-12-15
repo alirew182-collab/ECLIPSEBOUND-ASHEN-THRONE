@@ -83,7 +83,7 @@ Without it the game uses a lighter pygame-only version (no tone curves); `ECLIPS
 Graphics quality decides how much is applied: Low = none, Medium = grade and vignette, High/Ultra = plus bloom
 (Ultra adds film grain).
 
-**Windows build:** Windows 10/11 x64, a single 18 MB EXE, no install. The game draws a 1280×720 frame
+**Windows build:** Windows 10/11 x64, a single 31 MB EXE, no install. The game draws a 1280×720 frame
 and scales it to the window. Minimum hardware has not been measured.
 
 ## Tests
