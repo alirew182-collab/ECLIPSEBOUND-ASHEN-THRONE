@@ -774,3 +774,18 @@ def test_avatar_renders_every_state_and_look():
         for state in ("walk", "windup", "attack", "hurt"):
             assert monsters.render(kind, 90, state, 0.5).get_bounding_rect().height > 20
     assert avatar.bust(avatar.hero_look(None, "Mage"), 48).get_size() == (48, 48)
+
+
+def test_hidden_variables_survive_save_and_load():
+    # The removed story/mechanics.py reset four of these on every load.
+    from characters.player import Player
+    player = Player("Tester", "Knight")
+    names = ("world_corruption", "ancient_truth", "faction_influence", "hidden_reputation", "timeline_stability")
+    for name in names:
+        player.story_flags.set(name, 37)
+    old_mechanics = {"corruption": {"corruption_level": 5}}
+    data = player.as_dict()
+    data["mechanics"] = old_mechanics  # what a save from before the removal carries
+    loaded = Player.from_dict(data)
+    assert {n: loaded.story_flags.get(n) for n in names} == {n: 37 for n in names}
+    assert loaded.as_dict()["mechanics"] == old_mechanics

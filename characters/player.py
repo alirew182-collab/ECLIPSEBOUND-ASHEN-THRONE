@@ -18,15 +18,6 @@ from story.routes import RouteManager
 from story.endings import EndingManager
 from story.secret_journal import SecretJournal
 from story.ngplus import NGPlusSystem
-from story.mechanics import (
-    MemoryEchoSystem, LegacySystem, FateChangeSystem, HiddenHistorySystem,
-    WorldConsequenceSystem, RelationshipSystem, AlternateEventSystem,
-    SecretAchievementSystem, CrossPlaythroughDiscoverySystem, CorruptionSystem,
-    AncientKnowledgeSystem, CycleStabilitySystem, ForgottenMemoriesSystem,
-    MoralDilemmaSystem, FactionInfluenceSystem, HiddenReputationSystem,
-    TruthDiscoverySystem, AlternativeRouteSystem, TimelineMemorySystem,
-    SecretSceneSystem
-)
 
 
 CASTER_CLASSES = {"Mage", "Necromancer", "Summoner", "Arcane Sovereign"}
@@ -72,27 +63,8 @@ class Player:
         self.ending_manager = EndingManager()
         self.secret_journal = SecretJournal()
         self.ngplus = NGPlusSystem()
-        # Original story mechanics (20 systems)
-        self.memory_echo = MemoryEchoSystem(self)
-        self.legacy = LegacySystem(self)
-        self.fate_change = FateChangeSystem(self)
-        self.hidden_history = HiddenHistorySystem(self)
-        self.world_consequence = WorldConsequenceSystem(self)
-        self.relationship = RelationshipSystem(self)
-        self.alternate_event = AlternateEventSystem(self)
-        self.secret_achievement = SecretAchievementSystem(self)
-        self.cross_playthrough = CrossPlaythroughDiscoverySystem(self)
-        self.corruption = CorruptionSystem(self)
-        self.ancient_knowledge = AncientKnowledgeSystem(self)
-        self.cycle_stability = CycleStabilitySystem(self)
-        self.forgotten_memories = ForgottenMemoriesSystem(self)
-        self.moral_dilemma = MoralDilemmaSystem(self)
-        self.faction_influence = FactionInfluenceSystem(self)
-        self.hidden_reputation = HiddenReputationSystem(self)
-        self.truth_discovery = TruthDiscoverySystem(self)
-        self.alternative_route = AlternativeRouteSystem(self)
-        self.timeline_memory = TimelineMemorySystem(self)
-        self.secret_scene = SecretSceneSystem(self)
+        # Data of the removed story/mechanics.py systems from old saves, kept unchanged.
+        self.legacy_mechanics = {}
         self._initialize_class(class_name)
         self.skill_tree = SkillTree(class_name, os.path.join(data_path, "skills.json"))
         self.skill_tree.build_for_class(class_name)
@@ -376,28 +348,7 @@ class Player:
             "ending_manager": self.ending_manager.as_dict(),
             "secret_journal": self.secret_journal.as_dict(),
             "ngplus": self.ngplus.as_dict(),
-            "mechanics": {
-                "memory_echo": self.memory_echo.as_dict(),
-                "legacy": self.legacy.as_dict(),
-                "fate_change": self.fate_change.as_dict(),
-                "hidden_history": self.hidden_history.as_dict(),
-                "world_consequence": self.world_consequence.as_dict(),
-                "relationship": self.relationship.as_dict(),
-                "alternate_event": self.alternate_event.as_dict(),
-                "secret_achievement": self.secret_achievement.as_dict(),
-                "cross_playthrough": self.cross_playthrough.as_dict(),
-                "corruption": self.corruption.as_dict(),
-                "ancient_knowledge": self.ancient_knowledge.as_dict(),
-                "cycle_stability": self.cycle_stability.as_dict(),
-                "forgotten_memories": self.forgotten_memories.as_dict(),
-                "moral_dilemma": self.moral_dilemma.as_dict(),
-                "faction_influence": self.faction_influence.as_dict(),
-                "hidden_reputation": self.hidden_reputation.as_dict(),
-                "truth_discovery": self.truth_discovery.as_dict(),
-                "alternative_route": self.alternative_route.as_dict(),
-                "timeline_memory": self.timeline_memory.as_dict(),
-                "secret_scene": self.secret_scene.as_dict(),
-            },
+            "mechanics": self.legacy_mechanics,
         }
 
     @classmethod
@@ -436,26 +387,8 @@ class Player:
         player.ending_manager = EndingManager.from_dict(data.get("ending_manager", {}))
         player.secret_journal = SecretJournal.from_dict(data.get("secret_journal", {}))
         player.ngplus = NGPlusSystem.from_dict(data.get("ngplus", {}))
-        # Restore mechanics
-        mech_data = data.get("mechanics", {})
-        player.memory_echo = MemoryEchoSystem.from_dict(mech_data.get("memory_echo", {}), player)
-        player.legacy = LegacySystem.from_dict(mech_data.get("legacy", {}), player)
-        player.fate_change = FateChangeSystem.from_dict(mech_data.get("fate_change", {}), player)
-        player.hidden_history = HiddenHistorySystem.from_dict(mech_data.get("hidden_history", {}), player)
-        player.world_consequence = WorldConsequenceSystem.from_dict(mech_data.get("world_consequence", {}), player)
-        player.relationship = RelationshipSystem.from_dict(mech_data.get("relationship", {}), player)
-        player.alternate_event = AlternateEventSystem.from_dict(mech_data.get("alternate_event", {}), player)
-        player.secret_achievement = SecretAchievementSystem.from_dict(mech_data.get("secret_achievement", {}), player)
-        player.cross_playthrough = CrossPlaythroughDiscoverySystem.from_dict(mech_data.get("cross_playthrough", {}), player)
-        player.corruption = CorruptionSystem.from_dict(mech_data.get("corruption", {}), player)
-        player.ancient_knowledge = AncientKnowledgeSystem.from_dict(mech_data.get("ancient_knowledge", {}), player)
-        player.cycle_stability = CycleStabilitySystem.from_dict(mech_data.get("cycle_stability", {}), player)
-        player.forgotten_memories = ForgottenMemoriesSystem.from_dict(mech_data.get("forgotten_memories", {}), player)
-        player.moral_dilemma = MoralDilemmaSystem.from_dict(mech_data.get("moral_dilemma", {}), player)
-        player.faction_influence = FactionInfluenceSystem.from_dict(mech_data.get("faction_influence", {}), player)
-        player.hidden_reputation = HiddenReputationSystem.from_dict(mech_data.get("hidden_reputation", {}), player)
-        player.truth_discovery = TruthDiscoverySystem.from_dict(mech_data.get("truth_discovery", {}), player)
-        player.alternative_route = AlternativeRouteSystem.from_dict(mech_data.get("alternative_route", {}), player)
-        player.timeline_memory = TimelineMemorySystem.from_dict(mech_data.get("timeline_memory", {}), player)
-        player.secret_scene = SecretSceneSystem.from_dict(mech_data.get("secret_scene", {}), player)
+        # story/mechanics.py was removed: its 20 systems were never called and, on load, reset the hidden
+        # variables world_corruption, ancient_truth, hidden_reputation and timeline_stability to 0/100.
+        mechanics = data.get("mechanics")
+        player.legacy_mechanics = mechanics if isinstance(mechanics, dict) else {}
         return player

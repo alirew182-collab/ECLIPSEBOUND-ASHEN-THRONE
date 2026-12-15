@@ -23,6 +23,8 @@ jobs:
           pip install -r requirements.txt pyinstaller pytest
       - name: Tests
         run: python -m pytest -q
+      - name: Rust post-processing library
+        run: python native/build.py --test
       - name: Build EXE
         run: python -m PyInstaller --noconfirm --distpath builds/windows --workpath build/pyi eclipsebound.spec
       - name: Self test of the frozen EXE
