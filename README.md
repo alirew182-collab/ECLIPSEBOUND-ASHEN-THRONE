@@ -9,9 +9,11 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
 > automated tests. Most art is still a procedural placeholder. Only Elder Marcus and one background are
 > painted so far (see [Visual audit](reports/VISUAL_AUDIT.md)). Not a stable release.
 
-| Visual-novel dialogue | Choices that change the story |
+| Main menu | Visual-novel dialogue |
 |---|---|
-| ![dialogue](docs/screenshots/dialogue.jpg) | ![choices](docs/screenshots/dialogue_choices.jpg) |
+| ![menu](docs/screenshots/main_menu.jpg) | ![dialogue](docs/screenshots/dialogue.jpg) |
+| **Choices** | **What the choice changed** |
+| ![choices](docs/screenshots/dialogue_choices.jpg) | ![consequence](docs/screenshots/dialogue_consequence.jpg) |
 | **Real-time combat** | **Boss fight with phases** |
 | ![combat](docs/screenshots/combat.jpg) | ![boss](docs/screenshots/boss.jpg) |
 | **Character creation** | **World map** |
@@ -29,7 +31,8 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
   There are 7 NPCs, 16 quests (8 main, 8 side) and a 30-floor Tower of Trials.
 - **Visual-novel scenes:** region background, character portrait with an emotion per line,
   typewriter text with a speed setting, skip, auto mode, history log and choice cards.
-  Works with keyboard, mouse and touch.
+  After a choice the screen names the story variables it moved and which way (gold: the hero gains
+  standing or insight; red: the world gets darker). Works with keyboard, mouse and touch.
 - **Story:** 16 dialogues and 10 secret-journal entries. Choices change hidden variables
   (trust, knowledge, corruption …). There are 8 main endings plus neutral and "false peace". All 8 main endings
   are reachable through real choices, as tested in `tests/test_gameplay.py`. The True and Veil endings need a
@@ -42,6 +45,10 @@ variables and lead to one of several endings. New Game+ ("Memory Echoes") carrie
   are translated. Arabic is right-to-left with joined letters, and each language uses a font that covers it.
   Translations beyond ru/en were made with AI help and still need native-speaker review.
 - **Saves:** SQLite slots with an autosave and an automatic backup of the previous save.
+- **Field atmosphere:** weather per region (ash, leaves, sand, snow, embers, motes) on two parallax
+  depths, a tinted vignette per biome, a short hit-stop on critical hits.
+- **Skill icons** are drawn from what the skill does: the emblem shows the damage type, the outer mark
+  shows how it hits (projectile, burst, area, sweep, passive), a gold rim marks heavy skills.
 
 ## Running from source
 
@@ -52,10 +59,13 @@ python main.py
 
 Python 3.11+ (tested on 3.13), pygame 2.6.
 
+**Windows build:** Windows 10/11 x64, a single 18 MB EXE, no install. The game draws a 1280×720 frame
+and scales it to the window. Minimum hardware has not been measured.
+
 ## Tests
 
 ```bash
-python -m pytest -q                         # 61 tests: gameplay, story routes, saves, localization, fonts
+python -m pytest -q                         # 64 tests: gameplay, story routes, saves, localization, fonts
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```
@@ -68,6 +78,19 @@ ruff check .
 | Android | `buildozer android debug` or the GitHub Actions workflow "Android build (experimental)" | **not verified**: no NDK/JDK on the dev PC, never run on a device |
 
 Saves are stored in `%APPDATA%\Eclipsebound` on Windows and in private app storage on Android.
+
+## Controls
+
+| Action | Keyboard / mouse | Touch |
+|---|---|---|
+| Move | WASD / arrows | stick: touch anywhere in the left 45% of the screen |
+| Attack | Space / left mouse | ATK |
+| Skills | 1-4 | 1-4 |
+| Dash | Shift | DASH |
+| Block | Ctrl / right mouse | BLK |
+| Potion | H | +HP |
+| Talk | E | E |
+| Menus | I inventory, C hero, K skills, Q quests, M map, J journal, Esc pause | II |
 
 ## Project layout
 
@@ -96,6 +119,16 @@ business/            product and ownership documents
 [Platforms](reports/PLATFORM_AUDIT.md) ·
 [Commercial](reports/COMMERCIAL_AUDIT.md) ·
 [Asset licenses](ASSET_LICENSES.md)
+
+## Known limits
+
+- Art: only Elder Marcus has a painted portrait set; other characters and most regions use procedural
+  art. Generation is paused because the free GPU quota on Hugging Face is used up.
+- Translations other than Russian and English were made with AI help and are not reviewed by native speakers.
+- The Android build has never been run on a device.
+- Balance was checked by simulation, not by playtesters (see [Gameplay audit](reports/GAMEPLAY_AUDIT.md)).
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

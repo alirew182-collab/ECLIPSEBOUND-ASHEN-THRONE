@@ -9,7 +9,7 @@
 ```mermaid
 flowchart LR
     A[Пепельная Столица<br/>q_intro: Маркус] --> B[Пепельный лес<br/>q_forest]
-    B --> C[Затонувшие руины<br/>q_ruins]
+    B --> C[Тонущие Руины<br/>q_ruins]
     C --> D{{Босс: Утопленный страж<br/>first_artefact_found}}
     D --> E[Пустыня Шрама<br/>q_desert]
     E --> F[Железные пики]
@@ -27,7 +27,7 @@ flowchart TD
     M[Маркус: «Ты готов?»] -->|Я готов| M2[trust+5, moral+5]
     M -->|Не помню| M3[«Тебя нашли мёртвым»]
     M -->|Мне не нужна помощь| M4[«Гордыня убивала…»]
-    M3 -->|Кто такие Вернувшиеся?<br/>нужно knowledge≥5 (NG+)| M3b[knowledge+10, trust+10,<br/>flag marcus_secret_told]
+    M3 -->|Кто такие Возрождённые?<br/>нужно knowledge≥5 (NG+)| M3b[knowledge+10, trust+10,<br/>flag marcus_secret_told]
     M3 -->|Хочу правду| K5[knowledge+5]
     M4 -->|Ладно, помогу| T5[trust+5]
     M4 -->|Я ухожу| L[betrayal+5, corruption+5, moral−5]
