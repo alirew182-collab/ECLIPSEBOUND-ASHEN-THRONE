@@ -3,6 +3,7 @@
 import pygame
 
 from config import COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH
+from engine.icons import skill_icon
 from localization.localization_manager import t
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import ListView
@@ -103,13 +104,18 @@ class SkillTreeScreen(BaseScreen):
             available = node.unlocked or node.can_unlock(unlocked_ids)
             color = COLOR_GOLD if node.unlocked else (COLOR_TEXT if available else (100, 95, 105))
             kind = t("skills.active") if node.skill_type == "active" else t("skills.passive")
-            self.ui.draw_text(surface, node.display_name, rect.x + 12, rect.y + 6, size=19, color=color)
+            icon = skill_icon(node, 40)
+            if not available:
+                icon = icon.copy()
+                icon.set_alpha(90)
+            surface.blit(icon, (rect.x + 8, rect.y + 7))
+            self.ui.draw_text(surface, node.display_name, rect.x + 58, rect.y + 6, size=19, color=color)
             sub = f"{kind} · {t('skills.tier', tier=node.tier)}"
             if node.unlocked:
                 sub += f" · {t('skills.level', level=node.level, max=node.max_level)}"
             elif not available:
                 sub += f" · {t('skills.locked')}"
-            self.ui.draw_text(surface, sub, rect.x + 12, rect.y + 32, size=14, color=COLOR_TEXT_DIM)
+            self.ui.draw_text(surface, sub, rect.x + 58, rect.y + 32, size=14, color=COLOR_TEXT_DIM)
             if node.skill_id in p.hotbar:
                 self.ui.draw_text(surface, f"[{p.hotbar.index(node.skill_id) + 1}]", rect.right - 12, rect.y + 16,
                                   size=18, color=COLOR_GOLD, align="right")
@@ -118,10 +124,13 @@ class SkillTreeScreen(BaseScreen):
         self.ui.draw_panel(surface, 640, 130, 610, 410)
         if node is not None:
             x = 660
+            surface.blit(skill_icon(node, 64), (x, 144))
+            x += 80
             self.ui.draw_text(surface, node.display_name, x, 146, size=26, color=COLOR_GOLD)
             self.ui.draw_text(surface, t(f"classes.{node.skill_class}.name", default=node.skill_class), x, 182, size=15,
                               color=COLOR_TEXT_DIM)
-            self.ui.draw_text(surface, node.text, x, 212, size=17, width=570, max_lines=4)
+            x = 660
+            self.ui.draw_text(surface, node.text, x, 220, size=17, width=570, max_lines=4)
             y = 312
             if node.skill_type == "active":
                 rows = [
@@ -152,8 +161,8 @@ class SkillTreeScreen(BaseScreen):
             sid = p.hotbar[i] if i < len(p.hotbar) else None
             self.ui.draw_button(surface, rect, str(i + 1), hovered=rect.collidepoint(mouse), size=18)
             if sid and sid in p.skill_tree.nodes:
-                self.ui.draw_text(surface, p.skill_tree.nodes[sid].display_name[:9], rect.x, rect.bottom + 4,
-                                  size=12, color=COLOR_TEXT_DIM)
+                icon = skill_icon(p.skill_tree.nodes[sid], 26)
+                surface.blit(icon, icon.get_rect(midtop=(rect.centerx, rect.bottom + 4)))
         if self.message:
             self.ui.draw_text(surface, self.message, LOGICAL_WIDTH // 2, 636, size=17, color=(140, 230, 150),
                               center=True)

@@ -14,6 +14,7 @@ from config import (
     LOGICAL_HEIGHT, LOGICAL_WIDTH,
 )
 from engine.graphics import DamageNumber, particle_system, sprite_generator
+from engine.icons import skill_icon
 from localization.localization_manager import t
 from world.field import PLAYER_RADIUS
 
@@ -398,13 +399,8 @@ def draw_hotbar(ui, surface, player, field, show_keys=True):
         skill = player.hotbar_skill(i)
         if skill is None:
             continue
-        color = {"fire": (255, 120, 50), "ice": (130, 210, 255), "lightning": (210, 220, 255),
-                 "poison": (140, 220, 80), "shadow": (175, 110, 225), "holy": (250, 230, 130)}.get(
-            skill.damage_type, (230, 220, 200))
-        pygame.draw.circle(surface, color, rect.center, 18)
-        pygame.draw.circle(surface, (20, 18, 26), rect.center, 18, 2)
-        ui.draw_text(surface, skill.display_name[:2].upper(), rect.centerx, rect.centery, size=16,
-                     color=(20, 18, 26), center=True)
+        icon = skill_icon(skill, 46)
+        surface.blit(icon, icon.get_rect(center=rect.center))
         cd = field.skill_cd.get(skill.skill_id, 0.0)
         if cd > 0:
             total = max(0.01, skill.effective_cooldown())
@@ -621,13 +617,17 @@ class FieldInput:
                 skill = player.hotbar_skill(int(b.action[-1]))
                 if skill is None:
                     continue
-                label = skill.display_name[:3]
+                label = ""
             s = pygame.Surface((b.radius * 2, b.radius * 2), pygame.SRCALPHA)
             pygame.draw.circle(s, (40, 34, 50, 150 if not b.pressed else 230), (b.radius, b.radius), b.radius)
             surface.blit(s, (b.center[0] - b.radius, b.center[1] - b.radius))
             pygame.draw.circle(surface, COLOR_GOLD_DARK, b.center, b.radius, 2)
-            ui.draw_text(surface, label, b.center[0], b.center[1], size=15 if b.radius < 40 else 20,
-                         color=COLOR_TEXT, center=True)
+            if label:
+                ui.draw_text(surface, label, b.center[0], b.center[1], size=15 if b.radius < 40 else 20,
+                             color=COLOR_TEXT, center=True)
+            else:
+                icon = skill_icon(skill, int(b.radius * 1.5))
+                surface.blit(icon, icon.get_rect(center=b.center))
             if b.action.startswith("skill"):
                 cd = field.skill_cd.get(skill.skill_id, 0.0)
                 if cd > 0:

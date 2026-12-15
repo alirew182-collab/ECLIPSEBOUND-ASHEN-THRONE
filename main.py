@@ -240,17 +240,25 @@ class Game:
 
     # ------------------------------------------------------------ toasts
     def toast(self, text, color=(235, 230, 220), duration=3.0):
-        self.toasts.append([text, color, duration])
+        # A notification belongs to the screen that was on top when it appeared: loot found on the field
+        # waits while a menu is open instead of covering it, and menu feedback shows inside the menu.
+        self.toasts.append([text, color, duration, self.state_machine.current])
         del self.toasts[:-6]
 
+    def _visible_toasts(self):
+        top = self.state_machine.current
+        return [x for x in self.toasts if x[3] is top or x[3] is None]
+
     def _update_toasts(self, dt):
-        for item in self.toasts:
+        stack = self.state_machine.stack
+        self.toasts = [x for x in self.toasts if x[3] is None or x[3] in stack]
+        for item in self._visible_toasts():
             item[2] -= dt
         self.toasts = [x for x in self.toasts if x[2] > 0]
 
     def _draw_toasts(self, surface):
         y = 96
-        for text, color, left in self.toasts:
+        for text, color, left, _owner in self._visible_toasts():
             surf = self.ui_manager.render_text(text, 18, color)
             alpha = 255 if left > 0.5 else int(510 * left)
             bg = pygame.Surface((surf.get_width() + 24, surf.get_height() + 10), pygame.SRCALPHA)

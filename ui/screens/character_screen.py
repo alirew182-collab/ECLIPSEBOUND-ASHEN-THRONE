@@ -113,7 +113,7 @@ class CharacterScreen(BaseScreen):
     def draw(self, surface):
         self.fill(surface)
         p = self.player
-        self.ui.draw_title(surface, t("char.title"), 36)
+        self.ui.draw_title(surface, t("pause.character"), 36)
         mouse = self.game.mouse_pos()
         for name, rect in self.tab_rects.items():
             self.ui.draw_button(surface, rect, t(f"char.tab_{name}"), hovered=self.tab == name or rect.collidepoint(mouse),

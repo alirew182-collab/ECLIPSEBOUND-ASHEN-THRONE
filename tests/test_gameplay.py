@@ -396,3 +396,52 @@ def test_returned_question_is_new_game_plus_content():
 
     assert "Who are the Returned?" not in offered(None)
     assert "Who are the Returned?" in offered({"playthrough_count": 1})
+
+
+def test_field_toasts_wait_while_a_menu_is_open():
+    """Loot notifications from the field must not cover menus; they show again after the menu closes."""
+    from main import Game
+
+    field, menu = object(), object()
+
+    class Stack:
+        def __init__(self):
+            self.stack = [field]
+
+        @property
+        def current(self):
+            return self.stack[-1]
+
+    game = Game.__new__(Game)
+    game.state_machine, game.toasts = Stack(), []
+    game.toast("Found: Tempered Dagger", duration=1.0)
+    game.state_machine.stack.append(menu)
+    game.toast("Saved")
+    assert [t[0] for t in game._visible_toasts()] == ["Saved"]
+    game._update_toasts(5.0)  # long time inside the menu: field toast must not expire unseen
+    assert [t[0] for t in game.toasts] == ["Found: Tempered Dagger"]
+    game.state_machine.stack.pop()
+    assert [t[0] for t in game._visible_toasts()] == ["Found: Tempered Dagger"]
+
+
+def test_skill_icons_follow_mechanics():
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    import pygame
+
+    from engine.icons import mechanic, skill_icon
+    from progression.skills_tree import SkillTree
+    pygame.init()
+    tree = SkillTree("Warrior")
+    for cls in tree.tree_data:
+        tree.add_class_skills(cls)
+    assert len(tree.nodes) == 48
+    kinds = set()
+    for node in tree.nodes.values():
+        icon = skill_icon(node, 48)
+        assert icon.get_size() == (48, 48)
+        kinds.add(mechanic(node))
+        if node.skill_type == "passive":
+            assert mechanic(node) == "passive"
+        elif node.range:
+            assert mechanic(node) in ("shot", "burst_shot")
+    assert {"passive", "nova", "sweep"} <= kinds

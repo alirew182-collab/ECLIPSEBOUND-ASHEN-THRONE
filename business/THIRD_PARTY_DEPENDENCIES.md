@@ -1,95 +1,25 @@
-# Eclipsebound: Ashen Throne — Third-Party Dependencies
+# Eclipsebound: Ashen Throne: Third-Party Dependencies
 
-> **Статус документа (проверено 2026-12-15):** игра — сборка разработки 0.9, **не готова к релизу и продаже**. Продаж, пользователей, выручки и инвесторов нет. Все цифры рынка и выручки ниже — непроверенные оценки или гипотетические сценарии, а не факты и не прогноз. Проверенное состояние: [../reports/COMMERCIAL_AUDIT.md](../reports/COMMERCIAL_AUDIT.md), [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
+> Checked against the code on 2026-12-15. Eclipsebound is a development build (0.9): playable from start to ending, not ready for sale. There are no sales, players, revenue, reviews or investors. Verified state: [../reports/AUDIT_REPORT.md](../reports/AUDIT_REPORT.md).
 
-**Document Version:** 1.0  
-**Date:** 2026-12-14  
-**Status:** Internal draft — development build, not release-ready
+| Package | Version | License | Used for | Shipped in builds |
+|---|---|---|---|---|
+| Python | 3.13 | PSF | runtime | yes (inside the EXE) |
+| pygame | 2.6.1 | LGPL-2.1 | window, rendering, input, audio | yes |
+| SDL2, SDL_ttf, FreeType, HarfBuzz | bundled with pygame | zlib / FTL / MIT | same | yes |
+| arabic-reshaper | 3.1 | MIT | Arabic letter joining | yes |
+| SQLite | bundled with Python | public domain | saves | yes |
+| PyInstaller | 6.22.3 | GPL-2.0 with bootloader exception | Windows build only | bootloader only, permitted |
+| buildozer, python-for-android | 1.5.0 / pinned by buildozer | MIT | Android build only | no |
+| pytest, ruff, Pillow | dev only | MIT / MIT / HPND | tests, lint, art pipeline | no |
 
----
+## Obligations
 
-## Runtime Dependencies
+- **LGPL (pygame):** ship the LGPL text and let users replace the pygame/SDL libraries. A one-folder build
+  (`--onedir`) makes this simple; the current one-file EXE needs the object files or a relink note.
+- **MIT packages:** include their copyright notices in the release folder.
 
-| Package | Version | License | Purpose | Critical? | Replaceable? |
-|---------|---------|---------|---------|-----------|--------------|
-| Python | 3.13.14 | PSF License | Primary programming language | Yes | No (entire codebase) |
-| Pygame | 2.6.1 | LGPL 2.1 | Game engine (rendering, input, audio, windowing) | Yes | Yes (but requires rewrite) |
-| SQLite | Built-in | Public Domain | Save database | Yes | Yes (could use JSON files) |
+## Risk
 
----
-
-## Build-Time Dependencies
-
-| Package | Version | License | Purpose | Critical? |
-|---------|---------|---------|---------|-----------|
-| PyInstaller | 6.22.3 | GPLv2 with exception | Windows EXE packaging | Yes (for Windows build) |
-| Buildozer | — | Various | Android APK packaging | Yes (for Android build) |
-| Kivy | — | MIT | Android UI framework | Yes (for Android build) |
-
----
-
-## Development Dependencies
-
-| Package | Version | License | Purpose |
-|---------|---------|---------|---------|
-| Git | — | GPLv2 | Version control |
-| Various text editors | — | Various | Code editing |
-
----
-
-## No External Runtime Dependencies
-
-The game does NOT depend on:
-
-- External API keys or services
-- Cloud storage or databases
-- User accounts or authentication
-- Network connectivity (single-player offline)
-- Third-party asset packs
-- Licensed middleware (beyond Pygame)
-- Game launcher or store client
-
----
-
-## Dependency Risk Assessment
-
-| Dependency | Risk Level | Impact if Unavailable | Mitigation |
-|------------|------------|----------------------|------------|
-| Python | Low | High (entire codebase) | Widely available, stable language |
-| Pygame | Medium | High (core engine) | Could migrate to SDL2, Godot, or custom engine |
-| SQLite | Low | Medium (saves only) | Could use JSON file storage |
-| PyInstaller | Medium | Low (build only) | Alternative: cx_Freeze, manual distribution |
-| Buildozer | Medium | Low (Android build only) | Alternative: manual Android setup, Kivy directly |
-
----
-
-## Migration Path (If Pygame Becomes Unavailable)
-
-If Pygame becomes unavailable or unsuitable, the game could be migrated to:
-
-1. **SDL2 directly** — Pygame is a Python wrapper around SDL2. Core game logic could be ported with moderate effort.
-2. **Godot Engine** — Would require complete rewrite in GDScript or C#, but offers better tooling and export options.
-3. **Unity** — Would require complete rewrite in C#, offers best platform support.
-4. **Custom Python + OpenGL** — Maximum control, maximum development effort.
-
-Estimated migration effort:
-- SDL2: 2–4 weeks
-- Godot: 1–2 months
-- Unity: 2–3 months
-
----
-
-## No Hidden Dependencies
-
-The project confirms:
-
-- No hidden API keys
-- No hidden cloud services
-- No hidden authentication requirements
-- No hidden subscription services
-- No hidden licensing fees
-- No hidden geographic restrictions
-
----
-
-**END OF DOCUMENT**
+The pygame recipe in python-for-android has lagged behind pygame 2.x. If the Android build fails there,
+the fallback is pygame-ce, which keeps the same API.

@@ -3,25 +3,33 @@ import math
 import pygame
 
 from config import (
-    COLOR_GOLD, COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_CREATION, STATE_LANGUAGE,
+    COLOR_GOLD, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_CHARACTER_CREATION, STATE_LANGUAGE,
     STATE_NG_PLUS, STATE_SAVE_LOAD, STATE_SETTINGS, VERSION,
 )
+from engine import art
+from engine.atmosphere import Atmosphere
 from engine.paths import resource_path
 from localization.localization_manager import t
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import MenuList
 
 
+MENU_X = 96
+PANEL_W = 520
+
+
 class MainMenuScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
         self.logo = self._load("logo.png", alpha=True)
-        self.bg = self._load("menu_bg.png")
         if self.logo is not None:
             w, h = self.logo.get_size()
-            scale = min(1.0, 760 / w)
+            scale = min(1.0, PANEL_W / w)
             self.logo = pygame.transform.smoothscale(self.logo, (int(w * scale), int(h * scale)))
-        self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 300, width=360, height=50, gap=12)
+        self.menu = MenuList(game, [], MENU_X + 180, 300, width=360, height=50, gap=12)
+        self.art = None
+        self.shade = None
+        self.atmosphere = Atmosphere()
         self.time = 0.0
         self.message = ""
         self.message_timer = 0.0
@@ -52,7 +60,19 @@ class MainMenuScreen(BaseScreen):
         self.menu.set_items(items)
         self.menu.top_y = 690 - self.menu.total_height() - 40
 
+    def _prepare_art(self):
+        # The painted Black Castle is the place the story heads to; embers are the castle's own weather.
+        self.art = art.background("black_castle", "castle")
+        self.shade = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
+        for x in range(0, 760, 4):  # dark band behind the menu column, fading into the art
+            a = 225 if x < 470 else int(225 * (1 - (x - 470) / 290))
+            pygame.draw.rect(self.shade, (8, 6, 12, a), (x, 0, 4, LOGICAL_HEIGHT))
+        self.atmosphere.set_biome("castle", self.game.quality.get("particles", 0.5)
+                                  if self.game.quality.get("ambient", True) else 0.0)
+
     def on_enter(self):
+        if self.art is None:
+            self._prepare_art()
         self._build()
         self.sound.play_music("menu")
 
@@ -87,23 +107,27 @@ class MainMenuScreen(BaseScreen):
 
     def update(self, dt):
         self.time += dt
+        # slow drift of the camera through the embers, so they rise past the castle
+        self.atmosphere.update(dt, math.sin(self.time * 0.2) * 40, 0)
         self.message_timer = max(0.0, self.message_timer - dt)
 
     def draw(self, surface):
-        if self.bg is not None:
-            surface.blit(self.bg, (0, 0))
-        else:
-            surface.fill((12, 10, 16))
-        self.dim(surface, 60)
-        cx = LOGICAL_WIDTH // 2
+        if self.art is None:
+            self._prepare_art()
+        surface.blit(self.art, (0, 0))
+        self.atmosphere.draw(surface)
+        surface.blit(self.shade, (0, 0))
         if self.logo is not None:
-            y = 40 + int(math.sin(self.time * 1.2) * 4)
-            surface.blit(self.logo, (cx - self.logo.get_width() // 2, y))
+            surface.blit(self.logo, (MENU_X - 10, 56))
+            logo_bottom = 56 + self.logo.get_height()
         else:
-            self.ui.draw_text(surface, t("menu.title"), cx, 110, size=72, color=COLOR_GOLD, center=True, shadow=True)
-        self.ui.draw_text(surface, t("menu.tagline"), cx, 250, size=20, color=(210, 190, 150), center=True, shadow=True)
+            self.ui.draw_text(surface, t("menu.title"), MENU_X, 80, size=64, color=COLOR_GOLD, shadow=True)
+            logo_bottom = 160
+        self.ui.draw_text(surface, t("menu.tagline"), MENU_X, logo_bottom + 8, size=19, color=(210, 190, 150),
+                          shadow=True, width=PANEL_W)
         self.menu.draw(surface, self.ui)
         if self.message_timer > 0:
-            self.ui.draw_text(surface, self.message, cx, 282, size=18, color=(240, 110, 100), center=True, shadow=True)
+            self.ui.draw_text(surface, self.message, MENU_X, self.menu.top_y - 34, size=18, color=(240, 110, 100),
+                              shadow=True, width=PANEL_W)
         self.ui.draw_text(surface, f"v{VERSION}", 12, 696, size=14, color=COLOR_TEXT_DIM)
-        self.ui.draw_text(surface, t("menu.hint"), 1268, 696, size=14, color=COLOR_TEXT_DIM, align="right")
+        self.ui.draw_text(surface, t("menu.hint"), 1268, 696, size=14, color=(200, 190, 180), align="right", shadow=True)
