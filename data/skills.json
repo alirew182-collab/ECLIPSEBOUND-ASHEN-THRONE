@@ -3,13 +3,37 @@
     "warrior_power_strike": {
       "name": {
         "en": "Power Strike",
-        "ru": "Мощный удар"
+        "ru": "Мощный удар",
+        "kk": "Қуатты соққы",
+        "de": "Wuchtschlag",
+        "fr": "Frappe puissante",
+        "es": "Golpe poderoso",
+        "pt": "Golpe poderoso",
+        "it": "Colpo poderoso",
+        "pl": "Potężne uderzenie",
+        "tr": "Güçlü darbe",
+        "zh": "强力打击",
+        "ja": "パワーストライク",
+        "ko": "강타",
+        "ar": "ضربة قوية"
       },
       "class": "Warrior",
       "type": "active",
       "description": {
         "en": "A crushing blow that staggers the target.",
-        "ru": "Сокрушительный удар, ошеломляющий цель."
+        "ru": "Сокрушительный удар, ошеломляющий цель.",
+        "kk": "Нысананы шайқалтатын жойқын соққы.",
+        "de": "Ein vernichtender Hieb, der das Ziel taumeln lässt.",
+        "fr": "Un coup écrasant qui fait chanceler la cible.",
+        "es": "Un golpe demoledor que hace tambalear al objetivo.",
+        "pt": "Um golpe esmagador que desequilibra o alvo.",
+        "it": "Un colpo devastante che fa barcollare il bersaglio.",
+        "pl": "Miażdżący cios, który ogłusza cel.",
+        "tr": "Hedefi sendeleten ezici bir darbe.",
+        "zh": "令目标踉跄的重击。",
+        "ja": "標的をよろめかせる強烈な一撃。",
+        "ko": "대상을 휘청이게 하는 강력한 일격.",
+        "ar": "ضربة ساحقة تُربك الهدف."
       },
       "cooldown": 3,
       "cost": 10,
@@ -20,13 +44,37 @@
     "warrior_whirlwind": {
       "name": {
         "en": "Whirlwind",
-        "ru": "Вихрь лезвий"
+        "ru": "Вихрь лезвий",
+        "kk": "Құйын",
+        "de": "Wirbelwind",
+        "fr": "Tourbillon",
+        "es": "Torbellino",
+        "pt": "Redemoinho",
+        "it": "Turbine",
+        "pl": "Wir",
+        "tr": "Kasırga",
+        "zh": "旋风斩",
+        "ja": "旋風斬",
+        "ko": "회오리",
+        "ar": "الإعصار"
       },
       "class": "Warrior",
       "type": "active",
       "description": {
         "en": "Spin and hit every enemy around you.",
-        "ru": "Вращение, задевающее всех врагов вокруг."
+        "ru": "Вращение, задевающее всех врагов вокруг.",
+        "kk": "Айналып, айналаңыздағы барлық жауды соғыңыз.",
+        "de": "Dreh dich und triff jeden Gegner um dich herum.",
+        "fr": "Tournoyez et frappez tous les ennemis autour de vous.",
+        "es": "Gira y golpea a todos los enemigos a tu alrededor.",
+        "pt": "Gire e atinja todos os inimigos ao seu redor.",
+        "it": "Ruota e colpisci ogni nemico intorno a te.",
+        "pl": "Zawiruj i traf każdego wroga wokół siebie.",
+        "tr": "Dönerek etrafındaki tüm düşmanlara vur.",
+        "zh": "旋转身体，攻击周围所有敌人。",
+        "ja": "回転して周囲の敵すべてを斬る。",
+        "ko": "몸을 돌려 주위의 모든 적을 벤다.",
+        "ar": "دُر واضرب كل عدو من حولك."
       },
       "cooldown": 8,
       "cost": 25,
@@ -37,13 +85,37 @@
     "passive_strength": {
       "name": {
         "en": "Iron Muscle",
-        "ru": "Физическая мощь"
+        "ru": "Физическая мощь",
+        "kk": "Темір бұлшық ет",
+        "de": "Eiserne Muskeln",
+        "fr": "Muscles d'acier",
+        "es": "Músculo de hierro",
+        "pt": "Músculos de ferro",
+        "it": "Muscoli d'acciaio",
+        "pl": "Żelazne mięśnie",
+        "tr": "Demir kaslar",
+        "zh": "钢铁肌肉",
+        "ja": "鋼の筋肉",
+        "ko": "강철 근육",
+        "ar": "عضلات حديدية"
       },
       "class": "Warrior",
       "type": "passive",
       "description": {
         "en": "+5 STR permanently.",
-        "ru": "Постоянно +5 к силе."
+        "ru": "Постоянно +5 к силе.",
+        "kk": "Тұрақты түрде +5 КҮШ.",
+        "de": "+5 STÄ dauerhaft.",
+        "fr": "+5 FOR de façon permanente.",
+        "es": "+5 FUE de forma permanente.",
+        "pt": "+5 FOR permanentemente.",
+        "it": "+5 FOR permanente.",
+        "pl": "+5 SIŁ na stałe.",
+        "tr": "Kalıcı olarak +5 GÜÇ.",
+        "zh": "永久 +5 力量。",
+        "ja": "筋力が永続的に +5。",
+        "ko": "힘 영구 +5.",
+        "ar": "+5 قوة بشكل دائم."
       },
       "stats": {
         "STR": 5
@@ -52,13 +124,37 @@
     "warrior_execute": {
       "name": {
         "en": "Execution",
-        "ru": "Казнь"
+        "ru": "Казнь",
+        "kk": "Жазалау",
+        "de": "Hinrichtung",
+        "fr": "Exécution",
+        "es": "Ejecución",
+        "pt": "Execução",
+        "it": "Esecuzione",
+        "pl": "Egzekucja",
+        "tr": "İnfaz",
+        "zh": "处决",
+        "ja": "処刑",
+        "ko": "처형",
+        "ar": "الإعدام"
       },
       "class": "Warrior",
       "type": "active",
       "description": {
         "en": "Massive strike, best against wounded foes.",
-        "ru": "Сокрушительный удар по ослабленному врагу."
+        "ru": "Сокрушительный удар по ослабленному врагу.",
+        "kk": "Алапат соққы, жараланған жауларға қарсы ең тиімді.",
+        "de": "Gewaltiger Schlag, am stärksten gegen verwundete Feinde.",
+        "fr": "Coup massif, redoutable contre les ennemis blessés.",
+        "es": "Golpe masivo, ideal contra enemigos heridos.",
+        "pt": "Golpe massivo, ideal contra inimigos feridos.",
+        "it": "Colpo massiccio, ideale contro i nemici feriti.",
+        "pl": "Potężny cios, najskuteczniejszy przeciw rannym wrogom.",
+        "tr": "Devasa darbe, yaralı düşmanlara karşı en etkilisi.",
+        "zh": "强力一击，对负伤的敌人效果最佳。",
+        "ja": "手負いの敵に絶大な効果を発揮する渾身の一撃。",
+        "ko": "부상당한 적에게 특히 강력한 일격.",
+        "ar": "ضربة هائلة، الأفضل ضد الأعداء الجرحى."
       },
       "cooldown": 12,
       "cost": 35,
@@ -69,13 +165,37 @@
     "knight_shield_bash": {
       "name": {
         "en": "Shield Bash",
-        "ru": "Удар щитом"
+        "ru": "Удар щитом",
+        "kk": "Қалқанмен соғу",
+        "de": "Schildstoß",
+        "fr": "Coup de bouclier",
+        "es": "Golpe de escudo",
+        "pt": "Golpe de escudo",
+        "it": "Colpo di scudo",
+        "pl": "Uderzenie tarczą",
+        "tr": "Kalkan darbesi",
+        "zh": "盾击",
+        "ja": "シールドバッシュ",
+        "ko": "방패 강타",
+        "ar": "ضربة الترس"
       },
       "class": "Knight",
       "type": "active",
       "description": {
         "en": "Bash the enemy with your shield.",
-        "ru": "Удар щитом, сбивающий врага с ног."
+        "ru": "Удар щитом, сбивающий врага с ног.",
+        "kk": "Жауды қалқаныңызбен соғыңыз.",
+        "de": "Stoß den Gegner mit deinem Schild.",
+        "fr": "Frappez l'ennemi avec votre bouclier.",
+        "es": "Golpea al enemigo con tu escudo.",
+        "pt": "Golpeie o inimigo com seu escudo.",
+        "it": "Colpisci il nemico con il tuo scudo.",
+        "pl": "Uderz wroga swoją tarczą.",
+        "tr": "Düşmana kalkanınla vur.",
+        "zh": "用盾牌猛击敌人。",
+        "ja": "盾で敵を殴りつける。",
+        "ko": "방패로 적을 후려친다.",
+        "ar": "اضرب العدو بترسك."
       },
       "cooldown": 3,
       "cost": 10,
@@ -86,13 +206,37 @@
     "knight_bulwark": {
       "name": {
         "en": "Bulwark",
-        "ru": "Бастион"
+        "ru": "Бастион",
+        "kk": "Қорған",
+        "de": "Bollwerk",
+        "fr": "Rempart",
+        "es": "Baluarte",
+        "pt": "Baluarte",
+        "it": "Baluardo",
+        "pl": "Przedmurze",
+        "tr": "Siper",
+        "zh": "坚壁",
+        "ja": "城壁",
+        "ko": "보루",
+        "ar": "الحصن"
       },
       "class": "Knight",
       "type": "passive",
       "description": {
         "en": "+6 VIT permanently.",
-        "ru": "Постоянно +6 к выносливости."
+        "ru": "Постоянно +6 к выносливости.",
+        "kk": "Тұрақты түрде +6 ТӨЗ.",
+        "de": "+6 VIT dauerhaft.",
+        "fr": "+6 VIT de façon permanente.",
+        "es": "+6 VIT de forma permanente.",
+        "pt": "+6 VIT permanentemente.",
+        "it": "+6 VIT permanente.",
+        "pl": "+6 WIT na stałe.",
+        "tr": "Kalıcı olarak +6 DAY.",
+        "zh": "永久 +6 体质。",
+        "ja": "体力が永続的に +6。",
+        "ko": "활력 영구 +6.",
+        "ar": "+6 حيوية بشكل دائم."
       },
       "stats": {
         "VIT": 6
@@ -101,13 +245,37 @@
     "knight_holy_charge": {
       "name": {
         "en": "Holy Charge",
-        "ru": "Святой натиск"
+        "ru": "Святой натиск",
+        "kk": "Киелі шабуыл",
+        "de": "Heiliger Ansturm",
+        "fr": "Charge sacrée",
+        "es": "Carga sagrada",
+        "pt": "Investida sagrada",
+        "it": "Carica sacra",
+        "pl": "Święta szarża",
+        "tr": "Kutsal hücum",
+        "zh": "神圣冲锋",
+        "ja": "ホーリーチャージ",
+        "ko": "신성한 돌진",
+        "ar": "الهجمة المقدسة"
       },
       "class": "Knight",
       "type": "active",
       "description": {
         "en": "A charge wrapped in holy light.",
-        "ru": "Натиск, окутанный святым светом."
+        "ru": "Натиск, окутанный святым светом.",
+        "kk": "Киелі нұрға оранған шабуыл.",
+        "de": "Ein Ansturm, umhüllt von heiligem Licht.",
+        "fr": "Une charge enveloppée de lumière sacrée.",
+        "es": "Una carga envuelta en luz sagrada.",
+        "pt": "Uma investida envolta em luz sagrada.",
+        "it": "Una carica avvolta nella luce sacra.",
+        "pl": "Szarża spowita świętym światłem.",
+        "tr": "Kutsal ışığa sarılı bir hücum.",
+        "zh": "包裹着圣光的冲锋。",
+        "ja": "聖なる光をまとった突撃。",
+        "ko": "신성한 빛을 두른 돌진.",
+        "ar": "هجمة ملفوفة بالنور المقدس."
       },
       "cooldown": 8,
       "cost": 25,
@@ -118,13 +286,37 @@
     "knight_judgement": {
       "name": {
         "en": "Judgement",
-        "ru": "Приговор"
+        "ru": "Приговор",
+        "kk": "Үкім",
+        "de": "Urteil",
+        "fr": "Jugement",
+        "es": "Juicio",
+        "pt": "Julgamento",
+        "it": "Giudizio",
+        "pl": "Sąd",
+        "tr": "Yargı",
+        "zh": "审判",
+        "ja": "裁き",
+        "ko": "심판",
+        "ar": "الحُكم"
       },
       "class": "Knight",
       "type": "active",
       "description": {
         "en": "Holy light strikes all nearby enemies.",
-        "ru": "Святой свет поражает всех врагов рядом."
+        "ru": "Святой свет поражает всех врагов рядом.",
+        "kk": "Киелі нұр жақын маңдағы барлық жауды соғады.",
+        "de": "Heiliges Licht trifft alle Gegner in der Nähe.",
+        "fr": "La lumière sacrée frappe tous les ennemis proches.",
+        "es": "La luz sagrada golpea a todos los enemigos cercanos.",
+        "pt": "A luz sagrada atinge todos os inimigos próximos.",
+        "it": "La luce sacra colpisce tutti i nemici vicini.",
+        "pl": "Święte światło uderza we wszystkich pobliskich wrogów.",
+        "tr": "Kutsal ışık yakındaki tüm düşmanları vurur.",
+        "zh": "圣光打击附近所有敌人。",
+        "ja": "聖なる光が周囲の敵すべてを撃つ。",
+        "ko": "신성한 빛이 주위의 모든 적을 강타한다.",
+        "ar": "النور المقدس يضرب كل الأعداء القريبين."
       },
       "cooldown": 14,
       "cost": 40,
@@ -135,13 +327,37 @@
     "assassin_backstab": {
       "name": {
         "en": "Backstab",
-        "ru": "Удар в спину"
+        "ru": "Удар в спину",
+        "kk": "Арқадан пышақ",
+        "de": "Meuchelstoß",
+        "fr": "Coup dans le dos",
+        "es": "Puñalada trapera",
+        "pt": "Punhalada traiçoeira",
+        "it": "Pugnalata alle spalle",
+        "pl": "Cios w plecy",
+        "tr": "Sırttan bıçak",
+        "zh": "背刺",
+        "ja": "バックスタブ",
+        "ko": "기습",
+        "ar": "طعنة غادرة"
       },
       "class": "Assassin",
       "type": "active",
       "description": {
         "en": "A lethal strike with a high critical chance.",
-        "ru": "Смертельный удар с высоким шансом крита."
+        "ru": "Смертельный удар с высоким шансом крита.",
+        "kk": "Сындарлы мүмкіндігі жоғары ажалды соққы.",
+        "de": "Ein tödlicher Stoß mit hoher kritischer Chance.",
+        "fr": "Une frappe mortelle avec une forte chance de critique.",
+        "es": "Un golpe letal con alta probabilidad de crítico.",
+        "pt": "Um golpe letal com alta chance crítica.",
+        "it": "Un colpo letale con alta probabilità critica.",
+        "pl": "Śmiertelny cios z wysoką szansą na krytyk.",
+        "tr": "Yüksek kritik şanslı ölümcül bir darbe.",
+        "zh": "暴击率很高的致命一击。",
+        "ja": "クリティカル率の高い必殺の一撃。",
+        "ko": "치명타 확률이 높은 치명적인 일격.",
+        "ar": "ضربة قاتلة بفرصة حرجة عالية."
       },
       "cooldown": 4,
       "cost": 20,
@@ -152,13 +368,37 @@
     "passive_crit": {
       "name": {
         "en": "Predator Instinct",
-        "ru": "Хищный инстинкт"
+        "ru": "Хищный инстинкт",
+        "kk": "Жыртқыш түйсігі",
+        "de": "Raubtierinstinkt",
+        "fr": "Instinct du prédateur",
+        "es": "Instinto depredador",
+        "pt": "Instinto predador",
+        "it": "Istinto del predatore",
+        "pl": "Instynkt drapieżnika",
+        "tr": "Avcı içgüdüsü",
+        "zh": "掠食者本能",
+        "ja": "捕食者の本能",
+        "ko": "포식자의 본능",
+        "ar": "غريزة المفترس"
       },
       "class": "Assassin",
       "type": "passive",
       "description": {
         "en": "+6 LUCK (critical chance).",
-        "ru": "+6 к удаче (шанс крита)."
+        "ru": "+6 к удаче (шанс крита).",
+        "kk": "+6 СӘТ (сындарлы мүмкіндік).",
+        "de": "+6 GLÜCK (kritische Chance).",
+        "fr": "+6 CHA (chance de critique).",
+        "es": "+6 SUE (probabilidad de crítico).",
+        "pt": "+6 SOR (chance crítica).",
+        "it": "+6 FORTUNA (probabilità critica).",
+        "pl": "+6 SZCZ (szansa na krytyk).",
+        "tr": "+6 ŞANS (kritik şansı).",
+        "zh": "+6 幸运（暴击率）。",
+        "ja": "運 +6（クリティカル率）。",
+        "ko": "행운 +6 (치명타 확률).",
+        "ar": "+6 حظ (فرصة الضربة الحرجة)."
       },
       "stats": {
         "LUCK": 6
@@ -167,13 +407,37 @@
     "assassin_venom": {
       "name": {
         "en": "Venom Blade",
-        "ru": "Ядовитый клинок"
+        "ru": "Ядовитый клинок",
+        "kk": "Улы жүз",
+        "de": "Giftklinge",
+        "fr": "Lame venimeuse",
+        "es": "Hoja venenosa",
+        "pt": "Lâmina venenosa",
+        "it": "Lama velenosa",
+        "pl": "Jadowite ostrze",
+        "tr": "Zehirli bıçak",
+        "zh": "毒刃",
+        "ja": "毒刃",
+        "ko": "독날",
+        "ar": "النصل المسموم"
       },
       "class": "Assassin",
       "type": "active",
       "description": {
         "en": "Poisons the target over time.",
-        "ru": "Отравляет цель на несколько секунд."
+        "ru": "Отравляет цель на несколько секунд.",
+        "kk": "Нысананы уақыт өте улайды.",
+        "de": "Vergiftet das Ziel über Zeit.",
+        "fr": "Empoisonne la cible au fil du temps.",
+        "es": "Envenena al objetivo con el tiempo.",
+        "pt": "Envenena o alvo ao longo do tempo.",
+        "it": "Avvelena il bersaglio nel tempo.",
+        "pl": "Zatruwa cel z upływem czasu.",
+        "tr": "Hedefi zamanla zehirler.",
+        "zh": "使目标持续中毒。",
+        "ja": "標的を徐々に毒で蝕む。",
+        "ko": "대상을 지속적으로 중독시킨다.",
+        "ar": "يسمّم الهدف مع مرور الوقت."
       },
       "cooldown": 6,
       "cost": 18,
@@ -185,13 +449,37 @@
     "assassin_shadow_flurry": {
       "name": {
         "en": "Shadow Flurry",
-        "ru": "Теневой шквал"
+        "ru": "Теневой шквал",
+        "kk": "Көлеңке құйыны",
+        "de": "Schattenwirbel",
+        "fr": "Rafale d'ombre",
+        "es": "Ráfaga sombría",
+        "pt": "Rajada sombria",
+        "it": "Raffica d'ombra",
+        "pl": "Nawałnica cieni",
+        "tr": "Gölge fırtınası",
+        "zh": "暗影乱舞",
+        "ja": "影の乱舞",
+        "ko": "그림자 난무",
+        "ar": "عاصفة الظلال"
       },
       "class": "Assassin",
       "type": "active",
       "description": {
         "en": "A flurry of shadow cuts around you.",
-        "ru": "Шквал теневых ударов вокруг героя."
+        "ru": "Шквал теневых ударов вокруг героя.",
+        "kk": "Айналаңызда көлеңке кесіктерінің құйыны.",
+        "de": "Ein Wirbel aus Schattenschnitten um dich herum.",
+        "fr": "Une rafale d'entailles d'ombre autour de vous.",
+        "es": "Una ráfaga de cortes de sombra a tu alrededor.",
+        "pt": "Uma rajada de cortes sombrios ao seu redor.",
+        "it": "Una raffica di tagli d'ombra intorno a te.",
+        "pl": "Grad cięć z cienia wokół ciebie.",
+        "tr": "Etrafında gölge kesiklerinden bir fırtına.",
+        "zh": "在你周围掀起一阵暗影斩击。",
+        "ja": "周囲に影の斬撃を巻き起こす。",
+        "ko": "주위에 그림자 베기의 폭풍을 일으킨다.",
+        "ar": "وابل من جروح الظل من حولك."
       },
       "cooldown": 11,
       "cost": 35,
@@ -202,13 +490,37 @@
     "mage_fireball": {
       "name": {
         "en": "Fireball",
-        "ru": "Огненный шар"
+        "ru": "Огненный шар",
+        "kk": "От шары",
+        "de": "Feuerball",
+        "fr": "Boule de feu",
+        "es": "Bola de fuego",
+        "pt": "Bola de fogo",
+        "it": "Palla di fuoco",
+        "pl": "Kula ognia",
+        "tr": "Ateş topu",
+        "zh": "火球术",
+        "ja": "ファイアボール",
+        "ko": "화염구",
+        "ar": "كرة نارية"
       },
       "class": "Mage",
       "type": "active",
       "description": {
         "en": "Hurls a fireball that sets the target ablaze.",
-        "ru": "Огненный шар, поджигающий цель."
+        "ru": "Огненный шар, поджигающий цель.",
+        "kk": "Нысананы өртейтін от шарын лақтырады.",
+        "de": "Schleudert einen Feuerball, der das Ziel in Brand setzt.",
+        "fr": "Lance une boule de feu qui embrase la cible.",
+        "es": "Lanza una bola de fuego que incendia al objetivo.",
+        "pt": "Arremessa uma bola de fogo que incendeia o alvo.",
+        "it": "Scaglia una palla di fuoco che incendia il bersaglio.",
+        "pl": "Ciska kulę ognia, która podpala cel.",
+        "tr": "Hedefi tutuşturan bir ateş topu fırlatır.",
+        "zh": "掷出火球，点燃目标。",
+        "ja": "標的を燃え上がらせる火球を放つ。",
+        "ko": "대상을 불태우는 화염구를 던진다.",
+        "ar": "يقذف كرة نارية تُضرم النار في الهدف."
       },
       "cooldown": 2,
       "cost": 15,
@@ -221,13 +533,37 @@
     "mage_ice_shard": {
       "name": {
         "en": "Ice Shard",
-        "ru": "Ледяной осколок"
+        "ru": "Ледяной осколок",
+        "kk": "Мұз сынығы",
+        "de": "Eissplitter",
+        "fr": "Éclat de glace",
+        "es": "Esquirla de hielo",
+        "pt": "Estilhaço de gelo",
+        "it": "Scheggia di ghiaccio",
+        "pl": "Odłamek lodu",
+        "tr": "Buz parçası",
+        "zh": "冰锥",
+        "ja": "アイスシャード",
+        "ko": "얼음 파편",
+        "ar": "شظية جليد"
       },
       "class": "Mage",
       "type": "active",
       "description": {
         "en": "A shard of ice that chills the target.",
-        "ru": "Осколок льда, замедляющий цель."
+        "ru": "Осколок льда, замедляющий цель.",
+        "kk": "Нысананы тоңдыратын мұз сынығы.",
+        "de": "Ein Eissplitter, der das Ziel unterkühlt.",
+        "fr": "Un éclat de glace qui gèle la cible.",
+        "es": "Una esquirla de hielo que congela al objetivo.",
+        "pt": "Um estilhaço de gelo que congela o alvo.",
+        "it": "Una scheggia di ghiaccio che congela il bersaglio.",
+        "pl": "Odłamek lodu, który wychładza cel.",
+        "tr": "Hedefi donduran bir buz parçası.",
+        "zh": "使目标冻结的冰锥。",
+        "ja": "標的を凍えさせる氷の欠片。",
+        "ko": "대상을 얼어붙게 하는 얼음 조각.",
+        "ar": "شظية جليد تجمّد الهدف."
       },
       "cooldown": 1.5,
       "cost": 10,
@@ -240,13 +576,37 @@
     "mage_arcane_mind": {
       "name": {
         "en": "Arcane Mind",
-        "ru": "Арканический разум"
+        "ru": "Арканический разум",
+        "kk": "Аркана ақылы",
+        "de": "Arkaner Geist",
+        "fr": "Esprit arcanique",
+        "es": "Mente arcana",
+        "pt": "Mente arcana",
+        "it": "Mente arcana",
+        "pl": "Tajemny umysł",
+        "tr": "Gizemli zihin",
+        "zh": "奥术心智",
+        "ja": "秘術の心",
+        "ko": "비전의 정신",
+        "ar": "العقل الغامض"
       },
       "class": "Mage",
       "type": "passive",
       "description": {
         "en": "+6 INT permanently.",
-        "ru": "Постоянно +6 к интеллекту."
+        "ru": "Постоянно +6 к интеллекту.",
+        "kk": "Тұрақты түрде +6 АҚЫЛ.",
+        "de": "+6 INT dauerhaft.",
+        "fr": "+6 INT de façon permanente.",
+        "es": "+6 INT de forma permanente.",
+        "pt": "+6 INT permanentemente.",
+        "it": "+6 INT permanente.",
+        "pl": "+6 INT na stałe.",
+        "tr": "Kalıcı olarak +6 ZEK.",
+        "zh": "永久 +6 智力。",
+        "ja": "知力が永続的に +6。",
+        "ko": "지능 영구 +6.",
+        "ar": "+6 ذكاء بشكل دائم."
       },
       "stats": {
         "INT": 6
@@ -255,13 +615,37 @@
     "mage_meteor": {
       "name": {
         "en": "Meteor",
-        "ru": "Метеор"
+        "ru": "Метеор",
+        "kk": "Метеор",
+        "de": "Meteor",
+        "fr": "Météore",
+        "es": "Meteoro",
+        "pt": "Meteoro",
+        "it": "Meteora",
+        "pl": "Meteor",
+        "tr": "Meteor",
+        "zh": "陨石术",
+        "ja": "メテオ",
+        "ko": "메테오",
+        "ar": "النيزك"
       },
       "class": "Mage",
       "type": "active",
       "description": {
         "en": "Calls a meteor down on all nearby enemies.",
-        "ru": "Метеор падает на всех врагов поблизости."
+        "ru": "Метеор падает на всех врагов поблизости.",
+        "kk": "Жақын маңдағы барлық жауға метеор түсіреді.",
+        "de": "Ruft einen Meteor auf alle Gegner in der Nähe herab.",
+        "fr": "Fait tomber un météore sur tous les ennemis proches.",
+        "es": "Hace caer un meteoro sobre todos los enemigos cercanos.",
+        "pt": "Faz cair um meteoro sobre todos os inimigos próximos.",
+        "it": "Fa precipitare una meteora su tutti i nemici vicini.",
+        "pl": "Sprowadza meteor na wszystkich pobliskich wrogów.",
+        "tr": "Yakındaki tüm düşmanların üzerine bir meteor indirir.",
+        "zh": "召唤陨石砸向附近所有敌人。",
+        "ja": "周囲の敵すべてに隕石を落とす。",
+        "ko": "주위의 모든 적에게 운석을 떨어뜨린다.",
+        "ar": "يُسقط نيزكًا على كل الأعداء القريبين."
       },
       "cooldown": 12,
       "cost": 45,
@@ -274,13 +658,37 @@
     "necro_bone_spear": {
       "name": {
         "en": "Bone Spear",
-        "ru": "Костяное копьё"
+        "ru": "Костяное копьё",
+        "kk": "Сүйек найза",
+        "de": "Knochenspeer",
+        "fr": "Lance d'os",
+        "es": "Lanza de hueso",
+        "pt": "Lança de osso",
+        "it": "Lancia d'osso",
+        "pl": "Kościana włócznia",
+        "tr": "Kemik mızrak",
+        "zh": "骨矛",
+        "ja": "ボーンスピア",
+        "ko": "뼈 창",
+        "ar": "رمح العظام"
       },
       "class": "Necromancer",
       "type": "active",
       "description": {
         "en": "A spear of bone that pierces flesh.",
-        "ru": "Костяное копьё, пронзающее плоть."
+        "ru": "Костяное копьё, пронзающее плоть.",
+        "kk": "Етті тесіп өтетін сүйек найза.",
+        "de": "Ein Speer aus Knochen, der Fleisch durchbohrt.",
+        "fr": "Une lance d'os qui transperce la chair.",
+        "es": "Una lanza de hueso que atraviesa la carne.",
+        "pt": "Uma lança de osso que perfura a carne.",
+        "it": "Una lancia d'osso che trafigge la carne.",
+        "pl": "Włócznia z kości przebijająca ciało.",
+        "tr": "Eti delen kemikten bir mızrak.",
+        "zh": "刺穿血肉的骨之长矛。",
+        "ja": "肉を貫く骨の槍。",
+        "ko": "살을 꿰뚫는 뼈의 창.",
+        "ar": "رمح من العظم يخترق اللحم."
       },
       "cooldown": 2.5,
       "cost": 14,
@@ -292,13 +700,37 @@
     "necro_blight": {
       "name": {
         "en": "Blight",
-        "ru": "Порча"
+        "ru": "Порча",
+        "kk": "Індет",
+        "de": "Fäulnis",
+        "fr": "Flétrissure",
+        "es": "Plaga",
+        "pt": "Praga",
+        "it": "Piaga",
+        "pl": "Zaraza",
+        "tr": "Çürüme",
+        "zh": "枯萎",
+        "ja": "ブライト",
+        "ko": "역병",
+        "ar": "الآفة"
       },
       "class": "Necromancer",
       "type": "active",
       "description": {
         "en": "Shadow blight eats the target alive.",
-        "ru": "Теневая порча пожирает цель."
+        "ru": "Теневая порча пожирает цель.",
+        "kk": "Көлеңке індеті нысананы тірідей жейді.",
+        "de": "Schattenfäule frisst das Ziel bei lebendigem Leib.",
+        "fr": "Le fléau d'ombre dévore la cible vivante.",
+        "es": "La plaga sombría devora vivo al objetivo.",
+        "pt": "A praga sombria devora o alvo vivo.",
+        "it": "La piaga d'ombra divora vivo il bersaglio.",
+        "pl": "Zaraza cienia pożera cel żywcem.",
+        "tr": "Gölge çürümesi hedefi canlı canlı yer.",
+        "zh": "暗影侵蚀将目标活活吞噬。",
+        "ja": "影の侵蝕が標的を生きたまま喰らう。",
+        "ko": "그림자 역병이 대상을 산 채로 집어삼킨다.",
+        "ar": "آفة الظل تلتهم الهدف حيًّا."
       },
       "cooldown": 6,
       "cost": 22,
@@ -311,13 +743,37 @@
     "necro_dark_pact": {
       "name": {
         "en": "Dark Pact",
-        "ru": "Тёмный договор"
+        "ru": "Тёмный договор",
+        "kk": "Қараңғы серт",
+        "de": "Dunkler Pakt",
+        "fr": "Pacte obscur",
+        "es": "Pacto oscuro",
+        "pt": "Pacto sombrio",
+        "it": "Patto oscuro",
+        "pl": "Mroczny pakt",
+        "tr": "Karanlık ant",
+        "zh": "黑暗契约",
+        "ja": "闇の契約",
+        "ko": "어둠의 계약",
+        "ar": "الميثاق المظلم"
       },
       "class": "Necromancer",
       "type": "passive",
       "description": {
         "en": "+6 WIS permanently.",
-        "ru": "Постоянно +6 к мудрости."
+        "ru": "Постоянно +6 к мудрости.",
+        "kk": "Тұрақты түрде +6 ДАН.",
+        "de": "+6 WEI dauerhaft.",
+        "fr": "+6 SAG de façon permanente.",
+        "es": "+6 SAB de forma permanente.",
+        "pt": "+6 SAB permanentemente.",
+        "it": "+6 SAG permanente.",
+        "pl": "+6 MĄD na stałe.",
+        "tr": "Kalıcı olarak +6 BİL.",
+        "zh": "永久 +6 智慧。",
+        "ja": "精神が永続的に +6。",
+        "ko": "지혜 영구 +6.",
+        "ar": "+6 حكمة بشكل دائم."
       },
       "stats": {
         "WIS": 6
@@ -326,13 +782,37 @@
     "necro_corpse_nova": {
       "name": {
         "en": "Corpse Nova",
-        "ru": "Трупная нова"
+        "ru": "Трупная нова",
+        "kk": "Мәйіт жарылысы",
+        "de": "Leichennova",
+        "fr": "Nova de cadavres",
+        "es": "Nova de cadáveres",
+        "pt": "Nova cadavérica",
+        "it": "Nova di cadaveri",
+        "pl": "Nowa zwłok",
+        "tr": "Ceset patlaması",
+        "zh": "尸爆新星",
+        "ja": "コープスノヴァ",
+        "ko": "시체 폭발",
+        "ar": "انفجار الجثث"
       },
       "class": "Necromancer",
       "type": "active",
       "description": {
         "en": "An explosion of death energy around you.",
-        "ru": "Взрыв энергии смерти вокруг героя."
+        "ru": "Взрыв энергии смерти вокруг героя.",
+        "kk": "Айналаңызда ажал энергиясының жарылысы.",
+        "de": "Eine Explosion von Todesenergie um dich herum.",
+        "fr": "Une explosion d'énergie mortelle autour de vous.",
+        "es": "Una explosión de energía mortal a tu alrededor.",
+        "pt": "Uma explosão de energia mortal ao seu redor.",
+        "it": "Un'esplosione di energia mortale intorno a te.",
+        "pl": "Eksplozja energii śmierci wokół ciebie.",
+        "tr": "Etrafında bir ölüm enerjisi patlaması.",
+        "zh": "在你周围爆发死亡能量。",
+        "ja": "周囲に死のエネルギーを炸裂させる。",
+        "ko": "주위에 죽음의 에너지를 폭발시킨다.",
+        "ar": "انفجار من طاقة الموت من حولك."
       },
       "cooldown": 12,
       "cost": 40,
@@ -343,13 +823,37 @@
     "summoner_spirit_bolt": {
       "name": {
         "en": "Spirit Bolt",
-        "ru": "Духовная стрела"
+        "ru": "Духовная стрела",
+        "kk": "Рух жебесі",
+        "de": "Geisterblitz",
+        "fr": "Trait spirituel",
+        "es": "Saeta espiritual",
+        "pt": "Projétil espiritual",
+        "it": "Dardo spirituale",
+        "pl": "Pocisk duchowy",
+        "tr": "Ruh oku",
+        "zh": "灵魂弹",
+        "ja": "スピリットボルト",
+        "ko": "영혼 화살",
+        "ar": "سهم الروح"
       },
       "class": "Summoner",
       "type": "active",
       "description": {
         "en": "A bolt fired by your bound spirit.",
-        "ru": "Стрела, выпущенная связанным духом."
+        "ru": "Стрела, выпущенная связанным духом.",
+        "kk": "Байланған рухыңыз атқан жебе.",
+        "de": "Ein Blitz, abgefeuert von deinem gebundenen Geist.",
+        "fr": "Un trait tiré par votre esprit lié.",
+        "es": "Una saeta disparada por tu espíritu vinculado.",
+        "pt": "Um projétil disparado pelo seu espírito vinculado.",
+        "it": "Un dardo scagliato dal tuo spirito vincolato.",
+        "pl": "Pocisk wystrzelony przez twojego związanego ducha.",
+        "tr": "Bağlı ruhunun fırlattığı bir ok.",
+        "zh": "由你的契约之灵射出的光弹。",
+        "ja": "契約した精霊が放つ光弾。",
+        "ko": "계약한 정령이 쏘는 화살.",
+        "ar": "سهم تطلقه روحك المرتبطة بك."
       },
       "cooldown": 2,
       "cost": 12,
@@ -361,13 +865,37 @@
     "summoner_storm_wisp": {
       "name": {
         "en": "Storm Wisp",
-        "ru": "Грозовой огонёк"
+        "ru": "Грозовой огонёк",
+        "kk": "Дауыл шырағы",
+        "de": "Sturmirrlicht",
+        "fr": "Feu follet d'orage",
+        "es": "Fuego fatuo de tormenta",
+        "pt": "Fogo-fátuo da tempestade",
+        "it": "Fuoco fatuo della tempesta",
+        "pl": "Burzowy ognik",
+        "tr": "Fırtına cini",
+        "zh": "风暴精魂",
+        "ja": "ストームウィスプ",
+        "ko": "폭풍 도깨비불",
+        "ar": "طيف العاصفة"
       },
       "class": "Summoner",
       "type": "active",
       "description": {
         "en": "A wisp that shocks the target.",
-        "ru": "Огонёк, бьющий цель молнией."
+        "ru": "Огонёк, бьющий цель молнией.",
+        "kk": "Нысананы тоқпен соғатын шырақ.",
+        "de": "Ein Irrlicht, das dem Ziel einen Schlag versetzt.",
+        "fr": "Un feu follet qui électrocute la cible.",
+        "es": "Un fuego fatuo que electrocuta al objetivo.",
+        "pt": "Um fogo-fátuo que eletrocuta o alvo.",
+        "it": "Un fuoco fatuo che folgora il bersaglio.",
+        "pl": "Ognik, który razi cel prądem.",
+        "tr": "Hedefi çarpan bir ışık cini.",
+        "zh": "电击目标的精魂。",
+        "ja": "標的に電撃を浴びせる鬼火。",
+        "ko": "대상을 감전시키는 도깨비불.",
+        "ar": "طيف يصعق الهدف."
       },
       "cooldown": 6,
       "cost": 22,
@@ -379,13 +907,37 @@
     "summoner_bond": {
       "name": {
         "en": "Spirit Bond",
-        "ru": "Связь духов"
+        "ru": "Связь духов",
+        "kk": "Рух байланысы",
+        "de": "Geisterbund",
+        "fr": "Lien spirituel",
+        "es": "Vínculo espiritual",
+        "pt": "Elo espiritual",
+        "it": "Legame spirituale",
+        "pl": "Więź duchowa",
+        "tr": "Ruh bağı",
+        "zh": "灵魂羁绊",
+        "ja": "精霊の絆",
+        "ko": "영혼의 유대",
+        "ar": "رابطة الأرواح"
       },
       "class": "Summoner",
       "type": "passive",
       "description": {
         "en": "+4 INT and +3 WIS.",
-        "ru": "+4 к интеллекту и +3 к мудрости."
+        "ru": "+4 к интеллекту и +3 к мудрости.",
+        "kk": "+4 АҚЫЛ және +3 ДАН.",
+        "de": "+4 INT und +3 WEI.",
+        "fr": "+4 INT et +3 SAG.",
+        "es": "+4 INT y +3 SAB.",
+        "pt": "+4 INT e +3 SAB.",
+        "it": "+4 INT e +3 SAG.",
+        "pl": "+4 INT i +3 MĄD.",
+        "tr": "+4 ZEK ve +3 BİL.",
+        "zh": "+4 智力和 +3 智慧。",
+        "ja": "知力 +4、精神 +3。",
+        "ko": "지능 +4, 지혜 +3.",
+        "ar": "+4 ذكاء و+3 حكمة."
       },
       "stats": {
         "INT": 4,
@@ -395,13 +947,37 @@
     "summoner_ancient_call": {
       "name": {
         "en": "Ancient Call",
-        "ru": "Зов древних"
+        "ru": "Зов древних",
+        "kk": "Ежелгі шақыру",
+        "de": "Uralter Ruf",
+        "fr": "Appel ancestral",
+        "es": "Llamada ancestral",
+        "pt": "Chamado ancestral",
+        "it": "Richiamo ancestrale",
+        "pl": "Pradawne wezwanie",
+        "tr": "Kadim çağrı",
+        "zh": "远古召唤",
+        "ja": "古の呼び声",
+        "ko": "태고의 부름",
+        "ar": "النداء القديم"
       },
       "class": "Summoner",
       "type": "active",
       "description": {
         "en": "Ancient spirits strike all nearby enemies.",
-        "ru": "Древние духи бьют всех врагов рядом."
+        "ru": "Древние духи бьют всех врагов рядом.",
+        "kk": "Ежелгі рухтар жақын маңдағы барлық жауды соғады.",
+        "de": "Uralte Geister treffen alle Gegner in der Nähe.",
+        "fr": "Les esprits anciens frappent tous les ennemis proches.",
+        "es": "Los espíritus ancestrales golpean a todos los enemigos cercanos.",
+        "pt": "Espíritos ancestrais atingem todos os inimigos próximos.",
+        "it": "Gli spiriti antichi colpiscono tutti i nemici vicini.",
+        "pl": "Pradawne duchy uderzają we wszystkich pobliskich wrogów.",
+        "tr": "Kadim ruhlar yakındaki tüm düşmanları vurur.",
+        "zh": "远古之灵打击附近所有敌人。",
+        "ja": "古の精霊が周囲の敵すべてを撃つ。",
+        "ko": "태고의 정령들이 주위의 모든 적을 강타한다.",
+        "ar": "الأرواح القديمة تضرب كل الأعداء القريبين."
       },
       "cooldown": 14,
       "cost": 45,
@@ -413,13 +989,37 @@
     "ranger_power_shot": {
       "name": {
         "en": "Power Shot",
-        "ru": "Мощный выстрел"
+        "ru": "Мощный выстрел",
+        "kk": "Қуатты оқ",
+        "de": "Kraftschuss",
+        "fr": "Tir puissant",
+        "es": "Disparo potente",
+        "pt": "Tiro poderoso",
+        "it": "Tiro potente",
+        "pl": "Potężny strzał",
+        "tr": "Güçlü atış",
+        "zh": "强力射击",
+        "ja": "パワーショット",
+        "ko": "강력한 사격",
+        "ar": "رمية قوية"
       },
       "class": "Ranger",
       "type": "active",
       "description": {
         "en": "A heavy arrow fired at full draw.",
-        "ru": "Тяжёлая стрела на полном натяжении."
+        "ru": "Тяжёлая стрела на полном натяжении.",
+        "kk": "Садақты толық керіп атылған ауыр жебе.",
+        "de": "Ein schwerer Pfeil, voll gespannt abgefeuert.",
+        "fr": "Une flèche lourde tirée à pleine tension.",
+        "es": "Una flecha pesada disparada con el arco tensado al máximo.",
+        "pt": "Uma flecha pesada disparada com o arco totalmente tenso.",
+        "it": "Una freccia pesante scoccata a piena tensione.",
+        "pl": "Ciężka strzała wypuszczona przy pełnym naciągu.",
+        "tr": "Yay sonuna kadar gerilerek atılan ağır bir ok.",
+        "zh": "满弓射出的沉重箭矢。",
+        "ja": "弓を引き絞って放つ重い矢。",
+        "ko": "활을 끝까지 당겨 쏘는 묵직한 화살.",
+        "ar": "سهم ثقيل يُطلق بأقصى شدّ للقوس."
       },
       "cooldown": 2.5,
       "cost": 12,
@@ -431,13 +1031,37 @@
     "ranger_poison_arrow": {
       "name": {
         "en": "Poison Arrow",
-        "ru": "Отравленная стрела"
+        "ru": "Отравленная стрела",
+        "kk": "Улы жебе",
+        "de": "Giftpfeil",
+        "fr": "Flèche empoisonnée",
+        "es": "Flecha envenenada",
+        "pt": "Flecha envenenada",
+        "it": "Freccia avvelenata",
+        "pl": "Zatruta strzała",
+        "tr": "Zehirli ok",
+        "zh": "毒箭",
+        "ja": "ポイズンアロー",
+        "ko": "독화살",
+        "ar": "سهم مسموم"
       },
       "class": "Ranger",
       "type": "active",
       "description": {
         "en": "An arrow coated in venom.",
-        "ru": "Стрела, смазанная ядом."
+        "ru": "Стрела, смазанная ядом.",
+        "kk": "Уға малынған жебе.",
+        "de": "Ein mit Gift bestrichener Pfeil.",
+        "fr": "Une flèche enduite de venin.",
+        "es": "Una flecha untada en veneno.",
+        "pt": "Uma flecha banhada em veneno.",
+        "it": "Una freccia intinta nel veleno.",
+        "pl": "Strzała pokryta jadem.",
+        "tr": "Zehre bulanmış bir ok.",
+        "zh": "淬了毒的箭矢。",
+        "ja": "毒を塗った矢。",
+        "ko": "독을 바른 화살.",
+        "ar": "سهم مغموس في السم."
       },
       "cooldown": 5,
       "cost": 18,
@@ -450,13 +1074,37 @@
     "ranger_eagle_eye": {
       "name": {
         "en": "Eagle Eye",
-        "ru": "Орлиный глаз"
+        "ru": "Орлиный глаз",
+        "kk": "Бүркіт көзі",
+        "de": "Adlerauge",
+        "fr": "Œil d'aigle",
+        "es": "Ojo de águila",
+        "pt": "Olho de águia",
+        "it": "Occhio d'aquila",
+        "pl": "Orle oko",
+        "tr": "Kartal gözü",
+        "zh": "鹰眼",
+        "ja": "鷹の目",
+        "ko": "매의 눈",
+        "ar": "عين النسر"
       },
       "class": "Ranger",
       "type": "passive",
       "description": {
         "en": "+6 AGI permanently.",
-        "ru": "Постоянно +6 к ловкости."
+        "ru": "Постоянно +6 к ловкости.",
+        "kk": "Тұрақты түрде +6 ЕПТ.",
+        "de": "+6 GES dauerhaft.",
+        "fr": "+6 AGI de façon permanente.",
+        "es": "+6 AGI de forma permanente.",
+        "pt": "+6 AGI permanentemente.",
+        "it": "+6 AGI permanente.",
+        "pl": "+6 ZRĘ na stałe.",
+        "tr": "Kalıcı olarak +6 ÇEV.",
+        "zh": "永久 +6 敏捷。",
+        "ja": "敏捷が永続的に +6。",
+        "ko": "민첩 영구 +6.",
+        "ar": "+6 رشاقة بشكل دائم."
       },
       "stats": {
         "AGI": 6
@@ -465,13 +1113,37 @@
     "ranger_arrow_rain": {
       "name": {
         "en": "Arrow Rain",
-        "ru": "Дождь стрел"
+        "ru": "Дождь стрел",
+        "kk": "Жебе жаңбыры",
+        "de": "Pfeilregen",
+        "fr": "Pluie de flèches",
+        "es": "Lluvia de flechas",
+        "pt": "Chuva de flechas",
+        "it": "Pioggia di frecce",
+        "pl": "Deszcz strzał",
+        "tr": "Ok yağmuru",
+        "zh": "箭雨",
+        "ja": "アローレイン",
+        "ko": "화살비",
+        "ar": "مطر السهام"
       },
       "class": "Ranger",
       "type": "active",
       "description": {
         "en": "Arrows rain on all nearby enemies.",
-        "ru": "Ливень стрел накрывает врагов поблизости."
+        "ru": "Ливень стрел накрывает врагов поблизости.",
+        "kk": "Жақын маңдағы барлық жауға жебелер жауады.",
+        "de": "Pfeile regnen auf alle Gegner in der Nähe.",
+        "fr": "Des flèches s'abattent sur tous les ennemis proches.",
+        "es": "Llueven flechas sobre todos los enemigos cercanos.",
+        "pt": "Flechas chovem sobre todos os inimigos próximos.",
+        "it": "Le frecce piovono su tutti i nemici vicini.",
+        "pl": "Strzały spadają na wszystkich pobliskich wrogów.",
+        "tr": "Yakındaki tüm düşmanların üzerine oklar yağar.",
+        "zh": "箭矢如雨般落向附近所有敌人。",
+        "ja": "周囲の敵すべてに矢の雨が降り注ぐ。",
+        "ko": "주위의 모든 적에게 화살이 비처럼 쏟아진다.",
+        "ar": "تمطر السهام على كل الأعداء القريبين."
       },
       "cooldown": 11,
       "cost": 35,
@@ -483,13 +1155,37 @@
     "paladin_smite": {
       "name": {
         "en": "Smite",
-        "ru": "Кара"
+        "ru": "Кара",
+        "kk": "Киелі жаза",
+        "de": "Strafschlag",
+        "fr": "Châtiment",
+        "es": "Castigo",
+        "pt": "Punição",
+        "it": "Punizione",
+        "pl": "Pokaranie",
+        "tr": "Kutsal ceza",
+        "zh": "惩击",
+        "ja": "スマイト",
+        "ko": "징벌",
+        "ar": "الضربة المقدسة"
       },
       "class": "Paladin",
       "type": "active",
       "description": {
         "en": "Holy smite that burns the unworthy.",
-        "ru": "Святая кара для недостойных."
+        "ru": "Святая кара для недостойных.",
+        "kk": "Лайықсыздарды өртейтін киелі соққы.",
+        "de": "Ein heiliger Schlag, der die Unwürdigen verbrennt.",
+        "fr": "Un châtiment sacré qui brûle les indignes.",
+        "es": "Un castigo sagrado que quema a los indignos.",
+        "pt": "Uma punição sagrada que queima os indignos.",
+        "it": "Una punizione sacra che brucia gli indegni.",
+        "pl": "Święte pokaranie, które pali niegodnych.",
+        "tr": "Değersizleri yakan kutsal bir darbe.",
+        "zh": "灼烧不洁者的神圣惩击。",
+        "ja": "不浄なる者を焼く聖なる一撃。",
+        "ko": "부정한 자를 불태우는 신성한 일격.",
+        "ar": "ضربة مقدسة تحرق غير الجديرين."
       },
       "cooldown": 3,
       "cost": 12,
@@ -500,13 +1196,37 @@
     "paladin_consecrate": {
       "name": {
         "en": "Consecration",
-        "ru": "Освящение"
+        "ru": "Освящение",
+        "kk": "Киелендіру",
+        "de": "Weihe",
+        "fr": "Consécration",
+        "es": "Consagración",
+        "pt": "Consagração",
+        "it": "Consacrazione",
+        "pl": "Konsekracja",
+        "tr": "Kutsama",
+        "zh": "奉献",
+        "ja": "コンセクレーション",
+        "ko": "축성",
+        "ar": "التقديس"
       },
       "class": "Paladin",
       "type": "active",
       "description": {
         "en": "Holy ground damages enemies around you.",
-        "ru": "Освящённая земля ранит врагов вокруг."
+        "ru": "Освящённая земля ранит врагов вокруг.",
+        "kk": "Киелі жер айналаңыздағы жауларға зақым келтіреді.",
+        "de": "Geweihter Boden verletzt Gegner um dich herum.",
+        "fr": "Une terre sacrée blesse les ennemis autour de vous.",
+        "es": "El suelo sagrado daña a los enemigos a tu alrededor.",
+        "pt": "O solo sagrado fere os inimigos ao seu redor.",
+        "it": "Il suolo consacrato ferisce i nemici intorno a te.",
+        "pl": "Uświęcona ziemia rani wrogów wokół ciebie.",
+        "tr": "Kutsal toprak etrafındaki düşmanlara zarar verir.",
+        "zh": "圣化的大地伤害你周围的敌人。",
+        "ja": "聖別された大地が周囲の敵を傷つける。",
+        "ko": "축성된 대지가 주위의 적에게 피해를 준다.",
+        "ar": "الأرض المقدسة تؤذي الأعداء من حولك."
       },
       "cooldown": 8,
       "cost": 26,
@@ -517,13 +1237,37 @@
     "paladin_devotion": {
       "name": {
         "en": "Devotion",
-        "ru": "Преданность"
+        "ru": "Преданность",
+        "kk": "Берілгендік",
+        "de": "Hingabe",
+        "fr": "Dévotion",
+        "es": "Devoción",
+        "pt": "Devoção",
+        "it": "Devozione",
+        "pl": "Oddanie",
+        "tr": "Adanmışlık",
+        "zh": "虔诚",
+        "ja": "献身",
+        "ko": "헌신",
+        "ar": "الإخلاص"
       },
       "class": "Paladin",
       "type": "passive",
       "description": {
         "en": "+4 VIT and +3 WIS.",
-        "ru": "+4 к выносливости и +3 к мудрости."
+        "ru": "+4 к выносливости и +3 к мудрости.",
+        "kk": "+4 ТӨЗ және +3 ДАН.",
+        "de": "+4 VIT und +3 WEI.",
+        "fr": "+4 VIT et +3 SAG.",
+        "es": "+4 VIT y +3 SAB.",
+        "pt": "+4 VIT e +3 SAB.",
+        "it": "+4 VIT e +3 SAG.",
+        "pl": "+4 WIT i +3 MĄD.",
+        "tr": "+4 DAY ve +3 BİL.",
+        "zh": "+4 体质和 +3 智慧。",
+        "ja": "体力 +4、精神 +3。",
+        "ko": "활력 +4, 지혜 +3.",
+        "ar": "+4 حيوية و+3 حكمة."
       },
       "stats": {
         "VIT": 4,
@@ -533,13 +1277,37 @@
     "paladin_radiance": {
       "name": {
         "en": "Radiance",
-        "ru": "Сияние"
+        "ru": "Сияние",
+        "kk": "Шұғыла",
+        "de": "Strahlenglanz",
+        "fr": "Rayonnement",
+        "es": "Resplandor",
+        "pt": "Radiância",
+        "it": "Splendore",
+        "pl": "Promienność",
+        "tr": "Işıltı",
+        "zh": "光辉",
+        "ja": "レディアンス",
+        "ko": "광휘",
+        "ar": "الإشراق"
       },
       "class": "Paladin",
       "type": "active",
       "description": {
         "en": "A blinding beam of holy power.",
-        "ru": "Ослепляющий луч святой силы."
+        "ru": "Ослепляющий луч святой силы.",
+        "kk": "Киелі күштің көз қарықтырар сәулесі.",
+        "de": "Ein blendender Strahl heiliger Macht.",
+        "fr": "Un rayon aveuglant de puissance sacrée.",
+        "es": "Un rayo cegador de poder sagrado.",
+        "pt": "Um raio ofuscante de poder sagrado.",
+        "it": "Un raggio accecante di potere sacro.",
+        "pl": "Oślepiający promień świętej mocy.",
+        "tr": "Kutsal gücün kör edici ışını.",
+        "zh": "令人目眩的圣力光束。",
+        "ja": "目を眩ませる聖なる光線。",
+        "ko": "눈부신 신성한 힘의 광선.",
+        "ar": "شعاع مُعمٍ من القوة المقدسة."
       },
       "cooldown": 14,
       "cost": 40,
@@ -550,13 +1318,37 @@
     "berserker_rend": {
       "name": {
         "en": "Rend",
-        "ru": "Разрыв"
+        "ru": "Разрыв",
+        "kk": "Жырту",
+        "de": "Zerfleischen",
+        "fr": "Déchirure",
+        "es": "Desgarro",
+        "pt": "Dilacerar",
+        "it": "Lacerazione",
+        "pl": "Rozszarpanie",
+        "tr": "Parçala",
+        "zh": "撕裂",
+        "ja": "裂傷",
+        "ko": "찢어발기기",
+        "ar": "التمزيق"
       },
       "class": "Berserker",
       "type": "active",
       "description": {
         "en": "A savage tearing blow.",
-        "ru": "Свирепый рвущий удар."
+        "ru": "Свирепый рвущий удар.",
+        "kk": "Жабайы, жыртатын соққы.",
+        "de": "Ein wilder, reißender Hieb.",
+        "fr": "Un coup sauvage qui déchire.",
+        "es": "Un golpe salvaje que desgarra.",
+        "pt": "Um golpe selvagem que rasga.",
+        "it": "Un colpo selvaggio che lacera.",
+        "pl": "Dziki, rozrywający cios.",
+        "tr": "Vahşi, yırtan bir darbe.",
+        "zh": "野蛮的撕裂打击。",
+        "ja": "獰猛に引き裂く一撃。",
+        "ko": "사납게 찢어발기는 일격.",
+        "ar": "ضربة وحشية ممزِّقة."
       },
       "cooldown": 3,
       "cost": 10,
@@ -567,13 +1359,37 @@
     "berserker_rampage": {
       "name": {
         "en": "Rampage",
-        "ru": "Неистовство"
+        "ru": "Неистовство",
+        "kk": "Құтыру",
+        "de": "Raserei",
+        "fr": "Saccage",
+        "es": "Arrasar",
+        "pt": "Fúria desenfreada",
+        "it": "Furia scatenata",
+        "pl": "Szał",
+        "tr": "Kudurma",
+        "zh": "狂暴横扫",
+        "ja": "狂乱",
+        "ko": "광란",
+        "ar": "الهيجان"
       },
       "class": "Berserker",
       "type": "active",
       "description": {
         "en": "Rage-fuelled blows hit all around you.",
-        "ru": "Яростные удары по всем вокруг."
+        "ru": "Яростные удары по всем вокруг.",
+        "kk": "Ашумен күшейген соққылар айналаңыздың бәрін соғады.",
+        "de": "Zornentfachte Hiebe treffen alles um dich herum.",
+        "fr": "Des coups nourris de rage frappent tout autour de vous.",
+        "es": "Golpes llenos de furia alcanzan todo a tu alrededor.",
+        "pt": "Golpes movidos pela fúria atingem tudo ao seu redor.",
+        "it": "Colpi alimentati dalla rabbia colpiscono tutto intorno a te.",
+        "pl": "Ciosy napędzane wściekłością trafiają wszystko wokół ciebie.",
+        "tr": "Öfkeyle beslenen darbeler etrafındaki her şeyi vurur.",
+        "zh": "怒火驱动的连击打中你周围的一切。",
+        "ja": "怒りに満ちた連撃が周囲すべてを打つ。",
+        "ko": "분노에 찬 연타가 주위의 모든 것을 강타한다.",
+        "ar": "ضربات يغذّيها الغضب تصيب كل ما حولك."
       },
       "cooldown": 8,
       "cost": 24,
@@ -584,13 +1400,37 @@
     "berserker_blood_rage": {
       "name": {
         "en": "Blood Rage",
-        "ru": "Кровавая ярость"
+        "ru": "Кровавая ярость",
+        "kk": "Қан ашуы",
+        "de": "Blutrausch",
+        "fr": "Rage sanguinaire",
+        "es": "Furia sangrienta",
+        "pt": "Fúria sanguinária",
+        "it": "Furia sanguinaria",
+        "pl": "Krwawy szał",
+        "tr": "Kan öfkesi",
+        "zh": "血之狂怒",
+        "ja": "血の怒り",
+        "ko": "피의 분노",
+        "ar": "غضب الدم"
       },
       "class": "Berserker",
       "type": "passive",
       "description": {
         "en": "+6 STR permanently.",
-        "ru": "Постоянно +6 к силе."
+        "ru": "Постоянно +6 к силе.",
+        "kk": "Тұрақты түрде +6 КҮШ.",
+        "de": "+6 STÄ dauerhaft.",
+        "fr": "+6 FOR de façon permanente.",
+        "es": "+6 FUE de forma permanente.",
+        "pt": "+6 FOR permanentemente.",
+        "it": "+6 FOR permanente.",
+        "pl": "+6 SIŁ na stałe.",
+        "tr": "Kalıcı olarak +6 GÜÇ.",
+        "zh": "永久 +6 力量。",
+        "ja": "筋力が永続的に +6。",
+        "ko": "힘 영구 +6.",
+        "ar": "+6 قوة بشكل دائم."
       },
       "stats": {
         "STR": 6
@@ -599,13 +1439,37 @@
     "berserker_skullsplitter": {
       "name": {
         "en": "Skullsplitter",
-        "ru": "Раскол черепа"
+        "ru": "Раскол черепа",
+        "kk": "Бас жарушы",
+        "de": "Schädelspalter",
+        "fr": "Fendeur de crânes",
+        "es": "Partecráneos",
+        "pt": "Racha-crânios",
+        "it": "Spaccacrani",
+        "pl": "Łamacz czaszek",
+        "tr": "Kafatası yaran",
+        "zh": "碎颅",
+        "ja": "頭蓋割り",
+        "ko": "두개골 쪼개기",
+        "ar": "شاقّ الجماجم"
       },
       "class": "Berserker",
       "type": "active",
       "description": {
         "en": "An overwhelming two-handed strike.",
-        "ru": "Сокрушительный удар двумя руками."
+        "ru": "Сокрушительный удар двумя руками.",
+        "kk": "Екі қолмен ұратын алапат соққы.",
+        "de": "Ein überwältigender beidhändiger Schlag.",
+        "fr": "Une frappe à deux mains écrasante.",
+        "es": "Un abrumador golpe a dos manos.",
+        "pt": "Um golpe esmagador com as duas mãos.",
+        "it": "Un travolgente colpo a due mani.",
+        "pl": "Przytłaczający cios oburęczny.",
+        "tr": "Ezici, iki elle vurulan bir darbe.",
+        "zh": "势不可挡的双手重击。",
+        "ja": "圧倒的な両手持ちの一撃。",
+        "ko": "압도적인 양손 일격.",
+        "ar": "ضربة ساحقة بكلتا اليدين."
       },
       "cooldown": 12,
       "cost": 35,
@@ -616,13 +1480,37 @@
     "spellblade_arc_slash": {
       "name": {
         "en": "Arc Slash",
-        "ru": "Дуговой разрез"
+        "ru": "Дуговой разрез",
+        "kk": "Найзағай кесігі",
+        "de": "Bogenschnitt",
+        "fr": "Entaille d'arc",
+        "es": "Tajo eléctrico",
+        "pt": "Corte elétrico",
+        "it": "Taglio elettrico",
+        "pl": "Cięcie łukowe",
+        "tr": "Şimşek kesiği",
+        "zh": "电弧斩",
+        "ja": "アークスラッシュ",
+        "ko": "번개 베기",
+        "ar": "شقّ البرق"
       },
       "class": "Spellblade",
       "type": "active",
       "description": {
         "en": "A blade charged with lightning.",
-        "ru": "Клинок, заряженный молнией."
+        "ru": "Клинок, заряженный молнией.",
+        "kk": "Найзағаймен қуатталған жүз.",
+        "de": "Eine mit Blitzen geladene Klinge.",
+        "fr": "Une lame chargée de foudre.",
+        "es": "Una hoja cargada de relámpagos.",
+        "pt": "Uma lâmina carregada de relâmpagos.",
+        "it": "Una lama carica di fulmini.",
+        "pl": "Ostrze naładowane błyskawicą.",
+        "tr": "Şimşekle yüklü bir kılıç.",
+        "zh": "充满雷电的剑刃。",
+        "ja": "雷をまとった刃。",
+        "ko": "번개를 머금은 칼날.",
+        "ar": "نصل مشحون بالبرق."
       },
       "cooldown": 2.5,
       "cost": 12,
@@ -633,13 +1521,37 @@
     "spellblade_frost_edge": {
       "name": {
         "en": "Frost Edge",
-        "ru": "Морозная грань"
+        "ru": "Морозная грань",
+        "kk": "Аяз жүзі",
+        "de": "Frostschneide",
+        "fr": "Tranchant de givre",
+        "es": "Filo de escarcha",
+        "pt": "Fio gélido",
+        "it": "Filo di gelo",
+        "pl": "Mroźna krawędź",
+        "tr": "Ayaz ağzı",
+        "zh": "霜刃",
+        "ja": "フロストエッジ",
+        "ko": "서리 칼날",
+        "ar": "حدّ الصقيع"
       },
       "class": "Spellblade",
       "type": "active",
       "description": {
         "en": "A freezing cut that chills the target.",
-        "ru": "Леденящий разрез, замедляющий цель."
+        "ru": "Леденящий разрез, замедляющий цель.",
+        "kk": "Нысананы тоңдыратын мұздай кесік.",
+        "de": "Ein eisiger Schnitt, der das Ziel unterkühlt.",
+        "fr": "Une entaille glaciale qui gèle la cible.",
+        "es": "Un corte helado que congela al objetivo.",
+        "pt": "Um corte congelante que gela o alvo.",
+        "it": "Un taglio gelido che congela il bersaglio.",
+        "pl": "Lodowate cięcie, które wychładza cel.",
+        "tr": "Hedefi donduran buz gibi bir kesik.",
+        "zh": "使目标冻结的冰冷斩击。",
+        "ja": "標的を凍えさせる冷たい斬撃。",
+        "ko": "대상을 얼어붙게 하는 차가운 베기.",
+        "ar": "جرح متجمد يجمّد الهدف."
       },
       "cooldown": 6,
       "cost": 20,
@@ -651,13 +1563,37 @@
     "spellblade_attunement": {
       "name": {
         "en": "Attunement",
-        "ru": "Настройка"
+        "ru": "Настройка",
+        "kk": "Үйлесім",
+        "de": "Einklang",
+        "fr": "Harmonisation",
+        "es": "Sintonía",
+        "pt": "Sintonia",
+        "it": "Sintonia",
+        "pl": "Zestrojenie",
+        "tr": "Uyum",
+        "zh": "调和",
+        "ja": "調律",
+        "ko": "조율",
+        "ar": "التناغم"
       },
       "class": "Spellblade",
       "type": "passive",
       "description": {
         "en": "+3 STR and +3 INT.",
-        "ru": "+3 к силе и +3 к интеллекту."
+        "ru": "+3 к силе и +3 к интеллекту.",
+        "kk": "+3 КҮШ және +3 АҚЫЛ.",
+        "de": "+3 STÄ und +3 INT.",
+        "fr": "+3 FOR et +3 INT.",
+        "es": "+3 FUE y +3 INT.",
+        "pt": "+3 FOR e +3 INT.",
+        "it": "+3 FOR e +3 INT.",
+        "pl": "+3 SIŁ i +3 INT.",
+        "tr": "+3 GÜÇ ve +3 ZEK.",
+        "zh": "+3 力量和 +3 智力。",
+        "ja": "筋力 +3、知力 +3。",
+        "ko": "힘 +3, 지능 +3.",
+        "ar": "+3 قوة و+3 ذكاء."
       },
       "stats": {
         "STR": 3,
@@ -667,13 +1603,37 @@
     "spellblade_tempest": {
       "name": {
         "en": "Tempest",
-        "ru": "Буря"
+        "ru": "Буря",
+        "kk": "Боран",
+        "de": "Klingensturm",
+        "fr": "Tempête",
+        "es": "Tempestad",
+        "pt": "Tempestade",
+        "it": "Tempesta",
+        "pl": "Nawałnica",
+        "tr": "Bora",
+        "zh": "剑刃风暴",
+        "ja": "テンペスト",
+        "ko": "칼날 폭풍",
+        "ar": "العاصفة الهوجاء"
       },
       "class": "Spellblade",
       "type": "active",
       "description": {
         "en": "A storm of blades around you.",
-        "ru": "Буря клинков вокруг героя."
+        "ru": "Буря клинков вокруг героя.",
+        "kk": "Айналаңызда жүздердің дауылы.",
+        "de": "Ein Sturm aus Klingen um dich herum.",
+        "fr": "Une tempête de lames autour de vous.",
+        "es": "Una tormenta de hojas a tu alrededor.",
+        "pt": "Uma tempestade de lâminas ao seu redor.",
+        "it": "Una tempesta di lame intorno a te.",
+        "pl": "Burza ostrzy wokół ciebie.",
+        "tr": "Etrafında bıçaklardan bir fırtına.",
+        "zh": "在你周围卷起的剑刃风暴。",
+        "ja": "周囲に吹き荒れる刃の嵐。",
+        "ko": "주위에 휘몰아치는 칼날의 폭풍.",
+        "ar": "عاصفة من النصال من حولك."
       },
       "cooldown": 12,
       "cost": 38,
@@ -684,13 +1644,37 @@
     "hunter_shadow_shot": {
       "name": {
         "en": "Shadow Shot",
-        "ru": "Теневой выстрел"
+        "ru": "Теневой выстрел",
+        "kk": "Көлеңке оғы",
+        "de": "Schattenschuss",
+        "fr": "Tir d'ombre",
+        "es": "Disparo sombrío",
+        "pt": "Tiro sombrio",
+        "it": "Colpo d'ombra",
+        "pl": "Strzał cienia",
+        "tr": "Gölge atışı",
+        "zh": "暗影射击",
+        "ja": "シャドウショット",
+        "ko": "그림자 사격",
+        "ar": "رمية الظل"
       },
       "class": "Shadow Hunter",
       "type": "active",
       "description": {
         "en": "A bolt of condensed shadow.",
-        "ru": "Сгусток сгущённой тени."
+        "ru": "Сгусток сгущённой тени.",
+        "kk": "Тығыздалған көлеңкеден жасалған оқ.",
+        "de": "Ein Geschoss aus verdichtetem Schatten.",
+        "fr": "Un trait d'ombre condensée.",
+        "es": "Un proyectil de sombra condensada.",
+        "pt": "Um projétil de sombra condensada.",
+        "it": "Un dardo di ombra condensata.",
+        "pl": "Pocisk ze skondensowanego cienia.",
+        "tr": "Yoğunlaşmış gölgeden bir mermi.",
+        "zh": "凝聚暗影而成的箭矢。",
+        "ja": "凝縮した影の矢。",
+        "ko": "응축된 그림자의 화살.",
+        "ar": "قذيفة من الظل المكثّف."
       },
       "cooldown": 2,
       "cost": 12,
@@ -702,13 +1686,37 @@
     "hunter_mark": {
       "name": {
         "en": "Hunter's Mark",
-        "ru": "Метка охотника"
+        "ru": "Метка охотника",
+        "kk": "Аңшы таңбасы",
+        "de": "Jägermal",
+        "fr": "Marque du chasseur",
+        "es": "Marca del cazador",
+        "pt": "Marca do caçador",
+        "it": "Marchio del cacciatore",
+        "pl": "Znak łowcy",
+        "tr": "Avcının damgası",
+        "zh": "猎手印记",
+        "ja": "狩人の刻印",
+        "ko": "사냥꾼의 표식",
+        "ar": "علامة الصياد"
       },
       "class": "Shadow Hunter",
       "type": "active",
       "description": {
         "en": "Marks and blights the prey.",
-        "ru": "Метит и проклинает добычу."
+        "ru": "Метит и проклинает добычу.",
+        "kk": "Олжаны таңбалап, шірітеді.",
+        "de": "Markiert die Beute und lässt sie verfaulen.",
+        "fr": "Marque la proie et la flétrit.",
+        "es": "Marca a la presa y la marchita.",
+        "pt": "Marca a presa e a definha.",
+        "it": "Marchia la preda e la consuma.",
+        "pl": "Naznacza ofiarę i ją zatruwa.",
+        "tr": "Avı damgalar ve çürütür.",
+        "zh": "标记猎物并使其枯萎。",
+        "ja": "獲物に印を刻み、蝕む。",
+        "ko": "사냥감에 표식을 새기고 쇠약하게 만든다.",
+        "ar": "توسم الفريسة وتُذبلها."
       },
       "cooldown": 6,
       "cost": 18,
@@ -721,13 +1729,37 @@
     "hunter_nightstalker": {
       "name": {
         "en": "Nightstalker",
-        "ru": "Ночной охотник"
+        "ru": "Ночной охотник",
+        "kk": "Түнгі аңшы",
+        "de": "Nachtpirscher",
+        "fr": "Rôdeur nocturne",
+        "es": "Acechador nocturno",
+        "pt": "Espreitador noturno",
+        "it": "Predatore notturno",
+        "pl": "Nocny łowca",
+        "tr": "Gece avcısı",
+        "zh": "夜行者",
+        "ja": "夜の追跡者",
+        "ko": "밤의 추적자",
+        "ar": "متربص الليل"
       },
       "class": "Shadow Hunter",
       "type": "passive",
       "description": {
         "en": "+4 AGI and +3 LUCK.",
-        "ru": "+4 к ловкости и +3 к удаче."
+        "ru": "+4 к ловкости и +3 к удаче.",
+        "kk": "+4 ЕПТ және +3 СӘТ.",
+        "de": "+4 GES und +3 GLÜCK.",
+        "fr": "+4 AGI et +3 CHA.",
+        "es": "+4 AGI y +3 SUE.",
+        "pt": "+4 AGI e +3 SOR.",
+        "it": "+4 AGI e +3 FORTUNA.",
+        "pl": "+4 ZRĘ i +3 SZCZ.",
+        "tr": "+4 ÇEV ve +3 ŞANS.",
+        "zh": "+4 敏捷和 +3 幸运。",
+        "ja": "敏捷 +4、運 +3。",
+        "ko": "민첩 +4, 행운 +3.",
+        "ar": "+4 رشاقة و+3 حظ."
       },
       "stats": {
         "AGI": 4,
@@ -737,13 +1769,37 @@
     "hunter_eclipse_volley": {
       "name": {
         "en": "Eclipse Volley",
-        "ru": "Затменный залп"
+        "ru": "Затменный залп",
+        "kk": "Тұтылу жебелері",
+        "de": "Finsternissalve",
+        "fr": "Salve d'éclipse",
+        "es": "Andanada del eclipse",
+        "pt": "Saraivada do eclipse",
+        "it": "Raffica dell'eclissi",
+        "pl": "Salwa zaćmienia",
+        "tr": "Tutulma yaylımı",
+        "zh": "日蚀齐射",
+        "ja": "エクリプスボレー",
+        "ko": "일식 일제 사격",
+        "ar": "وابل الكسوف"
       },
       "class": "Shadow Hunter",
       "type": "active",
       "description": {
         "en": "A volley of shadow at every enemy nearby.",
-        "ru": "Залп тени по всем врагам рядом."
+        "ru": "Залп тени по всем врагам рядом.",
+        "kk": "Жақын маңдағы әр жауға көлеңке жебелері.",
+        "de": "Eine Salve aus Schatten auf jeden Gegner in der Nähe.",
+        "fr": "Une salve d'ombre sur chaque ennemi proche.",
+        "es": "Una andanada de sombra contra cada enemigo cercano.",
+        "pt": "Uma saraivada de sombras contra cada inimigo próximo.",
+        "it": "Una raffica d'ombra su ogni nemico vicino.",
+        "pl": "Salwa cienia w każdego pobliskiego wroga.",
+        "tr": "Yakındaki her düşmana bir gölge yaylımı.",
+        "zh": "向附近每个敌人射出暗影齐射。",
+        "ja": "周囲の敵それぞれに影の一斉射撃。",
+        "ko": "주위의 모든 적에게 그림자 일제 사격.",
+        "ar": "وابل من الظل على كل عدو قريب."
       },
       "cooldown": 12,
       "cost": 38,
@@ -755,13 +1811,37 @@
     "sovereign_arcane_bolt": {
       "name": {
         "en": "Arcane Bolt",
-        "ru": "Арканическая стрела"
+        "ru": "Арканическая стрела",
+        "kk": "Аркана оғы",
+        "de": "Arkanblitz",
+        "fr": "Trait arcanique",
+        "es": "Saeta arcana",
+        "pt": "Projétil arcano",
+        "it": "Dardo arcano",
+        "pl": "Tajemny pocisk",
+        "tr": "Gizem oku",
+        "zh": "奥术飞弹",
+        "ja": "アーケインボルト",
+        "ko": "비전 화살",
+        "ar": "سهم غامض"
       },
       "class": "Arcane Sovereign",
       "type": "active",
       "description": {
         "en": "Pure arcane energy.",
-        "ru": "Чистая арканическая энергия."
+        "ru": "Чистая арканическая энергия.",
+        "kk": "Таза аркана энергиясы.",
+        "de": "Reine arkane Energie.",
+        "fr": "De l'énergie arcanique pure.",
+        "es": "Energía arcana pura.",
+        "pt": "Energia arcana pura.",
+        "it": "Pura energia arcana.",
+        "pl": "Czysta tajemna energia.",
+        "tr": "Saf gizem enerjisi.",
+        "zh": "纯粹的奥术能量。",
+        "ja": "純粋な秘術の力。",
+        "ko": "순수한 비전의 힘.",
+        "ar": "طاقة غامضة خالصة."
       },
       "cooldown": 1.5,
       "cost": 12,
@@ -773,13 +1853,37 @@
     "sovereign_gravity_well": {
       "name": {
         "en": "Gravity Well",
-        "ru": "Гравитационный колодец"
+        "ru": "Гравитационный колодец",
+        "kk": "Тартылыс құдығы",
+        "de": "Gravitationsschacht",
+        "fr": "Puits de gravité",
+        "es": "Pozo de gravedad",
+        "pt": "Poço gravitacional",
+        "it": "Pozzo gravitazionale",
+        "pl": "Studnia grawitacji",
+        "tr": "Çekim kuyusu",
+        "zh": "重力之井",
+        "ja": "グラビティウェル",
+        "ko": "중력 우물",
+        "ar": "بئر الجاذبية"
       },
       "class": "Arcane Sovereign",
       "type": "active",
       "description": {
         "en": "Crushes all nearby enemies.",
-        "ru": "Сокрушает всех врагов поблизости."
+        "ru": "Сокрушает всех врагов поблизости.",
+        "kk": "Жақын маңдағы барлық жауды жаншиды.",
+        "de": "Zermalmt alle Gegner in der Nähe.",
+        "fr": "Écrase tous les ennemis proches.",
+        "es": "Aplasta a todos los enemigos cercanos.",
+        "pt": "Esmaga todos os inimigos próximos.",
+        "it": "Schiaccia tutti i nemici vicini.",
+        "pl": "Miażdży wszystkich pobliskich wrogów.",
+        "tr": "Yakındaki tüm düşmanları ezer.",
+        "zh": "碾碎附近所有敌人。",
+        "ja": "周囲の敵すべてを押し潰す。",
+        "ko": "주위의 모든 적을 짓누른다.",
+        "ar": "يسحق كل الأعداء القريبين."
       },
       "cooldown": 7,
       "cost": 26,
@@ -791,13 +1895,37 @@
     "sovereign_dominion": {
       "name": {
         "en": "Dominion",
-        "ru": "Владычество"
+        "ru": "Владычество",
+        "kk": "Билік",
+        "de": "Herrschaft",
+        "fr": "Domination",
+        "es": "Dominio",
+        "pt": "Domínio",
+        "it": "Dominio",
+        "pl": "Panowanie",
+        "tr": "Hükümranlık",
+        "zh": "统御",
+        "ja": "支配",
+        "ko": "지배",
+        "ar": "السيادة"
       },
       "class": "Arcane Sovereign",
       "type": "passive",
       "description": {
         "en": "+4 INT and +4 WIS.",
-        "ru": "+4 к интеллекту и +4 к мудрости."
+        "ru": "+4 к интеллекту и +4 к мудрости.",
+        "kk": "+4 АҚЫЛ және +4 ДАН.",
+        "de": "+4 INT und +4 WEI.",
+        "fr": "+4 INT et +4 SAG.",
+        "es": "+4 INT y +4 SAB.",
+        "pt": "+4 INT e +4 SAB.",
+        "it": "+4 INT e +4 SAG.",
+        "pl": "+4 INT i +4 MĄD.",
+        "tr": "+4 ZEK ve +4 BİL.",
+        "zh": "+4 智力和 +4 智慧。",
+        "ja": "知力 +4、精神 +4。",
+        "ko": "지능 +4, 지혜 +4.",
+        "ar": "+4 ذكاء و+4 حكمة."
       },
       "stats": {
         "INT": 4,
@@ -807,13 +1935,37 @@
     "sovereign_starfall": {
       "name": {
         "en": "Starfall",
-        "ru": "Звездопад"
+        "ru": "Звездопад",
+        "kk": "Жұлдыз жаңбыры",
+        "de": "Sternenfall",
+        "fr": "Pluie d'étoiles",
+        "es": "Lluvia de estrellas",
+        "pt": "Chuva de estrelas",
+        "it": "Pioggia di stelle",
+        "pl": "Gwiezdny deszcz",
+        "tr": "Yıldız yağmuru",
+        "zh": "星辰陨落",
+        "ja": "スターフォール",
+        "ko": "별똥별",
+        "ar": "سقوط النجوم"
       },
       "class": "Arcane Sovereign",
       "type": "active",
       "description": {
         "en": "Stars fall upon your enemy.",
-        "ru": "Звёзды обрушиваются на врага."
+        "ru": "Звёзды обрушиваются на врага.",
+        "kk": "Жауыңыздың үстіне жұлдыздар құлайды.",
+        "de": "Sterne fallen auf deinen Feind.",
+        "fr": "Des étoiles s'abattent sur votre ennemi.",
+        "es": "Las estrellas caen sobre tu enemigo.",
+        "pt": "Estrelas caem sobre o seu inimigo.",
+        "it": "Le stelle cadono sul tuo nemico.",
+        "pl": "Gwiazdy spadają na twojego wroga.",
+        "tr": "Düşmanının üzerine yıldızlar düşer.",
+        "zh": "群星坠向你的敌人。",
+        "ja": "星々が敵の上に降り注ぐ。",
+        "ko": "별들이 적 위로 쏟아진다.",
+        "ar": "تتساقط النجوم على عدوك."
       },
       "cooldown": 14,
       "cost": 50,

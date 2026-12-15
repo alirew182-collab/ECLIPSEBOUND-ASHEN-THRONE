@@ -60,6 +60,7 @@ class GameScreen(BaseScreen):
         self.input.reset()
         self._hook_quests()
         self._ensure_region()
+        self._refresh_labels()
         if self.lair:
             self.lair["cleared"] = self.lair["boss_id"] in self.player.bosses_defeated
         for g in self.gates:
@@ -109,7 +110,7 @@ class GameScreen(BaseScreen):
             data = content.npc_data(entry.get("id")) or {}
             x, y = entry.get("pos", (w / 2, h / 2))
             self.npcs.append({"id": entry["id"], "x": min(x, w - 60), "y": min(y, h - 60),
-                              "label": loc_text(data.get("name"), entry["id"]),
+                              "label": "",
                               "color": NPC_COLORS.get(entry["id"], (120, 120, 140)), "marker": ""})
         self.gates = []
         cx, cy = region.map_pos or (0, 0)
@@ -119,15 +120,13 @@ class GameScreen(BaseScreen):
             gx = w / 2 + math.cos(ang) * (w / 2 - 90)
             gy = h / 2 + math.sin(ang) * (h / 2 - 90)
             locked = bool(other.requires_flag and not self.player.story_flags.has_flag(other.requires_flag))
-            self.gates.append({"to": other.id, "x": gx, "y": gy, "locked": locked,
-                               "label": t("map.gate", name=other.display_name, min=other.level_range[0],
-                                          max=other.level_range[1])})
+            self.gates.append({"to": other.id, "x": gx, "y": gy, "locked": locked, "label": ""})
         self.lair = None
         if region.boss:
             bdata = content.boss_data(region.boss["id"]) or {}
             bx, by = region.boss.get("pos", (w - 300, h / 2))
             self.lair = {"boss_id": region.boss["id"], "x": bx, "y": by, "sprite": bdata.get("sprite", "knight"),
-                         "label": t("map.lair", name=loc_text(bdata.get("name"), ""), level=bdata.get("level", 1)),
+                         "label": "",
                          "cleared": region.boss["id"] in self.player.bosses_defeated}
         # start position: next to the gate we came through
         start = (w / 2, h / 2)
@@ -146,6 +145,20 @@ class GameScreen(BaseScreen):
             for _ in range(self.target_enemies()):
                 self._spawn()
         self._refresh_markers()
+        self._refresh_labels()
+
+    def _refresh_labels(self):
+        """(Re)build world-space labels in the current language (also after a language change)."""
+        for npc in self.npcs:
+            npc["label"] = loc_text((content.npc_data(npc["id"]) or {}).get("name"), npc["id"])
+        for gate in self.gates:
+            other = self.world_manager.get_region(gate["to"])
+            if other is not None:
+                gate["label"] = t("map.gate", name=other.display_name, min=other.level_range[0],
+                                  max=other.level_range[1])
+        if self.lair:
+            bdata = content.boss_data(self.lair["boss_id"]) or {}
+            self.lair["label"] = t("map.lair", name=loc_text(bdata.get("name"), ""), level=bdata.get("level", 1))
 
     def target_enemies(self):
         return 0 if self.region is None or self.region.safe else 7

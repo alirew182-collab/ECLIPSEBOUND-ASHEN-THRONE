@@ -3,11 +3,35 @@
     "q_intro": {
       "name": {
         "en": "Awakening",
-        "ru": "Пробуждение"
+        "ru": "Пробуждение",
+        "kk": "Ояну",
+        "de": "Erwachen",
+        "fr": "Éveil",
+        "es": "Despertar",
+        "pt": "Despertar",
+        "it": "Risveglio",
+        "pl": "Przebudzenie",
+        "tr": "Uyanış",
+        "zh": "觉醒",
+        "ja": "目覚め",
+        "ko": "각성",
+        "ar": "الصحوة"
       },
       "description": {
         "en": "Speak with Elder Marcus in the Ashen Capital.",
-        "ru": "Поговорите со Старейшиной Маркусом в Пепельной Столице."
+        "ru": "Поговорите со Старейшиной Маркусом в Пепельной Столице.",
+        "kk": "Күлді астанадағы Ақсақал Маркуспен сөйлесіңіз.",
+        "de": "Sprich mit dem Ältesten Marcus in der Aschenhauptstadt.",
+        "fr": "Parlez à l'Ancien Marcus dans la Capitale des Cendres.",
+        "es": "Habla con el Anciano Marcus en la Capital de Ceniza.",
+        "pt": "Fale com o Ancião Marcus na Capital das Cinzas.",
+        "it": "Parla con l'Anziano Marcus nella Capitale di Cenere.",
+        "pl": "Porozmawiaj ze Starszym Marcusem w Popielnej Stolicy.",
+        "tr": "Kül Başkenti'nde Yaşlı Marcus ile konuş.",
+        "zh": "在灰烬王都与长老马库斯交谈。",
+        "ja": "灰の王都で長老マーカスと話す。",
+        "ko": "잿빛 왕도에서 장로 마커스와 대화하라.",
+        "ar": "تحدّث إلى الشيخ ماركوس في عاصمة الرماد."
       },
       "type": "main",
       "level_req": 1,
@@ -19,7 +43,19 @@
           "amount": 1,
           "description": {
             "en": "Talk to Elder Marcus",
-            "ru": "Поговорить со Старейшиной Маркусом"
+            "ru": "Поговорить со Старейшиной Маркусом",
+            "kk": "Ақсақал Маркуспен сөйлесу",
+            "de": "Mit dem Ältesten Marcus sprechen",
+            "fr": "Parler à l'Ancien Marcus",
+            "es": "Hablar con el Anciano Marcus",
+            "pt": "Falar com o Ancião Marcus",
+            "it": "Parlare con l'Anziano Marcus",
+            "pl": "Porozmawiaj ze Starszym Marcusem",
+            "tr": "Yaşlı Marcus ile konuş",
+            "zh": "与长老马库斯交谈",
+            "ja": "長老マーカスと話す",
+            "ko": "장로 마커스와 대화하기",
+            "ar": "تحدّث إلى الشيخ ماركوس"
           }
         }
       ],
@@ -37,11 +73,35 @@
     "q_forest": {
       "name": {
         "en": "Clearing the Road",
-        "ru": "Очистка дороги"
+        "ru": "Очистка дороги",
+        "kk": "Жолды тазарту",
+        "de": "Den Weg freimachen",
+        "fr": "Dégager la route",
+        "es": "Despejar el camino",
+        "pt": "Liberar a estrada",
+        "it": "Liberare la strada",
+        "pl": "Oczyszczenie drogi",
+        "tr": "Yolu temizle",
+        "zh": "清理道路",
+        "ja": "道を切り開け",
+        "ko": "길을 열어라",
+        "ar": "تطهير الطريق"
       },
       "description": {
         "en": "Goblins block the forest road. Kill them.",
-        "ru": "Гоблины перекрыли лесную дорогу. Уничтожьте их."
+        "ru": "Гоблины перекрыли лесную дорогу. Уничтожьте их.",
+        "kk": "Гоблиндер орман жолын бөгеп тұр. Оларды өлтіріңіз.",
+        "de": "Goblins blockieren die Waldstraße. Töte sie.",
+        "fr": "Des gobelins bloquent la route de la forêt. Éliminez-les.",
+        "es": "Unos goblins bloquean el camino del bosque. Acaba con ellos.",
+        "pt": "Goblins bloqueiam a estrada da floresta. Mate-os.",
+        "it": "I goblin bloccano la strada della foresta. Uccidili.",
+        "pl": "Gobliny blokują leśną drogę. Zabij je.",
+        "tr": "Goblinler orman yolunu kesiyor. Onları öldür.",
+        "zh": "哥布林堵住了森林道路。消灭它们。",
+        "ja": "ゴブリンが森の街道を塞いでいる。倒せ。",
+        "ko": "고블린들이 숲길을 막고 있다. 처치하라.",
+        "ar": "الغيلان تسدّ طريق الغابة. اقضِ عليهم."
       },
       "type": "main",
       "level_req": 1,
@@ -53,7 +113,19 @@
           "amount": 6,
           "description": {
             "en": "Kill goblin raiders",
-            "ru": "Убить гоблинов-налётчиков"
+            "ru": "Убить гоблинов-налётчиков",
+            "kk": "Гоблин тонаушыларды өлтіру",
+            "de": "Goblin-Plünderer töten",
+            "fr": "Tuer des pillards gobelins",
+            "es": "Matar saqueadores goblin",
+            "pt": "Matar saqueadores goblins",
+            "it": "Uccidere predoni goblin",
+            "pl": "Zabij goblinich rabusiów",
+            "tr": "Goblin yağmacıları öldür",
+            "zh": "击杀哥布林劫掠者",
+            "ja": "ゴブリンの略奪者を倒す",
+            "ko": "고블린 약탈자 처치",
+            "ar": "اقتل الغيلان الناهبين"
           }
         }
       ],
@@ -73,11 +145,35 @@
     "q_ruins": {
       "name": {
         "en": "The Sunken Ruins",
-        "ru": "Тонущие Руины"
+        "ru": "Тонущие Руины",
+        "kk": "Суға батқан қирандылар",
+        "de": "Die Versunkenen Ruinen",
+        "fr": "Les Ruines Englouties",
+        "es": "Las Ruinas Sumergidas",
+        "pt": "As Ruínas Submersas",
+        "it": "Le Rovine Sommerse",
+        "pl": "Zatopione Ruiny",
+        "tr": "Batık Harabeler",
+        "zh": "沉没遗迹",
+        "ja": "沈んだ遺跡",
+        "ko": "가라앉은 폐허",
+        "ar": "الأطلال الغارقة"
       },
       "description": {
         "en": "Travel to the Sunken Ruins beyond the forest.",
-        "ru": "Доберитесь до Тонущих Руин за лесом."
+        "ru": "Доберитесь до Тонущих Руин за лесом.",
+        "kk": "Орманның арғы жағындағы Суға батқан қирандыларға барыңыз.",
+        "de": "Reise zu den Versunkenen Ruinen jenseits des Waldes.",
+        "fr": "Rendez-vous aux Ruines Englouties, au-delà de la forêt.",
+        "es": "Viaja a las Ruinas Sumergidas, más allá del bosque.",
+        "pt": "Viaje até as Ruínas Submersas, além da floresta.",
+        "it": "Raggiungi le Rovine Sommerse oltre la foresta.",
+        "pl": "Wyrusz do Zatopionych Ruin za lasem.",
+        "tr": "Ormanın ötesindeki Batık Harabeler'e git.",
+        "zh": "前往森林另一侧的沉没遗迹。",
+        "ja": "森の向こうにある沈んだ遺跡へ向かう。",
+        "ko": "숲 너머의 가라앉은 폐허로 향하라.",
+        "ar": "سافر إلى الأطلال الغارقة وراء الغابة."
       },
       "type": "main",
       "level_req": 4,
@@ -89,7 +185,19 @@
           "amount": 1,
           "description": {
             "en": "Reach the Sunken Ruins",
-            "ru": "Добраться до Тонущих Руин"
+            "ru": "Добраться до Тонущих Руин",
+            "kk": "Суға батқан қирандыларға жету",
+            "de": "Die Versunkenen Ruinen erreichen",
+            "fr": "Atteindre les Ruines Englouties",
+            "es": "Llegar a las Ruinas Sumergidas",
+            "pt": "Chegar às Ruínas Submersas",
+            "it": "Raggiungere le Rovine Sommerse",
+            "pl": "Dotrzyj do Zatopionych Ruin",
+            "tr": "Batık Harabeler'e ulaş",
+            "zh": "抵达沉没遗迹",
+            "ja": "沈んだ遺跡に到着する",
+            "ko": "가라앉은 폐허에 도착하기",
+            "ar": "اصل إلى الأطلال الغارقة"
           }
         }
       ],
@@ -109,11 +217,35 @@
     "q_warden": {
       "name": {
         "en": "The Drowned Warden",
-        "ru": "Утопленный Страж"
+        "ru": "Утопленный Страж",
+        "kk": "Суға батқан күзетші",
+        "de": "Der Ertrunkene Wächter",
+        "fr": "Le Gardien Noyé",
+        "es": "El Guardián Ahogado",
+        "pt": "O Guardião Afogado",
+        "it": "Il Guardiano Annegato",
+        "pl": "Utopiony Strażnik",
+        "tr": "Boğulmuş Muhafız",
+        "zh": "溺亡守卫",
+        "ja": "溺れし番人",
+        "ko": "익사한 수문장",
+        "ar": "الحارس الغريق"
       },
       "description": {
         "en": "Defeat the guardian of the vault in the Sunken Ruins.",
-        "ru": "Победите стража хранилища в Тонущих Руинах."
+        "ru": "Победите стража хранилища в Тонущих Руинах.",
+        "kk": "Суға батқан қирандылардағы қойманың күзетшісін жеңіңіз.",
+        "de": "Besiege den Wächter des Gewölbes in den Versunkenen Ruinen.",
+        "fr": "Vainquez le gardien de la crypte des Ruines Englouties.",
+        "es": "Derrota al guardián de la cámara de las Ruinas Sumergidas.",
+        "pt": "Derrote o guardião da câmara nas Ruínas Submersas.",
+        "it": "Sconfiggi il guardiano della cripta nelle Rovine Sommerse.",
+        "pl": "Pokonaj strażnika krypty w Zatopionych Ruinach.",
+        "tr": "Batık Harabeler'deki mahzenin muhafızını yen.",
+        "zh": "击败沉没遗迹中宝库的守护者。",
+        "ja": "沈んだ遺跡の宝物庫を守る番人を倒す。",
+        "ko": "가라앉은 폐허 보물고의 수호자를 쓰러뜨려라.",
+        "ar": "اهزم حارس القبو في الأطلال الغارقة."
       },
       "type": "main",
       "level_req": 8,
@@ -125,7 +257,19 @@
           "amount": 1,
           "description": {
             "en": "Defeat the Drowned Warden",
-            "ru": "Победить Утопленного Стража"
+            "ru": "Победить Утопленного Стража",
+            "kk": "Суға батқан күзетшіні жеңу",
+            "de": "Den Ertrunkenen Wächter besiegen",
+            "fr": "Vaincre le Gardien Noyé",
+            "es": "Derrotar al Guardián Ahogado",
+            "pt": "Derrotar o Guardião Afogado",
+            "it": "Sconfiggere il Guardiano Annegato",
+            "pl": "Pokonaj Utopionego Strażnika",
+            "tr": "Boğulmuş Muhafız'ı yen",
+            "zh": "击败溺亡守卫",
+            "ja": "溺れし番人を倒す",
+            "ko": "익사한 수문장 처치",
+            "ar": "اهزم الحارس الغريق"
           }
         }
       ],
@@ -145,11 +289,35 @@
     "q_desert": {
       "name": {
         "en": "Scar of the Sun",
-        "ru": "Шрам солнца"
+        "ru": "Шрам солнца",
+        "kk": "Күннің тыртығы",
+        "de": "Narbe der Sonne",
+        "fr": "Cicatrice du soleil",
+        "es": "Cicatriz del sol",
+        "pt": "Cicatriz do sol",
+        "it": "Cicatrice del sole",
+        "pl": "Blizna słońca",
+        "tr": "Güneşin yarası",
+        "zh": "太阳的伤痕",
+        "ja": "太陽の傷痕",
+        "ko": "태양의 상흔",
+        "ar": "ندبة الشمس"
       },
       "description": {
         "en": "Cross the Scar Desert and reach the Iron Peaks.",
-        "ru": "Пересеките Пустыню Шрама и доберитесь до Железных Пиков."
+        "ru": "Пересеките Пустыню Шрама и доберитесь до Железных Пиков.",
+        "kk": "Тыртық шөлінен өтіп, Темір шыңдарға жетіңіз.",
+        "de": "Durchquere die Narbenwüste und erreiche die Eisengipfel.",
+        "fr": "Traversez le Désert de la Cicatrice et atteignez les Pics de Fer.",
+        "es": "Cruza el Desierto de la Cicatriz y llega a los Picos de Hierro.",
+        "pt": "Atravesse o Deserto da Cicatriz e chegue aos Picos de Ferro.",
+        "it": "Attraversa il Deserto della Cicatrice e raggiungi i Picchi di Ferro.",
+        "pl": "Przejdź przez Pustynię Blizny i dotrzyj do Żelaznych Szczytów.",
+        "tr": "Yara Çölü'nü geç ve Demir Zirveler'e ulaş.",
+        "zh": "穿越伤痕沙漠，抵达钢铁群峰。",
+        "ja": "傷痕の砂漠を越えて鉄の峰へたどり着く。",
+        "ko": "상흔의 사막을 건너 강철 봉우리에 도달하라.",
+        "ar": "اعبر صحراء الندبة واصل إلى القمم الحديدية."
       },
       "type": "main",
       "level_req": 11,
@@ -161,7 +329,19 @@
           "amount": 1,
           "description": {
             "en": "Enter the Scar Desert",
-            "ru": "Войти в Пустыню Шрама"
+            "ru": "Войти в Пустыню Шрама",
+            "kk": "Тыртық шөліне кіру",
+            "de": "Die Narbenwüste betreten",
+            "fr": "Entrer dans le Désert de la Cicatrice",
+            "es": "Entrar en el Desierto de la Cicatriz",
+            "pt": "Entrar no Deserto da Cicatriz",
+            "it": "Entrare nel Deserto della Cicatrice",
+            "pl": "Wejdź na Pustynię Blizny",
+            "tr": "Yara Çölü'ne gir",
+            "zh": "进入伤痕沙漠",
+            "ja": "傷痕の砂漠に入る",
+            "ko": "상흔의 사막에 들어가기",
+            "ar": "ادخل صحراء الندبة"
           }
         },
         {
@@ -171,7 +351,19 @@
           "amount": 1,
           "description": {
             "en": "Reach the Iron Peaks",
-            "ru": "Добраться до Железных Пиков"
+            "ru": "Добраться до Железных Пиков",
+            "kk": "Темір шыңдарға жету",
+            "de": "Die Eisengipfel erreichen",
+            "fr": "Atteindre les Pics de Fer",
+            "es": "Llegar a los Picos de Hierro",
+            "pt": "Chegar aos Picos de Ferro",
+            "it": "Raggiungere i Picchi di Ferro",
+            "pl": "Dotrzyj do Żelaznych Szczytów",
+            "tr": "Demir Zirveler'e ulaş",
+            "zh": "抵达钢铁群峰",
+            "ja": "鉄の峰に到着する",
+            "ko": "강철 봉우리에 도착하기",
+            "ar": "اصل إلى القمم الحديدية"
           }
         }
       ],
@@ -191,11 +383,35 @@
     "q_colossus": {
       "name": {
         "en": "Heart of the Forge",
-        "ru": "Сердце кузни"
+        "ru": "Сердце кузни",
+        "kk": "Ұстаның жүрегі",
+        "de": "Herz der Schmiede",
+        "fr": "Cœur de la forge",
+        "es": "Corazón de la forja",
+        "pt": "Coração da forja",
+        "it": "Cuore della fucina",
+        "pl": "Serce kuźni",
+        "tr": "Demirhanenin kalbi",
+        "zh": "熔炉之心",
+        "ja": "鍛冶場の心臓",
+        "ko": "대장간의 심장",
+        "ar": "قلب المسبك"
       },
       "description": {
         "en": "Destroy the Iron Colossus that guards the pass.",
-        "ru": "Уничтожьте Железного Колосса, охраняющего перевал."
+        "ru": "Уничтожьте Железного Колосса, охраняющего перевал.",
+        "kk": "Асуды күзететін Темір алыпты жойыңыз.",
+        "de": "Zerstöre den Eisernen Koloss, der den Pass bewacht.",
+        "fr": "Détruisez le Colosse de fer qui garde le col.",
+        "es": "Destruye al Coloso de Hierro que custodia el paso.",
+        "pt": "Destrua o Colosso de Ferro que guarda o desfiladeiro.",
+        "it": "Distruggi il Colosso di Ferro che sorveglia il valico.",
+        "pl": "Zniszcz Żelaznego Kolosa strzegącego przełęczy.",
+        "tr": "Geçidi koruyan Demir Dev'i yok et.",
+        "zh": "摧毁守卫山口的钢铁巨像。",
+        "ja": "峠を守る鋼鉄の巨像を破壊する。",
+        "ko": "고개를 지키는 강철 거상을 파괴하라.",
+        "ar": "دمّر العملاق الحديدي الذي يحرس الممر."
       },
       "type": "main",
       "level_req": 18,
@@ -207,7 +423,19 @@
           "amount": 1,
           "description": {
             "en": "Defeat the Iron Colossus",
-            "ru": "Победить Железного Колосса"
+            "ru": "Победить Железного Колосса",
+            "kk": "Темір алыпты жеңу",
+            "de": "Den Eisernen Koloss besiegen",
+            "fr": "Vaincre le Colosse de fer",
+            "es": "Derrotar al Coloso de Hierro",
+            "pt": "Derrotar o Colosso de Ferro",
+            "it": "Sconfiggere il Colosso di Ferro",
+            "pl": "Pokonaj Żelaznego Kolosa",
+            "tr": "Demir Dev'i yen",
+            "zh": "击败钢铁巨像",
+            "ja": "鋼鉄の巨像を倒す",
+            "ko": "강철 거상 처치",
+            "ar": "اهزم العملاق الحديدي"
           }
         }
       ],
@@ -227,11 +455,35 @@
     "q_castle": {
       "name": {
         "en": "The Throne of Ash",
-        "ru": "Трон пепла"
+        "ru": "Трон пепла",
+        "kk": "Күл тағы",
+        "de": "Der Thron aus Asche",
+        "fr": "Le Trône de cendres",
+        "es": "El trono de ceniza",
+        "pt": "O trono de cinzas",
+        "it": "Il trono di cenere",
+        "pl": "Tron z popiołu",
+        "tr": "Külden taht",
+        "zh": "灰烬王座",
+        "ja": "灰の玉座",
+        "ko": "잿빛 왕좌",
+        "ar": "عرش الرماد"
       },
       "description": {
         "en": "Enter the Black Castle and speak with the Oracle.",
-        "ru": "Войдите в Чёрный Замок и поговорите с Оракулом."
+        "ru": "Войдите в Чёрный Замок и поговорите с Оракулом.",
+        "kk": "Қара қамалға кіріп, Әулиемен сөйлесіңіз.",
+        "de": "Betritt die Schwarze Burg und sprich mit dem Orakel.",
+        "fr": "Entrez dans le Château Noir et parlez à l'Oracle.",
+        "es": "Entra en el Castillo Negro y habla con el Oráculo.",
+        "pt": "Entre no Castelo Negro e fale com o Oráculo.",
+        "it": "Entra nel Castello Nero e parla con l'Oracolo.",
+        "pl": "Wejdź do Czarnego Zamku i porozmawiaj z Wyrocznią.",
+        "tr": "Kara Kale'ye gir ve Kâhin ile konuş.",
+        "zh": "进入黑色城堡，与神谕者交谈。",
+        "ja": "黒の城に入り、神託者と話す。",
+        "ko": "검은 성에 들어가 신탁자와 대화하라.",
+        "ar": "ادخل القلعة السوداء وتحدّث إلى العرّافة."
       },
       "type": "main",
       "level_req": 22,
@@ -243,7 +495,19 @@
           "amount": 1,
           "description": {
             "en": "Reach the Black Castle",
-            "ru": "Добраться до Чёрного Замка"
+            "ru": "Добраться до Чёрного Замка",
+            "kk": "Қара қамалға жету",
+            "de": "Die Schwarze Burg erreichen",
+            "fr": "Atteindre le Château Noir",
+            "es": "Llegar al Castillo Negro",
+            "pt": "Chegar ao Castelo Negro",
+            "it": "Raggiungere il Castello Nero",
+            "pl": "Dotrzyj do Czarnego Zamku",
+            "tr": "Kara Kale'ye ulaş",
+            "zh": "抵达黑色城堡",
+            "ja": "黒の城に到着する",
+            "ko": "검은 성에 도착하기",
+            "ar": "اصل إلى القلعة السوداء"
           }
         },
         {
@@ -253,7 +517,19 @@
           "amount": 1,
           "description": {
             "en": "Speak with the Oracle",
-            "ru": "Поговорить с Оракулом"
+            "ru": "Поговорить с Оракулом",
+            "kk": "Әулиемен сөйлесу",
+            "de": "Mit dem Orakel sprechen",
+            "fr": "Parler à l'Oracle",
+            "es": "Hablar con el Oráculo",
+            "pt": "Falar com o Oráculo",
+            "it": "Parlare con l'Oracolo",
+            "pl": "Porozmawiaj z Wyrocznią",
+            "tr": "Kâhin ile konuş",
+            "zh": "与神谕者交谈",
+            "ja": "神託者と話す",
+            "ko": "신탁자와 대화하기",
+            "ar": "تحدّث إلى العرّافة"
           }
         }
       ],
@@ -273,11 +549,35 @@
     "q_ashron": {
       "name": {
         "en": "The Ashen King",
-        "ru": "Пепельный Король"
+        "ru": "Пепельный Король",
+        "kk": "Күл патшасы",
+        "de": "Der Aschenkönig",
+        "fr": "Le Roi des Cendres",
+        "es": "El Rey de Ceniza",
+        "pt": "O Rei das Cinzas",
+        "it": "Il Re di Cenere",
+        "pl": "Popielny Król",
+        "tr": "Kül Kralı",
+        "zh": "灰烬之王",
+        "ja": "灰の王",
+        "ko": "잿빛 왕",
+        "ar": "ملك الرماد"
       },
       "description": {
         "en": "Defeat Ashron and end this cycle.",
-        "ru": "Победите Ашрона и завершите этот цикл."
+        "ru": "Победите Ашрона и завершите этот цикл.",
+        "kk": "Ашронды жеңіп, осы циклді аяқтаңыз.",
+        "de": "Besiege Ashron und beende diesen Zyklus.",
+        "fr": "Vainquez Ashron et mettez fin à ce cycle.",
+        "es": "Derrota a Ashron y pon fin a este ciclo.",
+        "pt": "Derrote Ashron e encerre este ciclo.",
+        "it": "Sconfiggi Ashron e poni fine a questo ciclo.",
+        "pl": "Pokonaj Ashrona i zakończ ten cykl.",
+        "tr": "Ashron'u yen ve bu döngüyü bitir.",
+        "zh": "击败阿什隆，结束这次轮回。",
+        "ja": "アシュロンを倒し、この円環を終わらせる。",
+        "ko": "아쉬론을 쓰러뜨리고 이번 순환을 끝내라.",
+        "ar": "اهزم آشرون وأنهِ هذه الدورة."
       },
       "type": "main",
       "level_req": 26,
@@ -289,7 +589,19 @@
           "amount": 1,
           "description": {
             "en": "Defeat Ashron",
-            "ru": "Победить Ашрона"
+            "ru": "Победить Ашрона",
+            "kk": "Ашронды жеңу",
+            "de": "Ashron besiegen",
+            "fr": "Vaincre Ashron",
+            "es": "Derrotar a Ashron",
+            "pt": "Derrotar Ashron",
+            "it": "Sconfiggere Ashron",
+            "pl": "Pokonaj Ashrona",
+            "tr": "Ashron'u yen",
+            "zh": "击败阿什隆",
+            "ja": "アシュロンを倒す",
+            "ko": "아쉬론 처치",
+            "ar": "اهزم آشرون"
           }
         }
       ],
@@ -307,11 +619,35 @@
     "q_wolves": {
       "name": {
         "en": "Wolf Pack",
-        "ru": "Волчья стая"
+        "ru": "Волчья стая",
+        "kk": "Қасқыр үйірі",
+        "de": "Wolfsrudel",
+        "fr": "La meute",
+        "es": "La manada",
+        "pt": "A matilha",
+        "it": "Il branco",
+        "pl": "Wilcze stado",
+        "tr": "Kurt sürüsü",
+        "zh": "狼群",
+        "ja": "狼の群れ",
+        "ko": "늑대 무리",
+        "ar": "قطيع الذئاب"
       },
       "description": {
         "en": "Hunters keep vanishing on the forest road. Thin out the wolves.",
-        "ru": "На лесной дороге пропадают охотники. Проредите волчью стаю."
+        "ru": "На лесной дороге пропадают охотники. Проредите волчью стаю.",
+        "kk": "Орман жолында аңшылар жоғалып жатыр. Қасқырлардың санын азайтыңыз.",
+        "de": "Auf der Waldstraße verschwinden immer wieder Jäger. Dünne die Wölfe aus.",
+        "fr": "Des chasseurs disparaissent sans cesse sur la route de la forêt. Éclaircissez les rangs des loups.",
+        "es": "Los cazadores siguen desapareciendo en el camino del bosque. Reduce la manada de lobos.",
+        "pt": "Caçadores continuam sumindo na estrada da floresta. Reduza a matilha de lobos.",
+        "it": "I cacciatori continuano a sparire sulla strada della foresta. Sfoltisci i lupi.",
+        "pl": "Na leśnej drodze wciąż znikają łowcy. Przetrzebij wilki.",
+        "tr": "Orman yolunda avcılar kaybolmaya devam ediyor. Kurtların sayısını azalt.",
+        "zh": "猎人们不断在森林道路上失踪。削减狼群的数量。",
+        "ja": "森の街道で狩人が次々と姿を消している。狼の数を減らせ。",
+        "ko": "숲길에서 사냥꾼들이 계속 사라지고 있다. 늑대의 수를 줄여라.",
+        "ar": "لا يزال الصيادون يختفون على طريق الغابة. قلّل أعداد الذئاب."
       },
       "type": "side",
       "level_req": 2,
@@ -323,7 +659,19 @@
           "amount": 8,
           "description": {
             "en": "Kill ash wolves",
-            "ru": "Убить пепельных волков"
+            "ru": "Убить пепельных волков",
+            "kk": "Күлді қасқырларды өлтіру",
+            "de": "Aschewölfe töten",
+            "fr": "Tuer des loups cendrés",
+            "es": "Matar lobos de ceniza",
+            "pt": "Matar lobos das cinzas",
+            "it": "Uccidere lupi di cenere",
+            "pl": "Zabij popielne wilki",
+            "tr": "Kül kurtlarını öldür",
+            "zh": "击杀灰烬狼",
+            "ja": "灰狼を倒す",
+            "ko": "잿빛 늑대 처치",
+            "ar": "اقتل ذئاب الرماد"
           }
         }
       ],
@@ -341,11 +689,35 @@
     "q_lira": {
       "name": {
         "en": "Lira's Brother",
-        "ru": "Брат Лиры"
+        "ru": "Брат Лиры",
+        "kk": "Лираның ағасы",
+        "de": "Liras Bruder",
+        "fr": "Le frère de Lira",
+        "es": "El hermano de Lira",
+        "pt": "O irmão de Lira",
+        "it": "Il fratello di Lira",
+        "pl": "Brat Liry",
+        "tr": "Lira'nın kardeşi",
+        "zh": "莉拉的哥哥",
+        "ja": "リラの兄",
+        "ko": "리라의 오빠",
+        "ar": "شقيق ليرا"
       },
       "description": {
         "en": "Find out what the Cult of the Deep did to Lira's brother.",
-        "ru": "Узнайте, что Культ Глубины сделал с братом Лиры."
+        "ru": "Узнайте, что Культ Глубины сделал с братом Лиры.",
+        "kk": "Тереңдік культі Лираның ағасына не істегенін біліңіз.",
+        "de": "Finde heraus, was der Kult der Tiefe Liras Bruder angetan hat.",
+        "fr": "Découvrez ce que le Culte des Profondeurs a fait au frère de Lira.",
+        "es": "Descubre qué le hizo el Culto de lo Profundo al hermano de Lira.",
+        "pt": "Descubra o que o Culto das Profundezas fez com o irmão de Lira.",
+        "it": "Scopri cosa il Culto dell'Abisso ha fatto al fratello di Lira.",
+        "pl": "Dowiedz się, co Kult Głębin zrobił z bratem Liry.",
+        "tr": "Derinlik Tarikatı'nın Lira'nın kardeşine ne yaptığını öğren.",
+        "zh": "查明深渊教团对莉拉的哥哥做了什么。",
+        "ja": "深淵の教団がリラの兄に何をしたのか突き止める。",
+        "ko": "심연의 교단이 리라의 오빠에게 무슨 짓을 했는지 알아내라.",
+        "ar": "اكتشف ما فعلته طائفة الأعماق بشقيق ليرا."
       },
       "type": "side",
       "level_req": 5,
@@ -357,7 +729,19 @@
           "amount": 8,
           "description": {
             "en": "Defeat cultists of the Deep",
-            "ru": "Победить культистов Глубины"
+            "ru": "Победить культистов Глубины",
+            "kk": "Тереңдік культистерін жеңу",
+            "de": "Kultisten der Tiefe besiegen",
+            "fr": "Vaincre des cultistes des Profondeurs",
+            "es": "Derrotar cultistas de lo Profundo",
+            "pt": "Derrotar cultistas das Profundezas",
+            "it": "Sconfiggere cultisti dell'Abisso",
+            "pl": "Pokonaj kultystów Głębin",
+            "tr": "Derinlik tarikatçılarını yen",
+            "zh": "击败深渊教徒",
+            "ja": "深淵の教団員を倒す",
+            "ko": "심연의 교단원 처치",
+            "ar": "اهزم أتباع طائفة الأعماق"
           }
         },
         {
@@ -367,7 +751,19 @@
           "amount": 1,
           "description": {
             "en": "Return to Lira",
-            "ru": "Вернуться к Лире"
+            "ru": "Вернуться к Лире",
+            "kk": "Лираға оралу",
+            "de": "Zu Lira zurückkehren",
+            "fr": "Retourner auprès de Lira",
+            "es": "Volver con Lira",
+            "pt": "Voltar até Lira",
+            "it": "Tornare da Lira",
+            "pl": "Wróć do Liry",
+            "tr": "Lira'ya dön",
+            "zh": "回到莉拉身边",
+            "ja": "リラのもとへ戻る",
+            "ko": "리라에게 돌아가기",
+            "ar": "عُد إلى ليرا"
           }
         }
       ],
@@ -390,11 +786,35 @@
     "q_cult": {
       "name": {
         "en": "Roots of the Deep",
-        "ru": "Корни Глубины"
+        "ru": "Корни Глубины",
+        "kk": "Тереңдіктің тамыры",
+        "de": "Wurzeln der Tiefe",
+        "fr": "Racines des Profondeurs",
+        "es": "Raíces de lo Profundo",
+        "pt": "Raízes das Profundezas",
+        "it": "Radici dell'Abisso",
+        "pl": "Korzenie Głębin",
+        "tr": "Derinliğin kökleri",
+        "zh": "深渊之根",
+        "ja": "深淵の根",
+        "ko": "심연의 뿌리",
+        "ar": "جذور الأعماق"
       },
       "description": {
         "en": "Wipe out the Cult of the Deep wherever it hides.",
-        "ru": "Искорените Культ Глубины, где бы он ни прятался."
+        "ru": "Искорените Культ Глубины, где бы он ни прятался.",
+        "kk": "Тереңдік культін қай жерде жасырынса да жойыңыз.",
+        "de": "Lösche den Kult der Tiefe aus, wo immer er sich versteckt.",
+        "fr": "Anéantissez le Culte des Profondeurs partout où il se cache.",
+        "es": "Erradica el Culto de lo Profundo dondequiera que se oculte.",
+        "pt": "Extermine o Culto das Profundezas onde quer que ele se esconda.",
+        "it": "Stermina il Culto dell'Abisso ovunque si nasconda.",
+        "pl": "Wytęp Kult Głębin, gdziekolwiek się ukrywa.",
+        "tr": "Derinlik Tarikatı'nı saklandığı her yerde yok et.",
+        "zh": "无论深渊教团藏在哪里，都要将其铲除。",
+        "ja": "深淵の教団をどこに潜んでいようと根絶やしにする。",
+        "ko": "심연의 교단이 어디에 숨어 있든 뿌리 뽑아라.",
+        "ar": "اجتثّ طائفة الأعماق أينما اختبأت."
       },
       "type": "side",
       "level_req": 14,
@@ -406,7 +826,19 @@
           "amount": 25,
           "description": {
             "en": "Defeat cultists of the Deep",
-            "ru": "Победить культистов Глубины"
+            "ru": "Победить культистов Глубины",
+            "kk": "Тереңдік культистерін жеңу",
+            "de": "Kultisten der Tiefe besiegen",
+            "fr": "Vaincre des cultistes des Profondeurs",
+            "es": "Derrotar cultistas de lo Profundo",
+            "pt": "Derrotar cultistas das Profundezas",
+            "it": "Sconfiggere cultisti dell'Abisso",
+            "pl": "Pokonaj kultystów Głębin",
+            "tr": "Derinlik tarikatçılarını yen",
+            "zh": "击败深渊教徒",
+            "ja": "深淵の教団員を倒す",
+            "ko": "심연의 교단원 처치",
+            "ar": "اهزم أتباع طائفة الأعماق"
           }
         }
       ],
@@ -428,11 +860,35 @@
     "q_bones": {
       "name": {
         "en": "Restless Dead",
-        "ru": "Неупокоенные"
+        "ru": "Неупокоенные",
+        "kk": "Тыным таппаған өлілер",
+        "de": "Ruhelose Tote",
+        "fr": "Morts sans repos",
+        "es": "Muertos sin descanso",
+        "pt": "Mortos inquietos",
+        "it": "Morti senza pace",
+        "pl": "Niespokojni zmarli",
+        "tr": "Huzursuz ölüler",
+        "zh": "不安的亡者",
+        "ja": "眠れぬ死者",
+        "ko": "잠들지 못한 망자",
+        "ar": "موتى بلا راحة"
       },
       "description": {
         "en": "The drowned dead rise from the water. Put them to rest.",
-        "ru": "Утопленники поднимаются из воды. Упокойте их."
+        "ru": "Утопленники поднимаются из воды. Упокойте их.",
+        "kk": "Суға батқан өлілер судан көтерілуде. Оларға тыныштық беріңіз.",
+        "de": "Die ertrunkenen Toten steigen aus dem Wasser. Gib ihnen Frieden.",
+        "fr": "Les noyés se relèvent des eaux. Offrez-leur le repos.",
+        "es": "Los ahogados se alzan del agua. Dales descanso.",
+        "pt": "Os afogados se erguem da água. Dê-lhes descanso.",
+        "it": "Gli annegati risorgono dall'acqua. Dona loro la pace.",
+        "pl": "Utopieni powstają z wody. Daj im spokój.",
+        "tr": "Boğulmuş ölüler sudan yükseliyor. Onlara huzur ver.",
+        "zh": "溺亡者从水中爬起。让它们安息。",
+        "ja": "溺れた死者たちが水から這い上がる。安らかに眠らせてやれ。",
+        "ko": "익사한 망자들이 물에서 일어난다. 그들에게 안식을 주어라.",
+        "ar": "الغرقى ينهضون من الماء. امنحهم الراحة."
       },
       "type": "side",
       "level_req": 6,
@@ -444,7 +900,19 @@
           "amount": 10,
           "description": {
             "en": "Destroy drowned skeletons",
-            "ru": "Уничтожить утопленных скелетов"
+            "ru": "Уничтожить утопленных скелетов",
+            "kk": "Суға батқан қаңқаларды жою",
+            "de": "Ertrunkene Skelette zerstören",
+            "fr": "Détruire des squelettes noyés",
+            "es": "Destruir esqueletos ahogados",
+            "pt": "Destruir esqueletos afogados",
+            "it": "Distruggere scheletri annegati",
+            "pl": "Zniszcz utopione szkielety",
+            "tr": "Boğulmuş iskeletleri yok et",
+            "zh": "摧毁溺亡骷髅",
+            "ja": "溺れた骸骨を破壊する",
+            "ko": "익사한 해골 파괴",
+            "ar": "دمّر الهياكل العظمية الغريقة"
           }
         }
       ],
@@ -462,11 +930,35 @@
     "q_scorpions": {
       "name": {
         "en": "Desert Stingers",
-        "ru": "Жала пустыни"
+        "ru": "Жала пустыни",
+        "kk": "Шөл инелері",
+        "de": "Wüstenstachel",
+        "fr": "Dards du désert",
+        "es": "Aguijones del desierto",
+        "pt": "Ferrões do deserto",
+        "it": "Pungiglioni del deserto",
+        "pl": "Pustynne żądła",
+        "tr": "Çölün iğneleri",
+        "zh": "沙漠毒刺",
+        "ja": "砂漠の毒針",
+        "ko": "사막의 독침",
+        "ar": "لدغات الصحراء"
       },
       "description": {
         "en": "Caravans are being lost to scorpions.",
-        "ru": "Караваны гибнут от скорпионов."
+        "ru": "Караваны гибнут от скорпионов.",
+        "kk": "Керуендер шаяндардың кесірінен жоғалып жатыр.",
+        "de": "Karawanen gehen an die Skorpione verloren.",
+        "fr": "Des caravanes disparaissent à cause des scorpions.",
+        "es": "Las caravanas se pierden por culpa de los escorpiones.",
+        "pt": "Caravanas estão sendo perdidas para os escorpiões.",
+        "it": "Le carovane vengono perse a causa degli scorpioni.",
+        "pl": "Karawany giną przez skorpiony.",
+        "tr": "Kervanlar akreplere kurban gidiyor.",
+        "zh": "商队接连葬身于蝎群。",
+        "ja": "隊商がサソリに襲われ消えている。",
+        "ko": "대상들이 전갈 때문에 사라지고 있다.",
+        "ar": "القوافل تضيع بسبب العقارب."
       },
       "type": "side",
       "level_req": 12,
@@ -478,7 +970,19 @@
           "amount": 10,
           "description": {
             "en": "Kill dune scorpions",
-            "ru": "Убить дюнных скорпионов"
+            "ru": "Убить дюнных скорпионов",
+            "kk": "Құм шаяндарын өлтіру",
+            "de": "Dünenskorpione töten",
+            "fr": "Tuer des scorpions des dunes",
+            "es": "Matar escorpiones de las dunas",
+            "pt": "Matar escorpiões das dunas",
+            "it": "Uccidere scorpioni delle dune",
+            "pl": "Zabij skorpiony wydm",
+            "tr": "Kum akreplerini öldür",
+            "zh": "击杀沙丘蝎",
+            "ja": "砂丘サソリを倒す",
+            "ko": "모래언덕 전갈 처치",
+            "ar": "اقتل عقارب الكثبان"
           }
         }
       ],
@@ -496,11 +1000,35 @@
     "q_golems": {
       "name": {
         "en": "Cold Forges",
-        "ru": "Холодные кузни"
+        "ru": "Холодные кузни",
+        "kk": "Суық ұсталар",
+        "de": "Kalte Schmieden",
+        "fr": "Forges froides",
+        "es": "Forjas frías",
+        "pt": "Forjas frias",
+        "it": "Fucine fredde",
+        "pl": "Zimne kuźnie",
+        "tr": "Soğuk demirhaneler",
+        "zh": "冷却的熔炉",
+        "ja": "冷えた鍛冶場",
+        "ko": "식어 버린 대장간",
+        "ar": "مسابك باردة"
       },
       "description": {
         "en": "Shut down the forge golems in the Iron Peaks.",
-        "ru": "Остановите кузнечных големов в Железных Пиках."
+        "ru": "Остановите кузнечных големов в Железных Пиках.",
+        "kk": "Темір шыңдардағы ұста големдерін тоқтатыңыз.",
+        "de": "Lege die Schmiedegolems in den Eisengipfeln still.",
+        "fr": "Mettez hors d'état les golems de forge des Pics de Fer.",
+        "es": "Detén a los gólems de forja de los Picos de Hierro.",
+        "pt": "Desative os golens da forja nos Picos de Ferro.",
+        "it": "Disattiva i golem di fucina nei Picchi di Ferro.",
+        "pl": "Unieszkodliw golemy kuźni na Żelaznych Szczytach.",
+        "tr": "Demir Zirveler'deki demirhane golemlerini durdur.",
+        "zh": "让钢铁群峰的熔炉魔像停止运转。",
+        "ja": "鉄の峰の鍛冶場のゴーレムを停止させる。",
+        "ko": "강철 봉우리의 대장간 골렘을 멈춰라.",
+        "ar": "أوقف غولمات المسبك في القمم الحديدية."
       },
       "type": "side",
       "level_req": 18,
@@ -512,7 +1040,19 @@
           "amount": 8,
           "description": {
             "en": "Destroy forge golems",
-            "ru": "Уничтожить кузнечных големов"
+            "ru": "Уничтожить кузнечных големов",
+            "kk": "Ұста големдерін жою",
+            "de": "Schmiedegolems zerstören",
+            "fr": "Détruire des golems de forge",
+            "es": "Destruir gólems de forja",
+            "pt": "Destruir golens da forja",
+            "it": "Distruggere golem di fucina",
+            "pl": "Zniszcz golemy kuźni",
+            "tr": "Demirhane golemlerini yok et",
+            "zh": "摧毁熔炉魔像",
+            "ja": "鍛冶場のゴーレムを破壊する",
+            "ko": "대장간 골렘 파괴",
+            "ar": "دمّر غولمات المسبك"
           }
         }
       ],
@@ -530,11 +1070,35 @@
     "q_level10": {
       "name": {
         "en": "Hunter's Rank",
-        "ru": "Ранг охотника"
+        "ru": "Ранг охотника",
+        "kk": "Аңшы дәрежесі",
+        "de": "Rang des Jägers",
+        "fr": "Rang de chasseur",
+        "es": "Rango de cazador",
+        "pt": "Patente de caçador",
+        "it": "Grado di cacciatore",
+        "pl": "Ranga łowcy",
+        "tr": "Avcı rütbesi",
+        "zh": "猎人位阶",
+        "ja": "狩人の位",
+        "ko": "사냥꾼의 등급",
+        "ar": "رتبة الصياد"
       },
       "description": {
         "en": "Prove your strength: reach level 10.",
-        "ru": "Докажите силу: достигните 10 уровня."
+        "ru": "Докажите силу: достигните 10 уровня.",
+        "kk": "Күшіңізді дәлелдеңіз: 10-деңгейге жетіңіз.",
+        "de": "Beweise deine Stärke: Erreiche Stufe 10.",
+        "fr": "Prouvez votre force : atteignez le niveau 10.",
+        "es": "Demuestra tu fuerza: alcanza el nivel 10.",
+        "pt": "Prove sua força: alcance o nível 10.",
+        "it": "Dimostra la tua forza: raggiungi il livello 10.",
+        "pl": "Udowodnij swoją siłę: osiągnij poziom 10.",
+        "tr": "Gücünü kanıtla: 10. seviyeye ulaş.",
+        "zh": "证明你的实力：达到 10 级。",
+        "ja": "力を示せ：レベル 10 に到達する。",
+        "ko": "힘을 증명하라: 레벨 10에 도달하라.",
+        "ar": "أثبت قوتك: بلّغ المستوى 10."
       },
       "type": "side",
       "level_req": 1,
@@ -546,7 +1110,19 @@
           "amount": 1,
           "description": {
             "en": "Reach level 10",
-            "ru": "Достичь 10 уровня"
+            "ru": "Достичь 10 уровня",
+            "kk": "10-деңгейге жету",
+            "de": "Stufe 10 erreichen",
+            "fr": "Atteindre le niveau 10",
+            "es": "Alcanzar el nivel 10",
+            "pt": "Alcançar o nível 10",
+            "it": "Raggiungere il livello 10",
+            "pl": "Osiągnij poziom 10",
+            "tr": "10. seviyeye ulaş",
+            "zh": "达到 10 级",
+            "ja": "レベル 10 に到達する",
+            "ko": "레벨 10 달성",
+            "ar": "بلّغ المستوى 10"
           }
         }
       ],
@@ -564,11 +1140,35 @@
     "q_tower": {
       "name": {
         "en": "Tower of Trials",
-        "ru": "Башня Испытаний"
+        "ru": "Башня Испытаний",
+        "kk": "Сынақтар мұнарасы",
+        "de": "Turm der Prüfungen",
+        "fr": "Tour des Épreuves",
+        "es": "Torre de las Pruebas",
+        "pt": "Torre das Provações",
+        "it": "Torre delle Prove",
+        "pl": "Wieża Prób",
+        "tr": "Sınavlar Kulesi",
+        "zh": "试炼之塔",
+        "ja": "試練の塔",
+        "ko": "시련의 탑",
+        "ar": "برج الاختبارات"
       },
       "description": {
         "en": "Climb five floors of the Tower of Trials.",
-        "ru": "Поднимитесь на пять этажей Башни Испытаний."
+        "ru": "Поднимитесь на пять этажей Башни Испытаний.",
+        "kk": "Сынақтар мұнарасының бес қабатына көтеріліңіз.",
+        "de": "Erklimme fünf Ebenen des Turms der Prüfungen.",
+        "fr": "Gravissez cinq étages de la Tour des Épreuves.",
+        "es": "Asciende cinco pisos de la Torre de las Pruebas.",
+        "pt": "Suba cinco andares da Torre das Provações.",
+        "it": "Scala cinque piani della Torre delle Prove.",
+        "pl": "Wespnij się na pięć pięter Wieży Prób.",
+        "tr": "Sınavlar Kulesi'nin beş katını tırman.",
+        "zh": "攀登试炼之塔的五层。",
+        "ja": "試練の塔を五階まで登る。",
+        "ko": "시련의 탑을 5층까지 올라라.",
+        "ar": "اصعد خمسة طوابق في برج الاختبارات."
       },
       "type": "side",
       "level_req": 3,
@@ -580,7 +1180,19 @@
           "amount": 1,
           "description": {
             "en": "Clear floor 5 of the Tower",
-            "ru": "Пройти 5-й этаж Башни"
+            "ru": "Пройти 5-й этаж Башни",
+            "kk": "Мұнараның 5-қабатын өту",
+            "de": "Ebene 5 des Turms schaffen",
+            "fr": "Terminer l'étage 5 de la Tour",
+            "es": "Superar el piso 5 de la Torre",
+            "pt": "Concluir o andar 5 da Torre",
+            "it": "Superare il piano 5 della Torre",
+            "pl": "Ukończ 5. piętro Wieży",
+            "tr": "Kulenin 5. katını temizle",
+            "zh": "通关塔的第 5 层",
+            "ja": "塔の 5 階を突破する",
+            "ko": "탑 5층 돌파",
+            "ar": "اجتز الطابق 5 من البرج"
           }
         }
       ],

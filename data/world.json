@@ -4,7 +4,19 @@
       "id": "ashen_capital",
       "name": {
         "en": "Ashen Capital",
-        "ru": "Пепельная Столица"
+        "ru": "Пепельная Столица",
+        "kk": "Күлді астана",
+        "de": "Aschenhauptstadt",
+        "fr": "Capitale des Cendres",
+        "es": "Capital de Ceniza",
+        "pt": "Capital das Cinzas",
+        "it": "Capitale di Cenere",
+        "pl": "Popielna Stolica",
+        "tr": "Kül Başkenti",
+        "zh": "灰烬王都",
+        "ja": "灰の王都",
+        "ko": "잿빛 왕도",
+        "ar": "عاصمة الرماد"
       },
       "type": "city",
       "biome": "urban",
@@ -21,7 +33,19 @@
       "enemies": [],
       "description": {
         "en": "The last free city under the eclipsed sun. Hunters gather here before every expedition.",
-        "ru": "Последний свободный город под затмённым солнцем. Здесь охотники собираются перед каждой вылазкой."
+        "ru": "Последний свободный город под затмённым солнцем. Здесь охотники собираются перед каждой вылазкой.",
+        "kk": "Тұтылған күн астындағы соңғы еркін қала. Аңшылар әр жорық алдында осында жиналады.",
+        "de": "Die letzte freie Stadt unter der verfinsterten Sonne. Hier sammeln sich die Jäger vor jeder Expedition.",
+        "fr": "La dernière cité libre sous le soleil éclipsé. Les chasseurs s'y rassemblent avant chaque expédition.",
+        "es": "La última ciudad libre bajo el sol eclipsado. Los cazadores se reúnen aquí antes de cada expedición.",
+        "pt": "A última cidade livre sob o sol eclipsado. Os caçadores se reúnem aqui antes de cada expedição.",
+        "it": "L'ultima città libera sotto il sole eclissato. I cacciatori si radunano qui prima di ogni spedizione.",
+        "pl": "Ostatnie wolne miasto pod zaćmionym słońcem. Łowcy zbierają się tu przed każdą wyprawą.",
+        "tr": "Tutulmuş güneşin altındaki son özgür şehir. Avcılar her seferden önce burada toplanır.",
+        "zh": "日蚀之下最后的自由之城。猎人们在每次远征前都会在此集结。",
+        "ja": "蝕まれた太陽の下に残る最後の自由都市。狩人たちは遠征のたびにここへ集う。",
+        "ko": "일식에 가려진 태양 아래 마지막 자유 도시. 사냥꾼들은 원정에 나서기 전마다 이곳에 모인다.",
+        "ar": "آخر مدينة حرة تحت الشمس المنكسفة. يجتمع الصيادون هنا قبل كل رحلة."
       },
       "npcs": [
         {
@@ -64,7 +88,19 @@
       "id": "ashen_forest",
       "name": {
         "en": "Ashen Forest",
-        "ru": "Пепельный Лес"
+        "ru": "Пепельный Лес",
+        "kk": "Күлді орман",
+        "de": "Aschenwald",
+        "fr": "Forêt des Cendres",
+        "es": "Bosque de Ceniza",
+        "pt": "Floresta das Cinzas",
+        "it": "Foresta di Cenere",
+        "pl": "Popielny Las",
+        "tr": "Kül Ormanı",
+        "zh": "灰烬森林",
+        "ja": "灰の森",
+        "ko": "잿빛 숲",
+        "ar": "غابة الرماد"
       },
       "type": "forest",
       "biome": "forest",
@@ -84,7 +120,19 @@
       ],
       "description": {
         "en": "Grey trees that never grow leaves. Goblin packs hunt the roads.",
-        "ru": "Серые деревья без листвы. По дорогам рыщут стаи гоблинов."
+        "ru": "Серые деревья без листвы. По дорогам рыщут стаи гоблинов.",
+        "kk": "Ешқашан жапырақ жаймайтын сұр ағаштар. Жолдарда гоблин топтары аң аулайды.",
+        "de": "Graue Bäume, die nie Blätter tragen. Goblinrudel jagen auf den Straßen.",
+        "fr": "Des arbres gris qui ne portent jamais de feuilles. Des meutes de gobelins chassent sur les routes.",
+        "es": "Árboles grises que nunca dan hojas. Manadas de goblins acechan en los caminos.",
+        "pt": "Árvores cinzentas que nunca dão folhas. Bandos de goblins caçam nas estradas.",
+        "it": "Alberi grigi che non mettono mai foglie. Branchi di goblin cacciano lungo le strade.",
+        "pl": "Szare drzewa, które nigdy nie wypuszczają liści. Na drogach polują stada goblinów.",
+        "tr": "Hiç yaprak açmayan gri ağaçlar. Goblin sürüleri yollarda avlanır.",
+        "zh": "永不生叶的灰色树木。哥布林群在道路上狩猎。",
+        "ja": "決して葉をつけない灰色の木々。街道ではゴブリンの群れが獲物を狙う。",
+        "ko": "결코 잎을 틔우지 않는 회색 나무들. 길에서는 고블린 무리가 사냥감을 노린다.",
+        "ar": "أشجار رمادية لا تورق أبدًا. قطعان الغيلان تصطاد على الطرقات."
       },
       "npcs": [
         {
@@ -104,7 +152,19 @@
       "id": "sunken_ruins",
       "name": {
         "en": "Sunken Ruins",
-        "ru": "Тонущие Руины"
+        "ru": "Тонущие Руины",
+        "kk": "Суға батқан қирандылар",
+        "de": "Versunkene Ruinen",
+        "fr": "Ruines Englouties",
+        "es": "Ruinas Sumergidas",
+        "pt": "Ruínas Submersas",
+        "it": "Rovine Sommerse",
+        "pl": "Zatopione Ruiny",
+        "tr": "Batık Harabeler",
+        "zh": "沉没遗迹",
+        "ja": "沈んだ遺跡",
+        "ko": "가라앉은 폐허",
+        "ar": "الأطلال الغارقة"
       },
       "type": "dungeon",
       "biome": "ruins",
@@ -123,7 +183,19 @@
       ],
       "description": {
         "en": "A drowned city of the First Age. Something still guards its vault.",
-        "ru": "Затопленный город Первой Эпохи. Что-то всё ещё стережёт его хранилище."
+        "ru": "Затопленный город Первой Эпохи. Что-то всё ещё стережёт его хранилище.",
+        "kk": "Бірінші дәуірдің суға батқан қаласы. Оның қоймасын әлдене әлі күзетіп тұр.",
+        "de": "Eine ertrunkene Stadt aus dem Ersten Zeitalter. Etwas bewacht noch immer ihr Gewölbe.",
+        "fr": "Une cité noyée du Premier Âge. Quelque chose garde encore sa crypte.",
+        "es": "Una ciudad ahogada de la Primera Era. Algo aún custodia su cámara.",
+        "pt": "Uma cidade afogada da Primeira Era. Algo ainda guarda sua câmara.",
+        "it": "Una città annegata della Prima Era. Qualcosa custodisce ancora la sua cripta.",
+        "pl": "Utopione miasto Pierwszej Ery. Coś wciąż strzeże jego krypty.",
+        "tr": "İlk Çağ'dan kalma, sulara gömülmüş bir şehir. Bir şey hâlâ mahzenini koruyor.",
+        "zh": "第一纪元的淹没之城。仍有某物守护着它的宝库。",
+        "ja": "第一紀に沈んだ都。今なお何者かがその宝物庫を守っている。",
+        "ko": "제1시대에 물에 잠긴 도시. 무언가가 아직도 그 보물고를 지키고 있다.",
+        "ar": "مدينة غارقة من العصر الأول. شيء ما لا يزال يحرس قبوها."
       },
       "npcs": [
         {
@@ -150,7 +222,19 @@
       "id": "scar_desert",
       "name": {
         "en": "Scar Desert",
-        "ru": "Пустыня Шрама"
+        "ru": "Пустыня Шрама",
+        "kk": "Тыртық шөлі",
+        "de": "Narbenwüste",
+        "fr": "Désert de la Cicatrice",
+        "es": "Desierto de la Cicatriz",
+        "pt": "Deserto da Cicatriz",
+        "it": "Deserto della Cicatrice",
+        "pl": "Pustynia Blizny",
+        "tr": "Yara Çölü",
+        "zh": "伤痕沙漠",
+        "ja": "傷痕の砂漠",
+        "ko": "상흔의 사막",
+        "ar": "صحراء الندبة"
       },
       "type": "desert",
       "biome": "desert",
@@ -170,7 +254,19 @@
       ],
       "description": {
         "en": "A wound left by the fall of the old sun. The Cult of the Deep hides among the dunes.",
-        "ru": "Рана, оставленная падением старого солнца. Среди дюн прячется Культ Глубины."
+        "ru": "Рана, оставленная падением старого солнца. Среди дюн прячется Культ Глубины.",
+        "kk": "Ескі күннің құлауынан қалған жара. Тереңдік культі құм төбелердің арасында жасырынады.",
+        "de": "Eine Wunde, die der Fall der alten Sonne hinterließ. Der Kult der Tiefe versteckt sich zwischen den Dünen.",
+        "fr": "Une plaie laissée par la chute de l'ancien soleil. Le Culte des Profondeurs se cache parmi les dunes.",
+        "es": "Una herida que dejó la caída del viejo sol. El Culto de lo Profundo se oculta entre las dunas.",
+        "pt": "Uma ferida deixada pela queda do antigo sol. O Culto das Profundezas se esconde entre as dunas.",
+        "it": "Una ferita lasciata dalla caduta del vecchio sole. Il Culto dell'Abisso si nasconde tra le dune.",
+        "pl": "Rana pozostawiona przez upadek dawnego słońca. Kult Głębin ukrywa się wśród wydm.",
+        "tr": "Eski güneşin düşüşünden kalan bir yara. Derinlik Tarikatı kum tepelerinin arasında saklanıyor.",
+        "zh": "旧日太阳坠落留下的伤口。深渊教团藏身于沙丘之间。",
+        "ja": "旧き太陽が墜ちた跡に残る傷。深淵の教団が砂丘に潜んでいる。",
+        "ko": "옛 태양이 추락하며 남긴 상처. 심연의 교단이 모래 언덕 사이에 숨어 있다.",
+        "ar": "جرح خلّفه سقوط الشمس القديمة. تختبئ طائفة الأعماق بين الكثبان."
       },
       "npcs": [],
       "map_pos": [
@@ -182,7 +278,19 @@
       "id": "iron_peak_mountains",
       "name": {
         "en": "Iron Peaks",
-        "ru": "Железные Пики"
+        "ru": "Железные Пики",
+        "kk": "Темір шыңдар",
+        "de": "Eisengipfel",
+        "fr": "Pics de Fer",
+        "es": "Picos de Hierro",
+        "pt": "Picos de Ferro",
+        "it": "Picchi di Ferro",
+        "pl": "Żelazne Szczyty",
+        "tr": "Demir Zirveler",
+        "zh": "钢铁群峰",
+        "ja": "鉄の峰",
+        "ko": "강철 봉우리",
+        "ar": "القمم الحديدية"
       },
       "type": "mountain",
       "biome": "mountain",
@@ -202,7 +310,19 @@
       ],
       "description": {
         "en": "Frozen forges of a vanished empire. Their last guardian still walks.",
-        "ru": "Замёрзшие кузни исчезнувшей империи. Их последний страж всё ещё бродит здесь."
+        "ru": "Замёрзшие кузни исчезнувшей империи. Их последний страж всё ещё бродит здесь.",
+        "kk": "Жоғалған империяның мұздаған ұсталық орындары. Олардың соңғы күзетшісі әлі жүр.",
+        "de": "Erkaltete Schmieden eines verschwundenen Reiches. Ihr letzter Wächter wandelt noch immer.",
+        "fr": "Les forges glacées d'un empire disparu. Leur dernier gardien marche encore.",
+        "es": "Las forjas heladas de un imperio desaparecido. Su último guardián aún camina.",
+        "pt": "As forjas congeladas de um império desaparecido. Seu último guardião ainda caminha.",
+        "it": "Le fucine gelate di un impero scomparso. Il loro ultimo guardiano cammina ancora.",
+        "pl": "Zamarznięte kuźnie zaginionego imperium. Ich ostatni strażnik wciąż chodzi.",
+        "tr": "Yok olmuş bir imparatorluğun donmuş demirhaneleri. Son muhafızları hâlâ dolaşıyor.",
+        "zh": "消逝帝国的冰封熔炉。它们最后的守护者仍在游荡。",
+        "ja": "消えた帝国の凍てついた鍛冶場。その最後の守護者は今も歩き続ける。",
+        "ko": "사라진 제국의 얼어붙은 대장간. 그 마지막 수호자가 아직도 걷고 있다.",
+        "ar": "مسابك متجمدة لإمبراطورية بائدة. حارسها الأخير لا يزال يجول."
       },
       "npcs": [],
       "boss": {
@@ -221,7 +341,19 @@
       "id": "black_castle",
       "name": {
         "en": "Black Castle",
-        "ru": "Чёрный Замок"
+        "ru": "Чёрный Замок",
+        "kk": "Қара қамал",
+        "de": "Schwarze Burg",
+        "fr": "Château Noir",
+        "es": "Castillo Negro",
+        "pt": "Castelo Negro",
+        "it": "Castello Nero",
+        "pl": "Czarny Zamek",
+        "tr": "Kara Kale",
+        "zh": "黑色城堡",
+        "ja": "黒の城",
+        "ko": "검은 성",
+        "ar": "القلعة السوداء"
       },
       "type": "castle",
       "biome": "castle",
@@ -241,7 +373,19 @@
       ],
       "description": {
         "en": "The throne of ash. The Oracle waits at the top of the tower.",
-        "ru": "Трон пепла. На вершине башни ждёт Оракул."
+        "ru": "Трон пепла. На вершине башни ждёт Оракул.",
+        "kk": "Күл тағы. Әулие мұнараның басында күтіп тұр.",
+        "de": "Der Thron aus Asche. Das Orakel wartet an der Spitze des Turms.",
+        "fr": "Le trône de cendres. L'Oracle attend au sommet de la tour.",
+        "es": "El trono de ceniza. El Oráculo espera en lo alto de la torre.",
+        "pt": "O trono de cinzas. O Oráculo espera no alto da torre.",
+        "it": "Il trono di cenere. L'Oracolo attende in cima alla torre.",
+        "pl": "Tron z popiołu. Wyrocznia czeka na szczycie wieży.",
+        "tr": "Külden taht. Kâhin kulenin tepesinde bekliyor.",
+        "zh": "灰烬王座。神谕者在高塔之巅等待。",
+        "ja": "灰の玉座。神託者が塔の頂で待っている。",
+        "ko": "잿빛 왕좌. 신탁자가 탑 꼭대기에서 기다린다.",
+        "ar": "عرش الرماد. تنتظر العرّافة في قمة البرج."
       },
       "npcs": [
         {
@@ -271,11 +415,35 @@
     "elder_marcus": {
       "name": {
         "en": "Elder Marcus",
-        "ru": "Старейшина Маркус"
+        "ru": "Старейшина Маркус",
+        "kk": "Ақсақал Маркус",
+        "de": "Ältester Marcus",
+        "fr": "Ancien Marcus",
+        "es": "Anciano Marcus",
+        "pt": "Ancião Marcus",
+        "it": "Anziano Marcus",
+        "pl": "Starszy Marcus",
+        "tr": "Yaşlı Marcus",
+        "zh": "长老马库斯",
+        "ja": "長老マーカス",
+        "ko": "장로 마커스",
+        "ar": "الشيخ ماركوس"
       },
       "role": {
         "en": "Hunter elder",
-        "ru": "Старейшина охотников"
+        "ru": "Старейшина охотников",
+        "kk": "Аңшылардың ақсақалы",
+        "de": "Ältester der Jäger",
+        "fr": "Doyen des chasseurs",
+        "es": "Anciano de los cazadores",
+        "pt": "Ancião dos caçadores",
+        "it": "Anziano dei cacciatori",
+        "pl": "Starszy łowców",
+        "tr": "Avcıların yaşlısı",
+        "zh": "猎人长老",
+        "ja": "狩人の長老",
+        "ko": "사냥꾼 장로",
+        "ar": "شيخ الصيادين"
       },
       "dialogue": "d_intro_marcus",
       "dialogue_after": "d_marcus_repeat"
@@ -283,22 +451,70 @@
     "merchant_elena": {
       "name": {
         "en": "Merchant Elena",
-        "ru": "Торговка Елена"
+        "ru": "Торговка Елена",
+        "kk": "Саудагер Елена",
+        "de": "Händlerin Elena",
+        "fr": "Elena la marchande",
+        "es": "Elena la mercader",
+        "pt": "Elena, a mercadora",
+        "it": "Elena la mercante",
+        "pl": "Kupiec Elena",
+        "tr": "Tüccar Elena",
+        "zh": "商人艾莲娜",
+        "ja": "商人エレナ",
+        "ko": "상인 엘레나",
+        "ar": "التاجرة إيلينا"
       },
       "role": {
         "en": "Merchant",
-        "ru": "Торговец"
+        "ru": "Торговец",
+        "kk": "Саудагер",
+        "de": "Händlerin",
+        "fr": "Marchande",
+        "es": "Mercader",
+        "pt": "Mercadora",
+        "it": "Mercante",
+        "pl": "Kupiec",
+        "tr": "Tüccar",
+        "zh": "商人",
+        "ja": "商人",
+        "ko": "상인",
+        "ar": "تاجرة"
       },
       "dialogue": "d_elena"
     },
     "lira": {
       "name": {
         "en": "Lira",
-        "ru": "Лира"
+        "ru": "Лира",
+        "kk": "Лира",
+        "de": "Lira",
+        "fr": "Lira",
+        "es": "Lira",
+        "pt": "Lira",
+        "it": "Lira",
+        "pl": "Lira",
+        "tr": "Lira",
+        "zh": "莉拉",
+        "ja": "リラ",
+        "ko": "리라",
+        "ar": "ليرا"
       },
       "role": {
         "en": "A-rank huntress",
-        "ru": "Охотница ранга A"
+        "ru": "Охотница ранга A",
+        "kk": "A дәрежелі аңшы",
+        "de": "Jägerin des A-Rangs",
+        "fr": "Chasseuse de rang A",
+        "es": "Cazadora de rango A",
+        "pt": "Caçadora de rank A",
+        "it": "Cacciatrice di rango A",
+        "pl": "Łowczyni rangi A",
+        "tr": "A rütbeli avcı",
+        "zh": "A级女猎人",
+        "ja": "Aランクの狩人",
+        "ko": "A급 사냥꾼",
+        "ar": "صيادة من الرتبة A"
       },
       "dialogue": "d_lira_brother",
       "dialogue_after": "d_lira_repeat"
@@ -306,22 +522,70 @@
     "tower_keeper": {
       "name": {
         "en": "Keeper of the Tower",
-        "ru": "Хранитель Башни"
+        "ru": "Хранитель Башни",
+        "kk": "Мұнара күзетшісі",
+        "de": "Hüter des Turms",
+        "fr": "Gardien de la Tour",
+        "es": "Guardián de la Torre",
+        "pt": "Guardião da Torre",
+        "it": "Custode della Torre",
+        "pl": "Strażnik Wieży",
+        "tr": "Kule Bekçisi",
+        "zh": "高塔守护者",
+        "ja": "塔の番人",
+        "ko": "탑의 수호자",
+        "ar": "حارس البرج"
       },
       "role": {
         "en": "Tower of Trials",
-        "ru": "Башня Испытаний"
+        "ru": "Башня Испытаний",
+        "kk": "Сынақтар мұнарасы",
+        "de": "Turm der Prüfungen",
+        "fr": "Tour des Épreuves",
+        "es": "Torre de las Pruebas",
+        "pt": "Torre das Provações",
+        "it": "Torre delle Prove",
+        "pl": "Wieża Prób",
+        "tr": "Sınavlar Kulesi",
+        "zh": "试炼之塔",
+        "ja": "試練の塔",
+        "ko": "시련의 탑",
+        "ar": "برج الاختبارات"
       },
       "dialogue": "d_tower_keeper"
     },
     "kain": {
       "name": {
         "en": "Kain",
-        "ru": "Кайн"
+        "ru": "Кайн",
+        "kk": "Каин",
+        "de": "Kain",
+        "fr": "Kain",
+        "es": "Kain",
+        "pt": "Kain",
+        "it": "Kain",
+        "pl": "Kain",
+        "tr": "Kain",
+        "zh": "凯恩",
+        "ja": "カイン",
+        "ko": "카인",
+        "ar": "كاين"
       },
       "role": {
         "en": "Mage of the Silent Order",
-        "ru": "Маг Ордена Молчаливых"
+        "ru": "Маг Ордена Молчаливых",
+        "kk": "Үнсіз орденнің сиқыршысы",
+        "de": "Magier des Schweigenden Ordens",
+        "fr": "Mage de l'Ordre Silencieux",
+        "es": "Mago de la Orden Silenciosa",
+        "pt": "Mago da Ordem Silenciosa",
+        "it": "Mago dell'Ordine Silente",
+        "pl": "Mag Milczącego Zakonu",
+        "tr": "Sessiz Cemiyet'in büyücüsü",
+        "zh": "沉默修会的法师",
+        "ja": "沈黙の騎士団の魔術師",
+        "ko": "침묵의 기사단 마법사",
+        "ar": "ساحر من الرهبنة الصامتة"
       },
       "dialogue": "d_kain_secret",
       "dialogue_after": "d_kain_repeat"
@@ -329,11 +593,35 @@
     "nexus": {
       "name": {
         "en": "Nexus",
-        "ru": "Нексус"
+        "ru": "Нексус",
+        "kk": "Нексус",
+        "de": "Nexus",
+        "fr": "Nexus",
+        "es": "Nexus",
+        "pt": "Nexus",
+        "it": "Nexus",
+        "pl": "Nexus",
+        "tr": "Nexus",
+        "zh": "奈克萨斯",
+        "ja": "ネクサス",
+        "ko": "넥서스",
+        "ar": "نيكسوس"
       },
       "role": {
         "en": "The Observer",
-        "ru": "Наблюдатель"
+        "ru": "Наблюдатель",
+        "kk": "Бақылаушы",
+        "de": "Der Beobachter",
+        "fr": "L'Observateur",
+        "es": "El Observador",
+        "pt": "O Observador",
+        "it": "L'Osservatore",
+        "pl": "Obserwator",
+        "tr": "Gözlemci",
+        "zh": "观察者",
+        "ja": "観測者",
+        "ko": "관찰자",
+        "ar": "المراقب"
       },
       "dialogue": "d_nexus_void",
       "dialogue_after": "d_nexus_repeat"
@@ -341,11 +629,35 @@
     "oracle": {
       "name": {
         "en": "The Oracle",
-        "ru": "Оракул"
+        "ru": "Оракул",
+        "kk": "Әулие",
+        "de": "Das Orakel",
+        "fr": "L'Oracle",
+        "es": "El Oráculo",
+        "pt": "O Oráculo",
+        "it": "L'Oracolo",
+        "pl": "Wyrocznia",
+        "tr": "Kâhin",
+        "zh": "神谕者",
+        "ja": "神託者",
+        "ko": "신탁자",
+        "ar": "العرّافة"
       },
       "role": {
         "en": "Keeper of the cycle",
-        "ru": "Хранительница цикла"
+        "ru": "Хранительница цикла",
+        "kk": "Циклдің сақтаушысы",
+        "de": "Hüterin des Zyklus",
+        "fr": "Gardienne du cycle",
+        "es": "Guardiana del ciclo",
+        "pt": "Guardiã do ciclo",
+        "it": "Custode del ciclo",
+        "pl": "Strażniczka cyklu",
+        "tr": "Döngünün bekçisi",
+        "zh": "轮回的守护者",
+        "ja": "円環の守り手",
+        "ko": "순환의 수호자",
+        "ar": "حارسة الدورة"
       },
       "dialogue": "d_oracle_final",
       "dialogue_after": "d_oracle_repeat"
@@ -355,7 +667,19 @@
     "goblin": {
       "name": {
         "en": "Goblin Raider",
-        "ru": "Гоблин-налётчик"
+        "ru": "Гоблин-налётчик",
+        "kk": "Гоблин тонаушы",
+        "de": "Goblin-Plünderer",
+        "fr": "Pillard gobelin",
+        "es": "Saqueador goblin",
+        "pt": "Saqueador goblin",
+        "it": "Predone goblin",
+        "pl": "Goblin rabuś",
+        "tr": "Goblin yağmacı",
+        "zh": "哥布林劫掠者",
+        "ja": "ゴブリンの略奪者",
+        "ko": "고블린 약탈자",
+        "ar": "غول ناهب"
       },
       "hp": 0.8,
       "dmg": 0.85,
@@ -366,7 +690,19 @@
     "wolf": {
       "name": {
         "en": "Ash Wolf",
-        "ru": "Пепельный волк"
+        "ru": "Пепельный волк",
+        "kk": "Күлді қасқыр",
+        "de": "Aschewolf",
+        "fr": "Loup cendré",
+        "es": "Lobo de ceniza",
+        "pt": "Lobo das cinzas",
+        "it": "Lupo di cenere",
+        "pl": "Popielny wilk",
+        "tr": "Kül kurdu",
+        "zh": "灰烬狼",
+        "ja": "灰狼",
+        "ko": "잿빛 늑대",
+        "ar": "ذئب الرماد"
       },
       "hp": 0.7,
       "dmg": 0.9,
@@ -377,7 +713,19 @@
     "bandit": {
       "name": {
         "en": "Road Bandit",
-        "ru": "Дорожный бандит"
+        "ru": "Дорожный бандит",
+        "kk": "Жол қарақшысы",
+        "de": "Straßenräuber",
+        "fr": "Bandit de grand chemin",
+        "es": "Bandido de caminos",
+        "pt": "Bandido de estrada",
+        "it": "Brigante di strada",
+        "pl": "Rozbójnik",
+        "tr": "Yol haydudu",
+        "zh": "拦路强盗",
+        "ja": "街道の盗賊",
+        "ko": "노상강도",
+        "ar": "قاطع طريق"
       },
       "hp": 1.0,
       "dmg": 1.0,
@@ -388,7 +736,19 @@
     "skeleton": {
       "name": {
         "en": "Drowned Skeleton",
-        "ru": "Утопленный скелет"
+        "ru": "Утопленный скелет",
+        "kk": "Суға батқан қаңқа",
+        "de": "Ertrunkenes Skelett",
+        "fr": "Squelette noyé",
+        "es": "Esqueleto ahogado",
+        "pt": "Esqueleto afogado",
+        "it": "Scheletro annegato",
+        "pl": "Utopiony szkielet",
+        "tr": "Boğulmuş iskelet",
+        "zh": "溺亡骷髅",
+        "ja": "溺れた骸骨",
+        "ko": "익사한 해골",
+        "ar": "هيكل عظمي غريق"
       },
       "hp": 1.0,
       "dmg": 1.0,
@@ -399,7 +759,19 @@
     "wraith": {
       "name": {
         "en": "Grey Wraith",
-        "ru": "Серый призрак"
+        "ru": "Серый призрак",
+        "kk": "Сұр елес",
+        "de": "Grauer Schemen",
+        "fr": "Spectre gris",
+        "es": "Espectro gris",
+        "pt": "Espectro cinzento",
+        "it": "Spettro grigio",
+        "pl": "Szara zjawa",
+        "tr": "Gri hortlak",
+        "zh": "灰色幽魂",
+        "ja": "灰色の亡霊",
+        "ko": "회색 망령",
+        "ar": "شبح رمادي"
       },
       "hp": 0.8,
       "dmg": 1.15,
@@ -411,7 +783,19 @@
     "shadow": {
       "name": {
         "en": "Shadow Spawn",
-        "ru": "Порождение тени"
+        "ru": "Порождение тени",
+        "kk": "Көлеңке тұқымы",
+        "de": "Schattenbrut",
+        "fr": "Rejeton d'ombre",
+        "es": "Engendro de sombra",
+        "pt": "Cria das sombras",
+        "it": "Progenie d'ombra",
+        "pl": "Pomiot cienia",
+        "tr": "Gölge yavrusu",
+        "zh": "暗影之子",
+        "ja": "影の落とし子",
+        "ko": "그림자 자손",
+        "ar": "نسل الظل"
       },
       "hp": 0.9,
       "dmg": 1.1,
@@ -422,7 +806,19 @@
     "scorpion": {
       "name": {
         "en": "Dune Scorpion",
-        "ru": "Дюнный скорпион"
+        "ru": "Дюнный скорпион",
+        "kk": "Құм шаяны",
+        "de": "Dünenskorpion",
+        "fr": "Scorpion des dunes",
+        "es": "Escorpión de las dunas",
+        "pt": "Escorpião das dunas",
+        "it": "Scorpione delle dune",
+        "pl": "Skorpion wydm",
+        "tr": "Kum akrebi",
+        "zh": "沙丘蝎",
+        "ja": "砂丘サソリ",
+        "ko": "모래언덕 전갈",
+        "ar": "عقرب الكثبان"
       },
       "hp": 1.1,
       "dmg": 1.0,
@@ -433,7 +829,19 @@
     "cultist": {
       "name": {
         "en": "Cultist of the Deep",
-        "ru": "Культист Глубины"
+        "ru": "Культист Глубины",
+        "kk": "Тереңдік культисі",
+        "de": "Kultist der Tiefe",
+        "fr": "Cultiste des Profondeurs",
+        "es": "Cultista de lo Profundo",
+        "pt": "Cultista das Profundezas",
+        "it": "Cultista dell'Abisso",
+        "pl": "Kultysta Głębin",
+        "tr": "Derinlik tarikatçısı",
+        "zh": "深渊教徒",
+        "ja": "深淵の教団員",
+        "ko": "심연의 교단원",
+        "ar": "تابع طائفة الأعماق"
       },
       "hp": 0.9,
       "dmg": 1.2,
@@ -445,7 +853,19 @@
     "golem": {
       "name": {
         "en": "Forge Golem",
-        "ru": "Кузнечный голем"
+        "ru": "Кузнечный голем",
+        "kk": "Ұста големі",
+        "de": "Schmiedegolem",
+        "fr": "Golem de forge",
+        "es": "Gólem de forja",
+        "pt": "Golem da forja",
+        "it": "Golem di fucina",
+        "pl": "Golem kuźni",
+        "tr": "Demirhane golemi",
+        "zh": "熔炉魔像",
+        "ja": "鍛冶場のゴーレム",
+        "ko": "대장간 골렘",
+        "ar": "غولم المسبك"
       },
       "hp": 1.6,
       "dmg": 1.2,
@@ -456,7 +876,19 @@
     "drake": {
       "name": {
         "en": "Peak Drake",
-        "ru": "Горный дрейк"
+        "ru": "Горный дрейк",
+        "kk": "Шың айдаһары",
+        "de": "Gipfeldrache",
+        "fr": "Drake des cimes",
+        "es": "Draco de las cumbres",
+        "pt": "Draco dos picos",
+        "it": "Draco delle vette",
+        "pl": "Smok szczytów",
+        "tr": "Zirve ejderi",
+        "zh": "峰顶飞龙",
+        "ja": "峰のドレイク",
+        "ko": "봉우리 드레이크",
+        "ar": "تنين القمم"
       },
       "hp": 1.2,
       "dmg": 1.15,
@@ -468,7 +900,19 @@
     "knight": {
       "name": {
         "en": "Ash Knight",
-        "ru": "Пепельный рыцарь"
+        "ru": "Пепельный рыцарь",
+        "kk": "Күлді рыцарь",
+        "de": "Aschenritter",
+        "fr": "Chevalier des cendres",
+        "es": "Caballero de ceniza",
+        "pt": "Cavaleiro das cinzas",
+        "it": "Cavaliere di cenere",
+        "pl": "Popielny rycerz",
+        "tr": "Kül şövalyesi",
+        "zh": "灰烬骑士",
+        "ja": "灰の騎士",
+        "ko": "잿빛 기사",
+        "ar": "فارس الرماد"
       },
       "hp": 1.4,
       "dmg": 1.2,
@@ -481,7 +925,19 @@
     "drowned_warden": {
       "name": {
         "en": "The Drowned Warden",
-        "ru": "Утопленный Страж"
+        "ru": "Утопленный Страж",
+        "kk": "Суға батқан күзетші",
+        "de": "Der Ertrunkene Wächter",
+        "fr": "Le Gardien Noyé",
+        "es": "El Guardián Ahogado",
+        "pt": "O Guardião Afogado",
+        "it": "Il Guardiano Annegato",
+        "pl": "Utopiony Strażnik",
+        "tr": "Boğulmuş Muhafız",
+        "zh": "溺亡守卫",
+        "ja": "溺れし番人",
+        "ko": "익사한 수문장",
+        "ar": "الحارس الغريق"
       },
       "level": 12,
       "hp_mult": 9,
@@ -494,14 +950,38 @@
           "threshold": 0.6,
           "name": {
             "en": "Rising Tide",
-            "ru": "Прилив"
+            "ru": "Прилив",
+            "kk": "Көтерілген толқын",
+            "de": "Steigende Flut",
+            "fr": "Marée montante",
+            "es": "Marea creciente",
+            "pt": "Maré crescente",
+            "it": "Marea crescente",
+            "pl": "Wzbierający przypływ",
+            "tr": "Yükselen gelgit",
+            "zh": "涨潮",
+            "ja": "満ちる潮",
+            "ko": "차오르는 물결",
+            "ar": "المد الصاعد"
           }
         },
         {
           "threshold": 0.3,
           "name": {
             "en": "Black Water",
-            "ru": "Чёрная вода"
+            "ru": "Чёрная вода",
+            "kk": "Қара су",
+            "de": "Schwarzes Wasser",
+            "fr": "Eaux noires",
+            "es": "Aguas negras",
+            "pt": "Águas negras",
+            "it": "Acque nere",
+            "pl": "Czarna woda",
+            "tr": "Kara su",
+            "zh": "黑水",
+            "ja": "黒き水",
+            "ko": "검은 물",
+            "ar": "المياه السوداء"
           }
         }
       ],
@@ -520,7 +1000,19 @@
     "iron_colossus": {
       "name": {
         "en": "The Iron Colossus",
-        "ru": "Железный Колосс"
+        "ru": "Железный Колосс",
+        "kk": "Темір алып",
+        "de": "Der Eiserne Koloss",
+        "fr": "Le Colosse de fer",
+        "es": "El Coloso de Hierro",
+        "pt": "O Colosso de Ferro",
+        "it": "Il Colosso di Ferro",
+        "pl": "Żelazny Kolos",
+        "tr": "Demir Dev",
+        "zh": "钢铁巨像",
+        "ja": "鋼鉄の巨像",
+        "ko": "강철 거상",
+        "ar": "العملاق الحديدي"
       },
       "level": 22,
       "hp_mult": 10,
@@ -533,14 +1025,38 @@
           "threshold": 0.6,
           "name": {
             "en": "Molten Core",
-            "ru": "Расплавленное ядро"
+            "ru": "Расплавленное ядро",
+            "kk": "Балқыған өзек",
+            "de": "Glühender Kern",
+            "fr": "Cœur en fusion",
+            "es": "Núcleo fundido",
+            "pt": "Núcleo derretido",
+            "it": "Nucleo fuso",
+            "pl": "Roztopiony rdzeń",
+            "tr": "Erimiş çekirdek",
+            "zh": "熔融核心",
+            "ja": "溶融核",
+            "ko": "용융 핵",
+            "ar": "اللب المنصهر"
           }
         },
         {
           "threshold": 0.3,
           "name": {
             "en": "Last Forge",
-            "ru": "Последняя кузня"
+            "ru": "Последняя кузня",
+            "kk": "Соңғы ұста",
+            "de": "Letzte Schmiede",
+            "fr": "Dernière forge",
+            "es": "Última forja",
+            "pt": "Última forja",
+            "it": "Ultima fucina",
+            "pl": "Ostatnia kuźnia",
+            "tr": "Son demirhane",
+            "zh": "最后的熔炉",
+            "ja": "最後の鍛冶場",
+            "ko": "마지막 대장간",
+            "ar": "المسبك الأخير"
           }
         }
       ],
@@ -560,7 +1076,19 @@
     "ashron": {
       "name": {
         "en": "Ashron, the Ashen King",
-        "ru": "Ашрон, Пепельный Король"
+        "ru": "Ашрон, Пепельный Король",
+        "kk": "Ашрон, Күл патшасы",
+        "de": "Ashron, der Aschenkönig",
+        "fr": "Ashron, le Roi des Cendres",
+        "es": "Ashron, el Rey de Ceniza",
+        "pt": "Ashron, o Rei das Cinzas",
+        "it": "Ashron, il Re di Cenere",
+        "pl": "Ashron, Popielny Król",
+        "tr": "Ashron, Kül Kralı",
+        "zh": "阿什隆，灰烬之王",
+        "ja": "灰の王アシュロン",
+        "ko": "잿빛 왕 아쉬론",
+        "ar": "آشرون، ملك الرماد"
       },
       "level": 30,
       "hp_mult": 12,
@@ -574,14 +1102,38 @@
           "threshold": 0.6,
           "name": {
             "en": "Ashron's Fury",
-            "ru": "Ярость Ашрона"
+            "ru": "Ярость Ашрона",
+            "kk": "Ашронның қаһары",
+            "de": "Ashrons Zorn",
+            "fr": "Fureur d'Ashron",
+            "es": "Furia de Ashron",
+            "pt": "Fúria de Ashron",
+            "it": "Furia di Ashron",
+            "pl": "Gniew Ashrona",
+            "tr": "Ashron'un öfkesi",
+            "zh": "阿什隆之怒",
+            "ja": "アシュロンの憤怒",
+            "ko": "아쉬론의 분노",
+            "ar": "غضب آشرون"
           }
         },
         {
           "threshold": 0.3,
           "name": {
             "en": "Final Eclipse",
-            "ru": "Последнее затмение"
+            "ru": "Последнее затмение",
+            "kk": "Соңғы тұтылу",
+            "de": "Letzte Finsternis",
+            "fr": "Éclipse finale",
+            "es": "Eclipse final",
+            "pt": "Eclipse final",
+            "it": "Eclissi finale",
+            "pl": "Ostateczne zaćmienie",
+            "tr": "Son tutulma",
+            "zh": "终焉日蚀",
+            "ja": "終焉の蝕",
+            "ko": "최후의 일식",
+            "ar": "الكسوف الأخير"
           }
         }
       ],

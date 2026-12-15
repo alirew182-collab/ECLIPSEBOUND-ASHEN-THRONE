@@ -81,7 +81,7 @@ def merge():
         if os.path.exists(legacy):
             # Hand-checked replacements for older machine-translated groups (classes, attributes...).
             _deep_update(data, load(legacy))
-        with open(dst_path, "w", encoding="utf-8") as f:
+        with open(dst_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write("\n")
 

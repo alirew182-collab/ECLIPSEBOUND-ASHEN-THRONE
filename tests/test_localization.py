@@ -74,3 +74,16 @@ def test_language_names_present():
         with open(ROOT / "localization" / f"{lang}.json", encoding="utf-8") as fh:
             data = json.load(fh)
         assert data.get("meta", {}).get("name"), f"{lang}: meta.name missing"
+
+
+def test_story_content_translated_everywhere():
+    """Every {"en": ...} text in data/*.json has all 14 languages and matching placeholders."""
+    import content  # tools/i18n/content.py
+
+    assert content.check(verbose=False) == []
+    for _name, (_data, nodes) in content.collect().items():
+        for ident, node in nodes:
+            for lang in LANGS:
+                text = node.get(lang)
+                assert isinstance(text, str) and text.strip(), f"{lang} missing in data: {ident}"
+                assert _placeholders(text) == _placeholders(node["en"]), f"{lang}:{ident} placeholders"

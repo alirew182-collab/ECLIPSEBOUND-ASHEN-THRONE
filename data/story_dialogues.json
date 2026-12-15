@@ -8,7 +8,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Welcome back, hunter. Welcome back, {player_name}.",
-            "ru": "С возвращением, охотник. С возвращением, {player_name}."
+            "ru": "С возвращением, охотник. С возвращением, {player_name}.",
+            "kk": "Қайта келуіңмен, аңшы. Қайта келуіңмен, {player_name}.",
+            "de": "Willkommen zurück, Jäger. Willkommen zurück, {player_name}.",
+            "fr": "Bon retour, chasseur. Bon retour, {player_name}.",
+            "es": "Bienvenido de nuevo, cazador. Bienvenido de nuevo, {player_name}.",
+            "pt": "Bem-vindo de volta, caçador. Bem-vindo de volta, {player_name}.",
+            "it": "Bentornato, cacciatore. Bentornato, {player_name}.",
+            "pl": "Witaj z powrotem, łowco. Witaj z powrotem, {player_name}.",
+            "tr": "Tekrar hoş geldin, avcı. Tekrar hoş geldin, {player_name}.",
+            "zh": "欢迎回来，猎人。欢迎回来，{player_name}。",
+            "ja": "おかえり、狩人よ。おかえり、{player_name}。",
+            "ko": "돌아왔구나, 사냥꾼. 돌아왔구나, {player_name}.",
+            "ar": "مرحبًا بعودتك أيها الصياد. مرحبًا بعودتك يا {player_name}."
           },
           "conditions": []
         },
@@ -16,7 +28,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "The Eclipse changed everything... but you are here. Alive.",
-            "ru": "Затмение изменило всё... Но ты здесь. Живой."
+            "ru": "Затмение изменило всё... Но ты здесь. Живой.",
+            "kk": "Тұтылу бәрін өзгертті… бірақ сен осындасың. Тірісің.",
+            "de": "Die Finsternis hat alles verändert… aber du bist hier. Am Leben.",
+            "fr": "L'Éclipse a tout changé… mais tu es là. Vivant.",
+            "es": "El Eclipse lo cambió todo… pero estás aquí. Vivo.",
+            "pt": "O Eclipse mudou tudo… mas você está aqui. Vivo.",
+            "it": "L'Eclissi ha cambiato tutto… ma tu sei qui. Vivo.",
+            "pl": "Zaćmienie zmieniło wszystko… ale ty tu jesteś. Żywy.",
+            "tr": "Tutulma her şeyi değiştirdi… ama sen buradasın. Hayattasın.",
+            "zh": "日蚀改变了一切……但你在这里。还活着。",
+            "ja": "蝕がすべてを変えてしまった……だが、お前はここにいる。生きている。",
+            "ko": "일식이 모든 것을 바꿔 놓았다… 하지만 너는 여기 있다. 살아서.",
+            "ar": "غيّر الكسوف كل شيء… لكنك هنا. حيّ."
           },
           "conditions": []
         },
@@ -24,7 +48,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Are you ready for the trials ahead?",
-            "ru": "Ты готов к испытаниям?"
+            "ru": "Ты готов к испытаниям?",
+            "kk": "Алдағы сынақтарға дайынсың ба?",
+            "de": "Bist du bereit für die Prüfungen, die vor dir liegen?",
+            "fr": "Es-tu prêt pour les épreuves qui t'attendent ?",
+            "es": "¿Estás listo para las pruebas que te esperan?",
+            "pt": "Está pronto para as provações que virão?",
+            "it": "Sei pronto per le prove che ti attendono?",
+            "pl": "Czy jesteś gotów na próby, które cię czekają?",
+            "tr": "Önündeki sınavlara hazır mısın?",
+            "zh": "你准备好面对前方的试炼了吗？",
+            "ja": "この先の試練に挑む覚悟はあるか？",
+            "ko": "앞으로의 시련에 맞설 준비가 되었느냐?",
+            "ar": "هل أنت مستعد للاختبارات القادمة؟"
           },
           "conditions": []
         }
@@ -33,7 +69,19 @@
         {
           "text": {
             "en": "I am ready. Tell me what to do.",
-            "ru": "Я готов. Расскажи, что делать."
+            "ru": "Я готов. Расскажи, что делать.",
+            "kk": "Дайынмын. Не істеу керектігін айт.",
+            "de": "Ich bin bereit. Sag mir, was zu tun ist.",
+            "fr": "Je suis prêt. Dis-moi quoi faire.",
+            "es": "Estoy listo. Dime qué hacer.",
+            "pt": "Estou pronto. Diga o que devo fazer.",
+            "it": "Sono pronto. Dimmi cosa fare.",
+            "pl": "Jestem gotów. Powiedz mi, co robić.",
+            "tr": "Hazırım. Ne yapmam gerektiğini söyle.",
+            "zh": "我准备好了。告诉我该做什么。",
+            "ja": "覚悟はできている。何をすればいい？",
+            "ko": "준비됐습니다. 무엇을 하면 됩니까?",
+            "ar": "أنا مستعد. أخبرني بما عليّ فعله."
           },
           "next": "d_intro_marcus_2",
           "conditions": [],
@@ -42,7 +90,19 @@
         {
           "text": {
             "en": "I don't remember how I got here.",
-            "ru": "Я не помню, как здесь оказался."
+            "ru": "Я не помню, как здесь оказался.",
+            "kk": "Мұнда қалай келгенімді есімде жоқ.",
+            "de": "Ich weiß nicht mehr, wie ich hierhergekommen bin.",
+            "fr": "Je ne me souviens pas comment je suis arrivé ici.",
+            "es": "No recuerdo cómo llegué aquí.",
+            "pt": "Não me lembro de como cheguei aqui.",
+            "it": "Non ricordo come sono arrivato qui.",
+            "pl": "Nie pamiętam, jak się tu znalazłem.",
+            "tr": "Buraya nasıl geldiğimi hatırlamıyorum.",
+            "zh": "我不记得自己是怎么来到这里的。",
+            "ja": "どうやってここに来たのか思い出せない。",
+            "ko": "여기에 어떻게 왔는지 기억이 나지 않습니다.",
+            "ar": "لا أتذكر كيف وصلت إلى هنا."
           },
           "next": "d_intro_marcus_3",
           "conditions": [],
@@ -51,7 +111,19 @@
         {
           "text": {
             "en": "I don't need your help.",
-            "ru": "Мне не нужна твоя помощь."
+            "ru": "Мне не нужна твоя помощь.",
+            "kk": "Маған сенің көмегің керек емес.",
+            "de": "Ich brauche deine Hilfe nicht.",
+            "fr": "Je n'ai pas besoin de ton aide.",
+            "es": "No necesito tu ayuda.",
+            "pt": "Não preciso da sua ajuda.",
+            "it": "Non mi serve il tuo aiuto.",
+            "pl": "Nie potrzebuję twojej pomocy.",
+            "tr": "Yardımına ihtiyacım yok.",
+            "zh": "我不需要你的帮助。",
+            "ja": "あなたの助けはいらない。",
+            "ko": "당신의 도움은 필요 없습니다.",
+            "ar": "لا أحتاج إلى مساعدتك."
           },
           "next": "d_intro_marcus_4",
           "conditions": [],
@@ -67,7 +139,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Goblins block the forest road. Clear it, then go to the Sunken Ruins — the first artefact sleeps there.",
-            "ru": "Гоблины перекрыли лесную дорогу. Очисти её, а затем иди к Тонущим Руинам — там спит первый артефакт."
+            "ru": "Гоблины перекрыли лесную дорогу. Очисти её, а затем иди к Тонущим Руинам — там спит первый артефакт.",
+            "kk": "Гоблиндер орман жолын бөгеп тұр. Оны тазарт, сосын Суға батқан қирандыларға бар — алғашқы артефакт сонда ұйықтап жатыр.",
+            "de": "Goblins blockieren die Waldstraße. Mach sie frei und geh dann zu den Versunkenen Ruinen — dort schläft das erste Artefakt.",
+            "fr": "Des gobelins bloquent la route de la forêt. Dégage-la, puis va aux Ruines Englouties — le premier artefact y sommeille.",
+            "es": "Unos goblins bloquean el camino del bosque. Despéjalo y luego ve a las Ruinas Sumergidas: allí duerme el primer artefacto.",
+            "pt": "Goblins bloqueiam a estrada da floresta. Libere-a e depois vá às Ruínas Submersas — o primeiro artefato dorme lá.",
+            "it": "I goblin bloccano la strada della foresta. Liberala, poi vai alle Rovine Sommerse: lì dorme il primo artefatto.",
+            "pl": "Gobliny blokują leśną drogę. Oczyść ją, a potem idź do Zatopionych Ruin — tam śpi pierwszy artefakt.",
+            "tr": "Goblinler orman yolunu kesiyor. Yolu temizle, sonra Batık Harabeler'e git — ilk eser orada uyuyor.",
+            "zh": "哥布林堵住了森林道路。清理它，然后前往沉没遗迹——第一件神器就沉睡在那里。",
+            "ja": "ゴブリンが森の街道を塞いでいる。道を開いたら沈んだ遺跡へ行け――最初のアーティファクトがそこに眠っている。",
+            "ko": "고블린들이 숲길을 막고 있다. 길을 연 다음 가라앉은 폐허로 가거라. 첫 번째 유물이 그곳에 잠들어 있다.",
+            "ar": "الغيلان تسدّ طريق الغابة. طهّره، ثم اذهب إلى الأطلال الغارقة — هناك تنام القطعة الأثرية الأولى."
           },
           "conditions": []
         },
@@ -75,7 +159,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Be careful. Not everyone returns the same.",
-            "ru": "Будь осторожен. Не все возвращаются прежними."
+            "ru": "Будь осторожен. Не все возвращаются прежними.",
+            "kk": "Абай бол. Бәрі бұрынғыдай болып оралмайды.",
+            "de": "Sei vorsichtig. Nicht jeder kehrt so zurück, wie er gegangen ist.",
+            "fr": "Sois prudent. Tout le monde ne revient pas inchangé.",
+            "es": "Ten cuidado. No todos vuelven siendo los mismos.",
+            "pt": "Tenha cuidado. Nem todos voltam iguais.",
+            "it": "Fai attenzione. Non tutti tornano uguali.",
+            "pl": "Uważaj. Nie każdy wraca taki sam.",
+            "tr": "Dikkatli ol. Herkes aynı şekilde geri dönmüyor.",
+            "zh": "小心。不是每个人回来时都还是原来的自己。",
+            "ja": "気をつけろ。誰もが元のまま帰ってくるわけではない。",
+            "ko": "조심하거라. 모두가 예전 모습 그대로 돌아오는 것은 아니다.",
+            "ar": "كن حذرًا. ليس كل من يعود يعود كما كان."
           },
           "conditions": []
         }
@@ -84,7 +180,19 @@
         {
           "text": {
             "en": "I'll go.",
-            "ru": "Я пойду."
+            "ru": "Я пойду.",
+            "kk": "Барамын.",
+            "de": "Ich gehe.",
+            "fr": "J'y vais.",
+            "es": "Iré.",
+            "pt": "Eu vou.",
+            "it": "Andrò.",
+            "pl": "Pójdę.",
+            "tr": "Gideceğim.",
+            "zh": "我去。",
+            "ja": "行ってくる。",
+            "ko": "가겠습니다.",
+            "ar": "سأذهب."
           },
           "next": null,
           "conditions": [],
@@ -93,7 +201,19 @@
         {
           "text": {
             "en": "I need to think.",
-            "ru": "Мне нужно подумать."
+            "ru": "Мне нужно подумать.",
+            "kk": "Ойлануым керек.",
+            "de": "Ich muss nachdenken.",
+            "fr": "J'ai besoin de réfléchir.",
+            "es": "Necesito pensarlo.",
+            "pt": "Preciso pensar.",
+            "it": "Ho bisogno di pensarci.",
+            "pl": "Muszę to przemyśleć.",
+            "tr": "Düşünmem gerek.",
+            "zh": "我需要想一想。",
+            "ja": "少し考えさせてくれ。",
+            "ko": "생각할 시간이 필요합니다.",
+            "ar": "أحتاج إلى التفكير."
           },
           "next": null,
           "conditions": [],
@@ -109,7 +229,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "You were found dead at the edge of the city. Three days later you came back.",
-            "ru": "Тебя нашли мёртвым на окраине города. Через три дня ты вернулся."
+            "ru": "Тебя нашли мёртвым на окраине города. Через три дня ты вернулся.",
+            "kk": "Сені қаланың шетінен өлі күйінде тапты. Үш күннен соң сен қайта оралдың.",
+            "de": "Man fand dich tot am Stadtrand. Drei Tage später kamst du zurück.",
+            "fr": "On t'a retrouvé mort aux portes de la ville. Trois jours plus tard, tu es revenu.",
+            "es": "Te encontraron muerto a las afueras de la ciudad. Tres días después volviste.",
+            "pt": "Você foi encontrado morto na periferia da cidade. Três dias depois, voltou.",
+            "it": "Ti hanno trovato morto ai margini della città. Tre giorni dopo sei tornato.",
+            "pl": "Znaleziono cię martwego na skraju miasta. Trzy dni później wróciłeś.",
+            "tr": "Seni şehrin kıyısında ölü bulmuşlardı. Üç gün sonra geri döndün.",
+            "zh": "有人在城外发现了你的尸体。三天后，你回来了。",
+            "ja": "お前は街の外れで死体となって見つかった。そして三日後、戻ってきた。",
+            "ko": "너는 도시 외곽에서 시체로 발견되었다. 그리고 사흘 뒤에 돌아왔지.",
+            "ar": "عُثر عليك ميتًا عند أطراف المدينة. وبعد ثلاثة أيام عدت."
           },
           "conditions": []
         },
@@ -117,7 +249,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "I have only seen this in the old chronicles. The Returned...",
-            "ru": "Я видел такое только в старых хрониках. Возрождённые..."
+            "ru": "Я видел такое только в старых хрониках. Возрождённые...",
+            "kk": "Мұны тек ескі шежірелерде көргенмін. Оралғандар…",
+            "de": "So etwas habe ich nur in den alten Chroniken gesehen. Die Wiedergekehrten…",
+            "fr": "Je n'ai vu cela que dans les vieilles chroniques. Les Revenus…",
+            "es": "Solo lo he visto en las viejas crónicas. Los Retornados…",
+            "pt": "Só vi isso nas velhas crônicas. Os Retornados…",
+            "it": "L'ho visto solo nelle vecchie cronache. I Ritornati…",
+            "pl": "Widziałem to tylko w starych kronikach. Powracający…",
+            "tr": "Bunu yalnızca eski kroniklerde gördüm. Dönenler…",
+            "zh": "我只在古老的编年史中见过这种事。归来者……",
+            "ja": "こんなことは古い年代記でしか見たことがない。帰還者……",
+            "ko": "이런 일은 오래된 연대기에서나 보았다. 귀환자…",
+            "ar": "لم أرَ هذا إلا في السجلات القديمة. العائدون…"
           },
           "conditions": [
             "knowledge >= 10"
@@ -127,7 +271,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Tell no one. The Hand of Ashar hunts people like you.",
-            "ru": "Никому не говори. Рука Ашара охотится за такими, как ты."
+            "ru": "Никому не говори. Рука Ашара охотится за такими, как ты.",
+            "kk": "Ешкімге айтпа. Ашар қолы сен сияқтыларды аулайды.",
+            "de": "Erzähl es niemandem. Die Hand von Ashar jagt Leute wie dich.",
+            "fr": "N'en parle à personne. La Main d'Ashar traque les gens comme toi.",
+            "es": "No se lo digas a nadie. La Mano de Ashar caza a gente como tú.",
+            "pt": "Não conte a ninguém. A Mão de Ashar caça pessoas como você.",
+            "it": "Non dirlo a nessuno. La Mano di Ashar dà la caccia a quelli come te.",
+            "pl": "Nikomu nie mów. Ręka Ashara poluje na takich jak ty.",
+            "tr": "Kimseye söyleme. Ashar'ın Eli senin gibileri avlıyor.",
+            "zh": "不要告诉任何人。阿夏之手在猎杀像你这样的人。",
+            "ja": "誰にも言うな。アシャルの手はお前のような者を狩っている。",
+            "ko": "아무에게도 말하지 마라. 아샤르의 손이 너 같은 자들을 사냥하고 있다.",
+            "ar": "لا تخبر أحدًا. يد آشار تطارد أمثالك."
           },
           "conditions": []
         }
@@ -136,7 +292,19 @@
         {
           "text": {
             "en": "Who are the Returned?",
-            "ru": "Кто такие Возрождённые?"
+            "ru": "Кто такие Возрождённые?",
+            "kk": "Оралғандар кімдер?",
+            "de": "Wer sind die Wiedergekehrten?",
+            "fr": "Qui sont les Revenus ?",
+            "es": "¿Quiénes son los Retornados?",
+            "pt": "Quem são os Retornados?",
+            "it": "Chi sono i Ritornati?",
+            "pl": "Kim są Powracający?",
+            "tr": "Dönenler kim?",
+            "zh": "归来者是什么人？",
+            "ja": "帰還者とは何者だ？",
+            "ko": "귀환자가 누구입니까?",
+            "ar": "من هم العائدون؟"
           },
           "next": "d_intro_marcus_3b",
           "conditions": [
@@ -146,7 +314,19 @@
         {
           "text": {
             "en": "I just want the truth.",
-            "ru": "Я просто хочу знать правду."
+            "ru": "Я просто хочу знать правду.",
+            "kk": "Мен тек шындықты білгім келеді.",
+            "de": "Ich will nur die Wahrheit.",
+            "fr": "Je veux seulement la vérité.",
+            "es": "Solo quiero la verdad.",
+            "pt": "Só quero a verdade.",
+            "it": "Voglio solo la verità.",
+            "pl": "Chcę tylko prawdy.",
+            "tr": "Sadece gerçeği istiyorum.",
+            "zh": "我只想知道真相。",
+            "ja": "真実が知りたいだけだ。",
+            "ko": "저는 진실을 알고 싶을 뿐입니다.",
+            "ar": "أريد الحقيقة فقط."
           },
           "next": "d_intro_marcus_2",
           "conditions": [],
@@ -162,7 +342,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Hunters who died and came back with memories of another life.",
-            "ru": "Охотники, которые умерли и вернулись с памятью о другой жизни."
+            "ru": "Охотники, которые умерли и вернулись с памятью о другой жизни.",
+            "kk": "Өліп, басқа өмірдің естеліктерімен оралған аңшылар.",
+            "de": "Jäger, die starben und mit Erinnerungen an ein anderes Leben zurückkehrten.",
+            "fr": "Des chasseurs morts, revenus avec les souvenirs d'une autre vie.",
+            "es": "Cazadores que murieron y regresaron con recuerdos de otra vida.",
+            "pt": "Caçadores que morreram e voltaram com lembranças de outra vida.",
+            "it": "Cacciatori morti e tornati con i ricordi di un'altra vita.",
+            "pl": "Łowcy, którzy zginęli i wrócili ze wspomnieniami innego życia.",
+            "tr": "Ölüp başka bir hayatın anılarıyla geri gelen avcılar.",
+            "zh": "死去之后，带着另一段人生的记忆归来的猎人。",
+            "ja": "死んだ後、別の人生の記憶を持って戻ってきた狩人たちだ。",
+            "ko": "죽은 뒤 다른 삶의 기억을 안고 돌아온 사냥꾼들이다.",
+            "ar": "صيادون ماتوا ثم عادوا بذكريات حياة أخرى."
           },
           "conditions": []
         },
@@ -170,7 +362,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "The chronicles say they always return when the seal weakens.",
-            "ru": "Хроники говорят, что они возвращаются всякий раз, когда печать слабеет."
+            "ru": "Хроники говорят, что они возвращаются всякий раз, когда печать слабеет.",
+            "kk": "Шежірелерде олар мөр әлсірегенде әрдайым оралады деп жазылған.",
+            "de": "Die Chroniken sagen, sie kehren immer zurück, wenn das Siegel schwächer wird.",
+            "fr": "Les chroniques disent qu'ils reviennent toujours quand le sceau faiblit.",
+            "es": "Las crónicas dicen que siempre vuelven cuando el sello se debilita.",
+            "pt": "As crônicas dizem que eles sempre voltam quando o selo enfraquece.",
+            "it": "Le cronache dicono che tornano sempre quando il sigillo si indebolisce.",
+            "pl": "Kroniki mówią, że zawsze wracają, gdy pieczęć słabnie.",
+            "tr": "Kronikler, mühür zayıfladığında hep geri döndüklerini söyler.",
+            "zh": "编年史记载，每当封印衰弱，他们总会归来。",
+            "ja": "年代記によれば、彼らは封印が弱まるたびに必ず戻ってくるという。",
+            "ko": "연대기에 따르면, 그들은 봉인이 약해질 때마다 반드시 돌아온다고 한다.",
+            "ar": "تقول السجلات إنهم يعودون دائمًا حين يضعف الختم."
           },
           "conditions": []
         }
@@ -179,7 +383,19 @@
         {
           "text": {
             "en": "Am I one of them?",
-            "ru": "Я — один из них?"
+            "ru": "Я — один из них?",
+            "kk": "Мен солардың бірімін бе?",
+            "de": "Bin ich einer von ihnen?",
+            "fr": "Suis-je l'un d'eux ?",
+            "es": "¿Soy uno de ellos?",
+            "pt": "Eu sou um deles?",
+            "it": "Sono uno di loro?",
+            "pl": "Czy jestem jednym z nich?",
+            "tr": "Ben de onlardan biri miyim?",
+            "zh": "我也是他们中的一员吗？",
+            "ja": "自分もその一人なのか？",
+            "ko": "저도 그중 하나입니까?",
+            "ar": "هل أنا واحد منهم؟"
           },
           "next": "d_intro_marcus_2",
           "conditions": [],
@@ -188,7 +404,19 @@
         {
           "text": {
             "en": "Sounds like a fairy tale.",
-            "ru": "Звучит как сказка."
+            "ru": "Звучит как сказка.",
+            "kk": "Ертегі сияқты естіледі.",
+            "de": "Klingt wie ein Märchen.",
+            "fr": "On dirait un conte de fées.",
+            "es": "Suena a cuento de hadas.",
+            "pt": "Parece conto de fadas.",
+            "it": "Sembra una favola.",
+            "pl": "Brzmi jak bajka.",
+            "tr": "Masal gibi geliyor.",
+            "zh": "听起来像童话。",
+            "ja": "おとぎ話のようだな。",
+            "ko": "동화 같은 이야기군요.",
+            "ar": "يبدو كحكاية خرافية."
           },
           "next": "d_intro_marcus_2",
           "conditions": []
@@ -203,7 +431,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "Pride killed better hunters than you. But the city needs every blade.",
-            "ru": "Гордыня убила охотников и получше тебя. Но городу нужен каждый клинок."
+            "ru": "Гордыня убила охотников и получше тебя. Но городу нужен каждый клинок.",
+            "kk": "Тәкаппарлық сенен мықты аңшыларды да өлтірген. Бірақ қалаға әр жүз керек.",
+            "de": "Stolz hat schon bessere Jäger als dich getötet. Aber die Stadt braucht jede Klinge.",
+            "fr": "L'orgueil a tué de meilleurs chasseurs que toi. Mais la ville a besoin de chaque lame.",
+            "es": "El orgullo ha matado a cazadores mejores que tú. Pero la ciudad necesita cada espada.",
+            "pt": "O orgulho já matou caçadores melhores que você. Mas a cidade precisa de cada lâmina.",
+            "it": "L'orgoglio ha ucciso cacciatori migliori di te. Ma la città ha bisogno di ogni lama.",
+            "pl": "Pycha zabiła lepszych łowców niż ty. Ale miasto potrzebuje każdego ostrza.",
+            "tr": "Kibir senden daha iyi avcıları öldürdü. Ama şehrin her kılıca ihtiyacı var.",
+            "zh": "傲慢害死过比你更强的猎人。但这座城需要每一把剑。",
+            "ja": "傲慢はお前より優れた狩人を何人も殺してきた。だが、この街にはどんな刃も必要だ。",
+            "ko": "자만은 너보다 뛰어난 사냥꾼들도 죽였다. 하지만 이 도시에는 칼 한 자루라도 필요하다.",
+            "ar": "لقد قتل الكبرياء صيادين أفضل منك. لكن المدينة تحتاج إلى كل نصل."
           },
           "conditions": []
         }
@@ -212,7 +452,19 @@
         {
           "text": {
             "en": "Fine. I'll help.",
-            "ru": "Ладно, помогу."
+            "ru": "Ладно, помогу.",
+            "kk": "Жарайды. Көмектесемін.",
+            "de": "Na gut. Ich helfe.",
+            "fr": "Bien. Je vais aider.",
+            "es": "Está bien. Ayudaré.",
+            "pt": "Tudo bem. Vou ajudar.",
+            "it": "D'accordo. Aiuterò.",
+            "pl": "Dobrze. Pomogę.",
+            "tr": "Peki. Yardım edeceğim.",
+            "zh": "好吧。我会帮忙。",
+            "ja": "わかった。手を貸そう。",
+            "ko": "좋습니다. 돕겠습니다.",
+            "ar": "حسنًا. سأساعد."
           },
           "next": "d_intro_marcus_2",
           "conditions": [],
@@ -221,7 +473,19 @@
         {
           "text": {
             "en": "I'm leaving.",
-            "ru": "Я ухожу."
+            "ru": "Я ухожу.",
+            "kk": "Мен кетемін.",
+            "de": "Ich gehe.",
+            "fr": "Je m'en vais.",
+            "es": "Me voy.",
+            "pt": "Estou indo embora.",
+            "it": "Me ne vado.",
+            "pl": "Odchodzę.",
+            "tr": "Gidiyorum.",
+            "zh": "我要走了。",
+            "ja": "もう行く。",
+            "ko": "저는 떠나겠습니다.",
+            "ar": "سأرحل."
           },
           "next": null,
           "conditions": [],
@@ -237,7 +501,19 @@
           "speaker": "elder_marcus",
           "text": {
             "en": "The seal weakens every day, {player_name}. Keep moving.",
-            "ru": "Печать слабеет с каждым днём, {player_name}. Не останавливайся."
+            "ru": "Печать слабеет с каждым днём, {player_name}. Не останавливайся.",
+            "kk": "Мөр күн сайын әлсіреп барады, {player_name}. Тоқтама.",
+            "de": "Das Siegel wird jeden Tag schwächer, {player_name}. Bleib in Bewegung.",
+            "fr": "Le sceau faiblit chaque jour, {player_name}. Continue d'avancer.",
+            "es": "El sello se debilita cada día, {player_name}. Sigue adelante.",
+            "pt": "O selo enfraquece a cada dia, {player_name}. Continue em frente.",
+            "it": "Il sigillo si indebolisce ogni giorno, {player_name}. Continua ad andare avanti.",
+            "pl": "Pieczęć słabnie każdego dnia, {player_name}. Idź dalej.",
+            "tr": "Mühür her gün zayıflıyor, {player_name}. Durma, ilerle.",
+            "zh": "封印一天比一天衰弱，{player_name}。别停下。",
+            "ja": "封印は日ごとに弱まっている、{player_name}。歩みを止めるな。",
+            "ko": "봉인은 날마다 약해지고 있다, {player_name}. 멈추지 마라.",
+            "ar": "الختم يضعف كل يوم يا {player_name}. واصل التقدم."
           },
           "conditions": []
         }
@@ -246,7 +522,19 @@
         {
           "text": {
             "en": "Tell me about the Eclipse.",
-            "ru": "Расскажи о Затмении."
+            "ru": "Расскажи о Затмении.",
+            "kk": "Маған Тұтылу туралы айтып бер.",
+            "de": "Erzähl mir von der Finsternis.",
+            "fr": "Parle-moi de l'Éclipse.",
+            "es": "Háblame del Eclipse.",
+            "pt": "Fale-me sobre o Eclipse.",
+            "it": "Parlami dell'Eclissi.",
+            "pl": "Opowiedz mi o Zaćmieniu.",
+            "tr": "Bana Tutulma'yı anlat.",
+            "zh": "跟我说说日蚀吧。",
+            "ja": "蝕について教えてくれ。",
+            "ko": "일식에 대해 알려 주십시오.",
+            "ar": "حدّثني عن الكسوف."
           },
           "next": null,
           "conditions": [
@@ -257,7 +545,19 @@
         {
           "text": {
             "en": "Goodbye.",
-            "ru": "Прощай."
+            "ru": "Прощай.",
+            "kk": "Сау бол.",
+            "de": "Leb wohl.",
+            "fr": "Au revoir.",
+            "es": "Adiós.",
+            "pt": "Adeus.",
+            "it": "Addio.",
+            "pl": "Żegnaj.",
+            "tr": "Hoşça kal.",
+            "zh": "再见。",
+            "ja": "さらばだ。",
+            "ko": "안녕히 계십시오.",
+            "ar": "وداعًا."
           },
           "next": null,
           "conditions": []
@@ -272,7 +572,19 @@
           "speaker": "merchant_elena",
           "text": {
             "en": "Best goods in the capital. Potions, steel, runes — if you have the coin.",
-            "ru": "Лучшие товары в столице. Зелья, сталь, руны — были бы монеты."
+            "ru": "Лучшие товары в столице. Зелья, сталь, руны — были бы монеты.",
+            "kk": "Астанадағы ең жақсы тауарлар. Сусындар, болат, руналар — ақшаң болса.",
+            "de": "Die besten Waren der Hauptstadt. Tränke, Stahl, Runen — wenn du das Geld hast.",
+            "fr": "Les meilleures marchandises de la capitale. Potions, acier, runes — si tu as de quoi payer.",
+            "es": "Los mejores productos de la capital. Pociones, acero, runas… si tienes con qué pagar.",
+            "pt": "Os melhores produtos da capital. Poções, aço, runas — se você tiver dinheiro.",
+            "it": "La merce migliore della capitale. Pozioni, acciaio, rune… se hai di che pagare.",
+            "pl": "Najlepsze towary w stolicy. Mikstury, stal, runy — jeśli masz czym zapłacić.",
+            "tr": "Başkentin en iyi malları. İksirler, çelik, rünler — paran varsa.",
+            "zh": "王都最好的货物。药水、钢铁、符文——只要你付得起。",
+            "ja": "王都一の品揃えだよ。ポーション、鋼、ルーン――お金があればね。",
+            "ko": "왕도 최고의 물건들이야. 물약, 강철, 룬까지. 돈만 있다면 말이지.",
+            "ar": "أفضل البضائع في العاصمة. جرعات وفولاذ ورونيات — إن كان معك المال."
           },
           "conditions": []
         }
@@ -281,7 +593,19 @@
         {
           "text": {
             "en": "Show me your wares.",
-            "ru": "Покажи товары."
+            "ru": "Покажи товары.",
+            "kk": "Тауарларыңды көрсет.",
+            "de": "Zeig mir deine Waren.",
+            "fr": "Montre-moi tes marchandises.",
+            "es": "Enséñame tu mercancía.",
+            "pt": "Mostre-me suas mercadorias.",
+            "it": "Mostrami la tua merce.",
+            "pl": "Pokaż mi swoje towary.",
+            "tr": "Mallarını göster.",
+            "zh": "让我看看你的货。",
+            "ja": "品物を見せてくれ。",
+            "ko": "물건을 보여 줘.",
+            "ar": "أرني بضاعتك."
           },
           "next": null,
           "conditions": [],
@@ -290,7 +614,19 @@
         {
           "text": {
             "en": "Not now.",
-            "ru": "Не сейчас."
+            "ru": "Не сейчас.",
+            "kk": "Қазір емес.",
+            "de": "Nicht jetzt.",
+            "fr": "Pas maintenant.",
+            "es": "Ahora no.",
+            "pt": "Agora não.",
+            "it": "Non ora.",
+            "pl": "Nie teraz.",
+            "tr": "Şimdi değil.",
+            "zh": "现在不用。",
+            "ja": "今はいい。",
+            "ko": "지금은 됐어.",
+            "ar": "ليس الآن."
           },
           "next": null,
           "conditions": []
@@ -305,7 +641,19 @@
           "speaker": "lira",
           "text": {
             "en": "You're the Returned one? Then you've walked where the dead walk.",
-            "ru": "Ты тот самый Возрождённый? Значит, ты ходил там, где ходят мёртвые."
+            "ru": "Ты тот самый Возрождённый? Значит, ты ходил там, где ходят мёртвые.",
+            "kk": "Оралған сенсің бе? Онда сен өлілер жүретін жерде жүрдің.",
+            "de": "Du bist der Wiedergekehrte? Dann bist du dort gegangen, wo die Toten gehen.",
+            "fr": "C'est toi, le Revenu ? Alors tu as marché là où marchent les morts.",
+            "es": "¿Tú eres el Retornado? Entonces has caminado por donde caminan los muertos.",
+            "pt": "Você é o Retornado? Então andou por onde andam os mortos.",
+            "it": "Sei tu il Ritornato? Allora hai camminato dove camminano i morti.",
+            "pl": "To ty jesteś Powracającym? Więc chodziłeś tam, gdzie chodzą umarli.",
+            "tr": "Dönen sen misin? O hâlde ölülerin yürüdüğü yerde yürüdün.",
+            "zh": "你就是那个归来者？那你一定走过亡者所行之路。",
+            "ja": "あなたが帰還者？　なら、死者の歩む道を歩いてきたのね。",
+            "ko": "네가 그 귀환자야? 그럼 넌 망자들이 걷는 길을 걸어온 거네.",
+            "ar": "أأنت العائد؟ إذن فقد سرت حيث يسير الموتى."
           },
           "conditions": []
         },
@@ -313,7 +661,19 @@
           "speaker": "lira",
           "text": {
             "en": "My brother vanished in the Tower. The Cult of the Deep took him. Help me.",
-            "ru": "Мой брат пропал в Башне. Его забрал Культ Глубины. Помоги мне."
+            "ru": "Мой брат пропал в Башне. Его забрал Культ Глубины. Помоги мне.",
+            "kk": "Ағам Мұнарада жоғалып кетті. Оны Тереңдік культі алып кетті. Көмектес.",
+            "de": "Mein Bruder ist im Turm verschwunden. Der Kult der Tiefe hat ihn geholt. Hilf mir.",
+            "fr": "Mon frère a disparu dans la Tour. Le Culte des Profondeurs l'a emmené. Aide-moi.",
+            "es": "Mi hermano desapareció en la Torre. El Culto de lo Profundo se lo llevó. Ayúdame.",
+            "pt": "Meu irmão sumiu na Torre. O Culto das Profundezas o levou. Me ajude.",
+            "it": "Mio fratello è scomparso nella Torre. L'ha preso il Culto dell'Abisso. Aiutami.",
+            "pl": "Mój brat zniknął w Wieży. Zabrał go Kult Głębin. Pomóż mi.",
+            "tr": "Kardeşim Kule'de kayboldu. Onu Derinlik Tarikatı aldı. Bana yardım et.",
+            "zh": "我的哥哥在塔中失踪了。是深渊教团带走了他。帮帮我。",
+            "ja": "兄が塔で消えたの。深淵の教団に連れ去られた。お願い、力を貸して。",
+            "ko": "오빠가 탑에서 사라졌어. 심연의 교단이 데려갔어. 도와줘.",
+            "ar": "اختفى أخي في البرج. أخذته طائفة الأعماق. ساعدني."
           },
           "conditions": []
         }
@@ -322,7 +682,19 @@
         {
           "text": {
             "en": "I'll help you.",
-            "ru": "Я помогу тебе."
+            "ru": "Я помогу тебе.",
+            "kk": "Саған көмектесемін.",
+            "de": "Ich helfe dir.",
+            "fr": "Je vais t'aider.",
+            "es": "Te ayudaré.",
+            "pt": "Vou ajudar você.",
+            "it": "Ti aiuterò.",
+            "pl": "Pomogę ci.",
+            "tr": "Sana yardım edeceğim.",
+            "zh": "我会帮你。",
+            "ja": "力を貸そう。",
+            "ko": "도와줄게.",
+            "ar": "سأساعدك."
           },
           "next": null,
           "conditions": [],
@@ -331,7 +703,19 @@
         {
           "text": {
             "en": "It's too dangerous. Go home.",
-            "ru": "Это слишком опасно. Возвращайся домой."
+            "ru": "Это слишком опасно. Возвращайся домой.",
+            "kk": "Бұл тым қауіпті. Үйіңе қайт.",
+            "de": "Das ist zu gefährlich. Geh nach Hause.",
+            "fr": "C'est trop dangereux. Rentre chez toi.",
+            "es": "Es demasiado peligroso. Vuelve a casa.",
+            "pt": "É perigoso demais. Vá para casa.",
+            "it": "È troppo pericoloso. Torna a casa.",
+            "pl": "To zbyt niebezpieczne. Wracaj do domu.",
+            "tr": "Bu çok tehlikeli. Evine dön.",
+            "zh": "太危险了。回家吧。",
+            "ja": "危険すぎる。家に帰るんだ。",
+            "ko": "너무 위험해. 집으로 돌아가.",
+            "ar": "هذا خطير جدًا. عودي إلى بيتك."
           },
           "next": null,
           "conditions": [],
@@ -340,7 +724,19 @@
         {
           "text": {
             "en": "Forbidden magic could bring him back...",
-            "ru": "Запретная магия может вернуть его..."
+            "ru": "Запретная магия может вернуть его...",
+            "kk": "Тыйым салынған сиқыр оны қайтара алар еді…",
+            "de": "Verbotene Magie könnte ihn zurückbringen…",
+            "fr": "La magie interdite pourrait le ramener…",
+            "es": "La magia prohibida podría traerlo de vuelta…",
+            "pt": "Magia proibida poderia trazê-lo de volta…",
+            "it": "La magia proibita potrebbe riportarlo indietro…",
+            "pl": "Zakazana magia mogłaby go przywrócić…",
+            "tr": "Yasak büyü onu geri getirebilir…",
+            "zh": "禁忌魔法也许能让他回来……",
+            "ja": "禁じられた魔法なら、彼を連れ戻せるかもしれない……",
+            "ko": "금지된 마법이라면 그를 되돌릴 수 있을지도…",
+            "ar": "السحر المحرّم قد يعيده…"
           },
           "next": null,
           "conditions": [
@@ -358,7 +754,19 @@
           "speaker": "lira",
           "text": {
             "en": "Every cultist you cut down brings me closer to him.",
-            "ru": "Каждый убитый культист приближает меня к брату."
+            "ru": "Каждый убитый культист приближает меня к брату.",
+            "kk": "Сен құлатқан әр культист мені оған жақындата түседі.",
+            "de": "Jeder Kultist, den du niederstreckst, bringt mich ihm näher.",
+            "fr": "Chaque cultiste que tu abats me rapproche de lui.",
+            "es": "Cada cultista que abates me acerca más a él.",
+            "pt": "Cada cultista que você derruba me aproxima dele.",
+            "it": "Ogni cultista che abbatti mi avvicina a lui.",
+            "pl": "Każdy kultysta, którego powalisz, przybliża mnie do niego.",
+            "tr": "Devirdiğin her tarikatçı beni ona biraz daha yaklaştırıyor.",
+            "zh": "你每砍倒一个教徒，我就离他更近一步。",
+            "ja": "あなたが教団員を一人倒すたびに、兄に一歩近づける。",
+            "ko": "네가 교단원을 하나 쓰러뜨릴 때마다 오빠에게 한 걸음 더 다가가.",
+            "ar": "كل تابع تُسقطه يقرّبني منه أكثر."
           },
           "conditions": []
         }
@@ -367,7 +775,19 @@
         {
           "text": {
             "en": "I'll keep going.",
-            "ru": "Я продолжу."
+            "ru": "Я продолжу.",
+            "kk": "Жалғастырамын.",
+            "de": "Ich mache weiter.",
+            "fr": "Je continue.",
+            "es": "Seguiré adelante.",
+            "pt": "Vou continuar.",
+            "it": "Continuerò.",
+            "pl": "Idę dalej.",
+            "tr": "Devam edeceğim.",
+            "zh": "我会继续。",
+            "ja": "続けよう。",
+            "ko": "계속할게.",
+            "ar": "سأواصل."
           },
           "next": null,
           "conditions": []
@@ -382,7 +802,19 @@
           "speaker": "tower_keeper",
           "text": {
             "en": "The Tower of Trials has thirty floors. Each one remembers who fell there.",
-            "ru": "В Башне Испытаний тридцать этажей. Каждый помнит тех, кто на нём пал."
+            "ru": "В Башне Испытаний тридцать этажей. Каждый помнит тех, кто на нём пал.",
+            "kk": "Сынақтар мұнарасының отыз қабаты бар. Әр қабат онда кім құлағанын есінде сақтайды.",
+            "de": "Der Turm der Prüfungen hat dreißig Ebenen. Jede erinnert sich daran, wer auf ihr fiel.",
+            "fr": "La Tour des Épreuves compte trente étages. Chacun se souvient de ceux qui y sont tombés.",
+            "es": "La Torre de las Pruebas tiene treinta pisos. Cada uno recuerda quién cayó en él.",
+            "pt": "A Torre das Provações tem trinta andares. Cada um se lembra de quem caiu ali.",
+            "it": "La Torre delle Prove ha trenta piani. Ognuno ricorda chi vi è caduto.",
+            "pl": "Wieża Prób ma trzydzieści pięter. Każde pamięta, kto na nim poległ.",
+            "tr": "Sınavlar Kulesi'nin otuz katı var. Her kat orada düşenleri hatırlar.",
+            "zh": "试炼之塔共有三十层。每一层都记得谁倒在了那里。",
+            "ja": "試練の塔は三十階ある。どの階も、そこで倒れた者を覚えている。",
+            "ko": "시련의 탑은 서른 층이다. 각 층은 그곳에서 쓰러진 자를 기억한다.",
+            "ar": "لبرج الاختبارات ثلاثون طابقًا. كل طابق يتذكر من سقط فيه."
           },
           "conditions": []
         }
@@ -391,7 +823,19 @@
         {
           "text": {
             "en": "Enter the Tower.",
-            "ru": "Войти в Башню."
+            "ru": "Войти в Башню.",
+            "kk": "Мұнараға кіру.",
+            "de": "Den Turm betreten.",
+            "fr": "Entrer dans la Tour.",
+            "es": "Entrar en la Torre.",
+            "pt": "Entrar na Torre.",
+            "it": "Entrare nella Torre.",
+            "pl": "Wejdź do Wieży.",
+            "tr": "Kuleye gir.",
+            "zh": "进入高塔。",
+            "ja": "塔に入る。",
+            "ko": "탑에 들어간다.",
+            "ar": "ادخل البرج."
           },
           "next": null,
           "conditions": [],
@@ -400,7 +844,19 @@
         {
           "text": {
             "en": "Later.",
-            "ru": "Позже."
+            "ru": "Позже.",
+            "kk": "Кейінірек.",
+            "de": "Später.",
+            "fr": "Plus tard.",
+            "es": "Más tarde.",
+            "pt": "Mais tarde.",
+            "it": "Più tardi.",
+            "pl": "Później.",
+            "tr": "Sonra.",
+            "zh": "以后再说。",
+            "ja": "また今度。",
+            "ko": "나중에.",
+            "ar": "لاحقًا."
           },
           "next": null,
           "conditions": []
@@ -415,7 +871,19 @@
           "speaker": "kain",
           "text": {
             "en": "A Returned walking the ash roads. The Silent Order would pay for a look at you.",
-            "ru": "Возрождённый бродит по пепельным дорогам. Орден Молчаливых дорого заплатил бы, чтобы взглянуть на тебя."
+            "ru": "Возрождённый бродит по пепельным дорогам. Орден Молчаливых дорого заплатил бы, чтобы взглянуть на тебя.",
+            "kk": "Күл жолдарымен жүрген Оралған. Үнсіз орден саған бір қарау үшін ақы төлер еді.",
+            "de": "Ein Wiedergekehrter auf den Aschenstraßen. Der Schweigende Orden würde dafür zahlen, dich anzusehen.",
+            "fr": "Un Revenu sur les routes de cendres. L'Ordre Silencieux paierait pour t'examiner.",
+            "es": "Un Retornado por los caminos de ceniza. La Orden Silenciosa pagaría por echarte un vistazo.",
+            "pt": "Um Retornado nas estradas de cinzas. A Ordem Silenciosa pagaria para dar uma olhada em você.",
+            "it": "Un Ritornato sulle strade di cenere. L'Ordine Silente pagherebbe per darti un'occhiata.",
+            "pl": "Powracający na popielnych drogach. Milczący Zakon zapłaciłby, żeby ci się przyjrzeć.",
+            "tr": "Kül yollarında dolaşan bir Dönen. Sessiz Cemiyet sana bir göz atmak için para öderdi.",
+            "zh": "一个行走在灰烬之路上的归来者。沉默修会愿意花钱看看你。",
+            "ja": "灰の街道を歩く帰還者か。沈黙の騎士団なら、お前を調べるために金を払うだろう。",
+            "ko": "잿빛 길을 걷는 귀환자라. 침묵의 기사단이라면 너를 살펴보는 값으로 돈을 내겠지.",
+            "ar": "عائد يسير على طرق الرماد. الرهبنة الصامتة ستدفع لتلقي نظرة عليك."
           },
           "conditions": []
         },
@@ -423,7 +891,19 @@
           "speaker": "kain",
           "text": {
             "en": "The forest hides ruins older than any kingdom. Older than the sun we have now.",
-            "ru": "Лес скрывает руины старше любого королевства. Старше нынешнего солнца."
+            "ru": "Лес скрывает руины старше любого королевства. Старше нынешнего солнца.",
+            "kk": "Орман кез келген патшалықтан да көне қирандыларды жасырады. Қазіргі күнімізден де көне.",
+            "de": "Der Wald verbirgt Ruinen, älter als jedes Königreich. Älter als die Sonne, die wir jetzt haben.",
+            "fr": "La forêt cache des ruines plus anciennes que tout royaume. Plus anciennes que le soleil que nous avons aujourd'hui.",
+            "es": "El bosque oculta ruinas más antiguas que cualquier reino. Más antiguas que el sol que tenemos ahora.",
+            "pt": "A floresta esconde ruínas mais antigas que qualquer reino. Mais antigas que o sol que temos agora.",
+            "it": "La foresta nasconde rovine più antiche di qualsiasi regno. Più antiche del sole che abbiamo ora.",
+            "pl": "Las skrywa ruiny starsze niż jakiekolwiek królestwo. Starsze niż słońce, które mamy teraz.",
+            "tr": "Orman, her krallıktan daha eski harabeler saklıyor. Şimdiki güneşimizden bile eski.",
+            "zh": "森林里藏着比任何王国都古老的遗迹。比我们现在的太阳还要古老。",
+            "ja": "森にはどの王国よりも古い遺跡が隠れている。今の太陽よりも古い。",
+            "ko": "숲에는 어떤 왕국보다도 오래된 폐허가 숨어 있다. 지금의 태양보다도 오래된.",
+            "ar": "تخفي الغابة أطلالًا أقدم من أي مملكة. أقدم من الشمس التي لدينا الآن."
           },
           "conditions": [
             "knowledge >= 30"
@@ -434,7 +914,19 @@
         {
           "text": {
             "en": "You work for the Cult, don't you?",
-            "ru": "Ты работаешь на Культ, верно?"
+            "ru": "Ты работаешь на Культ, верно?",
+            "kk": "Сен культ үшін жұмыс істейсің, солай ма?",
+            "de": "Du arbeitest für den Kult, nicht wahr?",
+            "fr": "Tu travailles pour le Culte, n'est-ce pas ?",
+            "es": "Trabajas para el Culto, ¿verdad?",
+            "pt": "Você trabalha para o Culto, não é?",
+            "it": "Lavori per il Culto, vero?",
+            "pl": "Pracujesz dla Kultu, prawda?",
+            "tr": "Tarikat için çalışıyorsun, değil mi?",
+            "zh": "你在为教团做事，对吧？",
+            "ja": "教団の手先なんだろう？",
+            "ko": "교단을 위해 일하는 거지?",
+            "ar": "أنت تعمل لصالح الطائفة، أليس كذلك؟"
           },
           "next": null,
           "conditions": [
@@ -445,7 +937,19 @@
         {
           "text": {
             "en": "Tell me more.",
-            "ru": "Расскажи больше."
+            "ru": "Расскажи больше.",
+            "kk": "Тағы айтып бер.",
+            "de": "Erzähl mir mehr.",
+            "fr": "Dis-m'en plus.",
+            "es": "Cuéntame más.",
+            "pt": "Conte-me mais.",
+            "it": "Dimmi di più.",
+            "pl": "Powiedz mi więcej.",
+            "tr": "Daha fazlasını anlat.",
+            "zh": "再多告诉我一些。",
+            "ja": "もっと聞かせてくれ。",
+            "ko": "더 이야기해 줘.",
+            "ar": "أخبرني المزيد."
           },
           "next": null,
           "conditions": [],
@@ -454,7 +958,19 @@
         {
           "text": {
             "en": "I don't trust you.",
-            "ru": "Я тебе не верю."
+            "ru": "Я тебе не верю.",
+            "kk": "Мен саған сенбеймін.",
+            "de": "Ich traue dir nicht.",
+            "fr": "Je ne te fais pas confiance.",
+            "es": "No confío en ti.",
+            "pt": "Não confio em você.",
+            "it": "Non mi fido di te.",
+            "pl": "Nie ufam ci.",
+            "tr": "Sana güvenmiyorum.",
+            "zh": "我不相信你。",
+            "ja": "あなたは信用できない。",
+            "ko": "당신은 믿을 수 없어.",
+            "ar": "لا أثق بك."
           },
           "next": null,
           "conditions": [],
@@ -470,7 +986,19 @@
           "speaker": "kain",
           "text": {
             "en": "Knowledge is a blade without a handle, hunter.",
-            "ru": "Знание — клинок без рукояти, охотник."
+            "ru": "Знание — клинок без рукояти, охотник.",
+            "kk": "Білім — сабы жоқ жүз, аңшы.",
+            "de": "Wissen ist eine Klinge ohne Griff, Jäger.",
+            "fr": "Le savoir est une lame sans poignée, chasseur.",
+            "es": "El conocimiento es una hoja sin empuñadura, cazador.",
+            "pt": "O conhecimento é uma lâmina sem cabo, caçador.",
+            "it": "La conoscenza è una lama senza impugnatura, cacciatore.",
+            "pl": "Wiedza to ostrze bez rękojeści, łowco.",
+            "tr": "Bilgi sapı olmayan bir kılıçtır, avcı.",
+            "zh": "知识是一把没有剑柄的刀，猎人。",
+            "ja": "知識とは柄のない刃だ、狩人よ。",
+            "ko": "지식은 손잡이 없는 칼날이다, 사냥꾼.",
+            "ar": "المعرفة نصل بلا مقبض أيها الصياد."
           },
           "conditions": []
         }
@@ -479,7 +1007,19 @@
         {
           "text": {
             "en": "Goodbye.",
-            "ru": "Прощай."
+            "ru": "Прощай.",
+            "kk": "Сау бол.",
+            "de": "Leb wohl.",
+            "fr": "Au revoir.",
+            "es": "Adiós.",
+            "pt": "Adeus.",
+            "it": "Addio.",
+            "pl": "Żegnaj.",
+            "tr": "Hoşça kal.",
+            "zh": "再见。",
+            "ja": "さらばだ。",
+            "ko": "잘 가.",
+            "ar": "وداعًا."
           },
           "next": null,
           "conditions": [],
@@ -495,7 +1035,19 @@
           "speaker": "nexus",
           "text": {
             "en": "You have walked this water before. Ninety-nine times, perhaps more.",
-            "ru": "Ты уже ходил по этой воде. Девяносто девять раз, а может, больше."
+            "ru": "Ты уже ходил по этой воде. Девяносто девять раз, а может, больше.",
+            "kk": "Сен бұл судан бұрын да өткенсің. Тоқсан тоғыз рет, мүмкін одан да көп.",
+            "de": "Du bist dieses Wasser schon einmal gegangen. Neunundneunzig Mal, vielleicht öfter.",
+            "fr": "Tu as déjà foulé cette eau. Quatre-vingt-dix-neuf fois, peut-être plus.",
+            "es": "Ya has caminado por esta agua antes. Noventa y nueve veces, quizá más.",
+            "pt": "Você já caminhou por esta água antes. Noventa e nove vezes, talvez mais.",
+            "it": "Hai già camminato su quest'acqua. Novantanove volte, forse di più.",
+            "pl": "Szedłeś już po tej wodzie. Dziewięćdziesiąt dziewięć razy, może więcej.",
+            "tr": "Bu suda daha önce de yürüdün. Doksan dokuz kez, belki daha fazla.",
+            "zh": "你曾经走过这片水域。九十九次，也许更多。",
+            "ja": "お前はこの水の上を以前にも歩いた。九十九回、あるいはそれ以上。",
+            "ko": "너는 전에도 이 물 위를 걸었다. 아흔아홉 번, 어쩌면 그 이상.",
+            "ar": "لقد سرت على هذا الماء من قبل. تسعًا وتسعين مرة، وربما أكثر."
           },
           "conditions": []
         },
@@ -503,7 +1055,19 @@
           "speaker": "nexus",
           "text": {
             "en": "Your memories are seeping back. I can see them.",
-            "ru": "Твои воспоминания просачиваются обратно. Я их вижу."
+            "ru": "Твои воспоминания просачиваются обратно. Я их вижу.",
+            "kk": "Естеліктерің қайта сыздап шығуда. Мен оларды көріп тұрмын.",
+            "de": "Deine Erinnerungen sickern zurück. Ich kann sie sehen.",
+            "fr": "Tes souvenirs reviennent goutte à goutte. Je les vois.",
+            "es": "Tus recuerdos se están filtrando de vuelta. Puedo verlos.",
+            "pt": "Suas memórias estão voltando aos poucos. Eu consigo vê-las.",
+            "it": "I tuoi ricordi stanno riaffiorando. Riesco a vederli.",
+            "pl": "Twoje wspomnienia sączą się z powrotem. Widzę je.",
+            "tr": "Anıların geri sızıyor. Onları görebiliyorum.",
+            "zh": "你的记忆正在渗回。我看得见它们。",
+            "ja": "お前の記憶が染み出してきている。私には見える。",
+            "ko": "네 기억이 다시 스며 나오고 있다. 나에게는 보인다.",
+            "ar": "ذكرياتك تتسرب عائدة. أستطيع رؤيتها."
           },
           "conditions": [
             "forgotten_memories >= 10"
@@ -514,7 +1078,19 @@
         {
           "text": {
             "en": "I dream about the Tower.",
-            "ru": "Мне снится Башня."
+            "ru": "Мне снится Башня.",
+            "kk": "Түсімде Мұнараны көремін.",
+            "de": "Ich träume vom Turm.",
+            "fr": "Je rêve de la Tour.",
+            "es": "Sueño con la Torre.",
+            "pt": "Eu sonho com a Torre.",
+            "it": "Sogno la Torre.",
+            "pl": "Śni mi się Wieża.",
+            "tr": "Kule'yi rüyamda görüyorum.",
+            "zh": "我梦见了那座塔。",
+            "ja": "塔の夢を見るんだ。",
+            "ko": "탑에 대한 꿈을 꿔.",
+            "ar": "أحلم بالبرج."
           },
           "next": null,
           "conditions": [],
@@ -523,7 +1099,19 @@
         {
           "text": {
             "en": "You're not human, are you?",
-            "ru": "Ты ведь не человек?"
+            "ru": "Ты ведь не человек?",
+            "kk": "Сен адам емессің, солай ма?",
+            "de": "Du bist kein Mensch, oder?",
+            "fr": "Tu n'es pas humain, n'est-ce pas ?",
+            "es": "No eres humano, ¿verdad?",
+            "pt": "Você não é humano, é?",
+            "it": "Non sei umano, vero?",
+            "pl": "Nie jesteś człowiekiem, prawda?",
+            "tr": "Sen insan değilsin, değil mi?",
+            "zh": "你不是人类，对吧？",
+            "ja": "お前は人間じゃないな？",
+            "ko": "너는 인간이 아니지?",
+            "ar": "أنت لست بشريًا، أليس كذلك؟"
           },
           "next": null,
           "conditions": [
@@ -534,7 +1122,19 @@
         {
           "text": {
             "en": "Leave me alone.",
-            "ru": "Отстань от меня."
+            "ru": "Отстань от меня.",
+            "kk": "Мені тыныш қалдыр.",
+            "de": "Lass mich in Ruhe.",
+            "fr": "Laisse-moi tranquille.",
+            "es": "Déjame en paz.",
+            "pt": "Deixe-me em paz.",
+            "it": "Lasciami in pace.",
+            "pl": "Zostaw mnie w spokoju.",
+            "tr": "Beni rahat bırak.",
+            "zh": "别来烦我。",
+            "ja": "放っておいてくれ。",
+            "ko": "날 내버려 둬.",
+            "ar": "دعني وشأني."
           },
           "next": null,
           "conditions": [],
@@ -550,7 +1150,19 @@
           "speaker": "nexus",
           "text": {
             "en": "The cycle is a wheel. You are the nail that holds it.",
-            "ru": "Цикл — это колесо. Ты — гвоздь, что держит его."
+            "ru": "Цикл — это колесо. Ты — гвоздь, что держит его.",
+            "kk": "Цикл — дөңгелек. Сен оны ұстап тұрған шегесің.",
+            "de": "Der Zyklus ist ein Rad. Du bist der Nagel, der es zusammenhält.",
+            "fr": "Le cycle est une roue. Tu es le clou qui la maintient.",
+            "es": "El ciclo es una rueda. Tú eres el clavo que la sostiene.",
+            "pt": "O ciclo é uma roda. Você é o prego que a segura.",
+            "it": "Il ciclo è una ruota. Tu sei il chiodo che la tiene insieme.",
+            "pl": "Cykl jest kołem. Ty jesteś gwoździem, który je trzyma.",
+            "tr": "Döngü bir çarktır. Sen onu bir arada tutan çivisin.",
+            "zh": "轮回是一个车轮。你是将它固定住的钉子。",
+            "ja": "円環は車輪だ。お前はそれを留める釘なのだ。",
+            "ko": "순환은 바퀴다. 너는 그것을 붙잡아 두는 못이다.",
+            "ar": "الدورة عجلة. وأنت المسمار الذي يثبّتها."
           },
           "conditions": []
         }
@@ -559,7 +1171,19 @@
         {
           "text": {
             "en": "Show me more.",
-            "ru": "Покажи больше."
+            "ru": "Покажи больше.",
+            "kk": "Маған тағы көрсет.",
+            "de": "Zeig mir mehr.",
+            "fr": "Montre-m'en davantage.",
+            "es": "Muéstrame más.",
+            "pt": "Mostre-me mais.",
+            "it": "Mostrami di più.",
+            "pl": "Pokaż mi więcej.",
+            "tr": "Bana daha fazlasını göster.",
+            "zh": "让我看到更多。",
+            "ja": "もっと見せてくれ。",
+            "ko": "더 보여 줘.",
+            "ar": "أرني المزيد."
           },
           "next": null,
           "conditions": [
@@ -570,7 +1194,19 @@
         {
           "text": {
             "en": "Goodbye.",
-            "ru": "Прощай."
+            "ru": "Прощай.",
+            "kk": "Сау бол.",
+            "de": "Leb wohl.",
+            "fr": "Au revoir.",
+            "es": "Adiós.",
+            "pt": "Adeus.",
+            "it": "Addio.",
+            "pl": "Żegnaj.",
+            "tr": "Hoşça kal.",
+            "zh": "再见。",
+            "ja": "さらばだ。",
+            "ko": "잘 가.",
+            "ar": "وداعًا."
           },
           "next": null,
           "conditions": []
@@ -585,7 +1221,19 @@
           "speaker": "oracle",
           "text": {
             "en": "So you have climbed again, {player_name}. As you always do.",
-            "ru": "Итак, ты снова поднялся, {player_name}. Как и всегда."
+            "ru": "Итак, ты снова поднялся, {player_name}. Как и всегда.",
+            "kk": "Сонымен, сен тағы да көтерілдің, {player_name}. Әдеттегідей.",
+            "de": "Du bist also wieder emporgestiegen, {player_name}. Wie immer.",
+            "fr": "Te voilà de nouveau au sommet, {player_name}. Comme toujours.",
+            "es": "Así que has vuelto a subir, {player_name}. Como siempre.",
+            "pt": "Então você subiu de novo, {player_name}. Como sempre.",
+            "it": "Quindi sei salito di nuovo, {player_name}. Come sempre.",
+            "pl": "A więc znów się wspiąłeś, {player_name}. Jak zawsze.",
+            "tr": "Demek yine tırmandın, {player_name}. Her zamanki gibi.",
+            "zh": "你又一次登上了这里，{player_name}。一如既往。",
+            "ja": "また登ってきたのね、{player_name}。いつものように。",
+            "ko": "또다시 올라왔구나, {player_name}. 언제나처럼.",
+            "ar": "إذن صعدت مرة أخرى يا {player_name}. كما تفعل دائمًا."
           },
           "conditions": []
         },
@@ -593,7 +1241,19 @@
           "speaker": "oracle",
           "text": {
             "en": "Every cycle ends here. The seal, the king of ash, and a choice.",
-            "ru": "Каждый цикл заканчивается здесь. Печать, пепельный король и выбор."
+            "ru": "Каждый цикл заканчивается здесь. Печать, пепельный король и выбор.",
+            "kk": "Әр цикл осында аяқталады. Мөр, күл патшасы және таңдау.",
+            "de": "Jeder Zyklus endet hier. Das Siegel, der König der Asche und eine Wahl.",
+            "fr": "Chaque cycle s'achève ici. Le sceau, le roi des cendres et un choix.",
+            "es": "Cada ciclo termina aquí. El sello, el rey de ceniza y una elección.",
+            "pt": "Todo ciclo termina aqui. O selo, o rei das cinzas e uma escolha.",
+            "it": "Ogni ciclo finisce qui. Il sigillo, il re di cenere e una scelta.",
+            "pl": "Każdy cykl kończy się tutaj. Pieczęć, popielny król i wybór.",
+            "tr": "Her döngü burada biter. Mühür, kül kralı ve bir seçim.",
+            "zh": "每一次轮回都在此终结。封印、灰烬之王，以及一个选择。",
+            "ja": "すべての円環はここで終わる。封印、灰の王、そして選択。",
+            "ko": "모든 순환은 이곳에서 끝난다. 봉인, 잿빛 왕, 그리고 선택.",
+            "ar": "كل دورة تنتهي هنا. الختم، وملك الرماد، واختيار."
           },
           "conditions": []
         },
@@ -601,7 +1261,19 @@
           "speaker": "oracle",
           "text": {
             "en": "You remember the earlier cycles, don't you? Then you know the seal is a cage.",
-            "ru": "Ты помнишь прежние циклы, правда? Значит, ты знаешь, что печать — это клетка."
+            "ru": "Ты помнишь прежние циклы, правда? Значит, ты знаешь, что печать — это клетка.",
+            "kk": "Бұрынғы циклдер есіңде, солай ма? Онда мөрдің тор екенін білесің.",
+            "de": "Du erinnerst dich an die früheren Zyklen, nicht wahr? Dann weißt du, dass das Siegel ein Käfig ist.",
+            "fr": "Tu te souviens des cycles précédents, n'est-ce pas ? Alors tu sais que le sceau est une cage.",
+            "es": "Recuerdas los ciclos anteriores, ¿verdad? Entonces sabes que el sello es una jaula.",
+            "pt": "Você se lembra dos ciclos anteriores, não é? Então sabe que o selo é uma jaula.",
+            "it": "Ricordi i cicli precedenti, vero? Allora sai che il sigillo è una gabbia.",
+            "pl": "Pamiętasz wcześniejsze cykle, prawda? Więc wiesz, że pieczęć jest klatką.",
+            "tr": "Önceki döngüleri hatırlıyorsun, değil mi? O hâlde mührün bir kafes olduğunu biliyorsun.",
+            "zh": "你记得之前的轮回，对吧？那你就知道，封印是一座牢笼。",
+            "ja": "前の円環を覚えているのでしょう？　なら、封印が檻だと知っているはず。",
+            "ko": "지난 순환들을 기억하지? 그렇다면 봉인이 우리라는 것도 알겠지.",
+            "ar": "أنت تتذكر الدورات السابقة، أليس كذلك؟ إذن تعلم أن الختم قفص."
           },
           "conditions": [
             "ancient_truth >= 50"
@@ -612,7 +1284,19 @@
         {
           "text": {
             "en": "I want to break the cycle.",
-            "ru": "Я хочу разорвать цикл."
+            "ru": "Я хочу разорвать цикл.",
+            "kk": "Мен циклді бұзғым келеді.",
+            "de": "Ich will den Zyklus brechen.",
+            "fr": "Je veux briser le cycle.",
+            "es": "Quiero romper el ciclo.",
+            "pt": "Quero quebrar o ciclo.",
+            "it": "Voglio spezzare il ciclo.",
+            "pl": "Chcę przerwać cykl.",
+            "tr": "Döngüyü kırmak istiyorum.",
+            "zh": "我要打破轮回。",
+            "ja": "円環を断ち切りたい。",
+            "ko": "순환을 끊고 싶다.",
+            "ar": "أريد كسر الدورة."
           },
           "next": null,
           "conditions": [
@@ -623,7 +1307,19 @@
         {
           "text": {
             "en": "I want to strengthen the seal.",
-            "ru": "Я хочу укрепить печать."
+            "ru": "Я хочу укрепить печать.",
+            "kk": "Мен мөрді нығайтқым келеді.",
+            "de": "Ich will das Siegel stärken.",
+            "fr": "Je veux renforcer le sceau.",
+            "es": "Quiero reforzar el sello.",
+            "pt": "Quero fortalecer o selo.",
+            "it": "Voglio rafforzare il sigillo.",
+            "pl": "Chcę wzmocnić pieczęć.",
+            "tr": "Mührü güçlendirmek istiyorum.",
+            "zh": "我要加固封印。",
+            "ja": "封印を強めたい。",
+            "ko": "봉인을 강화하고 싶다.",
+            "ar": "أريد تقوية الختم."
           },
           "next": null,
           "conditions": [],
@@ -632,7 +1328,19 @@
         {
           "text": {
             "en": "Let the world burn.",
-            "ru": "Пусть мир сгорит."
+            "ru": "Пусть мир сгорит.",
+            "kk": "Әлем жана берсін.",
+            "de": "Soll die Welt brennen.",
+            "fr": "Que le monde brûle.",
+            "es": "Que arda el mundo.",
+            "pt": "Que o mundo queime.",
+            "it": "Che il mondo bruci.",
+            "pl": "Niech świat płonie.",
+            "tr": "Bırak dünya yansın.",
+            "zh": "让世界燃烧吧。",
+            "ja": "世界など燃えてしまえ。",
+            "ko": "세상이 불타도록 내버려 둬라.",
+            "ar": "فليحترق العالم."
           },
           "next": null,
           "conditions": [
@@ -643,7 +1351,19 @@
         {
           "text": {
             "en": "I choose nothing.",
-            "ru": "Я ничего не выбираю."
+            "ru": "Я ничего не выбираю.",
+            "kk": "Мен ештеңе таңдамаймын.",
+            "de": "Ich wähle nichts.",
+            "fr": "Je ne choisis rien.",
+            "es": "No elijo nada.",
+            "pt": "Não escolho nada.",
+            "it": "Non scelgo nulla.",
+            "pl": "Niczego nie wybieram.",
+            "tr": "Hiçbir şey seçmiyorum.",
+            "zh": "我什么都不选。",
+            "ja": "何も選ばない。",
+            "ko": "나는 아무것도 선택하지 않겠다.",
+            "ar": "لا أختار شيئًا."
           },
           "next": null,
           "conditions": [],
@@ -659,7 +1379,19 @@
           "speaker": "oracle",
           "text": {
             "en": "The king of ash waits beyond the gate. Your choice is made.",
-            "ru": "Пепельный король ждёт за вратами. Твой выбор сделан."
+            "ru": "Пепельный король ждёт за вратами. Твой выбор сделан.",
+            "kk": "Күл патшасы қақпаның арғы жағында күтіп тұр. Таңдауың жасалды.",
+            "de": "Der König der Asche wartet hinter dem Tor. Deine Wahl ist getroffen.",
+            "fr": "Le roi des cendres attend derrière la porte. Ton choix est fait.",
+            "es": "El rey de ceniza espera tras la puerta. Tu elección está hecha.",
+            "pt": "O rei das cinzas espera além do portão. Sua escolha está feita.",
+            "it": "Il re di cenere attende oltre il portale. La tua scelta è fatta.",
+            "pl": "Popielny król czeka za bramą. Twój wybór został dokonany.",
+            "tr": "Kül kralı kapının ardında bekliyor. Seçimin yapıldı.",
+            "zh": "灰烬之王在门后等待。你的选择已经做出。",
+            "ja": "灰の王が門の向こうで待っている。あなたの選択は下された。",
+            "ko": "잿빛 왕이 문 너머에서 기다리고 있다. 너의 선택은 이미 내려졌다.",
+            "ar": "ملك الرماد ينتظر وراء البوابة. لقد حُسم اختيارك."
           },
           "conditions": []
         }
@@ -668,7 +1400,19 @@
         {
           "text": {
             "en": "I'm ready.",
-            "ru": "Я готов."
+            "ru": "Я готов.",
+            "kk": "Мен дайынмын.",
+            "de": "Ich bin bereit.",
+            "fr": "Je suis prêt.",
+            "es": "Estoy listo.",
+            "pt": "Estou pronto.",
+            "it": "Sono pronto.",
+            "pl": "Jestem gotów.",
+            "tr": "Hazırım.",
+            "zh": "我准备好了。",
+            "ja": "覚悟はできている。",
+            "ko": "준비됐다.",
+            "ar": "أنا مستعد."
           },
           "next": null,
           "conditions": []
