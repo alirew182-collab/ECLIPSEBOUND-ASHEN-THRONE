@@ -56,9 +56,19 @@ All of these are project copyright.
 
 ## 4. Fonts
 
-No font files are bundled. The game uses the operating system's fonts: Segoe UI, Microsoft YaHei, Yu Gothic or
-Meiryo, and Malgun Gothic on Windows; Roboto and Noto on Android; DejaVu and Noto on Linux. To ship a fixed look on every platform,
-add OFL-licensed fonts (e.g. Noto Sans, Noto Sans CJK, Noto Naskh Arabic) as `assets/fonts/*.ttf`. The loader picks them up first.
+All bundled fonts are under the SIL Open Font License 1.1 (texts in `assets/fonts/OFL_*.txt`), downloaded
+from the google/fonts repository on 2026-12-15. Variable fonts were fixed to one weight with fontTools; the
+CJK fonts were cut down to the characters the game's texts use (a hero name in another script falls back
+to the system fonts).
+
+| File | Font | Use |
+|---|---|---|
+| `game.ttf` | Noto Sans, weight 500 | all text in Latin and Cyrillic languages |
+| `title.ttf` | Cormorant SC Bold | titles, names, buttons, logo (Latin and Cyrillic, including Kazakh) |
+| `cjk.ttf`, `japanese.ttf`, `korean.ttf` | Noto Sans SC / JP / KR, weight 500, subset | Chinese, Japanese, Korean |
+| `arabic.ttf` | Noto Sans Arabic, weight 500 | Arabic |
+
+The OFL allows bundling with commercial software; the fonts may not be sold on their own.
 
 ## 5. Third-party libraries in the builds
 

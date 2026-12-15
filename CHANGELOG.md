@@ -4,6 +4,33 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.10.0] - 2026-12-15
+
+### Added
+- Rust library `eclipse_fx` (`native/eclipse_fx`, no dependencies, C ABI loaded with ctypes): colour grade with
+  tone curves per channel, split toning, saturation, bloom on light sources, vignette, film grain and blur.
+  Each region has its own grade; dialogue and menus have softer ones. A pygame-only fallback is used when the
+  library is missing (`ECLIPSEBOUND_NATIVE=0` forces it). Graphics quality: Low none, Medium grade, High bloom,
+  Ultra grain. 5 Rust tests and 8 Python tests.
+- House UI style: plates with cut corners, a gilt inner line and lozenge studs; slanted gauges; titles with
+  fading rules; selected buttons glow. Menus are drawn over the region's painting, blurred and darkened.
+- Fonts (SIL OFL): Noto Sans for text, Cormorant SC for titles, names and buttons, Noto Sans SC/JP/KR and
+  Noto Sans Arabic for the other scripts. The game no longer depends on the system's fonts.
+- World map drawn as an inked chart (contours, grid, compass rose) with regions as medallions of their
+  paintings, dashed roads and a banner of the selected region.
+- New logo: a black-sun sigil and the name in Cormorant SC.
+- Painted field backgrounds are slightly out of focus, so the foreground reads as nearer.
+- CI builds the Rust library for Windows and for Android (arm64-v8a, armeabi-v7a via cargo-ndk) and runs the
+  Android build on every push to `main`.
+
+### Fixed
+- Loading a save reset four hidden story variables (world corruption, ancient truth, hidden reputation,
+  timeline stability) that decide endings. The cause was `story/mechanics.py`: 20 classes the game never
+  called, duplicating the hidden variables, the journal and NG+ echoes. The file is removed; old saves keep
+  their `mechanics` block unchanged.
+- The tower showed "Wave 3/2" after the last wave.
+- Two self-test screenshots were taken in the middle of a cross-fade.
+
 ## [0.9.0] - 2026-12-15
 
 First build that can be played start to finish and is checked by automated tests.

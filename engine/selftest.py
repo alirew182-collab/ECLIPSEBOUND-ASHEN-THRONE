@@ -248,7 +248,7 @@ class SelfTest:
             self.frames(5)
             self.game.save_mode = "save"
             self.game.state_machine.push("save_load")
-            self.frames(2)
+            self.frames(25)  # let the fade from the load finish
             self.shot("save_screen")
             self.frames(1, _key(pygame.K_ESCAPE))
             return f"slot 1 round-trip ok ({name}, lvl {level})"
@@ -285,6 +285,7 @@ class SelfTest:
                 self.frames(5)
                 if arena.state != "fight":
                     break
+            self.frames(25)
             self.shot("tower")
             assert arena.state == "floor_done", arena.state
             assert 1 in self.game.player.tower.completed_floors

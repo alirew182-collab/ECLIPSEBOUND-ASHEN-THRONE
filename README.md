@@ -1,11 +1,11 @@
 # Eclipsebound: Ashen Throne
 
-An original dark-fantasy action RPG with an anime-style presentation, written in Python with pygame.
+An original dark-fantasy action RPG with an anime-style presentation, written in Python with pygame and a small Rust library for screen post-processing.
 You play a *Returned*, a hunter who died and came back with memories of earlier cycles of the world.
 Side-scrolling action with platforms, double jumps and dashes, visual-novel dialogue scenes, and choices
 that change hidden story variables and lead to one of several endings. New Game+ ("Memory Echoes") carries knowledge into the next cycle.
 
-> **Status: development build (0.9).** The game can be played start to finish and passes its
+> **Status: development build (0.10).** The game can be played start to finish and passes its
 > automated tests. All 7 story characters have painted portraits and all 6 regions have painted backgrounds.
 > Characters and monsters on the field are drawn in code (animated paper-doll figures), not hand-drawn sprites
 > (see [Visual audit](reports/VISUAL_AUDIT.md)). Not a stable release.
@@ -38,6 +38,10 @@ that change hidden story variables and lead to one of several endings. New Game+
   golems, drakes, wraiths and shadows have their own bodies and animations.
 - **Hero appearance editor** on the creation screen: build, skin, hairstyle, hair colour, eyes and outfit
   colour, or a random look. It is saved with the game and shown on the field, in the HUD and on the hero screen.
+- **Look:** every region has its own colour grade (tone curves, split toning, vignette, bloom on light sources),
+  computed by the Rust library `eclipse_fx`. Menus sit on the region's painting, blurred. Interface plates with
+  cut corners and gilt lines, titles and buttons in Cormorant SC, text in Noto Sans; a world map drawn as an
+  inked chart with the regions as medallions.
   Older saves get a stable look made from the hero's name.
 - **Six regions:** Ashen Capital, Ashen Forest, Sunken Ruins, Scar Desert, Iron Peaks and the Black Castle.
   There are 7 NPCs, 16 quests (8 main, 8 side) and a 30-floor Tower of Trials.
@@ -74,13 +78,19 @@ python main.py
 
 Python 3.11+ (tested on 3.13), pygame 2.6.
 
+Optional, for the full post-processing: Rust (https://rustup.rs), then `python native/build.py`.
+Without it the game uses a lighter pygame-only version (no tone curves); `ECLIPSEBOUND_NATIVE=0` forces that.
+Graphics quality decides how much is applied: Low = none, Medium = grade and vignette, High/Ultra = plus bloom
+(Ultra adds film grain).
+
 **Windows build:** Windows 10/11 x64, a single 18 MB EXE, no install. The game draws a 1280×720 frame
 and scales it to the window. Minimum hardware has not been measured.
 
 ## Tests
 
 ```bash
-python -m pytest -q                         # 80 tests: gameplay, side-view physics, story routes, saves, localization
+python -m pytest -q                         # 89 tests: gameplay, side-view physics, story routes, saves, localization, post-processing
+python native/build.py --test                # 5 Rust unit tests and the library build
 python main.py --selftest --screenshot shots  # plays through every screen, 15 steps
 ruff check .
 ```
@@ -90,7 +100,7 @@ ruff check .
 | Platform | How | State |
 |---|---|---|
 | Windows x64 | `build_windows.bat`: tests → PyInstaller → self test of the EXE | **built and tested** (frozen self test 15/15) |
-| Android | `buildozer android debug` or the GitHub Actions workflow "Android build (experimental)" | **not verified**: no NDK/JDK on the dev PC, never run on a device |
+| Android | GitHub Actions workflow "Android build (experimental)": builds `libeclipse_fx.so` with cargo-ndk, then the APK with buildozer | **not built yet**: needs the repository on GitHub; no NDK/JDK/WSL on the dev PC; never run on a device |
 
 Saves are stored in `%APPDATA%\Eclipsebound` on Windows and in private app storage on Android.
 
@@ -113,7 +123,8 @@ Saves are stored in `%APPDATA%\Eclipsebound` on Windows and in private app stora
 
 ```
 main.py              game loop, state machine, settings
-engine/              art loader, names, paths, graphics, self test, session helpers
+engine/              art loader, avatars, monsters, post-processing (postfx), paths, self test, session helpers
+native/eclipse_fx/   Rust library: colour grade, bloom, vignette, grain, blur (C ABI, loaded with ctypes)
 ui/                  screens (field, dialogue, menus), UI manager
 combat/ world/       combat formulas, field simulation, regions
 story/ quests/       story director, flags, endings, NG+, quest system
@@ -145,7 +156,8 @@ business/            product and ownership documents
 - The side-view levels are generated from a seed per region (ground steps and ledges); there are no hand-made
   rooms, secrets or traps yet.
 - Translations other than Russian and English were made with AI help and are not reviewed by native speakers.
-- The Android build has never been run on a device.
+- The Android build has never been run on a device, and the APK has not been built yet (see Builds).
+- On the dev laptop Windows runs on 1 CPU core (boot setting); frame times in the reports were measured that way.
 - Balance was checked by simulation, not by playtesters (see [Gameplay audit](reports/GAMEPLAY_AUDIT.md)).
 
 Changes are listed in [CHANGELOG.md](CHANGELOG.md).

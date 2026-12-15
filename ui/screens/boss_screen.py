@@ -318,7 +318,7 @@ class BossScreen(BaseScreen):
                                   color=(240, 120, 100), center=True, shadow=True)
         elif self.mode == "tower":
             left = len(self.field.alive_enemies())
-            self.ui.draw_text(surface, t("arena.wave_status", wave=max(1, self.wave_index + 1),
+            self.ui.draw_text(surface, t("arena.wave_status", wave=max(1, min(len(self.waves), self.wave_index + 1)),
                                          total=len(self.waves), left=left),
                               LOGICAL_WIDTH // 2, 18, size=18, color=COLOR_TEXT, center=True, shadow=True)
         self.input.draw(self.ui, surface, self.player, self.field)
