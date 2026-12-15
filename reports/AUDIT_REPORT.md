@@ -123,7 +123,7 @@ Hugging Face ZeroGPU исчерпана, а Replicate платный (нужно
 ## K. Windows EXE — проверено
 
 ```
-build_windows.bat → pytest (60 passed на момент сборки EXE) → PyInstaller 6.22.3 → builds\windows\Eclipsebound.exe (17 МБ)
+build_windows.bat → pytest (61 passed) → PyInstaller 6.22.3 → builds\windows\Eclipsebound.exe (17 МБ, SHA-256 a323820f…0827, пересобран 2026-12-15 после всех изменений)
 Eclipsebound.exe --selftest (из другой папки, отдельный ECLIPSEBOUND_DATA_DIR): 15/15 PASS, frozen: true
 ```
 
