@@ -22,6 +22,7 @@ RESULT_LOCK = 0.8  # seconds before the result screen accepts input, so a held a
 
 
 class BossScreen(BaseScreen):
+    cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
         self.view = FieldView(game)

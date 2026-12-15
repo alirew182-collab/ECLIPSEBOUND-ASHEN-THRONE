@@ -38,6 +38,7 @@ def _ease_out(k):
 
 
 class DialogueScreen(BaseScreen):
+    cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
         self.npc_id = None

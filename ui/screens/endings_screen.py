@@ -15,6 +15,7 @@ def seen_ending_ids(game):
 
 
 class EndingsScreen(BaseScreen):
+    cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
         self.mode = "gallery"

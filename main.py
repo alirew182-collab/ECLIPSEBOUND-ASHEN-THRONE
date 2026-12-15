@@ -49,6 +49,9 @@ def setup_logging():
     return log_dir
 
 
+FADE_TIME = 0.3  # seconds of cross-fade between scenes
+
+
 class Game:
     def __init__(self, fullscreen=None, headless=False):
         pygame.init()
@@ -196,11 +199,26 @@ class Game:
         self.state_machine.update(dt)
         self._update_toasts(dt)
         self._autosave_tick(dt)
+        self.fade_left = max(0.0, getattr(self, "fade_left", 0.0) - dt)
         self.render()
 
+    def begin_transition(self):
+        """Cross-fade from the frame now on the canvas into whatever is drawn next."""
+        self.fade_from = self.canvas.copy()
+        self.fade_left = FADE_TIME
+
     def render(self):
+        top = self.state_machine.current
+        if top is not getattr(self, "_drawn_top", None):
+            # a new scene (field, dialogue, arena, ending) fades in; menus and overlays switch instantly
+            if getattr(self, "_drawn_top", None) is not None and getattr(top, "cinematic", False):
+                self.begin_transition()
+            self._drawn_top = top
         self.canvas.fill(COLOR_BG)
         self.state_machine.draw(self.canvas)
+        if getattr(self, "fade_left", 0.0) > 0 and getattr(self, "fade_from", None) is not None:
+            self.fade_from.set_alpha(int(255 * self.fade_left / FADE_TIME))
+            self.canvas.blit(self.fade_from, (0, 0))
         self._draw_toasts(self.canvas)
         self.window.fill((0, 0, 0))
         if self.view_rect.size == self.canvas.get_size():

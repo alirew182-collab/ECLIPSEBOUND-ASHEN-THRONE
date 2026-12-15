@@ -31,6 +31,7 @@ HOTKEYS = {
 
 
 class GameScreen(BaseScreen):
+    cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
         self.view = FieldView(game)
@@ -197,6 +198,7 @@ class GameScreen(BaseScreen):
         for text, color in notes:
             self.game.toast(text, color)
         if region is not None:
+            self.game.begin_transition()
             self.came_from = self.region_id
             self.build_region(region)
             self.sound.play_music(region.music)
