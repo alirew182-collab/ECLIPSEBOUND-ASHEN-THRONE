@@ -617,3 +617,160 @@ def test_npc_schedules_follow_the_clock():
     s.game_hour, s.minutes = 7, 59.5
     s.update(1.0)
     assert s.clock() == (1, 8, 0)
+
+
+# ------------------------------------------------------------------ side view
+def _side_field(seed=3, safe=False):
+    from world.side_field import SideBattlefield, build_level
+
+    player, world, _ = session.new_game("Tester", "Warrior")
+    field = SideBattlefield(player, 4000, 900, rng=random.Random(seed))
+    build_level(field, seed, safe=safe)
+    return player, world, field
+
+
+def _run(field, seconds):
+    for _ in range(int(seconds * 60)):
+        field.update(1 / 60)
+
+
+def test_side_hero_stands_walks_and_jumps():
+    from world.side_field import PLAYER_HALF
+
+    _, _, f = _side_field()
+    f.place_player(300)
+    assert f.on_ground and f.py + PLAYER_HALF == f.ground_at(300)
+    f.set_move(1, 0)
+    _run(f, 1.0)
+    assert f.px > 500 and f.on_ground  # walked right, still on the ground (steps are climbed by jumping or not at all)
+    f.set_move(0, 0)
+    _run(f, 0.5)
+    ground = f.py
+    f.set_move(0, -1)  # pressing up = jump (rising edge only)
+    lowest = f.py
+    for _ in range(40):
+        f.update(1 / 60)
+        lowest = min(lowest, f.py)
+    assert ground - lowest > 120
+    f.set_move(0, 0)
+    _run(f, 1.5)
+    assert f.on_ground
+
+
+def test_side_double_jump_and_dash():
+    _, _, f = _side_field()
+    f.place_player(400)
+    assert f.jump()  # from the ground
+    _run(f, 0.15)
+    assert not f.on_ground and f.jumps_left == 1
+    assert f.jump() and f.jumps_left == 0  # in the air, once
+    assert not f.jump()  # no third jump
+    _run(f, 2.0)
+    x = f.px
+    assert f.dash()
+    assert f.iframes > 0
+    _run(f, 0.4)
+    assert abs(f.px - x) > 150
+
+
+def test_side_one_way_platform_can_be_landed_on_and_dropped_through():
+    from world.side_field import PLAYER_HALF, SideBattlefield
+
+    player, _, _ = session.new_game("Tester", "Warrior")
+    f = SideBattlefield(player, 2000, 900, rng=random.Random(1))
+    f.add_solid(0, 700, 2000, 300)
+    f.add_solid(800, 540, 300, 18, oneway=True)
+    f.place_player(950)
+    assert f.py + PLAYER_HALF == 700
+    f.jump()
+    _run(f, 1.2)
+    assert f.on_ground and f.py + PLAYER_HALF == 540  # landed on the ledge from below
+    f.set_move(0, 1)  # hold down
+    f.jump()  # down + jump drops through
+    f.set_move(0, 0)
+    _run(f, 1.0)
+    assert f.py + PLAYER_HALF == 700
+
+
+def test_side_walls_block_the_hero():
+    from world.side_field import SideBattlefield
+
+    player, _, _ = session.new_game("Tester", "Warrior")
+    f = SideBattlefield(player, 2000, 900, rng=random.Random(1))
+    f.add_solid(0, 700, 1000, 300)
+    f.add_solid(1000, 400, 1000, 600)  # a 300 px cliff
+    f.place_player(800)
+    f.set_move(1, 0)
+    _run(f, 2.0)
+    assert f.px < 1000
+
+
+def test_side_enemies_walk_on_the_ground_and_die():
+    from characters.enemy import Enemy
+
+    player, _, f = _side_field()
+    f.place_player(1500)
+    walker = f.add_enemy(Enemy.create("goblin", 1), 1800)
+    flyer = f.add_enemy(Enemy.create("wraith", 1), 1300)
+    assert walker.y + walker.radius == f.ground_at(1800) and not walker.flying
+    assert flyer.flying
+    walker.aggro = True
+    _run(f, 2.0)
+    assert abs(walker.x - f.px) < 120
+    assert walker.y + walker.radius <= f.ground_at(walker.x) + 1  # never sinks into the ground
+    swings = 0
+    while walker.alive and swings < 40:
+        f.attack()
+        _run(f, 0.35)
+        swings += 1
+    assert not walker.alive
+    assert any(ev[0] == "kill" for ev in f.drain_events())
+
+
+def test_side_level_has_room_for_npcs_and_gates():
+    for safe in (True, False):
+        _, _, f = _side_field(seed=11, safe=safe)
+        tops = [s.y for s in f.solids if not s.oneway]
+        assert tops and max(tops) <= f.height - 120  # the ground stays above the bottom HUD
+        ledges = [s for s in f.solids if s.oneway]
+        for a in ledges:  # ledges never overlap each other
+            for b in ledges:
+                if a is not b and abs(a.y - b.y) < 100:
+                    assert a.x + a.w <= b.x or b.x + b.w <= a.x
+
+
+# ------------------------------------------------------------------ appearance
+def test_appearance_is_saved_and_old_saves_get_a_default():
+    from characters.player import Player
+    from engine import avatar
+
+    look = {"body": 1, "skin": 4, "hair_style": 5, "hair_color": 7, "eye_color": 2, "outfit_color": 3}
+    player, _, _ = session.new_game("Aria", "Ranger", appearance=look)
+    assert player.appearance == look
+    restored = Player.from_dict(player.as_dict())
+    assert restored.appearance == look
+    old = player.as_dict()
+    old.pop("appearance")
+    migrated = Player.from_dict(old)
+    assert migrated.appearance == avatar.default_for("Aria", "Ranger")
+    broken = dict(player.as_dict(), appearance={"body": 99, "hair_style": "x"})
+    assert Player.from_dict(broken).appearance == avatar.normalize({"body": 99, "hair_style": "x"})
+    assert all(0 <= Player.from_dict(broken).appearance[k] < n for k, n in avatar.FIELDS)
+
+
+def test_avatar_renders_every_state_and_look():
+    import pygame
+
+    from engine import avatar, monsters
+
+    pygame.init()
+    for state in ("idle", "run", "jump", "fall", "attack", "cast", "dash", "block", "hurt"):
+        for cls in START_CLASSES:
+            surf = avatar.render(avatar.hero_look(avatar.default_for("A", cls), cls), 100, state, 0.3)
+            assert surf.get_bounding_rect().height > 60  # a figure was drawn
+    for pid in avatar.PRESETS:
+        assert avatar.render(avatar.preset(pid), 100).get_bounding_rect().height > 40
+    for kind in monsters.COLORS:
+        for state in ("walk", "windup", "attack", "hurt"):
+            assert monsters.render(kind, 90, state, 0.5).get_bounding_rect().height > 20
+    assert avatar.bust(avatar.hero_look(None, "Mage"), 48).get_size() == (48, 48)

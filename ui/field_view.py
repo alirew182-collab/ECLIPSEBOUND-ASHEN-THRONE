@@ -13,6 +13,7 @@ from config import (
     COLOR_GOLD, COLOR_GOLD_DARK, COLOR_HEALTH, COLOR_MANA, COLOR_STAMINA, COLOR_TEXT, COLOR_TEXT_DIM, COLOR_XP,
     LOGICAL_HEIGHT, LOGICAL_WIDTH,
 )
+from engine import avatar
 from engine.graphics import DamageNumber, particle_system, sprite_generator
 from engine.icons import skill_icon
 from localization.localization_manager import t
@@ -362,7 +363,9 @@ def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_key
     panel.fill((14, 12, 18, 200))
     surface.blit(panel, (12, 12))
     pygame.draw.rect(surface, (60, 50, 70), (12, 12, 330, 112), 1, border_radius=6)
-    surface.blit(sprite_generator.character_sprite(player.class_name, 48), (20, 20))
+    pygame.draw.circle(surface, (34, 30, 44), (44, 44), 25)
+    surface.blit(avatar.bust(avatar.hero_look(getattr(player, "appearance", None), player.class_name), 48), (20, 20))
+    pygame.draw.circle(surface, (120, 100, 70), (44, 44), 25, 2)
     ui.draw_text(surface, player.name, 76, 18, size=18, color=COLOR_GOLD)
     ui.draw_text(surface, t("hud.level", level=stats.level), 334, 20, size=15, color=COLOR_TEXT_DIM, align="right")
     ui.draw_bar(surface, 76, 44, 256, 16, stats.hp / max(1, stats.max_hp()), COLOR_HEALTH,
@@ -424,10 +427,17 @@ def draw_hotbar(ui, surface, player, field, show_keys=True):
 
 
 def draw_minimap(surface, field, npcs=(), gates=(), lair=None, rect=None):
+    solids = getattr(field, "solids", None)
+    if solids is not None:  # side view: a long strip with the level profile
+        rect = rect or pygame.Rect(LOGICAL_WIDTH - 296, LOGICAL_HEIGHT - 112, 280, 64)
     rect = rect or pygame.Rect(LOGICAL_WIDTH - 196, LOGICAL_HEIGHT - 150, 180, 120)
     s = pygame.Surface(rect.size, pygame.SRCALPHA)
     s.fill((10, 8, 14, 170))
     sx, sy = rect.width / field.width, rect.height / field.height
+    for sol in solids or ():
+        r = pygame.Rect(int(sol.x * sx), int(sol.y * sy), max(1, int(sol.w * sx)),
+                        2 if sol.oneway else rect.height)
+        pygame.draw.rect(s, (90, 84, 100) if sol.oneway else (46, 42, 54), r)
     for ob in field.obstacles:
         pygame.draw.circle(s, (60, 56, 66), (int(ob.x * sx), int(ob.y * sy)), max(1, int(ob.r * sx)))
     for g in gates:
@@ -489,6 +499,7 @@ class FieldInput:
             TouchButton("skill3", (LOGICAL_WIDTH - 90, LOGICAL_HEIGHT - 260), 36, "4"),
             TouchButton("dash", (LOGICAL_WIDTH - 330, LOGICAL_HEIGHT - 80), 34, "DASH"),
             TouchButton("block", (LOGICAL_WIDTH - 340, LOGICAL_HEIGHT - 180), 34, "BLK"),
+            TouchButton("jump", (LOGICAL_WIDTH - 440, LOGICAL_HEIGHT - 100), 40, "JUMP"),
             TouchButton("potion", (LOGICAL_WIDTH - 40, LOGICAL_HEIGHT - 340), 28, "+HP"),
             TouchButton("interact", (LOGICAL_WIDTH - 150, LOGICAL_HEIGHT - 340), 30, "E"),
             TouchButton("pause", (LOGICAL_WIDTH - 40, 90), 26, "II"),
@@ -523,6 +534,9 @@ class FieldInput:
             field.use_skill(int(action[-1]))
         elif action == "dash":
             field.dash()
+        elif action == "jump":
+            if hasattr(field, "jump"):
+                field.jump()
         elif action == "block":
             pass
         else:

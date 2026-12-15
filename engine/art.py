@@ -109,6 +109,11 @@ def silhouette(char_id, height=600):
     return surf
 
 
+def has_painted_background(region_id):
+    name = REGION_BACKGROUNDS.get(region_id or "", region_id or "")
+    return bool(name) and _load(f"bg/{name}.jpg") is not None
+
+
 def background(region_id=None, biome="urban", size=(1280, 720)):
     """Painted region background if available, otherwise a procedural one for the biome."""
     name = REGION_BACKGROUNDS.get(region_id or "", region_id or "")

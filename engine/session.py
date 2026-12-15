@@ -57,6 +57,8 @@ def spawn_enemy(player, region, rng=random):
 
 
 def spawn_point(field, rng=random, min_dist=520):
+    if hasattr(field, "spawn_point"):  # side view: on the ground, away from the hero
+        return field.spawn_point(rng, min_dist)
     for _ in range(30):
         x = rng.uniform(80, field.width - 80)
         y = rng.uniform(80, field.height - 80)
@@ -166,7 +168,7 @@ def enter_region(player, world_manager, quest_system, region_id, force=False):
     return region, notes
 
 
-def new_game(name, class_name, attribute_bonus=None, ngplus_profile=None):
+def new_game(name, class_name, attribute_bonus=None, ngplus_profile=None, appearance=None):
     """Create player, world and quests for a new playthrough."""
     from characters.player import Player
     from quests.quest_system import QuestSystem
@@ -175,6 +177,9 @@ def new_game(name, class_name, attribute_bonus=None, ngplus_profile=None):
     from world.world_manager import WorldManager
 
     player = Player(name, class_name)
+    if appearance:
+        from engine import avatar
+        player.appearance = avatar.normalize(appearance)
     for attr, amount in (attribute_bonus or {}).items():
         player.attributes.add(attr, amount)
     player.stats.refill()

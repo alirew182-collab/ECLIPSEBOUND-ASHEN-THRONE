@@ -302,11 +302,11 @@ class Game:
     def ngplus_profile(self):
         return self.save_manager.get_setting("ngplus_profile", None)
 
-    def start_new_game(self, name, class_name, attribute_bonus=None, ngplus=False):
+    def start_new_game(self, name, class_name, attribute_bonus=None, ngplus=False, appearance=None):
         from engine import session
         profile = self.ngplus_profile() if ngplus else None
         self.player, self.world_manager, self.quest_system = session.new_game(
-            name, class_name, attribute_bonus, profile)
+            name, class_name, attribute_bonus, profile, appearance)
         self.playtime = 0.0
         self.autosave_timer = 0.0
         logger.info("New game: %s (%s) ng+=%s", name, class_name, bool(profile))

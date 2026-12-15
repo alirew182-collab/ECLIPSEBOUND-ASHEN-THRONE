@@ -12,12 +12,13 @@ from engine import session
 from localization.localization_manager import t
 from progression.class_evolution import TOWER_FLOORS
 from story import director
-from ui.field_view import FieldInput, FieldView, draw_hud
+from ui.field_view import FieldInput, draw_hud
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import MenuList
-from world.field import Battlefield
+from ui.side_view import SideView
+from world.side_field import SideBattlefield, build_level
 
-ARENA_W, ARENA_H = LOGICAL_WIDTH, LOGICAL_HEIGHT
+ARENA_W, ARENA_H = 1900, LOGICAL_HEIGHT  # wider than the screen: the camera follows the fight
 RESULT_LOCK = 0.8  # seconds before the result screen accepts input, so a held attack key does not skip it
 
 
@@ -25,7 +26,7 @@ class BossScreen(BaseScreen):
     cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
-        self.view = FieldView(game)
+        self.view = SideView(game)
         self.input = FieldInput(game)
         self.field = None
         self.mode = "boss"
@@ -59,10 +60,11 @@ class BossScreen(BaseScreen):
         self.input.reset()
 
     def _new_field(self, biome):
-        self.field = Battlefield(self.player, ARENA_W, ARENA_H, rng=self.rng)
-        self.field.place_player(ARENA_W / 2, ARENA_H - 120)
-        for x, y in ((180, 160), (ARENA_W - 180, 160), (180, ARENA_H - 200), (ARENA_W - 180, ARENA_H - 200)):
-            self.field.add_obstacle(x, y, 30)
+        self.field = SideBattlefield(self.player, ARENA_W, 900, rng=self.rng)
+        build_level(self.field, 0, flat=True)  # a flat arena with two ledges
+        self.field.place_player(ARENA_W * 0.3)
+        region = self.world_manager.get_current_region()
+        self.view.set_region(region.id if region and biome != "tower" else None, biome)
         self.view.set_field(self.field, biome)
         self.state = "fight"
         self.timer = 0.0
@@ -75,7 +77,7 @@ class BossScreen(BaseScreen):
         region = self.world_manager.get_current_region()
         self._new_field(region.biome if region else "castle")
         self.boss = session.create_boss(self.player, boss_id)
-        self.field.add_enemy(self.boss, ARENA_W / 2, 200)
+        self.field.add_enemy(self.boss, ARENA_W * 0.72)
         self.banner, self.banner_timer = self.boss.display_name, 2.5
         self.sound.play_music("boss")
 
@@ -99,8 +101,8 @@ class BossScreen(BaseScreen):
         for i, etype in enumerate(wave):
             elite = self.player.tower.is_boss_floor(self.floor) and i == 0
             enemy = Enemy.create(etype, level, elite=elite, difficulty=diff * (1.6 if elite else 1.0))
-            x = 140 + (i % 6) * (ARENA_W - 280) / 5
-            y = 110 + (i // 6) * 80
+            x = ARENA_W * 0.55 + (i % 6) * (ARENA_W * 0.4) / 5
+            y = None if i < 6 else 300
             self.field.add_enemy(enemy, x, y)
         if self.wave_index > 0:
             self.banner, self.banner_timer = t("arena.wave", wave=self.wave_index + 1, total=len(self.waves)), 1.5

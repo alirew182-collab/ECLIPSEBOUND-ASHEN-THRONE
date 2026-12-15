@@ -3,7 +3,7 @@
 import pygame
 
 from config import ATTRIBUTES, COLOR_GOLD, COLOR_PANEL_HOVER, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_WIDTH
-from engine.graphics import sprite_generator
+from engine import avatar
 from localization.localization_manager import t
 from progression.class_evolution import EVOLUTION_LEVEL
 from ui.screens.base_screen import BaseScreen
@@ -129,7 +129,7 @@ class CharacterScreen(BaseScreen):
 
     def _draw_stats(self, surface, p, mouse):
         self.ui.draw_panel(surface, 30, 150, 400, 470)
-        surface.blit(sprite_generator.character_sprite(p.class_name, 64), (44, 160))
+        surface.blit(avatar.bust(avatar.hero_look(p.appearance, p.class_name), 64), (44, 160))
         self.ui.draw_text(surface, p.name, 120, 162, size=24, color=COLOR_GOLD)
         cls = t(f"classes.{p.class_name}.name", default=p.class_name)
         self.ui.draw_text(surface, f"{cls} · {t('hud.level', level=p.stats.level)}", 120, 192, size=16,

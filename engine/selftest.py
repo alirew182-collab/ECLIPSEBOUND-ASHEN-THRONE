@@ -84,10 +84,21 @@ class SelfTest:
             self.frames(1, _key(pygame.K_TAB))  # focus class list
             self.frames(1, _key(pygame.K_DOWN))
             self.shot("character_creation")
+            cc = self.top()
+            cc._click(cc.tab_rects["look"].center)  # appearance tab: change the hairstyle with the keyboard
+            assert cc.panel == "look"
+            self.frames(1, _key(pygame.K_DOWN))
+            self.frames(1, _key(pygame.K_DOWN))
+            self.frames(1, _key(pygame.K_RIGHT))
+            look = dict(cc.look)
+            assert look["hair_style"] == 1, look
+            self.frames(20)
+            self.shot("character_appearance")
             self.frames(1, _key(pygame.K_RETURN))
             assert self.top().state_name == STATE_GAME, self.top().state_name
             p = self.game.player
             assert p.name.startswith("Tester"), p.name
+            assert p.appearance == look, (p.appearance, look)
             self.frames(30)
             self.shot("game_capital")
             return f"{p.name} {p.class_name} lvl {p.stats.level}"
@@ -100,9 +111,17 @@ class SelfTest:
             self.game.step(1 / 60, [_event(pygame.KEYUP, key=pygame.K_d, mod=0, unicode="d", scancode=0)])
             moved = gs.field.px - x0
             assert moved > 50, f"player did not move ({moved:.1f})"
+            self.frames(20)
+            y0 = gs.field.py
+            self.game.step(1 / 60, [_event(pygame.KEYDOWN, key=pygame.K_w, mod=0, unicode="w", scancode=0)])
+            self.frames(12)
+            self.game.step(1 / 60, [_event(pygame.KEYUP, key=pygame.K_w, mod=0, unicode="w", scancode=0)])
+            assert y0 - gs.field.py > 60 and not gs.field.on_ground, "jump failed"
+            self.frames(60)
+            assert gs.field.on_ground, "did not land"
             for key in (pygame.K_SPACE, pygame.K_1, pygame.K_LSHIFT, pygame.K_h):
                 self.frames(10, _key(key))
-            return f"moved {moved:.0f}px"
+            return f"moved {moved:.0f}px, jumped and landed"
 
         def dialogue_and_quest():
             gs = self.top()
@@ -144,6 +163,7 @@ class SelfTest:
             assert gs.travel("ashen_forest"), "travel failed"
             self.frames(10)
             assert gs.field.alive_enemies(), "no enemies spawned"
+            self.frames(30)  # let the region cross-fade finish
             self.shot("forest")
             kills_before = self.game.player.kills
             fe = gs.field.alive_enemies()[0]
@@ -181,7 +201,7 @@ class SelfTest:
             for name in ("inventory", "character_screen", "skill_tree", "quest_log", "world_map", "secret_journal",
                          "pause", "settings"):
                 self.game.state_machine.push(name)
-                self.frames(3)
+                self.frames(25)  # returning to the field after the previous menu cross-fades for 0.3 s
                 self.shot(name)
                 for key in (pygame.K_DOWN, pygame.K_TAB):
                     self.frames(1, _key(key))
@@ -301,7 +321,7 @@ class SelfTest:
                 loc.set_language(code)
                 self.game.apply_settings()
                 self.game.state_machine.push("pause")
-                self.frames(2)
+                self.frames(40)  # the screen cross-fade takes 0.3 s
                 self.shot(f"lang_{code}")
                 self.frames(1, _key(pygame.K_ESCAPE))
                 done.append(code)

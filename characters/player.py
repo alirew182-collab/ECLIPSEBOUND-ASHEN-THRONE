@@ -2,6 +2,7 @@ import os
 
 from characters.stats import Stats
 from engine.paths import resource_path
+from engine import avatar
 from characters.attributes import Attributes
 from progression.class_tree import ClassSystem
 from progression.class_evolution import ClassEvolutionSystem, TowerSystem
@@ -42,6 +43,7 @@ class Player:
         self.name = name
         self.class_name = class_name
         self.base_class = class_name
+        self.appearance = avatar.default_for(name, class_name)  # body, skin, hair... (engine.avatar)
         self.data_path = data_path
         self.class_system = ClassSystem(os.path.join(data_path, "classes.json"))
         self.attributes = Attributes()
@@ -341,6 +343,7 @@ class Player:
         return {
             "name": self.name,
             "class_name": self.class_name,
+            "appearance": dict(self.appearance),
             "secondary_class": self.secondary_class,
             "level": self.stats.level,
             "xp": self.xp,
@@ -402,6 +405,8 @@ class Player:
         base_class = data.get("base_class") or EVOLVED_FROM.get(data.get("class_name"), data.get("class_name", "Warrior"))
         player = cls(name=data.get("name", "Hero"), class_name=base_class, data_path=data_path)
         player.class_name = data.get("class_name", base_class)
+        if isinstance(data.get("appearance"), dict):  # saves before 1.1 have none: keep the stable default
+            player.appearance = avatar.normalize(data["appearance"])
         player.attributes = Attributes.from_dict(data.get("attributes", {}))
         player.equipment = Equipment.from_dict(data.get("equipped", {}))
         player.inventory = Inventory.from_dict(data.get("inventory", {"capacity": 60, "items": []}))

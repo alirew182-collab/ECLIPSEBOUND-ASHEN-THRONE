@@ -3,6 +3,7 @@ travel through gates and challenge bosses."""
 
 import math
 import random
+import zlib
 
 import pygame
 
@@ -16,9 +17,10 @@ from engine.atmosphere import Atmosphere
 from engine.graphics import particle_system
 from localization.localization_manager import loc_text, t
 from story import content
-from ui.field_view import FieldInput, FieldView, draw_hud, draw_minimap, generate_obstacles
+from ui.field_view import FieldInput, draw_hud, draw_minimap
 from ui.screens.base_screen import BaseScreen
-from world.field import Battlefield
+from ui.side_view import SideView
+from world.side_field import PLAYER_HALF, SideBattlefield, build_level
 
 NPC_COLORS = {"elder_marcus": (140, 110, 80), "merchant_elena": (170, 130, 60), "lira": (90, 130, 90),
               "tower_keeper": (110, 90, 150), "kain": (60, 60, 120), "nexus": (40, 40, 40), "oracle": (180, 180, 220)}
@@ -34,7 +36,7 @@ class GameScreen(BaseScreen):
     cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
         super().__init__(game)
-        self.view = FieldView(game)
+        self.view = SideView(game)
         self.atmosphere = Atmosphere()
         self.input = FieldInput(game)
         self.field = None
@@ -106,41 +108,45 @@ class GameScreen(BaseScreen):
         self.region = region
         prev = self.region_id
         self.region_id = region.id
-        w, h = (1800, 1200) if region.safe else (2400, 1600)
-        field = Battlefield(self.player, w, h, rng=self.rng)
+        # a side-scrolling level: gates to regions west on the map at the left end, east at the right end
+        w = 3400 if region.safe else 5600
+        field = SideBattlefield(self.player, w, 900, rng=self.rng)
+        build_level(field, zlib.crc32(region.id.encode()), safe=region.safe)
+
+        def stand(x):
+            return field.ground_at(x) - PLAYER_HALF
+
         self.npcs = []
-        for entry in region.npcs:
-            x, y = entry.get("pos", (w / 2, h / 2))
-            self.npcs.append({"id": entry["id"], "x": min(x, w - 60), "y": min(y, h - 60),
-                              "label": "",
+        for i, entry in enumerate(region.npcs):
+            x = 700 + i * 430
+            self.npcs.append({"id": entry["id"], "x": x, "y": stand(x), "label": "",
                               "color": NPC_COLORS.get(entry["id"], (120, 120, 140)), "marker": ""})
         self.gates = []
         cx, cy = region.map_pos or (0, 0)
+        left, right = [], []
         for other in self.world_manager.get_connections(region.id):
             ox, oy = other.map_pos or (cx + 1, cy)
-            ang = math.atan2(oy - cy, ox - cx)
-            gx = w / 2 + math.cos(ang) * (w / 2 - 90)
-            gy = h / 2 + math.sin(ang) * (h / 2 - 90)
-            locked = bool(other.requires_flag and not self.player.story_flags.has_flag(other.requires_flag))
-            self.gates.append({"to": other.id, "x": gx, "y": gy, "locked": locked, "label": ""})
+            (left if (ox, -oy) < (cx, -cy) else right).append(other)
+        for side, others in ((-1, left), (1, right)):
+            for i, other in enumerate(others):
+                gx = 170 + i * 260 if side < 0 else w - 170 - i * 260
+                locked = bool(other.requires_flag and not self.player.story_flags.has_flag(other.requires_flag))
+                self.gates.append({"to": other.id, "x": gx, "y": stand(gx), "locked": locked, "label": ""})
         self.lair = None
         if region.boss:
             bdata = content.boss_data(region.boss["id"]) or {}
-            bx, by = region.boss.get("pos", (w - 300, h / 2))
-            self.lair = {"boss_id": region.boss["id"], "x": bx, "y": by, "sprite": bdata.get("sprite", "knight"),
+            bx = w - 170 - len(right) * 260 - 260
+            self.lair = {"boss_id": region.boss["id"], "x": bx, "y": stand(bx), "sprite": bdata.get("sprite", "knight"),
                          "label": "",
                          "cleared": region.boss["id"] in self.player.bosses_defeated}
-        # start position: next to the gate we came through
-        start = (w / 2, h / 2)
+        # start position: just inside the gate we came through
+        start_x = 420
         for g in self.gates:
             if g["to"] == prev:
-                start = (g["x"] + (w / 2 - g["x"]) * 0.12, g["y"] + (h / 2 - g["y"]) * 0.12)
-        field.place_player(*start)
-        safe_points = [start] + [(n["x"], n["y"]) for n in self.npcs] + [(g["x"], g["y"]) for g in self.gates]
-        if self.lair:
-            safe_points.append((self.lair["x"], self.lair["y"]))
-        generate_obstacles(field, hash(region.id) & 0xFFFFFF, 16 if region.safe else 34, safe_points)
+                start_x = g["x"] + (160 if g["x"] < w / 2 else -160)
+        field.place_player(start_x)
         self.field = field
+        self.view.set_region(region.id, region.biome)
         self.view.set_field(field, region.biome)
         self.atmosphere.set_biome(region.biome, self.game.quality.get("particles", 0.5)
                                   if self.game.quality.get("ambient", True) else 0.0)
@@ -173,7 +179,9 @@ class GameScreen(BaseScreen):
         if enemy is None:
             return
         x, y = session.spawn_point(self.field, self.rng)
-        if self.lair and not self.lair["cleared"] and math.hypot(x - self.lair["x"], y - self.lair["y"]) < 220:
+        if self.lair and not self.lair["cleared"] and abs(x - self.lair["x"]) < 260:
+            return
+        if any(abs(x - g["x"]) < 200 for g in self.gates):
             return
         self.field.add_enemy(enemy, x, y)
 
