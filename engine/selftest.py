@@ -350,7 +350,43 @@ class SelfTest:
             self.frames(1, _key(pygame.K_ESCAPE))
             self.frames(25)
             assert self.top().state_name == STATE_GAME, self.top().state_name
-            return f"energy score {results[0][0]}, master, arts, codex"
+            # the Tower map: travel to a cleared floor, then the daily trial
+            self.game.state_machine.push("tower_map")
+            self.frames(25)
+            assert self.top().state_name == "tower_map", self.top().state_name
+            self.shot("tower_map")
+            self.top()._select(1)
+            self.frames(1, _key(pygame.K_RETURN))
+            self.frames(5)
+            arena = self.top()
+            assert arena.state_name == "boss_screen" and arena.floor == 1, (arena.state_name, getattr(arena, "floor", None))
+            arena.leave()
+            self.frames(25)
+            self.game.state_machine.push("tower_map")
+            self.frames(5)
+            self.frames(1, _key(pygame.K_d))
+            self.frames(30)
+            arena = self.top()
+            assert arena.state_name == "boss_screen" and arena.daily, "daily trial did not start"
+            self.shot("daily_trial")
+            rule = arena.daily["rule"]
+            assert arena.field.rules.get(rule), f"daily rule {rule} not applied"
+            arena.leave()
+            self.frames(25)
+            # the Endless Stair opens after floor 100
+            p.story_flags.set_flag("loom_reached")
+            self.game.state_machine.push("tower_map")
+            self.frames(5)
+            self.top()._act("endless")
+            self.frames(30)
+            arena = self.top()
+            assert arena.state_name == "boss_screen" and arena.floor == 101, getattr(arena, "floor", None)
+            assert arena.challenge.objective(), "endless floor has no objective"
+            self.shot("endless_101")
+            arena.leave()
+            self.frames(25)
+            assert self.top().state_name == STATE_GAME, self.top().state_name
+            return f"energy score {results[0][0]}, master, arts, codex, tower map, daily ({rule}), endless 101"
 
         def final_boss_and_ngplus():
             self.game.arena_request = {"mode": "boss", "boss_id": "ashron"}
@@ -361,7 +397,8 @@ class SelfTest:
             arena.field._damage_enemy(fe, None)
             self.frames(70)
             self.frames(1, _key(pygame.K_RETURN))
-            assert self.top().state_name == "endings", self.top().state_name
+            assert self.top().state_name == "endings", (self.top().state_name, arena.state, arena.timer,
+                                                         arena.boss.stats.hp, getattr(arena, "reading", None))
             self.frames(1, _key(pygame.K_RETURN))
             self.frames(30)
             self.shot("ending")

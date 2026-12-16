@@ -22,13 +22,13 @@ class ArtsScreen(BaseScreen):
     def __init__(self, game):
         super().__init__(game)
         self.list = ListView(40, 130, 520, 500, row_h=50)
-        self.menu = MenuList(game, [], 1000, 600, width=320, height=46, size=19)
+        self.menu = MenuList(game, [], 1000, 470, width=360, height=46, size=19)
         self.mode = "arts"  # or "recipes"
-        self.marked = None
+        self.marked = []  # up to three techniques chosen for a fusion
 
     def on_enter(self):
         self.mode = "arts"
-        self.marked = None
+        self.marked = []
         self.list.index = 0
         self._refresh()
 
@@ -49,12 +49,14 @@ class ArtsScreen(BaseScreen):
         items = []
         cur = self.current()
         if self.mode == "arts" and cur is not None:
-            if self.marked is None:
-                items.append((t("arts.mark"), "mark"))
-            elif self.marked == cur.skill_id:
+            if cur.skill_id in self.marked:
                 items.append((t("arts.unmark"), "unmark"))
-            else:
-                items.append((t("arts.fuse", a=techniques.name(self.marked), b=cur.display_name), "fuse"))
+            elif len(self.marked) < 3:
+                items.append((t("arts.mark"), "mark"))
+            if len(self.marked) >= 2 or (self.marked and cur.skill_id not in self.marked):
+                parts = self.marked + ([cur.skill_id] if cur.skill_id not in self.marked and len(self.marked) < 3 else [])
+                if len(parts) >= 2:
+                    items.insert(0, (t("arts.fuse_n", names=" + ".join(techniques.name(x) for x in parts)), "fuse"))
         items.append((t("arts.recipes") if self.mode == "arts" else t("arts.back_to_arts"), "toggle"))
         items.append((t("common.back"), "back"))
         self.menu.set_items(items)
@@ -66,25 +68,31 @@ class ArtsScreen(BaseScreen):
         elif action == "toggle":
             self.mode = "recipes" if self.mode == "arts" else "arts"
             self.list.index = 0
-        elif action == "mark" and cur is not None:
-            self.marked = cur.skill_id
-        elif action == "unmark":
-            self.marked = None
+        elif action == "mark" and cur is not None and len(self.marked) < 3:
+            self.marked.append(cur.skill_id)
+        elif action == "unmark" and cur is not None:
+            self.marked = [x for x in self.marked if x != cur.skill_id]
         elif action == "fuse" and cur is not None:
-            self._fuse(self.marked, cur.skill_id)
+            parts = self.marked + ([cur.skill_id] if cur.skill_id not in self.marked and len(self.marked) < 3 else [])
+            self._fuse(parts)
         self._refresh()
 
-    def _fuse(self, a, b):
-        verdict, fid, recipe = techniques.attempt(self.player, a, b)
-        self.marked = None
+    def _fuse(self, parts):
+        verdict, fid, recipe = techniques.attempt(self.player, parts)
+        self.marked = []
         if verdict == "backlash":
             self.sound.play_sfx("error")
-            for text, color in techniques.backlash(self.player, a, b):
+            for text, color in techniques.backlash(self.player, *parts[:2]):
                 self.game.toast(text, color, 4.0)
             return
         if verdict != "ready":
             self.sound.play_sfx("error")
-            self.game.toast(t(f"arts.fusion_{verdict}"), BAD, 3.5)
+            need = t(f"arts.fusion_{verdict}")
+            if verdict == "low_stage" and recipe:
+                need = t("arts.fusion_low_stage_n", stage=recipe.get("min_stage", 4))
+            if verdict == "need_catalyst" and recipe:
+                need = t("arts.fusion_need_catalyst_n", floor=10 * int(recipe["catalyst"].split("_")[1]))
+            self.game.toast(need, BAD, 4.0)
             return
         ex = recipe.get("minigame") or {}
 
@@ -99,7 +107,7 @@ class ArtsScreen(BaseScreen):
 
         self.game.training_request = {"kind": ex.get("minigame", "energy_hold"), "variant": ex.get("variant"),
                                       "difficulty": 3, "threshold": ex.get("threshold", 70), "callback": done,
-                                      "title": t("arts.fusion_title", a=techniques.name(a), b=techniques.name(b))}
+                                      "title": t("arts.fusion_title_n", names=" + ".join(techniques.name(x) for x in parts))}
         self.state_machine.push(STATE_TRAINING)
 
     def handle_event(self, event):
@@ -138,7 +146,7 @@ class ArtsScreen(BaseScreen):
                 self.ui.draw_text(surface, parts, rect.x + 12, rect.y + 28, size=13, color=COLOR_TEXT_DIM)
             else:
                 node = rows[i]
-                color = COLOR_GOLD if node.skill_id == self.marked else COLOR_TEXT
+                color = COLOR_GOLD if node.skill_id in self.marked else COLOR_TEXT
                 self.ui.draw_text(surface, node.display_name, rect.x + 12, rect.y + 6, size=18, color=color)
                 self.ui.draw_text(surface, techniques.stage_name(node.stage), rect.x + 12, rect.y + 28, size=13,
                                   color=COLOR_TEXT_DIM)
@@ -164,8 +172,15 @@ class ArtsScreen(BaseScreen):
             hint = loc_text(recipe.get("hint"), "") if recipe.get("hidden") else ""
             self.ui.draw_text(surface, t("arts.recipe_found") if found else t("arts.recipe_unknown"), x, y, size=18,
                               color=COLOR_GOLD if found else COLOR_TEXT)
+            method = recipe.get("method", "pair")
+            self.ui.draw_text(surface, t(f"arts.method_{method}") + " · " + t("arts.min_stage", stage=recipe.get("min_stage", 4)),
+                              x + 220, y + 2, size=15, color=(200, 160, 255))
             if hint:
                 self.ui.draw_text(surface, hint, x, y + 34, size=16, color=COLOR_TEXT_DIM, width=width, max_lines=4)
+            if data_classes := (techniques.technique(recipe["result"]) or {}).get("grants_classes"):
+                names = ", ".join(t(f"classes.{c}.name", default=c) for c in data_classes)
+                self.ui.draw_text(surface, t("arts.opens_classes", classes=names), x, y + 210, size=15, color=COLOR_GOLD,
+                                  width=width, max_lines=2)
             data = techniques.technique(recipe["result"]) or {}
             if found:
                 self.ui.draw_text(surface, loc_text(data.get("description"), ""), x, y + 110, size=16, width=width, max_lines=5)
@@ -190,5 +205,6 @@ class ArtsScreen(BaseScreen):
                               size=15, color=COLOR_TEXT, width=width, max_lines=2)
             yy += 48
         self.ui.draw_text(surface, t("arts.how_to_grow"), x, yy, size=14, color=COLOR_TEXT_DIM, width=width, max_lines=4)
-        if self.marked and self.marked != cur.skill_id:
-            self.ui.draw_text(surface, t("arts.marked", name=techniques.name(self.marked)), x, 560, size=15, color=COLOR_GOLD)
+        if self.marked:
+            self.ui.draw_text(surface, t("arts.marked", name=" + ".join(techniques.name(m) for m in self.marked)), x, 470,
+                              size=15, color=COLOR_GOLD, width=200, max_lines=6)

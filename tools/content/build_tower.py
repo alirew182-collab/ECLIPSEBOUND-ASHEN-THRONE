@@ -764,6 +764,9 @@ def main():
         floors[n - 1]["params"]["rule"] = rule
         if hits:
             floors[n - 1]["params"]["max_hits"] = hits
+    from numbers_data import SEAL_SECRETS
+    for n, (kind, extra) in SEAL_SECRETS.items():  # every tenth floor hides its stratum's Seal
+        floors[n - 1]["secret"] = dict(secret(kind, relic=f"seal_{n // 10}"), **extra)
     assert len(floors) == 100
     write("tower/strata.json", {"strata": strata})
     write("tower/floors.json", {"floors": floors})

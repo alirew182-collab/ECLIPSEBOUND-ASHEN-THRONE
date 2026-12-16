@@ -51,8 +51,15 @@ that change hidden story variables and lead to one of several endings. New Game+
   with lanterns, survival by wards, warded duels, master's trials and stratum guardians that can sometimes be talked
   down. Every fifth floor is a haven with a pass phrase, masters and people living their own lives; 21 floors hide a
   secret with an unstated condition.
-- **No fixed classes for the Tower:** 12 disciplines, 22 techniques taught by 10 masters or found in relics and 10
-  fusion recipes (4 of them hidden), plus the older class skills. A technique grows through 9 mastery stages: use in
+- **No fixed classes for the Tower:** 13 disciplines, 22 techniques taught by 10 masters or found in relics, and 29
+  fusion recipes made five ways: pair, braid (three techniques), seal forging, resonance and echo of a past life,
+  plus the older class skills.
+- **The ten Numbers:** every tenth floor hides a Stratum Seal behind an unstated condition (be quick, drink nothing,
+  spare the guardian, take few hits). Two techniques and a Seal forge a Number, and each Number opens another
+  class's skill tree, so a swordsman can learn a mage's spells. Together the ten open all 12 classes.
+- **Replay:** a Tower map to travel to any opened floor, up to 3 stars per floor, a daily trial (the same floor for
+  everyone that day, with a rule and a time limit, streaks), 15 boons chosen at havens, and after floor 100 the
+  Endless Stair with a depth record. A technique grows through 9 mastery stages: use in
   fights raises it to stage 4, a master's exercises to 6, a hidden bonus reveals its hidden property, later stages
   need conditions and later cycles. Incompatible pairs backfire ([ABILITY_SYSTEM.md](ABILITY_SYSTEM.md)).
 - **Training minigames** with masters: energy control, sword rhythm, reaction and dodge, rune circuits, meditation
@@ -109,7 +116,7 @@ and scales it to the window. Minimum hardware has not been measured.
 ## Tests
 
 ```bash
-python -m pytest -q                         # 301 tests: gameplay, Tower floors and puzzles, minigames, mastery, relationships, story graph, saves, localization
+python -m pytest -q                         # 320 tests: gameplay, Tower floors and puzzles, minigames, mastery, relationships, story graph, saves, localization
 python native/build.py --test                # 5 Rust unit tests and the library build
 python main.py --selftest --screenshot shots  # plays through every screen, 16 steps
 ruff check .

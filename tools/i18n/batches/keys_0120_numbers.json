@@ -1,0 +1,206 @@
+{
+ "arts.class_opened": {
+  "en": "A new art is open to you: {cls}",
+  "ru": "Тебе открыто новое искусство: {cls}"
+ },
+ "arts.fuse_n": {
+  "en": "Fuse {names}",
+  "ru": "Слить: {names}"
+ },
+ "arts.fusion_title_n": {
+  "en": "Fusion: {names}",
+  "ru": "Слияние: {names}"
+ },
+ "arts.fusion_low_stage_n": {
+  "en": "Every part needs stage {stage}.",
+  "ru": "Каждой части нужна {stage}-я ступень."
+ },
+ "arts.fusion_need_catalyst_n": {
+  "en": "This fusion needs the Seal of floor {floor}.",
+  "ru": "Для этого слияния нужна Печать {floor}-го этажа."
+ },
+ "arts.fusion_need_catalyst": {
+  "en": "This fusion needs a Seal.",
+  "ru": "Для этого слияния нужна Печать."
+ },
+ "arts.fusion_need_condition": {
+  "en": "Something is still missing: a master's trust, or the other Numbers.",
+  "ru": "Чего-то ещё не хватает: доверия наставника или других Чисел."
+ },
+ "arts.fusion_need_adapted": {
+  "en": "Resonance needs both techniques adapted (stage 7).",
+  "ru": "Резонансу нужно, чтобы обе техники были адаптированы (7-я ступень)."
+ },
+ "arts.fusion_need_echo": {
+  "en": "An echo needs a technique you knew in an earlier life.",
+  "ru": "Эху нужна техника, которую ты знал в прошлой жизни."
+ },
+ "arts.min_stage": {
+  "en": "parts at stage {stage}+",
+  "ru": "части от {stage}-й ступени"
+ },
+ "arts.opens_classes": {
+  "en": "Opens the skills of: {classes}",
+  "ru": "Открывает умения классов: {classes}"
+ },
+ "arts.method_pair": {
+  "en": "Pair",
+  "ru": "Пара"
+ },
+ "arts.method_braid": {
+  "en": "Braid (three techniques)",
+  "ru": "Сплетение (три техники)"
+ },
+ "arts.method_seal": {
+  "en": "Seal forging (a Number)",
+  "ru": "Ковка Печатью (Число)"
+ },
+ "arts.method_resonance": {
+  "en": "Resonance",
+  "ru": "Резонанс"
+ },
+ "arts.method_echo": {
+  "en": "Echo of a past life",
+  "ru": "Эхо прошлой жизни"
+ },
+ "tower.map": {
+  "en": "Tower map",
+  "ru": "Карта Башни"
+ },
+ "tower.map_title": {
+  "en": "The Tower",
+  "ru": "Башня"
+ },
+ "tower.map_summary": {
+  "en": "Floors cleared: {cleared} · stars {stars}/{max} · Seals {seals}/10",
+  "ru": "Пройдено этажей: {cleared} · звёзды {stars}/{max} · Печати {seals}/10"
+ },
+ "tower.map_hint": {
+  "en": "Arrows: floor · Enter: go · D: daily trial · Esc: back",
+  "ru": "Стрелки: этаж · Enter: идти · D: испытание дня · Esc: назад"
+ },
+ "tower.go_floor": {
+  "en": "Go to floor {floor}",
+  "ru": "Идти на {floor}-й этаж"
+ },
+ "tower.floor_card": {
+  "en": "Floor {floor}. {name}",
+  "ru": "Этаж {floor}. {name}"
+ },
+ "tower.floor_locked": {
+  "en": "Closed. Clear the floors below it first.",
+  "ru": "Закрыт. Сначала пройди этажи ниже."
+ },
+ "tower.floor_record": {
+  "en": "Best: {time}, mistakes {mistakes} · par {par} s",
+  "ru": "Лучшее: {time}, ошибок {mistakes} · норматив {par} с"
+ },
+ "tower.secret_here": {
+  "en": "Something on this floor is still hidden.",
+  "ru": "На этом этаже что-то ещё спрятано."
+ },
+ "tower.secret_here_found": {
+  "en": "Secret found.",
+  "ru": "Секрет найден."
+ },
+ "tower.seal_short": {
+  "en": "◆ Seal",
+  "ru": "◆ Печать"
+ },
+ "tower.seal_rumour": {
+  "en": "Rumour: {text}",
+  "ru": "Слух: {text}"
+ },
+ "tower.daily_button": {
+  "en": "Daily trial",
+  "ru": "Испытание дня"
+ },
+ "tower.daily_line": {
+  "en": "Today: floor {floor}, rule «{rule}», {limit} s · streak {streak}",
+  "ru": "Сегодня: этаж {floor}, правило «{rule}», {limit} с · серия {streak}"
+ },
+ "tower.daily_best": {
+  "en": "best today {time} s, mistakes {mistakes}",
+  "ru": "лучшее сегодня {time} с, ошибок {mistakes}"
+ },
+ "tower.daily_banner": {
+  "en": "Daily trial · {rule} · {limit} s",
+  "ru": "Испытание дня · {rule} · {limit} с"
+ },
+ "tower.daily_done": {
+  "en": "Daily trial cleared: +{gold} gold, +{renown} renown · streak {streak}",
+  "ru": "Испытание дня пройдено: +{gold} золота, +{renown} славы · серия {streak}"
+ },
+ "tower.daily_timeout": {
+  "en": "Time is up.",
+  "ru": "Время вышло."
+ },
+ "tower.boon_title": {
+  "en": "The settlement offers you a boon. Take one:",
+  "ru": "Поселение предлагает дар. Возьми один:"
+ },
+ "tower.boon_taken": {
+  "en": "Boon: {name}",
+  "ru": "Дар: {name}"
+ },
+ "tower.endless_floor": {
+  "en": "Endless Stair · {name}",
+  "ru": "Бесконечная лестница · {name}"
+ },
+ "tower.endless_button": {
+  "en": "Endless Stair (best: {best})",
+  "ru": "Бесконечная лестница (рекорд: {best})"
+ },
+ "tower.endless_cleared": {
+  "en": "Floor {floor} of the Endless Stair: +{gold} gold",
+  "ru": "Этаж {floor} Бесконечной лестницы: +{gold} золота"
+ },
+ "tower.endless_record": {
+  "en": "New depth record: floor {floor}",
+  "ru": "Новый рекорд глубины: этаж {floor}"
+ },
+ "tower.kind_waves": {
+  "en": "waves",
+  "ru": "волны"
+ },
+ "tower.kind_survive": {
+  "en": "survival",
+  "ru": "выживание"
+ },
+ "tower.kind_sigils": {
+  "en": "hidden marks",
+  "ru": "метки"
+ },
+ "tower.kind_rune_order": {
+  "en": "runes",
+  "ru": "руны"
+ },
+ "tower.kind_liar": {
+  "en": "the liar",
+  "ru": "лжец"
+ },
+ "tower.kind_trial": {
+  "en": "master's trial",
+  "ru": "испытание"
+ },
+ "tower.kind_duel": {
+  "en": "warded duel",
+  "ru": "дуэль"
+ },
+ "tower.kind_traitor": {
+  "en": "the traitor",
+  "ru": "предатель"
+ },
+ "tower.kind_dark": {
+  "en": "dark floor",
+  "ru": "тьма"
+ },
+ "tower.kind_haven": {
+  "en": "haven",
+  "ru": "поселение"
+ },
+ "tower.kind_guardian": {
+  "en": "guardian",
+  "ru": "страж"
+ }
+}

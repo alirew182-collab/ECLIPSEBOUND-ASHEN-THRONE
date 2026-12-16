@@ -49,6 +49,14 @@ def _number(player, name):
         return player.tower.max_floor_reached
     if name in ("rank", "renown") and hasattr(player, "ranking"):
         return player.ranking.rank if name == "rank" else player.ranking.renown
+    if name == "numbers" and hasattr(player, "skill_tree"):
+        from progression import techniques
+        return len(techniques.numbers_known(player))
+    if name == "seals" and hasattr(player, "story_flags"):
+        return sum(1 for i in range(1, 11) if player.story_flags.has_flag(f"relic_seal_{i}"))
+    if name == "stars" and hasattr(player, "ranking"):
+        from tower import stars
+        return stars.total(player)
     if name == "partners" and hasattr(player, "relations"):
         return len(player.relations.partners())
     if name == "spouses" and hasattr(player, "relations"):

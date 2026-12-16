@@ -36,6 +36,8 @@ class Ranking:
         self.floor_records = {}  # floor -> {"mistakes", "time", "secret", "type"}
         self.contracts_active = []
         self.contracts_done = []
+        self.daily = {}  # date -> best {"time", "mistakes"} of the daily trial (tower/daily.py)
+        self.endless_best = 0  # deepest floor of the Endless Stair (tower/endless.py)
 
     def rank_name(self, index=None):
         rs = ranks()
@@ -72,7 +74,8 @@ class Ranking:
     def as_dict(self):
         return {"renown": self.renown, "rank": self.rank, "titles": self.titles,
                 "floor_records": {str(k): v for k, v in self.floor_records.items()},
-                "contracts_active": self.contracts_active, "contracts_done": self.contracts_done}
+                "contracts_active": self.contracts_active, "contracts_done": self.contracts_done,
+                "daily": self.daily, "endless_best": self.endless_best}
 
     @classmethod
     def from_dict(cls, d):
@@ -84,6 +87,8 @@ class Ranking:
         r.floor_records = {int(k): v for k, v in d.get("floor_records", {}).items()}
         r.contracts_active = list(d.get("contracts_active", []))
         r.contracts_done = list(d.get("contracts_done", []))
+        r.daily = dict(d.get("daily", {}))
+        r.endless_best = int(d.get("endless_best", 0))
         return r
 
 

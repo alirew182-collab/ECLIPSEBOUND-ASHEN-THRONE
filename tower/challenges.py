@@ -588,18 +588,39 @@ class HavenChallenge(Challenge):
         elif prop.kind == "master":
             arena.open_master(prop.state["master"])
         elif prop.kind == "warden" and not self.done:
+            if getattr(self, "awaiting_boon", False):
+                self._offer_boons(prop, arena)
+                return
             if self.cooldown > 0:
                 arena.say(t("tower.warden_wait"), RED)
                 return
             options = [(_text(o), f"pass{i}") for i, o in enumerate(self.params.get("phrases", []))]
             arena.ask(prop, prop.label, options + [(t("tower.leave_be"), "leave")])
 
+    def _offer_boons(self, prop, arena):
+        from tower import boons
+        options = [(boons.text(b), f"boon:{b}") for b in boons.offer(self.player, self.floor)]
+        if not options or boons.offered_at(self.player, self.floor):
+            self.awaiting_boon = False
+            self.finish(arena)
+            return
+        self.awaiting_boon = True
+        arena.ask(prop, t("tower.boon_title"), options)
+
     def choose(self, prop, action, arena):
+        if action.startswith("boon:"):
+            from tower import boons
+            bid = action[5:]
+            boons.take(self.player, bid, self.floor)
+            self.notes.append((t("tower.boon_taken", name=boons.name(bid)), GOLD))
+            self.awaiting_boon = False
+            self.finish(arena)
+            return
         if not action.startswith("pass"):
             return
         if int(action[4:]) == int(self.params.get("answer", 0)):
             arena.say(t("tower.warden_ok"), GREEN)
-            self.finish(arena)
+            self._offer_boons(prop, arena)
         else:
             self.mistakes += 1
             self.cooldown = 8.0
@@ -708,6 +729,10 @@ class Secret:
         elif self.type == "no_mistakes" and self.challenge.mistakes == 0:
             self.reveal(arena)
         elif self.type == "no_potion" and not getattr(arena, "potions_used", 0):
+            self.reveal(arena)
+        elif self.type == "spared" and getattr(getattr(self.challenge, "boss", None), "spared", False):
+            self.reveal(arena)  # the guardian was talked down, not killed
+        elif self.type == "few_hits" and self.hits <= int(self.data.get("max_hits", 3)):
             self.reveal(arena)
 
     def interact(self, prop, arena):

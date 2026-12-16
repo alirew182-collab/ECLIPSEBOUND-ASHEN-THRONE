@@ -76,7 +76,10 @@ def check_auto(player, game=None):
 
 
 def carry_over(player):
-    """At the start of a new cycle: relics marked ``carry`` that were found before come back."""
+    """At the start of a new cycle: relics marked ``carry`` that were found before come back, and the
+    techniques known in earlier cycles become echoes (fusion method "echo")."""
+    archive = player.ngplus.archive
+    archive["techniques_past"] = sorted(set(archive.get("techniques_past", [])) | set(archive.get("techniques", [])))
     for rid, item in catalog().items():
         if item.get("carry") and player.ngplus.remembers("relics", rid) and not has(player, rid):
             player.story_flags.set_flag(f"relic_{rid}")

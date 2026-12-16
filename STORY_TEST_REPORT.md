@@ -1,11 +1,11 @@
 # STORY_TEST_REPORT.md — Проверка сюжета и систем
 
-Дата: 2026-12-15. Отчёт пишет `tools/content/build_docs.py --tests`: он сам запускает тесты и вставляет их вывод.
+Дата: 2026-12-16. Отчёт пишет `tools/content/build_docs.py --tests`: он сам запускает тесты и вставляет их вывод.
 
 ## pytest
 
 ```
-301 passed in 21.32s
+320 passed in 2.39s
 ```
 
 Что проверяется (tests/test_tower.py и tests/test_gameplay.py):
@@ -18,7 +18,8 @@
 - отношения: уход ревнивой героини, две жены, дом на троих, раскрытие скрытых отношений;
 - ранги, контракты, события мира, реликвии между циклами, миграция старых сохранений;
 - граф диалогов: все переходы ведут в существующие диалоги, все говорящие известны;
-- истинная концовка закрыта без шести концовок и без Узла.
+- истинная концовка закрыта без шести концовок и без Узла;
+- (tests/test_numbers.py) Печать на каждом 10-м этаже и её условия (пощада стража, мало попаданий); десять Чисел вместе открывают все 12 классов, Число I даёт воину заклинания мага и переживает сохранение; Число X требует девяти остальных; пять способов слияния с их условиями; у рецептов нет общих частей; дары, испытание дня (одно на день, серия, награда один раз), звёзды, достижения, бесконечная лестница (40 этажей создаются и не завершаются сами), старые сохранения без новых полей.
 
 ## Самопроверка игры (`python main.py --selftest`, без окна)
 
@@ -28,14 +29,14 @@ PASS character creation — Tester Knight lvl 1
 PASS movement + actions — moved 190px, jumped and landed
 PASS dialogue + quest — active quests: ['q_forest']
 PASS shop — gold 150 -> 115
-PASS travel + kill — kills=1 xp=17 gold=170
-PASS real-time combat — damage dealt 49, player hp 205->199
+PASS travel + kill — kills=1 xp=98 gold=117
+PASS real-time combat — damage dealt 109, player hp 190->205
 PASS all menu screens — inventory, character_screen, skill_tree, quest_log, world_map, secret_journal, pause, settings, journal paths
 PASS level up + skills + attributes — level 18, hotbar ['knight_shield_bash', 'knight_holy_charge']
 PASS save / load — slot 1 round-trip ok (Tester, lvl 18)
 PASS boss fight — phase reached 2, flags ok=True
 PASS tower floor — floors [1]
-PASS tower systems — energy score 100, master, arts, codex
+PASS tower systems — energy score 99, master, arts, codex, tower map, daily (no_skills), endless 101
 PASS final boss + ending + NG+ — ending=end_good, ng+ cycle 2
 PASS languages — ru, zh, ja, ko, ar, kk, en
 PASS quit to menu — saves: [0, 1]

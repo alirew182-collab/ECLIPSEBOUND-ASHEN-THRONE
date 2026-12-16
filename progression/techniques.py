@@ -16,9 +16,10 @@ Mastery has nine stages. Points come from use and from training, never from kill
 * stage 8 (Evolution) needs the technique's evolution condition (an item, a floor, a story fact);
 * stage 9 (Unique form) needs its own condition, usually from a later cycle (NG+).
 
-Fusion binds two techniques at stage 4 or higher into a new one. Recipes are in
-data/abilities/fusions.json; hidden recipes are not listed until found. Incompatible pairs
-backfire.
+Fusion binds two or three techniques into a new one by one of five methods (pair, braid, seal,
+resonance, echo; see below). Recipes are in data/abilities/fusions.json; hidden recipes are not
+listed until found. Incompatible pairs backfire. The ten Numbers, forged with the Stratum Seals,
+open other classes' skill trees: a swordsman can learn a mage's spells.
 """
 
 from localization.localization_manager import loc_text, t
@@ -206,7 +207,12 @@ def learn(player, tid, source=""):
     if node.skill_type == "active" and len(player.hotbar) < player.MAX_HOTBAR and tid not in player.hotbar:
         player.hotbar.append(tid)
     player.story_flags.set_flag(f"knows_{tid}")
-    return [(t("arts.learned", name=node.display_name), (150, 230, 160))]
+    player.ngplus.remember("techniques", tid)
+    notes = [(t("arts.learned", name=node.display_name), (150, 230, 160))]
+    if (technique(tid) or {}).get("grants_classes"):
+        for cls in apply_numbers(player):
+            notes.append((t("arts.class_opened", cls=t(f"classes.{cls}.name", default=cls)), (255, 210, 120)))
+    return notes
 
 
 def known(player):
@@ -214,13 +220,25 @@ def known(player):
 
 
 # ---------------------------------------------------------------- fusion
-def _pair(a, b):
-    return tuple(sorted((a, b)))
+# Five methods (data/abilities/fusions.json -> "method"):
+#   pair       two techniques at stage 4
+#   braid      three techniques at stage 5
+#   seal       two techniques at stage 5 + a Stratum Seal (relic) as catalyst: forges a Number
+#   resonance  two techniques of one discipline, both adapted (stage 7), with their master's trust
+#   echo       a technique known in an earlier cycle + one known now (cycle 2+)
+METHODS = ("pair", "braid", "seal", "resonance", "echo")
 
 
-def fusion_for(a, b):
+def _key(parts):
+    return tuple(sorted(parts))
+
+
+def fusion_for(*parts):
+    """The recipe made of exactly these techniques (any order). ``fusion_for(a, b)`` still works."""
+    if len(parts) == 1 and isinstance(parts[0], (list, tuple)):
+        parts = tuple(parts[0])
     for fid, f in fusions().items():
-        if _pair(*f["parts"]) == _pair(a, b):
+        if _key(f["parts"]) == _key(parts):
             return fid, f
     return None, None
 
@@ -234,33 +252,63 @@ def incompatible(a, b):
 
 
 def visible_fusions(player):
-    """Recipes the hero knows about: found before (this or an earlier cycle), or not hidden and
-    one of their parts already known."""
+    """Recipes the hero knows about: found before (this or an earlier cycle), hinted, or not hidden
+    with one of their parts already known."""
     known_ids = {n.skill_id for n in known(player)}
     out = []
     for fid, f in fusions().items():
         found = player.ngplus.remembers("fusions", fid) or player.story_flags.has_flag(f"fusion_{fid}")
-        hinted = player.story_flags.has_flag(f"fusion_hint_{fid}")
+        # a Seal in hand reveals the recipe of its Number
+        hinted = player.story_flags.has_flag(f"fusion_hint_{fid}") or (
+            bool(f.get("catalyst")) and player.story_flags.has_flag(f"relic_{f['catalyst']}"))
         if found or hinted or (not f.get("hidden") and set(f["parts"]) & known_ids):
             out.append((fid, f, found))
     return out
 
 
-def attempt(player, a, b):
-    """Check a fusion attempt before its exercise. Returns (verdict, fusion id, recipe):
-    'ready' | 'low_stage' | 'nothing' | 'backlash' | 'known'."""
+def _check_method(player, recipe):
+    """None when the method's own condition holds, else the verdict key."""
+    from progression import relics
+    from story import director
+    if recipe.get("catalyst") and not relics.has(player, recipe["catalyst"]):
+        return "need_catalyst"
+    if recipe.get("requires") and not director.check_condition(player, recipe["requires"]):
+        return "need_condition"
+    method = recipe.get("method", "pair")
     nodes = player.skill_tree.nodes
-    na, nb = nodes.get(a), nodes.get(b)
-    if a == b or not (na and nb and na.unlocked and nb.unlocked):
+    if method == "resonance" and not all("adapted" in nodes[p].gates for p in recipe["parts"]):
+        return "need_adapted"
+    if method == "echo" and not player.ngplus.remembers("techniques_past", recipe.get("echo", "")):
+        return "need_echo"
+    return None
+
+
+def attempt(player, *parts):
+    """Check a fusion attempt before its exercise. ``parts``: 2 or 3 technique ids (or one list).
+    Returns (verdict, fusion id, recipe); verdict is one of
+    'ready' | 'low_stage' | 'nothing' | 'backlash' | 'known' | 'need_catalyst' | 'need_condition' |
+    'need_adapted' | 'need_echo'."""
+    if len(parts) == 1 and isinstance(parts[0], (list, tuple)):
+        parts = tuple(parts[0])
+    nodes = player.skill_tree.nodes
+    if len(set(parts)) != len(parts) or not 2 <= len(parts) <= 3:
         return "nothing", None, None
-    if stage_of(na) < FUSION_MIN_STAGE or stage_of(nb) < FUSION_MIN_STAGE:
-        return "low_stage", None, None
-    fid, recipe = fusion_for(a, b)
+    if not all(nodes.get(p) is not None and nodes[p].unlocked for p in parts):
+        return "nothing", None, None
+    fid, recipe = fusion_for(parts)
     if recipe is None:
-        return ("backlash" if incompatible(a, b) else "nothing"), None, None
+        if len(parts) == 2 and incompatible(*parts):
+            if min(stage_of(nodes[p]) for p in parts) >= FUSION_MIN_STAGE:
+                return "backlash", None, None
+        return ("low_stage" if min(stage_of(nodes[p]) for p in parts) < FUSION_MIN_STAGE else "nothing"), None, None
+    if min(stage_of(nodes[p]) for p in parts) < int(recipe.get("min_stage", FUSION_MIN_STAGE)):
+        return "low_stage", fid, recipe
     result = nodes.get(recipe["result"])
     if result is not None and result.unlocked:
         return "known", fid, recipe
+    blocked = _check_method(player, recipe)
+    if blocked:
+        return blocked, fid, recipe
     return "ready", fid, recipe
 
 
@@ -281,3 +329,30 @@ def complete_fusion(player, fid):
     if player.ngplus.remember("fusions", fid):
         notes.append((t("arts.fusion_new", name=name(recipe["result"])), (255, 210, 120)))
     return notes
+
+
+# ---------------------------------------------------------------- the Numbers
+def numbers_known(player):
+    """Numbers I..X the hero has forged (technique ids number_1..number_10)."""
+    return sorted(int(tid.split("_")[1]) for tid, n in player.skill_tree.nodes.items()
+                  if tid.startswith("number_") and n.unlocked)
+
+
+def borrowed_classes(player):
+    out = []
+    for n in numbers_known(player):
+        out += (technique(f"number_{n}") or {}).get("grants_classes", [])
+    return out
+
+
+def apply_numbers(player):
+    """Open the skill trees the hero's Numbers grant (also after loading a save).
+    Returns the classes that were newly opened."""
+    tree = player.skill_tree
+    opened = []
+    for cls in borrowed_classes(player):
+        before = len(tree.nodes)
+        tree.add_class_skills(cls)
+        if len(tree.nodes) > before:
+            opened.append(cls)
+    return opened

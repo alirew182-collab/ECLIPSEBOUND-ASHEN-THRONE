@@ -7,6 +7,8 @@
       ],
       "result": "current_blade",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "sword_rhythm",
         "threshold": 65
@@ -23,6 +25,8 @@
         "en": "Two teachers count differently. Put their counts together.",
         "ru": "Два учителя считают по-разному. Сложи их счёт."
       },
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "sword_rhythm",
         "threshold": 75,
@@ -36,6 +40,8 @@
       ],
       "result": "storm_kiln",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "rune_circuit",
         "threshold": 72
@@ -52,6 +58,8 @@
         "en": "Fire and water tear each other apart, unless the breath holds both.",
         "ru": "Огонь и вода рвут друг друга, если только дыхание не держит обоих."
       },
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "energy_hold",
         "threshold": 75,
@@ -65,6 +73,8 @@
       ],
       "result": "tidewall",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "meditation",
         "threshold": 65
@@ -81,6 +91,8 @@
         "en": "A false hour and a true wound. Kain lies, Vey does not. Which one is the key?",
         "ru": "Ложный час и настоящая рана. Каин лжёт, Вей нет. Что из них ключ?"
       },
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "meditation",
         "threshold": 80,
@@ -94,6 +106,8 @@
       ],
       "result": "door_in_the_air",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "tactics",
         "threshold": 75
@@ -106,6 +120,8 @@
       ],
       "result": "red_edge",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "sword_rhythm",
         "threshold": 65
@@ -122,6 +138,8 @@
         "en": "Only the one who did not burn the Kiln Saint can learn what he was.",
         "ru": "Узнать, кем был Святой Печи, может только тот, кто его не сжёг."
       },
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "energy_hold",
         "threshold": 85,
@@ -135,10 +153,385 @@
       ],
       "result": "falling_line",
       "hidden": false,
+      "method": "pair",
+      "min_stage": 4,
       "minigame": {
         "minigame": "sword_rhythm",
         "threshold": 65,
         "variant": "mirror"
+      }
+    },
+    "f_number_1": {
+      "parts": [
+        "iron_line",
+        "kiln_spark"
+      ],
+      "result": "number_1",
+      "method": "seal",
+      "catalyst": "seal_1",
+      "hidden": false,
+      "hint": {
+        "en": "Number I is forged from Iron Line and Kiln Spark with the Seal of floor 10.",
+        "ru": "Число I куётся из техник Железная линия и Искра печи с Печатью 10-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 75,
+        "variant": "feint"
+      }
+    },
+    "f_number_2": {
+      "parts": [
+        "root_stance",
+        "glass_heart"
+      ],
+      "result": "number_2",
+      "method": "seal",
+      "catalyst": "seal_2",
+      "hidden": false,
+      "hint": {
+        "en": "Number II is forged from Root Stance and Glass Heart with the Seal of floor 20.",
+        "ru": "Число II куётся из техник Стойка корня и Стеклянное сердце с Печатью 20-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "energy_hold",
+        "threshold": 76,
+        "variant": "heat"
+      }
+    },
+    "f_number_3": {
+      "parts": [
+        "knife_between_breaths",
+        "quiet_step"
+      ],
+      "result": "number_3",
+      "method": "seal",
+      "catalyst": "seal_3",
+      "hidden": false,
+      "hint": {
+        "en": "Number III is forged from Knife Between Breaths and Quiet Step with the Seal of floor 30.",
+        "ru": "Число III куётся из техник Нож между вдохами и Тихий шаг с Печатью 30-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "reaction_dodge",
+        "threshold": 77,
+        "variant": "shadow"
+      }
+    },
+    "f_number_4": {
+      "parts": [
+        "tide_of_blood",
+        "rewound_wound"
+      ],
+      "result": "number_4",
+      "method": "seal",
+      "catalyst": "seal_4",
+      "hidden": false,
+      "hint": {
+        "en": "Number IV is forged from Tide of Blood and Rewound Wound with the Seal of floor 40.",
+        "ru": "Число IV куётся из техник Кровяной прилив и Отмотанная рана с Печатью 40-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "meditation",
+        "threshold": 78,
+        "variant": "twofold"
+      }
+    },
+    "f_number_5": {
+      "parts": [
+        "grafted_ward",
+        "bell_hum"
+      ],
+      "result": "number_5",
+      "method": "seal",
+      "catalyst": "seal_5",
+      "hidden": false,
+      "hint": {
+        "en": "Number V is forged from Grafted Ward and Bell Hum with the Seal of floor 50.",
+        "ru": "Число V куётся из техник Привитый оберег и Гул колокола с Печатью 50-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 79,
+        "variant": "growth"
+      }
+    },
+    "f_number_6": {
+      "parts": [
+        "kite_cut",
+        "read_the_field"
+      ],
+      "result": "number_6",
+      "method": "seal",
+      "catalyst": "seal_6",
+      "hidden": true,
+      "hint": {
+        "en": "Number VI is forged from Kite Cut and Read the Field with the Seal of floor 60.",
+        "ru": "Число VI куётся из техник Разрез змея и Читать поле с Печатью 60-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "sword_rhythm",
+        "threshold": 80,
+        "variant": "mirror"
+      }
+    },
+    "f_number_7": {
+      "parts": [
+        "three_count_cut",
+        "red_edge"
+      ],
+      "result": "number_7",
+      "method": "seal",
+      "catalyst": "seal_7",
+      "hidden": true,
+      "hint": {
+        "en": "Number VII is forged from Three-Count Cut and Red Edge with the Seal of floor 70.",
+        "ru": "Число VII куётся из техник Разрез на три счёта и Красная кромка с Печатью 70-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 81
+      }
+    },
+    "f_number_8": {
+      "parts": [
+        "current_blade",
+        "arc_lattice"
+      ],
+      "result": "number_8",
+      "method": "seal",
+      "catalyst": "seal_8",
+      "hidden": true,
+      "hint": {
+        "en": "Number VIII is forged from Current Blade and Arc Lattice with the Seal of floor 80.",
+        "ru": "Число VIII куётся из техник Клинок течения и Решётка дуг с Печатью 80-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 82,
+        "variant": "unstable"
+      }
+    },
+    "f_number_9": {
+      "parts": [
+        "door_in_the_air",
+        "knife_between_breaths"
+      ],
+      "result": "number_9",
+      "method": "seal",
+      "catalyst": "seal_9",
+      "hidden": true,
+      "hint": {
+        "en": "Number IX is forged from Door in the Air and Knife Between Breaths with the Seal of floor 90.",
+        "ru": "Число IX куётся из техник Дверь в воздухе и Нож между вдохами с Печатью 90-го этажа."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "reaction_dodge",
+        "threshold": 83,
+        "variant": "shadow"
+      }
+    },
+    "f_number_10": {
+      "parts": [
+        "stopped_second",
+        "unwritten_minute"
+      ],
+      "result": "number_10",
+      "method": "seal",
+      "catalyst": "seal_10",
+      "hidden": true,
+      "hint": {
+        "en": "Number X is forged from Stopped Second and The Unwritten Minute with the Seal of floor 100.",
+        "ru": "Число X куётся из техник Остановленная секунда и Ненаписанная минута с Печатью 100-го этажа."
+      },
+      "requires": "numbers >= 9",
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 84,
+        "variant": "siege"
+      }
+    },
+    "f_braid_tempest": {
+      "parts": [
+        "kiln_spark",
+        "arc_lattice",
+        "kite_cut"
+      ],
+      "result": "braid_tempest",
+      "method": "braid",
+      "hidden": false,
+      "hint": {
+        "en": "Kiln Spark, Arc Lattice, Kite Cut.",
+        "ru": "Искра печи, Решётка дуг, Разрез змея."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      }
+    },
+    "f_braid_still_water": {
+      "parts": [
+        "steady_breath",
+        "river_palm",
+        "salt_seal"
+      ],
+      "result": "braid_still_water",
+      "method": "braid",
+      "hidden": false,
+      "hint": {
+        "en": "Steady Breath, River Palm, Salt Seal.",
+        "ru": "Ровное дыхание, Ладонь реки, Соляная печать."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      }
+    },
+    "f_braid_three_hours": {
+      "parts": [
+        "false_hour",
+        "unwritten_minute",
+        "quiet_step"
+      ],
+      "result": "braid_three_hours",
+      "method": "braid",
+      "hidden": false,
+      "hint": {
+        "en": "False Hour, The Unwritten Minute, Quiet Step.",
+        "ru": "Ложный час, Ненаписанная минута, Тихий шаг."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      }
+    },
+    "f_braid_root_and_iron": {
+      "parts": [
+        "root_stance",
+        "iron_line",
+        "grafted_ward"
+      ],
+      "result": "braid_root_and_iron",
+      "method": "braid",
+      "hidden": false,
+      "hint": {
+        "en": "Root Stance, Iron Line, Grafted Ward.",
+        "ru": "Стойка корня, Железная линия, Привитый оберег."
+      },
+      "min_stage": 5,
+      "minigame": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      }
+    },
+    "f_resonance_blade": {
+      "parts": [
+        "iron_line",
+        "three_count_cut"
+      ],
+      "result": "resonance_blade",
+      "method": "resonance",
+      "hidden": true,
+      "hint": {
+        "en": "Iron Line, Three-Count Cut.",
+        "ru": "Железная линия, Разрез на три счёта."
+      },
+      "requires": "rel:brannoch.trust >= 30",
+      "min_stage": 6,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 72
+      }
+    },
+    "f_resonance_ember": {
+      "parts": [
+        "kiln_spark",
+        "slow_fire"
+      ],
+      "result": "resonance_ember",
+      "method": "resonance",
+      "hidden": true,
+      "hint": {
+        "en": "Kiln Spark, Slow Fire.",
+        "ru": "Искра печи, Медленный огонь."
+      },
+      "requires": "rel:aurel.trust >= 30",
+      "min_stage": 6,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 72
+      }
+    },
+    "f_resonance_veil": {
+      "parts": [
+        "knife_between_breaths",
+        "vanishing_line"
+      ],
+      "result": "resonance_veil",
+      "method": "resonance",
+      "hidden": true,
+      "hint": {
+        "en": "Knife Between Breaths, Vanishing Line.",
+        "ru": "Нож между вдохами, Исчезающая линия."
+      },
+      "requires": "rel:dara.trust >= 30",
+      "min_stage": 6,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 72
+      }
+    },
+    "f_echo_returning_cut": {
+      "parts": [
+        "iron_line",
+        "rewound_wound"
+      ],
+      "result": "echo_returning_cut",
+      "method": "echo",
+      "hidden": true,
+      "hint": {
+        "en": "Iron Line, Rewound Wound.",
+        "ru": "Железная линия, Отмотанная рана."
+      },
+      "requires": "cycle >= 2",
+      "echo": "rewound_wound",
+      "min_stage": 4,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 72
+      }
+    },
+    "f_echo_bell_memory": {
+      "parts": [
+        "bell_hum",
+        "steady_breath"
+      ],
+      "result": "echo_bell_memory",
+      "method": "echo",
+      "hidden": true,
+      "hint": {
+        "en": "Bell Hum, Steady Breath.",
+        "ru": "Гул колокола, Ровное дыхание."
+      },
+      "requires": "cycle >= 2",
+      "echo": "bell_hum",
+      "min_stage": 4,
+      "minigame": {
+        "minigame": "tactics",
+        "threshold": 72
       }
     }
   }

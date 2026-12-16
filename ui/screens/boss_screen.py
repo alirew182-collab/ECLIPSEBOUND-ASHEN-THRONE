@@ -10,7 +10,7 @@ import random
 import pygame
 
 from config import (
-    COLOR_GOLD, COLOR_HEALTH, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_DIALOGUE, STATE_ENDINGS,
+    COLOR_GOLD, COLOR_HEALTH, COLOR_TEXT, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_DIALOGUE, STATE_ENDINGS, STATE_TOWER_MAP,
     STATE_MASTER, STATE_PAUSE, STATE_TRAINING,
 )
 from characters.boss import Boss
@@ -59,6 +59,8 @@ class BossScreen(BaseScreen):
     def on_enter(self):
         request = self.game.arena_request or {"mode": "tower"}
         self.mode = request.get("mode", "boss")
+        self.daily = request.get("daily")  # tower/daily.py trial: one rule and a time limit
+        self.reading = self.asking = None  # an inscription left open on an earlier floor must not pause this fight
         self.input.reset()
         self.game.in_arena = True
         if self.mode == "boss":
@@ -103,9 +105,10 @@ class BossScreen(BaseScreen):
         self.sound.play_music("boss")
 
     def _setup_tower(self, floor):
-        self.floor = max(1, min(TOWER_FLOORS, floor))
-        data = floors.floor_data(self.floor)
-        stratum = floors.stratum_of(self.floor) or {}
+        from tower import endless
+        self.floor = max(1, floor if endless.is_endless(floor) else min(TOWER_FLOORS, floor))
+        data = endless.data(self.floor)
+        stratum = floors.stratum_of(self.floor) or (floors.strata()[-1] if endless.is_endless(self.floor) else {})
         self.stratum = stratum
         self._new_field(stratum.get("biome", "tower"), stratum.get("backdrop"))
         self.boss = None
@@ -115,13 +118,17 @@ class BossScreen(BaseScreen):
         self.waves = self.player.tower.floor_waves(self.floor)
         self.view.prewarm(self.player, (), sorted({etype for wave in self.waves for etype in wave}))
         self.challenge = challenges.create(self.floor, data, self.player)
+        if self.daily:
+            self.challenge.rules[self.daily["rule"]] = True
         self.challenge.setup(self)
-        name = floors.floor_name(self.floor)
-        self.banner, self.banner_timer = f"{t('arena.floor', floor=self.floor, total=TOWER_FLOORS)} · {name}", 2.4
+        self.banner, self.banner_timer = self.floor_title(), 2.4
+        if self.daily:
+            self.banner = t("tower.daily_banner", rule=t(f"tower.rule_{self.daily['rule']}"), limit=self.daily["limit"])
+            self.banner_timer = 3.5
         self.sound.play_music("boss" if self.challenge.kind == "guardian" else "dungeon")
         first_visit = self.floor not in self.player.tower.completed_floors
         if data and first_visit and data.get("intro"):
-            self.read(name, loc_text(data["intro"], ""))
+            self.read(floors.floor_name(self.floor), loc_text(data["intro"], ""))
         event = data.get("event") if data else None
         if event and first_visit and not self.player.story_flags.has_flag(f"scene_{event}"):
             self.player.story_flags.set_flag(f"scene_{event}")
@@ -235,6 +242,10 @@ class BossScreen(BaseScreen):
         ch = self.challenge
         for flag in ch.choice_flags:
             self.player.story_flags.set_flag(flag)
+        from tower import endless
+        if endless.is_endless(self.floor):
+            self._endless_cleared()
+            return
         data = floors.floor_data(self.floor) or {}
         if data.get("after") and not self.player.story_flags.has_flag(f"scene_{data['after']}"):
             self.after_scene = data["after"]
@@ -260,12 +271,48 @@ class BossScreen(BaseScreen):
         for text, color in session.progression_notes(self.player):
             self.game.toast(text, color, 3.5)
         self.sound.play_sfx("quest_complete")
+        if self.daily:
+            from tower import daily
+            if daily.record(self.player, self.daily["date"], ch.time, ch.mistakes):
+                gold, renown = daily.reward(self.player, self.daily["date"])
+                self.game.toast(t("tower.daily_done", gold=gold, renown=renown, streak=daily.streak(self.player)),
+                                (255, 210, 120), 5.0)
+            self.state = "floor_done"
+            self.menu.set_items([(t("tower.map"), "map"), (t("arena.leave"), "leave")])
+            return
         if self.floor >= TOWER_FLOORS:
             self.state = "tower_done"
             self.menu.set_items([(t("arena.leave"), "leave")])
         else:
             self.state = "floor_done"
-            self.menu.set_items([(t("arena.next_floor", floor=self.floor + 1), "next"), (t("arena.leave"), "leave")])
+            self.menu.set_items([(t("arena.next_floor", floor=self.floor + 1), "next"), (t("tower.map"), "map"),
+                                 (t("arena.leave"), "leave")])
+
+    def floor_title(self):
+        from tower import endless
+        if endless.is_endless(self.floor):
+            return t("tower.endless_floor", floor=self.floor, name=loc_text(endless.floor_data(self.floor)["name"], ""))
+        return f"{t('arena.floor', floor=self.floor, total=TOWER_FLOORS)} · {floors.floor_name(self.floor)}"
+
+    def _endless_cleared(self):
+        """The Endless Stair keeps no stars or story: depth, gold, and a boon every tenth floor."""
+        from tower import boons, endless
+        gold = endless.reward(self.player, self.floor)
+        new = endless.record(self.player, self.floor)
+        self.game.toast(t("tower.endless_cleared", floor=self.floor, gold=gold), (120, 230, 140), 4.0)
+        if new:
+            self.game.toast(t("tower.endless_record", floor=self.floor), (255, 210, 120), 4.0)
+        if self.floor % 10 == 0:
+            offer = boons.offer(self.player, self.floor)
+            if offer:
+                boons.take(self.player, offer[0], self.floor)
+                self.game.toast(t("tower.boon_taken", name=boons.name(offer[0])), (255, 210, 120), 4.0)
+        for text, color in session.progression_notes(self.player):
+            self.game.toast(text, color, 3.5)
+        self.sound.play_sfx("quest_complete")
+        self.state = "floor_done"
+        self.menu.set_items([(t("arena.next_floor", floor=self.floor + 1), "next"), (t("tower.map"), "map"),
+                             (t("arena.leave"), "leave")])
 
     def _build_result(self):
         """Rows of real numbers from this fight, plus one hint after a defeat."""
@@ -326,7 +373,7 @@ class BossScreen(BaseScreen):
         self.state_machine.pop()
 
     def _menu_select(self, action):
-        if self.after_scene and action in ("next", "leave"):
+        if self.after_scene and action in ("next", "leave", "map"):
             # the memory / story scene of this floor plays before moving on
             scene, self.after_scene = self.after_scene, None
             self.player.story_flags.set_flag(f"scene_{scene}")
@@ -334,7 +381,9 @@ class BossScreen(BaseScreen):
             self.game.pending_dialogue = None
             self.state_machine.push(STATE_DIALOGUE)
             return
-        if action == "next":
+        if action == "map":
+            self.state_machine.replace(STATE_TOWER_MAP)
+        elif action == "next":
             self._setup_tower(self.floor + 1)
         elif action == "retry":
             self._setup_tower(self.floor)
@@ -424,6 +473,8 @@ class BossScreen(BaseScreen):
         self.view.update(dt)
         if self.state == "fight" and self.mode == "tower" and self.challenge is not None:
             self.challenge.update(dt, self)
+            if self.daily and not self.challenge.done and self.challenge.time > self.daily["limit"]:
+                self.challenge.fail("tower.daily_timeout")
             if self.challenge.failed:
                 self.state = "failed"
                 self.menu.set_items([(t("tower.retry"), "retry"), (t("arena.leave"), "leave")])
@@ -492,7 +543,7 @@ class BossScreen(BaseScreen):
                 self._draw_darkness(surface, self.challenge.light_radius())
         title = self.boss.display_name if self.boss else t("arena.floor", floor=self.floor, total=TOWER_FLOORS)
         if self.mode == "tower":
-            title = f"{title} · {floors.floor_name(self.floor)}"
+            title = self.floor_title()
         draw_hud(self.ui, surface, self.player, self.field, title, "", show_keys=not touch)
         if self.boss is not None:
             w = 620

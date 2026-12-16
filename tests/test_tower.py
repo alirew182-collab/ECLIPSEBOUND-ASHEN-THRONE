@@ -225,7 +225,11 @@ def test_haven_floors_need_the_right_phrase_and_have_masters_or_residents(floor)
     assert arena.asked == []  # the warden ignores you for a while
     ch.update(9, arena)
     ch.choose(warden, f"pass{p['answer']}", arena)
-    assert ch.done
+    assert not ch.done  # the settlement offers three boons first
+    _prop, _title, options = arena.asked[-1]
+    assert len(options) == 3 and all(a.startswith("boon:") for _, a in options)
+    ch.choose(warden, options[0][1], arena)
+    assert ch.done and ch.player.story_flags.has_flag("boon_" + options[0][1][5:])
     for m in [x for x in ch.props if x.kind == "master"]:
         ch.interact(m, arena)
     assert arena.masters == ch.data.get("masters", [])

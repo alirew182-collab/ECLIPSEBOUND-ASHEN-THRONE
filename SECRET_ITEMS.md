@@ -2,16 +2,16 @@
 
 > Документ собран из данных игры скриптом `tools/content/build_docs.py`. Цифры посчитаны по файлам, а не вписаны вручную.
 
-**Реликвий:** 28 · переходят между циклами: 6
+**Реликвий:** 38 · переходят между циклами: 6
 
 | Редкость | Штук |
 |---|---|
+| unique | 12 |
 | epic | 7 |
 | legendary | 6 |
 | rare | 5 |
-| unique | 3 |
+| ancient | 3 |
 | mythic | 2 |
-| ancient | 2 |
 | sealed | 2 |
 | common | 1 |
 
@@ -45,3 +45,13 @@
 | Слеза Оракула / The Oracle's Tear | ancient | — | да |
 | Пепел короны / Ash of a Crown | epic | — | нет |
 | Вуаль Скорби / Sorrow's Veil | legendary | — | нет |
+| Печать Счёта / Seal of the Count | unique | floor 10 | нет |
+| Печать Привоя / Seal of the Graft | unique | floor 20 | нет |
+| Печать Прилива / Seal of the Tide | unique | floor 30 | нет |
+| Печать Остановленного часа / Seal of the Stopped Hour | unique | floor 40 | нет |
+| Печать Печи / Seal of the Kiln | unique | floor 50 | нет |
+| Печать Имени / Seal of the Name | unique | floor 60 | нет |
+| Печать Чистого листа / Seal of the Blank Page | unique | floor 70 | нет |
+| Печать Зеркала / Seal of the Mirror | unique | floor 80 | нет |
+| Печать Скорби / Seal of Sorrow | unique | floor 90 | нет |
+| Печать Узла / Seal of the Knot | ancient | floor 100 | нет |

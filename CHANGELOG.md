@@ -4,6 +4,26 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.12.0] - 2026-12-16
+
+### Added
+- Tower map: travel to any cleared floor or the next one; stars per floor (cleared, no mistakes, secret or par time);
+  Seals and records per stratum. The Tower gate in the capital opens the map.
+- Stratum Seals: a hidden Seal on every tenth floor (new secret kinds: spare the guardian, few hits).
+- The ten Numbers: forged from two techniques and a Seal; each opens other classes' skill trees (a warrior can
+  learn mage spells). Number X needs the other nine.
+- Fusion methods: braid (three techniques), seal forging, resonance (adapted techniques and a master's trust),
+  echo (a technique from an earlier cycle). 29 recipes in all; the Arts screen marks up to three techniques and shows
+  each recipe's method.
+- Daily trial with a rule, a time limit, streaks and a once-a-day reward; 15 Tower boons chosen at havens; the
+  Endless Stair after floor 100 with a depth record; 9 new achievements.
+
+### Fixed
+- Two recipes shared their parts with older ones and could never be made (found by a new test).
+- Leaving a Tower floor with an inscription open paused the next boss fight.
+- The "Master of the Tower" achievement still asked for 30 floors; it now asks for 100.
+- Russian attribute abbreviations in technique texts now match the interface (ЖИВ, МУД).
+
 ## [0.11.0] - 2026-12-15
 
 ### Added

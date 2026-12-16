@@ -153,7 +153,8 @@ class Player:
             total += syn.get_active_bonuses().get(stat, 0)
         if getattr(self, "story_flags", None) is not None:
             from progression import relics
-            total += relics.bonus(self, stat)
+            from tower import boons
+            total += relics.bonus(self, stat) + boons.bonus(self, stat)
         return total
 
     def practice(self, skill, field):
@@ -385,6 +386,8 @@ class Player:
         player.class_evolution = ClassEvolutionSystem.from_dict(data.get("class_evolution", {}))
         if player.class_evolution.evolved_class:
             player.skill_tree.add_class_skills(player.class_evolution.evolved_class)
+        from progression import techniques
+        techniques.apply_numbers(player)  # skill trees opened by the Numbers (0.12)
         player.awakening = AwakeningSystem.from_dict(data.get("awakening", {}))
         player.stats = Stats.from_dict(data, attributes=player.attributes, bonus=player.bonus)
         player.potions = data.get("potions", 3)

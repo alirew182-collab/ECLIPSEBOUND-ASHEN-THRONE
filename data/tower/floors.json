@@ -396,7 +396,11 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "quick",
+        "relic": "seal_1",
+        "seconds": 100
+      },
       "event": null,
       "after": null,
       "memory": "mem_010",
@@ -806,7 +810,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "no_potion",
+        "relic": "seal_2"
+      },
       "event": null,
       "after": null,
       "memory": "mem_020",
@@ -1207,7 +1214,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "spared",
+        "relic": "seal_3"
+      },
       "event": null,
       "after": "ev_bell_after",
       "memory": "mem_030",
@@ -1608,7 +1618,11 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "quick",
+        "relic": "seal_4",
+        "seconds": 140
+      },
       "event": null,
       "after": null,
       "memory": "mem_040",
@@ -1981,7 +1995,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "spared",
+        "relic": "seal_5"
+      },
       "event": null,
       "after": null,
       "memory": "mem_050",
@@ -2392,7 +2409,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "no_potion",
+        "relic": "seal_6"
+      },
       "event": null,
       "after": null,
       "memory": "mem_060",
@@ -2792,7 +2812,11 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "few_hits",
+        "relic": "seal_7",
+        "max_hits": 4
+      },
       "event": null,
       "after": null,
       "memory": "mem_070",
@@ -3154,7 +3178,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "spared",
+        "relic": "seal_8"
+      },
       "event": null,
       "after": null,
       "memory": "mem_080",
@@ -3549,7 +3576,11 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "few_hits",
+        "relic": "seal_9",
+        "max_hits": 5
+      },
       "event": null,
       "after": null,
       "memory": "mem_090",
@@ -3918,7 +3949,10 @@
           ]
         }
       },
-      "secret": null,
+      "secret": {
+        "type": "no_potion",
+        "relic": "seal_10"
+      },
       "event": null,
       "after": "ev_loom_after",
       "memory": "mem_100",

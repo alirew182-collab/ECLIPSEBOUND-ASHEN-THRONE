@@ -1,5 +1,16 @@
 {
   "disciplines": {
+    "number": {
+      "name": {
+        "en": "Numbers",
+        "ru": "Числа"
+      },
+      "description": {
+        "en": "Ten arts forged with the Stratum Seals. Each opens another class's skills.",
+        "ru": "Десять искусств, выкованных с Печатями ярусов. Каждое открывает умения другого класса."
+      },
+      "opposes": []
+    },
     "blade": {
       "name": {
         "en": "Blade",

@@ -14,6 +14,8 @@ stage 9), compatible / incompatible techniques, branches (fusions it is part of)
 from common import L, write
 
 DISCIPLINES = {
+    "number": (L("Numbers", "Числа"), L("Ten arts forged with the Stratum Seals. Each opens another class's skills.",
+                                         "Десять искусств, выкованных с Печатями ярусов. Каждое открывает умения другого класса."), []),
     "blade": (L("Blade", "Клинок"), L("Cuts that are counted, not swung.", "Удары, которые считают, а не машут."), ["void"]),
     "flow": (L("Flow", "Течение"), L("Breath moved through the body like water through a sluice.",
                                       "Дыхание, проведённое через тело, как вода через шлюз."), ["blood"]),
@@ -69,7 +71,7 @@ TECHNIQUES = dict([
     # ---------------------------------------------------------------- Odran, floor 5 (flow)
     tech("steady_breath", L("Steady Breath", "Ровное дыхание"),
          L("Odran's first lesson: breathe in four, hold four, out four. +4 WIS, +3 VIT.",
-           "Первый урок Одрана: вдох на четыре, задержка на четыре, выдох на четыре. +4 МДР, +3 ВЫН."),
+           "Первый урок Одрана: вдох на четыре, задержка на четыре, выдох на четыре. +4 МУД, +3 ЖИВ."),
          "flow", "E", "passive", "master:odran", [], ex("energy_hold", 50),
          L("Held breath steadies the hands: +3% critical chance.", "Задержанное дыхание успокаивает руки: +3% к шансу крита."),
          {"stats": {"CRIT": 3}},
@@ -107,7 +109,7 @@ TECHNIQUES = dict([
          {"condition": "cycle >= 2"}, act(18, 4.0, 2.1, crit=0.2), compatible=["knife_between_breaths"]),
     # ---------------------------------------------------------------- Tamsin, floor 15 (bond / ward)
     tech("root_stance", L("Root Stance", "Стойка корня"),
-         L("Stand like the orchard's old trees. +6 VIT.", "Стоять, как старые деревья сада. +6 ВЫН."),
+         L("Stand like the orchard's old trees. +6 VIT.", "Стоять, как старые деревья сада. +6 ЖИВ."),
          "ward", "E", "passive", "master:tamsin", [], ex("meditation", 50),
          L("Roots hold what falls on them: +4 to all resistances.", "Корни держат то, что на них падает: +4 ко всем сопротивлениям."),
          {"stats": {"RESIST_ALL": 4}},
@@ -131,7 +133,7 @@ TECHNIQUES = dict([
          {"condition": "flag:tide_bell_silenced", "name": L("Neap Tide", "Квадратурный прилив"), "effect": {"execute_bonus": 0.3}},
          {"condition": "cycle >= 2 & alive:lira"}, act(14, 4.0, 1.8, execute=0.2), compatible=["iron_line"]),
     tech("salt_seal", L("Salt Seal", "Соляная печать"),
-         L("Salt rubbed into the old wounds. +5 VIT, +3 WIS.", "Соль, втёртая в старые раны. +5 ВЫН, +3 МДР."),
+         L("Salt rubbed into the old wounds. +5 VIT, +3 WIS.", "Соль, втёртая в старые раны. +5 ЖИВ, +3 МУД."),
          "ward", "D", "passive", "master:hollin", [], ex("meditation", 55),
          L("Salt keeps: 3% of damage dealt returns as health.", "Соль сохраняет: 3% нанесённого урона возвращается здоровьем."),
          {"stats": {"LIFESTEAL": 3}},
@@ -176,7 +178,7 @@ TECHNIQUES = dict([
     # ---------------------------------------------------------------- Aurel, floor 45 after floor 50 is spared (ember)
     tech("slow_fire", L("Slow Fire", "Медленный огонь"),
          L("The Kiln Saint's discipline: never let the flame go higher than needed. +5 INT, +5 WIS.",
-           "Дисциплина Святого Печи: не давать огню подниматься выше нужного. +5 ИНТ, +5 МДР."),
+           "Дисциплина Святого Печи: не давать огню подниматься выше нужного. +5 ИНТ, +5 МУД."),
          "ember", "B", "passive", "master:aurel", ["flag:guardian_spared_50"], ex("energy_hold", 70, variant="heat"),
          L("Patience is fuel: +40 MP.", "Терпение — это топливо: +40 маны."),
          {"stats": {"MP": 40}},
@@ -218,7 +220,7 @@ TECHNIQUES = dict([
          {"condition": "floor >= 90", "name": L("Unwritten Wound", "Ненаписанная рана"), "effect": {"aoe": True}},
          {"condition": "cycle >= 3"}, act(32, 9.0, 2.4, dtype="holy", execute=0.4), compatible=["false_hour"]),
     tech("unwritten_minute", L("The Unwritten Minute", "Ненаписанная минута"),
-         L("A minute the Loom has not recorded yet. +8 WIS, +4 LUCK.", "Минута, которую Ткацкий стан ещё не записал. +8 МДР, +4 УДЧ."),
+         L("A minute the Loom has not recorded yet. +8 WIS, +4 LUCK.", "Минута, которую Ткацкий стан ещё не записал. +8 МУД, +4 УДЧ."),
          "hour", "B", "passive", "master:vey", [], ex("meditation", 60),
          L("Unrecorded moments cannot be taken: +6 to all resistances.", "Незаписанные мгновения нельзя отнять: +6 ко всем сопротивлениям."),
          {"stats": {"RESIST_ALL": 6}},
@@ -373,6 +375,50 @@ def main():
     for tid, rec in FUSED.items():
         rec["source"] = "fusion"
         techs[tid] = rec
+    from numbers_data import EXTRA_FUSIONS, METHOD_STAGE, NUMBER_EXERCISE, NUMBERS, ROMAN
+    for f in FUSIONS.values():
+        f.setdefault("method", "pair")
+    for i, (parts, classes, name, desc, combat) in enumerate(NUMBERS):
+        tid = f"number_{i + 1}"
+        mg, variant = NUMBER_EXERCISE[i]
+        combat = dict({"type": "active", "damage_type": "physical", "aoe": False}, **combat)
+        techs[tid] = {
+            "name": name, "description": desc, "discipline": "number", "rank": "S", "type": "active",
+            "source": f"seal:seal_{i + 1}", "requires": [], "learn": ex(mg, 75 + i, variant=variant),
+            "hidden": L(f"Number {ROMAN[i]} remembers who forged it: +{5 + i}% critical chance.",
+                        f"Число {ROMAN[i]} помнит, кто его выковал: +{5 + i}% к шансу крита."),
+            "adapted": {"effect": {"crit_bonus": 0.05 + 0.01 * i}},
+            "evolve": {"condition": f"cycle >= 2 & floor >= {10 * (i + 1)}",
+                       "name": L(f"Number {ROMAN[i]}, Unbound", f"Число {ROMAN[i]}, Освобождённое"),
+                       "effect": {"aoe": True}},
+            "unique": {"condition": "cycle >= 3"}, "combat": combat, "compatible": [], "incompatible": [],
+            "tier": 3, "number": i + 1, "grants_classes": classes,
+        }
+        FUSIONS[f"f_number_{i + 1}"] = {
+            "parts": parts, "result": tid, "method": "seal", "catalyst": f"seal_{i + 1}", "hidden": i >= 5,
+            "hint": L(f"Number {ROMAN[i]} is forged from {' and '.join(techs[p]['name']['en'] for p in parts)} "
+                      f"with the Seal of floor {10 * (i + 1)}.",
+                      f"Число {ROMAN[i]} куётся из техник {' и '.join(techs[p]['name']['ru'] for p in parts)} "
+                      f"с Печатью {10 * (i + 1)}-го этажа."),
+            **({"requires": "numbers >= 9"} if i == 9 else {}),
+        }
+    for rid, method, parts, name, desc, disc, rank, combat, extra in EXTRA_FUSIONS:
+        kind = combat.get("type", "active")
+        if kind == "active":
+            combat = dict({"type": "active", "damage_type": "physical", "aoe": False}, **combat)
+        techs[rid] = {"name": name, "description": desc, "discipline": disc, "rank": rank, "type": kind,
+                      "source": "fusion", "requires": [], "learn": ex("rune_circuit" if method == "braid" else "tactics", 72),
+                      "hidden": L("Its parts still answer each other: +8% critical chance.",
+                                  "Части ещё отвечают друг другу: +8% к шансу крита."),
+                      "adapted": {"effect": {"crit_bonus": 0.08}},
+                      "evolve": {"condition": "floor >= 70", "name": name, "effect": {"aoe": True}},
+                      "unique": {"condition": "cycle >= 2"}, "combat": combat, "compatible": [], "incompatible": [],
+                      "tier": 3}
+        FUSIONS[f"f_{rid}"] = dict({"parts": parts, "result": rid, "method": method, "hidden": method != "braid",
+                                    "hint": L(f"{', '.join(techs[p]['name']['en'] for p in parts)}.",
+                                              f"{', '.join(techs[p]['name']['ru'] for p in parts)}.")}, **extra)
+    for f in FUSIONS.values():
+        f["min_stage"] = METHOD_STAGE[f["method"]]
     for fid, f in FUSIONS.items():
         for part in f["parts"]:
             techs[part].setdefault("branches", []).append(fid)
@@ -380,8 +426,11 @@ def main():
     write("abilities/disciplines.json", {"disciplines": discs})
     write("abilities/techniques.json", {"techniques": techs})
     write("abilities/fusions.json", {"fusions": FUSIONS})
-    print(len(discs), "disciplines,", len(TECHNIQUES), "taught/found techniques,", len(FUSED), "fusion results,",
-          len(FUSIONS), "recipes")
+    methods = {}
+    for f in FUSIONS.values():
+        methods[f["method"]] = methods.get(f["method"], 0) + 1
+    print(len(discs), "disciplines,", len(TECHNIQUES), "taught/found techniques,", len(techs) - len(TECHNIQUES),
+          "fusion results (incl. 10 Numbers),", len(FUSIONS), "recipes:", methods)
 
 
 if __name__ == "__main__":

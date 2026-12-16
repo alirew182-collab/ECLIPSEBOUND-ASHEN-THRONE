@@ -25,7 +25,7 @@ from config import (
     COLOR_BG, STATE_MENU, STATE_GAME, STATE_PAUSE, STATE_CHARACTER_CREATION, STATE_INVENTORY,
     STATE_CHARACTER_SCREEN, STATE_SKILL_TREE, STATE_QUEST_LOG, STATE_WORLD_MAP, STATE_DIALOGUE,
     STATE_BOSS_SCREEN, STATE_SETTINGS, STATE_SAVE_LOAD, STATE_SECRET_JOURNAL, STATE_ENDINGS,
-    STATE_NG_PLUS, STATE_LANGUAGE, STATE_SHOP, STATE_TRAINING, STATE_MASTER, STATE_CODEX, STATE_ARTS,
+    STATE_NG_PLUS, STATE_LANGUAGE, STATE_SHOP, STATE_TRAINING, STATE_MASTER, STATE_CODEX, STATE_ARTS, STATE_TOWER_MAP,
     AUTOSAVE_SLOT, AUTOSAVE_INTERVAL,
     GRAPHICS_QUALITY, DEFAULT_GRAPHICS_QUALITY,
 )
@@ -203,6 +203,7 @@ class Game:
         from ui.screens.master_screen import MasterScreen
         from ui.screens.codex_screen import CodexScreen
         from ui.screens.arts_screen import ArtsScreen
+        from ui.screens.tower_map_screen import TowerMapScreen
         sm = self.state_machine
         for name, cls in (
             (STATE_MENU, MainMenuScreen), (STATE_GAME, GameScreen), (STATE_PAUSE, PauseScreen),
@@ -214,6 +215,7 @@ class Game:
             (STATE_LANGUAGE, LanguageSelectScreen), (STATE_SHOP, ShopScreen),
             (STATE_TRAINING, TrainingScreen), (STATE_MASTER, MasterScreen), (STATE_CODEX, CodexScreen),
             (STATE_ARTS, ArtsScreen),
+            (STATE_TOWER_MAP, TowerMapScreen),
         ):
             sm.register(name, cls(self))
 

@@ -10,7 +10,7 @@ import pygame
 from config import (
     CHECKPOINT_SLOT,
     COLOR_GOLD, COLOR_TEXT_DIM, LOGICAL_HEIGHT, LOGICAL_WIDTH, STATE_BOSS_SCREEN, STATE_CHARACTER_SCREEN,
-    STATE_DIALOGUE, STATE_INVENTORY, STATE_PAUSE, STATE_QUEST_LOG, STATE_SECRET_JOURNAL, STATE_SKILL_TREE, STATE_ARTS, STATE_CODEX,
+    STATE_DIALOGUE, STATE_INVENTORY, STATE_PAUSE, STATE_QUEST_LOG, STATE_SECRET_JOURNAL, STATE_SKILL_TREE, STATE_ARTS, STATE_CODEX, STATE_TOWER_MAP,
     STATE_WORLD_MAP,
 )
 from engine import session
@@ -251,8 +251,7 @@ class GameScreen(BaseScreen):
             self.state_machine.push(STATE_DIALOGUE)
         elif kind == "gate":
             if obj["to"] == TOWER_GATE:
-                self.game.arena_request = {"mode": "tower"}
-                self.state_machine.push(STATE_BOSS_SCREEN)
+                self.state_machine.push(STATE_TOWER_MAP)  # choose a floor (travel), the daily trial, or climb on
             elif obj["locked"]:
                 self.game.toast(session.sealed_note(self.world_manager.get_region(obj["to"])), (240, 100, 90), 4.0)
             else:

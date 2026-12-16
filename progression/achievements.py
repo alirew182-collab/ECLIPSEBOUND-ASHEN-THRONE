@@ -2,7 +2,8 @@
 
 Supported requirement keys (all must be satisfied):
 ``level``, ``gold``, ``kills``, ``boss_kills``, ``tower_floors``, ``hidden_class``,
-``endings_seen``, ``playthroughs``. Unknown keys never unlock an achievement.
+``endings_seen``, ``playthroughs``, and since 0.12 ``numbers``, ``seals``, ``stars``,
+``daily_streak``, ``borrowed_skills``. Unknown keys never unlock an achievement.
 """
 
 from localization.localization_manager import loc_text
@@ -24,8 +25,35 @@ DEFINITIONS = [
      "desc": {"en": "Clear 10 floors of the Tower of Trials.", "ru": "Пройдите 10 этажей Башни Испытаний."},
      "req": {"tower_floors": 10}, "reward": {"gold": 800}},
     {"id": "tower_master", "name": {"en": "Master of the Tower", "ru": "Владыка Башни"},
-     "desc": {"en": "Clear all 30 floors.", "ru": "Пройдите все 30 этажей."}, "req": {"tower_floors": 30},
+     "desc": {"en": "Clear all 100 floors.", "ru": "Пройдите все 100 этажей."}, "req": {"tower_floors": 100},
+     "reward": {"gold": 20000}},
+    {"id": "first_number", "name": {"en": "The First Number", "ru": "Первое Число"},
+     "desc": {"en": "Forge a Number with a Stratum Seal.", "ru": "Выкуйте Число с Печатью яруса."},
+     "req": {"numbers": 1}, "reward": {"gold": 1500}},
+    {"id": "all_numbers", "name": {"en": "Ten Numbers", "ru": "Десять Чисел"},
+     "desc": {"en": "Forge all ten Numbers.", "ru": "Выкуйте все десять Чисел."}, "req": {"numbers": 10},
+     "reward": {"gold": 30000}, "hidden": True},
+    {"id": "seal_keeper", "name": {"en": "Seal Keeper", "ru": "Хранитель Печатей"},
+     "desc": {"en": "Find five Stratum Seals.", "ru": "Найдите пять Печатей ярусов."}, "req": {"seals": 5},
+     "reward": {"gold": 4000}},
+    {"id": "all_seals", "name": {"en": "Every Seal", "ru": "Все Печати"},
+     "desc": {"en": "Find all ten Stratum Seals.", "ru": "Найдите все десять Печатей."}, "req": {"seals": 10},
+     "reward": {"gold": 10000}, "hidden": True},
+    {"id": "starlit", "name": {"en": "Starlit Stair", "ru": "Звёздная лестница"},
+     "desc": {"en": "Earn 100 floor stars.", "ru": "Получите 100 звёзд этажей."}, "req": {"stars": 100},
      "reward": {"gold": 5000}},
+    {"id": "perfect_tower", "name": {"en": "Three Hundred Stars", "ru": "Триста звёзд"},
+     "desc": {"en": "Earn every star of the Tower.", "ru": "Получите все звёзды Башни."}, "req": {"stars": 300},
+     "reward": {"gold": 50000}, "hidden": True},
+    {"id": "daily_week", "name": {"en": "Seven Days Up", "ru": "Семь дней подряд"},
+     "desc": {"en": "Clear the daily trial seven days in a row.", "ru": "Пройдите испытание дня семь дней подряд."},
+     "req": {"daily_streak": 7}, "reward": {"gold": 3000}},
+    {"id": "endless_120", "name": {"en": "Past the Margin", "ru": "За полями листа"},
+     "desc": {"en": "Clear floor 120 of the Endless Stair.", "ru": "Пройдите 120-й этаж Бесконечной лестницы."},
+     "req": {"endless_best": 120}, "reward": {"gold": 15000}, "hidden": True},
+    {"id": "borrowed_arts", "name": {"en": "Borrowed Arts", "ru": "Чужие искусства"},
+     "desc": {"en": "Know four skills of classes that are not yours.", "ru": "Владейте четырьмя умениями чужих классов."},
+     "req": {"borrowed_skills": 4}, "reward": {"gold": 1000}},
     {"id": "secret_hero", "name": {"en": "Hidden Path", "ru": "Скрытый путь"},
      "desc": {"en": "Unlock a hidden class.", "ru": "Откройте скрытый класс."}, "req": {"hidden_class": True},
      "reward": {}, "hidden": True},
@@ -59,6 +87,27 @@ class Achievement:
             return player.stats.level
         if key == "gold":
             return player.gold
+        if key in ("numbers", "seals", "stars"):
+            from story import director
+            return director._number(player, key)
+        if key == "daily_streak" and hasattr(player, "ranking"):
+            from tower import daily
+            best, run, prev = 0, 0, None
+            import datetime
+            for day in sorted(player.ranking.daily):
+                d = datetime.date.fromisoformat(day)
+                run = run + 1 if prev is not None and (d - prev).days == 1 else 1
+                best, prev = max(best, run), d
+            return max(best, daily.streak(player))
+        if key == "endless_best" and hasattr(player, "ranking"):
+            return player.ranking.endless_best
+        if key == "borrowed_skills" and hasattr(player, "skill_tree"):
+            from progression import techniques
+            borrowed = set(techniques.borrowed_classes(player))
+            return sum(1 for n in player.skill_tree.get_unlocked() if n.skill_class in borrowed and n.level >= 1
+                       and n.skill_class != player.class_name)
+        if key == "tower_floors" and stats is not None and "tower_floors" not in stats and hasattr(player, "tower"):
+            return len(player.tower.completed_floors)
         return (stats or {}).get(key)
 
     def requirements_met(self, player, game_stats):

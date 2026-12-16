@@ -265,9 +265,9 @@ ITEMS = {
                                 "Чеканится для тех, кто ответил Трём дверям без ошибки. +2 УДЧ."), {"LUCK": 2}),
     "lamplighters_wick": item(L("Lamplighter's Wick", "Фитиль фонарщика"), "rare",
                               L("Burns without oil. Dark floors give you a little more light. +3 WIS.",
-                                "Горит без масла. +3 МДР."), {"WIS": 3}),
+                                "Горит без масла. +3 МУД."), {"WIS": 3}),
     "grey_seed": item(L("Grey Seed", "Серое семя"), "epic",
-                      L("A seed from the old sun's last summer. +20 HP, +2 VIT.", "Семя последнего лета старого солнца. +20 ОЗ, +2 ВЫН."),
+                      L("A seed from the old sun's last summer. +20 HP, +2 VIT.", "Семя последнего лета старого солнца. +20 ОЗ, +2 ЖИВ."),
                       {"HP": 20, "VIT": 2}, ["faction:seedwardens+5"], lore="old_sun"),
     "pruning_hook": item(L("Pruning Hook", "Садовый крюк"), "rare",
                          L("Cuts only what is sick. +3% critical chance.", "Режет только больное. +3% к шансу крита."), {"CRIT": 3}),
@@ -310,17 +310,17 @@ ITEMS = {
                         {}, ["flag:true_thread"], lore="the_loom"),
     # ---------------------------------------------------------------- earned by deeds, or across cycles
     "gatekeeper_page": item(L("Struck-out Page", "Вычеркнутая страница"), "rare",
-                            L("The Gatekeeper's page with your second count struck out. +3 VIT.", "Страница Привратника, где вычеркнут твой второй счёт. +3 ВЫН."),
+                            L("The Gatekeeper's page with your second count struck out. +3 VIT.", "Страница Привратника, где вычеркнут твой второй счёт. +3 ЖИВ."),
                             {"VIT": 3}, auto=True, condition="flag:gatekeeper_recounted"),
     "aurel_candle": item(L("Aurel's Candle", "Свеча Аурела"), "legendary",
                          L("The Kiln Saint's fire, kept small. +5 INT, +5 WIS. Returns in every cycle.",
-                           "Огонь Святого Печи, удержанный маленьким. +5 ИНТ, +5 МДР. Возвращается в каждом цикле."),
+                           "Огонь Святого Печи, удержанный маленьким. +5 ИНТ, +5 МУД. Возвращается в каждом цикле."),
                          {"INT": 5, "WIS": 5}, carry=True, auto=True, condition="flag:guardian_spared_50"),
     "tamar_feather": item(L("Tamar's Feather", "Перо Тамара"), "epic",
                           L("The named wind left it in your hand. +5 AGI.", "Названный ветер оставил его в твоей руке. +5 ЛОВ."),
                           {"AGI": 5}, auto=True, condition="flag:wind_named"),
     "censor_pen": item(L("The Censor's Pen", "Перо Цензора"), "mythic",
-                       L("It cannot strike out a name. +6 WIS. Truth fragment.", "Им нельзя вычеркнуть имя. +6 МДР. Фрагмент правды."),
+                       L("It cannot strike out a name. +6 WIS. Truth fragment.", "Им нельзя вычеркнуть имя. +6 МУД. Фрагмент правды."),
                        {"WIS": 6}, auto=True, condition="flag:censor_stopped", lore="the_censor"),
     "ivo_letter": item(L("Ivo's Letter", "Письмо Иво"), "unique",
                        L("'If you are reading this, one of us lived. Tell Lira.' Returns in every cycle.",
@@ -346,12 +346,14 @@ ITEMS = {
                       L("What is left of the crown you refused. +5 STR.", "То, что осталось от короны, которую ты не взял. +5 СИЛ."),
                       {"STR": 5}, auto=True, condition="flag:crown_refused"),
     "sorrow_veil": item(L("Sorrow's Veil", "Вуаль Скорби"), "legendary",
-                        L("She gave it to you dry. +6 resistances, +3 WIS.", "Она отдала её тебе сухой. +6 к сопротивлениям, +3 МДР."),
+                        L("She gave it to you dry. +6 resistances, +3 WIS.", "Она отдала её тебе сухой. +6 к сопротивлениям, +3 МУД."),
                         {"RESIST_ALL": 6, "WIS": 3}, auto=True, condition="flag:sorrow_comforted"),
 }
 
 
 def main():
+    from numbers_data import SEALS
+    ITEMS.update(SEALS)
     write("tower/factions.json", {"factions": FACTIONS})
     ranks = [{"name": n, "renown": r, "exam_floor": e} for n, r, e in RANKS] + [HIDDEN_RANK]
     rankers = {rid: {"name": n, "score": sc, "growth": g, "stops_at": st, "rank": rk, "hidden_only": h, "listed_dead": dead}

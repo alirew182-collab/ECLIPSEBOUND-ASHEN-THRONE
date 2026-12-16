@@ -7,7 +7,7 @@
       },
       "description": {
         "en": "Odran's first lesson: breathe in four, hold four, out four. +4 WIS, +3 VIT.",
-        "ru": "Первый урок Одрана: вдох на четыре, задержка на четыре, выдох на четыре. +4 МДР, +3 ВЫН."
+        "ru": "Первый урок Одрана: вдох на четыре, задержка на четыре, выдох на четыре. +4 МУД, +3 ЖИВ."
       },
       "discipline": "flow",
       "rank": "E",
@@ -59,7 +59,11 @@
       "evolved_name": {
         "en": "Tidal Breath",
         "ru": "Приливное дыхание"
-      }
+      },
+      "branches": [
+        "f_braid_still_water",
+        "f_echo_bell_memory"
+      ]
     },
     "river_palm": {
       "name": {
@@ -125,7 +129,8 @@
       },
       "branches": [
         "f_current_blade",
-        "f_scalding_mist"
+        "f_scalding_mist",
+        "f_braid_still_water"
       ]
     },
     "iron_line": {
@@ -189,7 +194,11 @@
       "branches": [
         "f_current_blade",
         "f_red_edge",
-        "f_falling_line"
+        "f_falling_line",
+        "f_number_1",
+        "f_braid_root_and_iron",
+        "f_resonance_blade",
+        "f_echo_returning_cut"
       ]
     },
     "three_count_cut": {
@@ -255,7 +264,9 @@
         "ru": "Счёт до семи"
       },
       "branches": [
-        "f_seven_count"
+        "f_seven_count",
+        "f_number_7",
+        "f_resonance_blade"
       ]
     },
     "root_stance": {
@@ -265,7 +276,7 @@
       },
       "description": {
         "en": "Stand like the orchard's old trees. +6 VIT.",
-        "ru": "Стоять, как старые деревья сада. +6 ВЫН."
+        "ru": "Стоять, как старые деревья сада. +6 ЖИВ."
       },
       "discipline": "ward",
       "rank": "E",
@@ -316,7 +327,11 @@
       "evolved_name": {
         "en": "Heartwood Stance",
         "ru": "Стойка сердцевины"
-      }
+      },
+      "branches": [
+        "f_number_2",
+        "f_braid_root_and_iron"
+      ]
     },
     "grafted_ward": {
       "name": {
@@ -379,7 +394,9 @@
         "ru": "Живой бастион"
       },
       "branches": [
-        "f_tidewall"
+        "f_tidewall",
+        "f_number_5",
+        "f_braid_root_and_iron"
       ]
     },
     "tide_of_blood": {
@@ -444,7 +461,8 @@
         "ru": "Квадратурный прилив"
       },
       "branches": [
-        "f_red_edge"
+        "f_red_edge",
+        "f_number_4"
       ]
     },
     "salt_seal": {
@@ -454,7 +472,7 @@
       },
       "description": {
         "en": "Salt rubbed into the old wounds. +5 VIT, +3 WIS.",
-        "ru": "Соль, втёртая в старые раны. +5 ВЫН, +3 МДР."
+        "ru": "Соль, втёртая в старые раны. +5 ЖИВ, +3 МУД."
       },
       "discipline": "ward",
       "rank": "D",
@@ -508,7 +526,8 @@
         "ru": "Рассольная печать"
       },
       "branches": [
-        "f_tidewall"
+        "f_tidewall",
+        "f_braid_still_water"
       ]
     },
     "false_hour": {
@@ -575,7 +594,8 @@
         "ru": "Честный час"
       },
       "branches": [
-        "f_stopped_second"
+        "f_stopped_second",
+        "f_braid_three_hours"
       ]
     },
     "quiet_step": {
@@ -634,7 +654,11 @@
       "evolved_name": {
         "en": "Absent Step",
         "ru": "Отсутствующий шаг"
-      }
+      },
+      "branches": [
+        "f_number_3",
+        "f_braid_three_hours"
+      ]
     },
     "kiln_spark": {
       "name": {
@@ -699,7 +723,10 @@
       },
       "branches": [
         "f_storm_kiln",
-        "f_scalding_mist"
+        "f_scalding_mist",
+        "f_number_1",
+        "f_braid_tempest",
+        "f_resonance_ember"
       ]
     },
     "arc_lattice": {
@@ -764,7 +791,9 @@
         "ru": "Грозовая решётка"
       },
       "branches": [
-        "f_storm_kiln"
+        "f_storm_kiln",
+        "f_number_8",
+        "f_braid_tempest"
       ]
     },
     "slow_fire": {
@@ -774,7 +803,7 @@
       },
       "description": {
         "en": "The Kiln Saint's discipline: never let the flame go higher than needed. +5 INT, +5 WIS.",
-        "ru": "Дисциплина Святого Печи: не давать огню подниматься выше нужного. +5 ИНТ, +5 МДР."
+        "ru": "Дисциплина Святого Печи: не давать огню подниматься выше нужного. +5 ИНТ, +5 МУД."
       },
       "discipline": "ember",
       "rank": "B",
@@ -831,7 +860,8 @@
         "ru": "Присыпанный огонь"
       },
       "branches": [
-        "f_kiln_saint_form"
+        "f_kiln_saint_form",
+        "f_resonance_ember"
       ]
     },
     "glass_heart": {
@@ -897,7 +927,8 @@
         "ru": "Отожжённое сердце"
       },
       "branches": [
-        "f_kiln_saint_form"
+        "f_kiln_saint_form",
+        "f_number_2"
       ]
     },
     "knife_between_breaths": {
@@ -963,7 +994,10 @@
         "ru": "Общее дыхание"
       },
       "branches": [
-        "f_seven_count"
+        "f_seven_count",
+        "f_number_3",
+        "f_number_9",
+        "f_resonance_veil"
       ]
     },
     "vanishing_line": {
@@ -1026,7 +1060,8 @@
         "ru": "Отменённая линия"
       },
       "branches": [
-        "f_door_in_the_air"
+        "f_door_in_the_air",
+        "f_resonance_veil"
       ]
     },
     "rewound_wound": {
@@ -1091,7 +1126,9 @@
         "ru": "Ненаписанная рана"
       },
       "branches": [
-        "f_stopped_second"
+        "f_stopped_second",
+        "f_number_4",
+        "f_echo_returning_cut"
       ]
     },
     "unwritten_minute": {
@@ -1101,7 +1138,7 @@
       },
       "description": {
         "en": "A minute the Loom has not recorded yet. +8 WIS, +4 LUCK.",
-        "ru": "Минута, которую Ткацкий стан ещё не записал. +8 МДР, +4 УДЧ."
+        "ru": "Минута, которую Ткацкий стан ещё не записал. +8 МУД, +4 УДЧ."
       },
       "discipline": "hour",
       "rank": "B",
@@ -1151,7 +1188,11 @@
       "evolved_name": {
         "en": "Blank Page",
         "ru": "Чистая страница"
-      }
+      },
+      "branches": [
+        "f_number_10",
+        "f_braid_three_hours"
+      ]
     },
     "map_of_absence": {
       "name": {
@@ -1275,7 +1316,10 @@
       "evolved_name": {
         "en": "Read the War",
         "ru": "Читать войну"
-      }
+      },
+      "branches": [
+        "f_number_6"
+      ]
     },
     "kite_cut": {
       "name": {
@@ -1337,7 +1381,9 @@
         "ru": "Грозовой змей"
       },
       "branches": [
-        "f_falling_line"
+        "f_falling_line",
+        "f_number_6",
+        "f_braid_tempest"
       ]
     },
     "bell_hum": {
@@ -1395,7 +1441,11 @@
       "evolved_name": {
         "en": "Lira's Bell",
         "ru": "Колокол Лиры"
-      }
+      },
+      "branches": [
+        "f_number_5",
+        "f_echo_bell_memory"
+      ]
     },
     "current_blade": {
       "name": {
@@ -1452,7 +1502,10 @@
       "evolved_name": {
         "en": "Floodgate Blade",
         "ru": "Клинок-шлюз"
-      }
+      },
+      "branches": [
+        "f_number_8"
+      ]
     },
     "seven_count": {
       "name": {
@@ -1743,7 +1796,10 @@
       "evolved_name": {
         "en": "The Anchor's Second",
         "ru": "Секунда якоря"
-      }
+      },
+      "branches": [
+        "f_number_10"
+      ]
     },
     "door_in_the_air": {
       "name": {
@@ -1800,7 +1856,10 @@
       "evolved_name": {
         "en": "Door of the Loom",
         "ru": "Дверь Стана"
-      }
+      },
+      "branches": [
+        "f_number_9"
+      ]
     },
     "red_edge": {
       "name": {
@@ -1857,7 +1916,10 @@
       "evolved_name": {
         "en": "Black Edge",
         "ru": "Чёрная кромка"
-      }
+      },
+      "branches": [
+        "f_number_7"
+      ]
     },
     "kiln_saint_form": {
       "name": {
@@ -1974,6 +2036,1062 @@
         "en": "Plummet",
         "ru": "Отвесное падение"
       }
+    },
+    "number_1": {
+      "name": {
+        "en": "Number I: The Spark in the Blade",
+        "ru": "Число I: Искра в клинке"
+      },
+      "description": {
+        "en": "A sword cut that leaves a firebolt in the air. Opens the Mage's arts to you.",
+        "ru": "Разрез мечом, после которого в воздухе остаётся огненный снаряд. Открывает тебе искусство Мага."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_1",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 75,
+        "variant": "feint"
+      },
+      "hidden": {
+        "en": "Number I remembers who forged it: +5% critical chance.",
+        "ru": "Число I помнит, кто его выковал: +5% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.05
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 10",
+        "name": {
+          "en": "Number I, Unbound",
+          "ru": "Число I, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "fire",
+        "aoe": false,
+        "cost": 24,
+        "cooldown": 4.0,
+        "damage_multiplier": 2.6,
+        "status": "burn",
+        "range": 420
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 1,
+      "grants_classes": [
+        "Mage"
+      ]
+    },
+    "number_2": {
+      "name": {
+        "en": "Number II: The Oath Without a Lord",
+        "ru": "Число II: Клятва без господина"
+      },
+      "description": {
+        "en": "You swear to no one and stand anyway. A shield-blow that heals you. Opens the Knight's and the Paladin's arts.",
+        "ru": "Ты никому не клянёшься и всё равно стоишь. Удар щитом, который лечит тебя. Открывает искусство Рыцаря и Паладина."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_2",
+      "requires": [],
+      "learn": {
+        "minigame": "energy_hold",
+        "threshold": 76,
+        "variant": "heat"
+      },
+      "hidden": {
+        "en": "Number II remembers who forged it: +6% critical chance.",
+        "ru": "Число II помнит, кто его выковал: +6% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.060000000000000005
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 20",
+        "name": {
+          "en": "Number II, Unbound",
+          "ru": "Число II, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "holy",
+        "aoe": false,
+        "cost": 22,
+        "cooldown": 5.0,
+        "damage_multiplier": 2.0,
+        "stagger": 0.8
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 2,
+      "grants_classes": [
+        "Knight",
+        "Paladin"
+      ]
+    },
+    "number_3": {
+      "name": {
+        "en": "Number III: The Second Shadow",
+        "ru": "Число III: Вторая тень"
+      },
+      "description": {
+        "en": "Your shadow strikes a heartbeat after you do. Opens the Assassin's arts.",
+        "ru": "Твоя тень бьёт на удар сердца позже тебя. Открывает искусство Убийцы."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_3",
+      "requires": [],
+      "learn": {
+        "minigame": "reaction_dodge",
+        "threshold": 77,
+        "variant": "shadow"
+      },
+      "hidden": {
+        "en": "Number III remembers who forged it: +7% critical chance.",
+        "ru": "Число III помнит, кто его выковал: +7% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.07
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 30",
+        "name": {
+          "en": "Number III, Unbound",
+          "ru": "Число III, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "shadow",
+        "aoe": false,
+        "cost": 18,
+        "cooldown": 3.0,
+        "damage_multiplier": 2.4,
+        "crit_bonus": 0.25
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 3,
+      "grants_classes": [
+        "Assassin"
+      ]
+    },
+    "number_4": {
+      "name": {
+        "en": "Number IV: The Debt of the Dead",
+        "ru": "Число IV: Долг мёртвых"
+      },
+      "description": {
+        "en": "The dead pay what they owe in blood. Opens the Necromancer's arts.",
+        "ru": "Мёртвые платят долг кровью. Открывает искусство Некроманта."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_4",
+      "requires": [],
+      "learn": {
+        "minigame": "meditation",
+        "threshold": 78,
+        "variant": "twofold"
+      },
+      "hidden": {
+        "en": "Number IV remembers who forged it: +8% critical chance.",
+        "ru": "Число IV помнит, кто его выковал: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 40",
+        "name": {
+          "en": "Number IV, Unbound",
+          "ru": "Число IV, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "shadow",
+        "aoe": true,
+        "cost": 26,
+        "cooldown": 6.0,
+        "damage_multiplier": 2.5,
+        "status": "shadow_blight"
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 4,
+      "grants_classes": [
+        "Necromancer"
+      ]
+    },
+    "number_5": {
+      "name": {
+        "en": "Number V: The Called Name",
+        "ru": "Число V: Названное имя"
+      },
+      "description": {
+        "en": "Say a name the Tower knows and something answers. Opens the Summoner's arts.",
+        "ru": "Произнеси имя, которое знает Башня, и что-то отзовётся. Открывает искусство Призывателя."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_5",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 79,
+        "variant": "growth"
+      },
+      "hidden": {
+        "en": "Number V remembers who forged it: +9% critical chance.",
+        "ru": "Число V помнит, кто его выковал: +9% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.09
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 50",
+        "name": {
+          "en": "Number V, Unbound",
+          "ru": "Число V, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "lightning",
+        "aoe": true,
+        "cost": 28,
+        "cooldown": 7.0,
+        "damage_multiplier": 2.2,
+        "stagger": 0.5
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 5,
+      "grants_classes": [
+        "Summoner"
+      ]
+    },
+    "number_6": {
+      "name": {
+        "en": "Number VI: The Far Thread",
+        "ru": "Число VI: Дальняя нить"
+      },
+      "description": {
+        "en": "A thread from your hand to anything you can see. Opens the Ranger's arts.",
+        "ru": "Нить из твоей руки ко всему, что видишь. Открывает искусство Следопыта."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_6",
+      "requires": [],
+      "learn": {
+        "minigame": "sword_rhythm",
+        "threshold": 80,
+        "variant": "mirror"
+      },
+      "hidden": {
+        "en": "Number VI remembers who forged it: +10% critical chance.",
+        "ru": "Число VI помнит, кто его выковал: +10% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.1
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 60",
+        "name": {
+          "en": "Number VI, Unbound",
+          "ru": "Число VI, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "physical",
+        "aoe": false,
+        "cost": 20,
+        "cooldown": 3.5,
+        "damage_multiplier": 2.3,
+        "range": 560,
+        "crit_bonus": 0.15
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 6,
+      "grants_classes": [
+        "Ranger"
+      ]
+    },
+    "number_7": {
+      "name": {
+        "en": "Number VII: The Unbroken Count",
+        "ru": "Число VII: Непрерванный счёт"
+      },
+      "description": {
+        "en": "You keep counting while you bleed. Opens the Warrior's and the Berserker's arts.",
+        "ru": "Ты продолжаешь считать, пока истекаешь кровью. Открывает искусство Воина и Берсерка."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_7",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 81
+      },
+      "hidden": {
+        "en": "Number VII remembers who forged it: +11% critical chance.",
+        "ru": "Число VII помнит, кто его выковал: +11% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.11
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 70",
+        "name": {
+          "en": "Number VII, Unbound",
+          "ru": "Число VII, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "physical",
+        "aoe": false,
+        "cost": 24,
+        "cooldown": 4.5,
+        "damage_multiplier": 3.0,
+        "execute_bonus": 0.3,
+        "stagger": 0.6
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 7,
+      "grants_classes": [
+        "Warrior",
+        "Berserker"
+      ]
+    },
+    "number_8": {
+      "name": {
+        "en": "Number VIII: The Edge That Speaks",
+        "ru": "Число VIII: Говорящее лезвие"
+      },
+      "description": {
+        "en": "Every cut finishes a spell. Opens the Spellblade's arts.",
+        "ru": "Каждый разрез завершает заклинание. Открывает искусство Клинка чар."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_8",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 82,
+        "variant": "unstable"
+      },
+      "hidden": {
+        "en": "Number VIII remembers who forged it: +12% critical chance.",
+        "ru": "Число VIII помнит, кто его выковал: +12% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.12000000000000001
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 80",
+        "name": {
+          "en": "Number VIII, Unbound",
+          "ru": "Число VIII, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "lightning",
+        "aoe": true,
+        "cost": 26,
+        "cooldown": 4.0,
+        "damage_multiplier": 2.7
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 8,
+      "grants_classes": [
+        "Spellblade"
+      ]
+    },
+    "number_9": {
+      "name": {
+        "en": "Number IX: The Unseen Hunt",
+        "ru": "Число IX: Невидимая охота"
+      },
+      "description": {
+        "en": "You are where the map has no one. Opens the Shadow Hunter's arts.",
+        "ru": "Ты там, где на карте никого нет. Открывает искусство Теневого охотника."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_9",
+      "requires": [],
+      "learn": {
+        "minigame": "reaction_dodge",
+        "threshold": 83,
+        "variant": "shadow"
+      },
+      "hidden": {
+        "en": "Number IX remembers who forged it: +13% critical chance.",
+        "ru": "Число IX помнит, кто его выковал: +13% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.13
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 90",
+        "name": {
+          "en": "Number IX, Unbound",
+          "ru": "Число IX, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "shadow",
+        "aoe": false,
+        "cost": 22,
+        "cooldown": 4.0,
+        "damage_multiplier": 2.6,
+        "crit_bonus": 0.3,
+        "range": 380
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 9,
+      "grants_classes": [
+        "Shadow Hunter"
+      ]
+    },
+    "number_10": {
+      "name": {
+        "en": "Number X: The Unwritten Crown",
+        "ru": "Число X: Ненаписанная корона"
+      },
+      "description": {
+        "en": "The last Number. Time stops for everyone but you. Opens the Arcane Sovereign's arts. Needs the nine other Numbers.",
+        "ru": "Последнее Число. Время стоит для всех, кроме тебя. Открывает искусство Тайного владыки. Нужны девять других Чисел."
+      },
+      "discipline": "number",
+      "rank": "S",
+      "type": "active",
+      "source": "seal:seal_10",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 84,
+        "variant": "siege"
+      },
+      "hidden": {
+        "en": "Number X remembers who forged it: +14% critical chance.",
+        "ru": "Число X помнит, кто его выковал: +14% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.14
+        }
+      },
+      "evolve": {
+        "condition": "cycle >= 2 & floor >= 100",
+        "name": {
+          "en": "Number X, Unbound",
+          "ru": "Число X, Освобождённое"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 3"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "holy",
+        "aoe": true,
+        "cost": 40,
+        "cooldown": 12.0,
+        "damage_multiplier": 4.0,
+        "stagger": 1.0
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3,
+      "number": 10,
+      "grants_classes": [
+        "Arcane Sovereign"
+      ]
+    },
+    "braid_tempest": {
+      "name": {
+        "en": "Braided Tempest",
+        "ru": "Сплетённая буря"
+      },
+      "description": {
+        "en": "Fire, lightning and wind braided into one throw.",
+        "ru": "Огонь, молния и ветер, сплетённые в один бросок."
+      },
+      "discipline": "storm",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Braided Tempest",
+          "ru": "Сплетённая буря"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "lightning",
+        "aoe": true,
+        "cost": 34,
+        "cooldown": 8.0,
+        "damage_multiplier": 3.0,
+        "status": "burn",
+        "range": 460
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "braid_still_water": {
+      "name": {
+        "en": "Still Water",
+        "ru": "Стоячая вода"
+      },
+      "description": {
+        "en": "Three of Odran's and Hollin's lessons at once: you stop bleeding while you breathe. +8 VIT, +6 WIS.",
+        "ru": "Три урока Одрана и Холлина разом: пока дышишь, кровь не идёт. +8 ЖИВ, +6 МУД."
+      },
+      "discipline": "flow",
+      "rank": "A",
+      "type": "passive",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Still Water",
+          "ru": "Стоячая вода"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "VIT": 8,
+          "WIS": 6
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "braid_three_hours": {
+      "name": {
+        "en": "Three Hours",
+        "ru": "Три часа"
+      },
+      "description": {
+        "en": "Past, false and unwritten: the blow lands in all three.",
+        "ru": "Прошлый, ложный и ненаписанный: удар приходит во все три."
+      },
+      "discipline": "hour",
+      "rank": "S",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Three Hours",
+          "ru": "Три часа"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "shadow",
+        "aoe": false,
+        "cost": 30,
+        "cooldown": 7.0,
+        "damage_multiplier": 3.2,
+        "crit_bonus": 0.2
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "braid_root_and_iron": {
+      "name": {
+        "en": "Root and Iron",
+        "ru": "Корень и железо"
+      },
+      "description": {
+        "en": "You do not move. They break on you. +10 defence, +6 STR.",
+        "ru": "Ты не двигаешься. Они ломаются об тебя. +10 к защите, +6 СИЛ."
+      },
+      "discipline": "ward",
+      "rank": "A",
+      "type": "passive",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "rune_circuit",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Root and Iron",
+          "ru": "Корень и железо"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "DEFENSE": 10,
+          "STR": 6
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "resonance_blade": {
+      "name": {
+        "en": "Resonant Line",
+        "ru": "Резонирующая линия"
+      },
+      "description": {
+        "en": "Two blade lessons ring at the same pitch. Brannoch has to trust you.",
+        "ru": "Два урока клинка звучат в одном тоне. Браннох должен тебе доверять."
+      },
+      "discipline": "blade",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Resonant Line",
+          "ru": "Резонирующая линия"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "physical",
+        "aoe": false,
+        "cost": 20,
+        "cooldown": 3.0,
+        "damage_multiplier": 2.8,
+        "stagger": 0.7
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "resonance_ember": {
+      "name": {
+        "en": "Ember Choir",
+        "ru": "Хор углей"
+      },
+      "description": {
+        "en": "Saelis's spark and Aurel's slow fire burn as one. Aurel has to trust you.",
+        "ru": "Искра Саэлис и медленный огонь Аурела горят как один. Аурел должен тебе доверять."
+      },
+      "discipline": "ember",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Ember Choir",
+          "ru": "Хор углей"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "fire",
+        "aoe": true,
+        "cost": 26,
+        "cooldown": 5.0,
+        "damage_multiplier": 2.6,
+        "status": "burn"
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "resonance_veil": {
+      "name": {
+        "en": "Veil Resonance",
+        "ru": "Резонанс пелены"
+      },
+      "description": {
+        "en": "Dara's two cuts become one you do not see. Dara has to trust you.",
+        "ru": "Два разреза Дары становятся одним, которого не видно. Дара должна тебе доверять."
+      },
+      "discipline": "veil",
+      "rank": "A",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Veil Resonance",
+          "ru": "Резонанс пелены"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "shadow",
+        "aoe": false,
+        "cost": 18,
+        "cooldown": 2.5,
+        "damage_multiplier": 2.5,
+        "crit_bonus": 0.3
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "echo_returning_cut": {
+      "name": {
+        "en": "Returning Cut",
+        "ru": "Возвращённый разрез"
+      },
+      "description": {
+        "en": "A cut you made in another life lands again. Only for a hero who knew Rewound Wound in an earlier cycle.",
+        "ru": "Разрез, сделанный в другой жизни, приходит снова. Только для героя, знавшего Перемотанную рану в прошлом цикле."
+      },
+      "discipline": "hour",
+      "rank": "S",
+      "type": "active",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Returning Cut",
+          "ru": "Возвращённый разрез"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "active",
+        "damage_type": "physical",
+        "aoe": false,
+        "cost": 24,
+        "cooldown": 5.0,
+        "damage_multiplier": 3.4,
+        "execute_bonus": 0.25
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
+    },
+    "echo_bell_memory": {
+      "name": {
+        "en": "Bell Memory",
+        "ru": "Память колокола"
+      },
+      "description": {
+        "en": "You hear the bell before it rings. Only for a hero who knew Bell Hum in an earlier cycle. +10 WIS, +5 AGI.",
+        "ru": "Слышишь колокол раньше, чем он звонит. Только для героя, знавшего Гул колокола в прошлом цикле. +10 МУД, +5 ЛОВ."
+      },
+      "discipline": "hour",
+      "rank": "A",
+      "type": "passive",
+      "source": "fusion",
+      "requires": [],
+      "learn": {
+        "minigame": "tactics",
+        "threshold": 72
+      },
+      "hidden": {
+        "en": "Its parts still answer each other: +8% critical chance.",
+        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+      },
+      "adapted": {
+        "effect": {
+          "crit_bonus": 0.08
+        }
+      },
+      "evolve": {
+        "condition": "floor >= 70",
+        "name": {
+          "en": "Bell Memory",
+          "ru": "Память колокола"
+        },
+        "effect": {
+          "aoe": true
+        }
+      },
+      "unique": {
+        "condition": "cycle >= 2"
+      },
+      "combat": {
+        "type": "passive",
+        "stats": {
+          "WIS": 10,
+          "AGI": 5
+        }
+      },
+      "compatible": [],
+      "incompatible": [],
+      "tier": 3
     }
   }
 }
