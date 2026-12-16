@@ -103,6 +103,12 @@ headless render of the screen, or (the last one) by the emulator job in GitHub A
   execute or critical bonus, a gold rim marks heavy skills, the background is tinted by class. Passives
   show the attribute they raise. All 48 icons are different (tested).
 
+## The novella / Книга
+
+The whole story as a novella, in Russian and English, as EPUB and FB2:
+[books/eclipsebound-novella](books/eclipsebound-novella/README.md). It follows one playthrough to the True Ending,
+so it also works as a walkthrough.
+
 ## Running from source
 
 ```bash
