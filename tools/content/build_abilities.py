@@ -375,7 +375,7 @@ def main():
     for tid, rec in FUSED.items():
         rec["source"] = "fusion"
         techs[tid] = rec
-    from numbers_data import EXTRA_FUSIONS, METHOD_STAGE, NUMBER_EXERCISE, NUMBERS, ROMAN
+    from numbers_data import EXTRA_FUSIONS, EXTRA_HIDDEN, METHOD_STAGE, NUMBER_EXERCISE, NUMBERS, ROMAN
     for f in FUSIONS.values():
         f.setdefault("method", "pair")
     for i, (parts, classes, name, desc, combat) in enumerate(NUMBERS):
@@ -408,10 +408,9 @@ def main():
             combat = dict({"type": "active", "damage_type": "physical", "aoe": False}, **combat)
         techs[rid] = {"name": name, "description": desc, "discipline": disc, "rank": rank, "type": kind,
                       "source": "fusion", "requires": [], "learn": ex("rune_circuit" if method == "braid" else "tactics", 72),
-                      "hidden": L("Its parts still answer each other: +8% critical chance.",
-                                  "Части ещё отвечают друг другу: +8% к шансу крита."),
-                      "adapted": {"effect": {"crit_bonus": 0.08}},
-                      "evolve": {"condition": "floor >= 70", "name": name, "effect": {"aoe": True}},
+                      "hidden": EXTRA_HIDDEN[rid][0],
+                      "adapted": {"effect": EXTRA_HIDDEN[rid][1]},
+                      "evolve": {"condition": "floor >= 70", "effect": {"aoe": True}},
                       "unique": {"condition": "cycle >= 2"}, "combat": combat, "compatible": [], "incompatible": [],
                       "tier": 3}
         FUSIONS[f"f_{rid}"] = dict({"parts": parts, "result": rid, "method": method, "hidden": method != "braid",

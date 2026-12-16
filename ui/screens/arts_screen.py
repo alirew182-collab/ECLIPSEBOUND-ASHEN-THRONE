@@ -201,7 +201,7 @@ class ArtsScreen(BaseScreen):
         evolve = data.get("evolve") or {}
         if evolve:
             state = t("arts.evolved") if "evolved" in cur.gates else describe(evolve.get("condition", ""))
-            self.ui.draw_text(surface, t("arts.evolution", name=loc_text(evolve.get("name"), "?"), cond=state), x, yy,
+            self.ui.draw_text(surface, t("arts.evolution", name=loc_text(evolve.get("name"), cur.display_name), cond=state), x, yy,
                               size=15, color=COLOR_TEXT, width=width, max_lines=2)
             yy += 48
         self.ui.draw_text(surface, t("arts.how_to_grow"), x, yy, size=14, color=COLOR_TEXT_DIM, width=width, max_lines=4)

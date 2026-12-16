@@ -162,3 +162,27 @@ EXTRA_FUSIONS = [
 ]
 
 METHOD_STAGE = {"pair": 4, "braid": 5, "seal": 5, "resonance": 6, "echo": 4}
+
+# hidden property of each extra fusion result: (en, ru, effect applied at stage 7)
+EXTRA_HIDDEN = {
+    "braid_tempest": (L("The three elements keep spinning after the throw: the burn spreads to everyone hit.",
+                        "Три стихии крутятся и после броска: ожог переходит на всех задетых."), {"aoe": True}),
+    "braid_still_water": (L("Water that does not move cannot be stirred: +6 to all resistances.",
+                            "Неподвижную воду не взбаламутить: +6 ко всем сопротивлениям."), {"stats": {"RESIST_ALL": 6}}),
+    "braid_three_hours": (L("One of the three hours is always the last one: finishes enemies below 25% health.",
+                            "Один из трёх часов всегда последний: добивает врагов, у которых меньше 25% здоровья."),
+                          {"execute_bonus": 0.25}),
+    "braid_root_and_iron": (L("Roots grow through the iron: +4 VIT, +4 STR more.",
+                              "Корни прорастают сквозь железо: ещё +4 ЖИВ и +4 СИЛ."), {"stats": {"VIT": 4, "STR": 4}}),
+    "resonance_blade": (L("The second line rings after the first: the target staggers longer.",
+                          "Вторая линия звенит после первой: цель дольше теряет равновесие."), {"stagger": 0.5}),
+    "resonance_ember": (L("Two fires find the gaps in armour: +12% critical chance.",
+                          "Два огня находят щели в доспехе: +12% к шансу крита."), {"crit_bonus": 0.12}),
+    "resonance_veil": (L("A cut nobody sees cannot be parried: +15% critical chance.",
+                         "Разрез, которого никто не видит, не отбить: +15% к шансу крита."), {"crit_bonus": 0.15}),
+    "echo_returning_cut": (L("The other life's cut already knew where the wound was: finishes enemies below 30%.",
+                             "Разрез из другой жизни уже знал, где рана: добивает врагов, у которых меньше 30%."),
+                           {"execute_bonus": 0.3}),
+    "echo_bell_memory": (L("You remember which blow came next: +6 AGI.",
+                           "Ты помнишь, какой удар был следующим: +6 ЛОВ."), {"stats": {"AGI": 6}}),
+}

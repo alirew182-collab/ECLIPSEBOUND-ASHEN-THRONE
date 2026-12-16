@@ -257,3 +257,14 @@ def test_endless_needs_floor_hundred_and_keeps_the_record():
     assert endless.record(player, 105) and not endless.record(player, 103)
     restored = Player.from_dict(json.loads(json.dumps(player.as_dict())))
     assert restored.ranking.endless_best == 105
+
+
+def test_hidden_properties_are_not_copies():
+    """Every technique's hidden property is its own text (the ten Numbers are a numbered series)."""
+    seen = {}
+    for tid, data in techniques.techniques().items():
+        hidden = (data.get("hidden") or {}).get("en") if isinstance(data.get("hidden"), dict) else None
+        if not hidden or tid.startswith("number_"):
+            continue
+        assert hidden not in seen, (tid, seen.get(hidden))
+        seen[hidden] = tid

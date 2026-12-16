@@ -10,7 +10,8 @@
             "en": "The Registry says you climbed eighteen floors in nine days. Nobody does that. Show me how.",
             "ru": "Реестр говорит, ты прошёл восемнадцать этажей за девять дней. Так никто не может. Покажи как."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [
@@ -61,7 +62,8 @@
             "en": "Do I know you? I dreamed of you. You were standing in water up to your neck.",
             "ru": "Я тебя знаю? Ты мне снился. Ты стоял в воде по шею."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "sad"
         }
       ],
       "choices": [
@@ -173,7 +175,8 @@
             "en": "Eleven years. Nobody moved me. You won't either.",
             "ru": "Одиннадцать лет. Никто меня не сдвинул. И ты не сдвинешь."
           },
-          "conditions": []
+          "conditions": [],
+          "emotion": "serious"
         }
       ],
       "choices": [

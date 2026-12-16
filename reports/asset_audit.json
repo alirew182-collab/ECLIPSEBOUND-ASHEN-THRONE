@@ -1,0 +1,383 @@
+{
+ "summary": {
+  "files": 41,
+  "bytes": 14544608,
+  "problems": [],
+  "duplicates": [],
+  "unreferenced": [],
+  "by_kind": {
+   "bg": 6,
+   "fonts": 8,
+   "gfx": 3,
+   "manifest.json": 1,
+   "portrait": 23
+  }
+ },
+ "files": [
+  {
+   "path": "art/manifest.json",
+   "bytes": 17409,
+   "referenced": true
+  },
+  {
+   "path": "art/bg/ashen_capital.jpg",
+   "bytes": 167778,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/ashen_forest.jpg",
+   "bytes": 155233,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/black_castle.jpg",
+   "bytes": 111557,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/iron_peaks.jpg",
+   "bytes": 215354,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/scar_desert.jpg",
+   "bytes": 174490,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/sunken_ruins.jpg",
+   "bytes": 170037,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_angry.png",
+   "bytes": 471170,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_happy.png",
+   "bytes": 472004,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_neutral.png",
+   "bytes": 436791,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_sad.png",
+   "bytes": 474115,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_scared.png",
+   "bytes": 473231,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_serious.png",
+   "bytes": 469443,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/elder_marcus_surprised.png",
+   "bytes": 468642,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/kain_confident.png",
+   "bytes": 450851,
+   "size": [
+    467,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/kain_neutral.png",
+   "bytes": 422155,
+   "size": [
+    468,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/kain_serious.png",
+   "bytes": 448404,
+   "size": [
+    467,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/lira_confident.png",
+   "bytes": 483651,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/lira_neutral.png",
+   "bytes": 463145,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/lira_sad.png",
+   "bytes": 484395,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/lira_surprised.png",
+   "bytes": 481600,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/merchant_elena_happy.png",
+   "bytes": 382474,
+   "size": [
+    493,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/merchant_elena_neutral.png",
+   "bytes": 349209,
+   "size": [
+    492,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/nexus_neutral.png",
+   "bytes": 531591,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/nexus_surprised.png",
+   "bytes": 540838,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/oracle_neutral.png",
+   "bytes": 509454,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/oracle_sad.png",
+   "bytes": 533764,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/oracle_serious.png",
+   "bytes": 531852,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/tower_keeper_neutral.png",
+   "bytes": 492100,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/tower_keeper_serious.png",
+   "bytes": 528057,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "fonts/arabic.ttf",
+   "bytes": 194592,
+   "referenced": true
+  },
+  {
+   "path": "fonts/cjk.ttf",
+   "bytes": 343316,
+   "referenced": true
+  },
+  {
+   "path": "fonts/game.ttf",
+   "bytes": 648308,
+   "referenced": true
+  },
+  {
+   "path": "fonts/japanese.ttf",
+   "bytes": 415276,
+   "referenced": true
+  },
+  {
+   "path": "fonts/korean.ttf",
+   "bytes": 171448,
+   "referenced": true
+  },
+  {
+   "path": "fonts/OFL_Cormorant.txt",
+   "bytes": 4387,
+   "referenced": true
+  },
+  {
+   "path": "fonts/OFL_Noto.txt",
+   "bytes": 4396,
+   "referenced": true
+  },
+  {
+   "path": "fonts/title.ttf",
+   "bytes": 763124,
+   "referenced": true
+  },
+  {
+   "path": "gfx/app_icon.png",
+   "bytes": 18318,
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "gfx/logo.png",
+   "bytes": 34656,
+   "size": [
+    968,
+    220
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "gfx/menu_bg.png",
+   "bytes": 35993,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  }
+ ]
+}

@@ -82,3 +82,37 @@ jobs:
         with:
           prerelease: true
           files: bin/*.apk
+
+  smoke:
+    # Install the APK on an Android 11 emulator (x86_64 with ARM translation), start the game and
+    # check that it is still running 60 s later with no Python traceback in logcat. A screenshot and
+    # the log are kept as an artifact. This proves the app starts; it does not play the game.
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: eclipsebound-android-debug-UNVERIFIED
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install, launch and watch the game
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash tools/android_smoke.sh apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-smoke-result
+          path: smoke/
+          retention-days: 14

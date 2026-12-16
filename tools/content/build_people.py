@@ -75,7 +75,7 @@ char("odran", L("Odran", "Одран"), L("Keeper of First Landing, teacher of F
      L("A climber who stopped at floor five and never left it.", "Восходящий, остановившийся на пятом этаже и не ушедший с него."),
      L("Breath first. Everything else follows the breath.", "Сначала дыхание. Всё остальное идёт за ним."),
      L("Short sentences. Counts aloud.", "Короткие фразы. Считает вслух."),
-     master=master(["steady_breath", "river_palm"], "energy_hold"), dialogue="d_master_odran", portrait="tower_keeper")
+     master=master(["steady_breath", "river_palm"], "energy_hold"), dialogue="d_master_odran")
 char("brannoch", L("Brannoch 'Iron Teeth'", "Браннох «Железные зубы»"), L("Sword teacher", "Учитель меча"), 58,
      L("Kest, a mining town", "Кест, шахтёрский город"), "registry",
      L("Iron caps on three front teeth, a missing ear.", "Железные коронки на трёх передних зубах, нет одного уха."),
@@ -557,7 +557,33 @@ for n, data in MEMORIES.items():
     dlg(MEM, f"mem_{n:03d}", M, lines_, choices_)
 
 
+# Expressions for lines of the Tower people (0.13: their own portraits have a second emotion).
+# dialogue id -> emotion of that speaker's lines; chosen per line's meaning, not at random.
+EMOTIONS = {
+    "d_master_odran_story": "serious", "d_master_brannoch": "angry", "d_master_tamsin_story": "happy",
+    "d_master_hollin_story": "serious", "d_master_saelis_story": "happy", "d_master_aurel_story": "sad",
+    "d_master_dara": "happy", "d_master_dara_story": "serious", "d_master_vey_story": "serious",
+    "d_master_ysolde": "happy", "d_master_kain_story": "serious",
+    "d_corvin": "happy", "d_ivo": "sad", "d_nadira": "happy", "d_hask": "serious", "d_mirela": "angry",
+    "r_dara_1": "happy", "r_dara_2": "happy", "r_dara_4": "happy", "r_saelis_1": "happy", "r_saelis_4": "happy",
+    "r_nadira_1": "happy", "r_nadira_2": "happy", "r_nadira_4": "happy", "ev_dara_rival": "serious",
+    "ev_ivo_stair": "sad", "ev_hask": "serious",
+}
+
+
+def apply_emotions(dialogue_lists):
+    for dialogues in dialogue_lists:
+        for d in dialogues:
+            emo = EMOTIONS.get(d["dialogue_id"])
+            if not emo:
+                continue
+            for ln in d["lines"]:
+                if ln["speaker"] == d.get("npc") or ln["speaker"] in d["dialogue_id"]:
+                    ln.setdefault("emotion", emo)
+
+
 def main():
+    apply_emotions([EVENTS, DIALOGUES])
     write("characters.json", {"characters": CHARS})
     write("tower/events.json", {"dialogues": EVENTS + MEM})
     write("tower/character_dialogues.json", {"dialogues": DIALOGUES})

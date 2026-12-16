@@ -7,7 +7,9 @@ everything is never the whole task: waves come with rules, logic floors are solv
 havens by listening, guardians can sometimes be ended by knowing their story.
 """
 
-from common import L, write
+import os
+
+from common import ROOT, L, write
 
 STRATA = [
     ("threshold", 1, L("The Threshold", "Порог"), "tower", None, ["goblin", "wolf", "bandit"],
@@ -746,6 +748,11 @@ AFTER = {27: "ev_ivo_after", 30: "ev_bell_after", 63: "ev_index_after", 100: "ev
 def main():
     strata = []
     for sid, first, name, biome, backdrop, enemies, desc in STRATA:
+        # 0.13: each stratum has its own painting once tools/art has produced it; until then the
+        # nearest region painting (or the procedural tower) stands in
+        painted = os.path.join(ROOT, "assets", "art", "bg", f"tower_{sid}.jpg")
+        if os.path.exists(painted):
+            backdrop = f"tower_{sid}"
         strata.append({"id": sid, "name": name, "first": first, "last": first + 9, "biome": biome,
                        "backdrop": backdrop, "enemies": enemies, "tint": TINTS[sid], "description": desc,
                        "hidden_until_reached": sid == "unwritten"})

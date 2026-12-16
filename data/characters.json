@@ -107,7 +107,6 @@
         "access": ""
       },
       "dialogue": "d_master_odran",
-      "portrait": "tower_keeper",
       "dialogue_after": "d_master_odran"
     },
     "brannoch": {

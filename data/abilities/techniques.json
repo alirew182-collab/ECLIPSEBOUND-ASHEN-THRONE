@@ -2640,20 +2640,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "The three elements keep spinning after the throw: the burn spreads to everyone hit.",
+        "ru": "Три стихии крутятся и после броска: ожог переходит на всех задетых."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "aoe": true
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Braided Tempest",
-          "ru": "Сплетённая буря"
-        },
         "effect": {
           "aoe": true
         }
@@ -2694,20 +2690,18 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "Water that does not move cannot be stirred: +6 to all resistances.",
+        "ru": "Неподвижную воду не взбаламутить: +6 ко всем сопротивлениям."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "stats": {
+            "RESIST_ALL": 6
+          }
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Still Water",
-          "ru": "Стоячая вода"
-        },
         "effect": {
           "aoe": true
         }
@@ -2745,20 +2739,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "One of the three hours is always the last one: finishes enemies below 25% health.",
+        "ru": "Один из трёх часов всегда последний: добивает врагов, у которых меньше 25% здоровья."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "execute_bonus": 0.25
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Three Hours",
-          "ru": "Три часа"
-        },
         "effect": {
           "aoe": true
         }
@@ -2798,20 +2788,19 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "Roots grow through the iron: +4 VIT, +4 STR more.",
+        "ru": "Корни прорастают сквозь железо: ещё +4 ЖИВ и +4 СИЛ."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "stats": {
+            "VIT": 4,
+            "STR": 4
+          }
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Root and Iron",
-          "ru": "Корень и железо"
-        },
         "effect": {
           "aoe": true
         }
@@ -2849,20 +2838,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "The second line rings after the first: the target staggers longer.",
+        "ru": "Вторая линия звенит после первой: цель дольше теряет равновесие."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "stagger": 0.5
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Resonant Line",
-          "ru": "Резонирующая линия"
-        },
         "effect": {
           "aoe": true
         }
@@ -2902,20 +2887,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "Two fires find the gaps in armour: +12% critical chance.",
+        "ru": "Два огня находят щели в доспехе: +12% к шансу крита."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "crit_bonus": 0.12
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Ember Choir",
-          "ru": "Хор углей"
-        },
         "effect": {
           "aoe": true
         }
@@ -2955,20 +2936,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "A cut nobody sees cannot be parried: +15% critical chance.",
+        "ru": "Разрез, которого никто не видит, не отбить: +15% к шансу крита."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "crit_bonus": 0.15
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Veil Resonance",
-          "ru": "Резонанс пелены"
-        },
         "effect": {
           "aoe": true
         }
@@ -3008,20 +2985,16 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "The other life's cut already knew where the wound was: finishes enemies below 30%.",
+        "ru": "Разрез из другой жизни уже знал, где рана: добивает врагов, у которых меньше 30%."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "execute_bonus": 0.3
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Returning Cut",
-          "ru": "Возвращённый разрез"
-        },
         "effect": {
           "aoe": true
         }
@@ -3061,20 +3034,18 @@
         "threshold": 72
       },
       "hidden": {
-        "en": "Its parts still answer each other: +8% critical chance.",
-        "ru": "Части ещё отвечают друг другу: +8% к шансу крита."
+        "en": "You remember which blow came next: +6 AGI.",
+        "ru": "Ты помнишь, какой удар был следующим: +6 ЛОВ."
       },
       "adapted": {
         "effect": {
-          "crit_bonus": 0.08
+          "stats": {
+            "AGI": 6
+          }
         }
       },
       "evolve": {
         "condition": "floor >= 70",
-        "name": {
-          "en": "Bell Memory",
-          "ru": "Память колокола"
-        },
         "effect": {
           "aoe": true
         }

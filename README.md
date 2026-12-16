@@ -127,7 +127,7 @@ ruff check .
 | Platform | How | State |
 |---|---|---|
 | Windows x64 | `build_windows.bat`: tests → PyInstaller → self test of the EXE | **built and tested** (frozen self test 15/15) |
-| Android | GitHub Actions workflow "Android build (experimental)": builds `libeclipse_fx.so` with cargo-ndk, then the APK with buildozer | **not built yet**: needs the repository on GitHub; no NDK/JDK/WSL on the dev PC; never run on a device |
+| Android | GitHub Actions workflow "Android build (experimental)": builds `libeclipse_fx.so` with cargo-ndk, then the APK with buildozer (arm64-v8a + armeabi-v7a), then installs and starts it on an Android 11 emulator | **APK builds** since 0.11 (debug, unsigned); emulator check: see [ANDROID_BUILD_REPORT](reports/ANDROID_BUILD_REPORT.md); not yet played on a real phone |
 
 **Android through Termux (no APK):** install Termux and Termux:X11 from F-Droid or their GitHub releases, copy
 `tools/termux/install.sh` to the phone and run `bash install.sh` in Termux. It downloads the game from this public
@@ -190,7 +190,7 @@ business/            product and ownership documents
 - The side-view levels are generated from a seed per region (ground steps and ledges); there are no hand-made
   rooms, secrets or traps yet.
 - Translations other than Russian and English were made with AI help and are not reviewed by native speakers.
-- The Android build has never been run on a device, and the APK has not been built yet (see Builds).
+- The APK has not been played on a real phone yet; CI only checks that it installs and starts on an emulator.
 - On the dev laptop Windows runs on 1 CPU core (boot setting); frame times in the reports were measured that way.
 - Balance was checked by simulation, not by playtesters (see [Gameplay audit](reports/GAMEPLAY_AUDIT.md)).
 
