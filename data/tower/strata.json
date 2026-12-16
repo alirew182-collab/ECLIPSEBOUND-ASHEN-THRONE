@@ -9,7 +9,7 @@
       "first": 1,
       "last": 10,
       "biome": "tower",
-      "backdrop": null,
+      "backdrop": "tower_threshold",
       "enemies": [
         "goblin",
         "wolf",
@@ -35,7 +35,7 @@
       "first": 11,
       "last": 20,
       "biome": "forest",
-      "backdrop": "ashen_forest",
+      "backdrop": "tower_grey_orchard",
       "enemies": [
         "wolf",
         "goblin",
@@ -61,7 +61,7 @@
       "first": 21,
       "last": 30,
       "biome": "ruins",
-      "backdrop": "sunken_ruins",
+      "backdrop": "tower_drowned_stair",
       "enemies": [
         "skeleton",
         "wraith",
@@ -87,7 +87,7 @@
       "first": 31,
       "last": 40,
       "biome": "urban",
-      "backdrop": "ashen_capital",
+      "backdrop": "tower_clockless_city",
       "enemies": [
         "bandit",
         "cultist",
@@ -113,7 +113,7 @@
       "first": 41,
       "last": 50,
       "biome": "desert",
-      "backdrop": "scar_desert",
+      "backdrop": "tower_ember_reach",
       "enemies": [
         "scorpion",
         "cultist",
@@ -139,7 +139,7 @@
       "first": 51,
       "last": 60,
       "biome": "mountain",
-      "backdrop": "iron_peak_mountains",
+      "backdrop": "tower_hanging_isles",
       "enemies": [
         "drake",
         "golem",
@@ -165,7 +165,7 @@
       "first": 61,
       "last": 70,
       "biome": "castle",
-      "backdrop": "black_castle",
+      "backdrop": "tower_archive_of_ash",
       "enemies": [
         "wraith",
         "shadow",
@@ -191,7 +191,7 @@
       "first": 71,
       "last": 80,
       "biome": "castle",
-      "backdrop": "black_castle",
+      "backdrop": "tower_inverted_kingdom",
       "enemies": [
         "knight",
         "wraith",
@@ -217,7 +217,7 @@
       "first": 81,
       "last": 90,
       "biome": "tower",
-      "backdrop": null,
+      "backdrop": "tower_hollow_choir",
       "enemies": [
         "shadow",
         "wraith",
@@ -243,7 +243,7 @@
       "first": 91,
       "last": 100,
       "biome": "tower",
-      "backdrop": null,
+      "backdrop": "tower_unwritten",
       "enemies": [
         "shadow",
         "wraith",

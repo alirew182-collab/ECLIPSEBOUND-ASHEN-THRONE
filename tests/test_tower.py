@@ -688,3 +688,17 @@ def test_every_coda_condition_parses():
     for coda in content.ending_codas():
         director.check_condition(player, coda["if"])  # no exception
         assert coda["text"].get("en") and coda["text"].get("ru")
+
+
+def test_every_speaker_and_stratum_has_painted_art():
+    """People who speak have their own portrait (no borrowed faces, no silhouettes); every stratum its painting."""
+    art_dir = os.path.join(ROOT, "assets", "art")
+    speakers = {ln.get("speaker") for d in content.dialogues().values() for ln in d.get("lines", [])}
+    missing = []
+    for sp in sorted(s for s in speakers if s and s not in ("hero", "player", "narrator", "memory")):
+        alias = (content.characters().get(sp) or {}).get("portrait", sp)
+        if not os.path.exists(os.path.join(art_dir, "portrait", f"{alias}_neutral.png")):
+            missing.append(sp)
+    assert not missing, missing
+    for s in floors.strata():
+        assert os.path.exists(os.path.join(art_dir, "bg", f"{s['backdrop']}.jpg")), s["id"]

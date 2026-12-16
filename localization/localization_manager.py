@@ -21,6 +21,10 @@ from engine.paths import resource_path
 
 logger = logging.getLogger(__name__)
 
+# pygame.image.tobytes appeared in pygame 2.1.3; the Android build (python-for-android) ships 2.1.0,
+# where the same function is called tostring.
+_tobytes = getattr(pygame.image, "tobytes", None) or pygame.image.tostring
+
 
 class _SafeDict(dict):
     def __missing__(self, key):
@@ -237,14 +241,14 @@ class LocalizationManager:
         missing_ref = self.fonts.get(("notdef", path))
         font = self.get_font_by_path(path, 20)
         if missing_ref is None:
-            missing_ref = pygame.image.tobytes(font.render("\U000F0000", True, (255, 255, 255)), "RGBA")
+            missing_ref = _tobytes(font.render("\U000F0000", True, (255, 255, 255)), "RGBA")
             self.fonts[("notdef", path)] = missing_ref
         for ch in text:
             if ch.isspace() or ord(ch) < 128:
                 continue
             ok = known.get(ch)
             if ok is None:
-                ok = pygame.image.tobytes(font.render(ch, True, (255, 255, 255)), "RGBA") != missing_ref
+                ok = _tobytes(font.render(ch, True, (255, 255, 255)), "RGBA") != missing_ref
                 known[ch] = ok
             if not ok:
                 return False

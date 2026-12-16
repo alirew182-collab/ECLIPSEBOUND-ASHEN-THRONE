@@ -62,6 +62,35 @@ PRESETS = {
               "color": (110, 110, 120), "accent": (100, 230, 240), "glow_eyes": True, "weapon": None},
     "oracle": {"body": 1, "skin": 1, "hair_style": 1, "hair_color": 4, "eye_color": 5, "outfit": "robe",
                "color": (190, 150, 70), "accent": (250, 220, 140), "blindfold": True, "weapon": None, "age": 1},
+    # the people of the Tower (looks follow their portraits in assets/art/portrait)
+    "odran": {"body": 0, "skin": 1, "hair_style": 0, "hair_color": 5, "eye_color": 7, "outfit": "coat",
+              "color": (96, 96, 104), "accent": (200, 160, 80), "scarf": (50, 70, 120), "weapon": None, "age": 1},
+    "brannoch": {"body": 0, "skin": 2, "hair_style": 4, "hair_color": 5, "eye_color": 0, "outfit": "coat",
+                 "color": (200, 196, 186), "accent": (110, 70, 40), "beard": True, "weapon": "sword", "age": 1},
+    "tamsin": {"body": 1, "skin": 3, "hair_style": 2, "hair_color": 4, "eye_color": 0, "outfit": "robe",
+               "color": (100, 120, 60), "accent": (170, 140, 80), "weapon": None, "age": 1, "scale": 0.9},
+    "hollin": {"body": 0, "skin": 3, "hair_style": 1, "hair_color": 4, "eye_color": 7, "outfit": "robe",
+               "color": (200, 200, 196), "accent": (190, 160, 90), "weapon": "staff", "age": 1},
+    "saelis": {"body": 1, "skin": 0, "hair_style": 3, "hair_color": 6, "eye_color": 5, "outfit": "coat",
+               "color": (90, 60, 40), "accent": (80, 220, 230), "weapon": None},
+    "aurel": {"body": 0, "skin": 2, "hair_style": 0, "hair_color": 5, "eye_color": 5, "outfit": "robe",
+              "color": (220, 214, 200), "accent": (255, 160, 60), "glow_eyes": True, "weapon": None, "age": 1},
+    "dara": {"body": 1, "skin": 0, "hair_style": 3, "hair_color": 5, "eye_color": 7, "outfit": "armor",
+             "color": (70, 72, 84), "accent": (170, 170, 180), "weapon": "daggers"},
+    "vey": {"body": 0, "skin": 0, "hair_style": 1, "hair_color": 4, "eye_color": 7, "outfit": "robe",
+            "color": (34, 30, 38), "accent": (180, 160, 110), "glow_eyes": True, "weapon": None, "age": 1},
+    "ysolde": {"body": 1, "skin": 1, "hair_style": 2, "hair_color": 0, "eye_color": 0, "outfit": "coat",
+               "color": (130, 100, 70), "accent": (200, 170, 90), "weapon": None},
+    "corvin": {"body": 0, "skin": 1, "hair_style": 1, "hair_color": 5, "eye_color": 5, "outfit": "coat",
+               "color": (226, 222, 210), "accent": (210, 170, 70), "cape": (200, 196, 186), "weapon": "sword"},
+    "ivo": {"body": 0, "skin": 2, "hair_style": 4, "hair_color": 6, "eye_color": 3, "outfit": "coat",
+            "color": (40, 40, 50), "accent": (200, 50, 50), "weapon": None},
+    "nadira": {"body": 1, "skin": 4, "hair_style": 1, "hair_color": 0, "eye_color": 5, "outfit": "coat",
+               "color": (226, 220, 200), "accent": (210, 170, 60), "scarf": (226, 220, 200), "weapon": "staff"},
+    "hask": {"body": 0, "skin": 3, "hair_style": 0, "hair_color": 0, "eye_color": 0, "outfit": "armor",
+             "color": (70, 74, 84), "accent": (80, 150, 230), "beard": True, "weapon": "sword", "scale": 1.12},
+    "mirela": {"body": 1, "skin": 1, "hair_style": 2, "hair_color": 5, "eye_color": 7, "outfit": "robe",
+               "color": (30, 28, 36), "accent": (180, 150, 90), "weapon": None, "age": 1},
     # human enemies
     "bandit": {"body": 0, "skin": 3, "hair_style": 4, "hair_color": 1, "eye_color": 0, "outfit": "coat",
                "color": (100, 70, 50), "accent": (150, 40, 40), "scarf": (120, 30, 30), "weapon": "sword"},
@@ -104,6 +133,22 @@ def hero_look(appearance, class_name):
     color, accent, cut, weapon = CLASS_LOOK.get(class_name, CLASS_LOOK["Warrior"])
     chosen = OUTFIT_COLORS[look["outfit_color"]]
     look.update({"outfit": cut, "color": chosen or color, "accent": accent, "weapon": weapon})
+    return look
+
+
+def resident(seed_text, tint=(120, 100, 150), stone=False):
+    """A stable look for an unnamed Tower resident, warden or statue: the same name on the same floor
+    always looks the same; clothes take the stratum's colour. Statues are grey stone, unarmed."""
+    seed = sum(ord(c) * (i + 7) for i, c in enumerate(seed_text or "x"))
+    look = dict(DEFAULT)
+    look.update({"body": seed % 2, "skin": (seed // 3) % len(SKIN_TONES), "hair_style": (seed // 5) % len(HAIR_STYLES),
+                 "hair_color": (seed // 7) % len(HAIR_COLORS), "eye_color": (seed // 11) % len(EYE_COLORS),
+                 "outfit": ("coat", "robe", "armor")[(seed // 13) % 3], "weapon": None,
+                 "color": tuple(max(20, min(235, c + (seed % 41) - 20)) for c in tint),
+                 "accent": (200, 170, 100), "age": 1 if seed % 4 == 0 else 0})
+    if stone:
+        look.update({"skin": 5, "hair_color": 5, "eye_color": 7, "color": (128, 126, 132), "accent": (150, 148, 154),
+                     "hair_style": 0})
     return look
 
 

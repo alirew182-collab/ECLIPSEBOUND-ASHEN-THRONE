@@ -45,3 +45,20 @@ jobs:
           name: selftest-${{ matrix.os }}
           path: selftest-shots
           retention-days: 14
+
+  android-runtime:
+    # The APK runs Python 3.10 with pygame 2.1.0 (python-for-android v2023.09.16). Play every screen
+    # with exactly those versions, so an API newer than the device has fails here and not on a phone.
+    runs-on: ubuntu-22.04
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install the Android versions
+        run: pip install "pygame==2.1.0" "arabic-reshaper>=3.0"
+      - name: Automated play-through on pygame 2.1.0
+        run: python main.py --selftest

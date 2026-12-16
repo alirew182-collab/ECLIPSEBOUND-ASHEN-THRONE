@@ -59,6 +59,38 @@ CHARACTERS = {
                "worn clothes, necklace, sun pendant", ["sad", "serious"]),
 }
 
+# 0.13: the people of the Tower (appearance from data/characters.json)
+CHARACTERS.update({
+    "odran": (1231, "1boy, solo, old man, bald, stubble, grey stubble, wide face, grey eyes, kind eyes, "
+              "grey coat, long coat, brass buttons, scarf", ["serious"]),
+    "brannoch": (1202, "1boy, solo, mature male, middle-aged, short grey hair, missing ear, scar, metal teeth, "
+                 "muscular, sleeveless tunic, leather bracers, sword on back", ["angry"]),
+    "tamsin": (1203, "1girl, solo, old woman, very old, hunched, white hair, hair bun, brown skin, wrinkled skin, "
+               "green shawl, holding basket, wicker basket, leaves", ["happy"]),
+    "hollin": (1204, "1boy, solo, old man, white hair, hair net, tan skin, weathered face, navy coat, sailor, "
+               "holding hook, boat hook, rope", ["serious"]),
+    "saelis": (1205, "1girl, solo, adult woman, short hair, red hair, amber eyes, burn scar, scarred arms, "
+               "leather apron, rolled sleeves, goggles on head, glowing rune", ["happy"]),
+    "aurel": (1206, "1boy, solo, old man, bald, smooth skin, glossy skin, glowing eyes, orange eyes, "
+              "white robe, holding candle, candlelight, fire", ["sad"]),
+    "dara": (1207, "1girl, solo, adult woman, short hair, ash grey hair, scar across eyebrow, grey eyes, "
+             "grey leather armor, knife sheath", ["happy", "serious"]),
+    "vey": (1208, "1boy, solo, old man, long white hair, blind, white eyes, ink stains, black robe, holding quill, "
+            "scroll", ["serious"]),
+    "ysolde": (1209, "1girl, solo, mature female, black hair, hair tied back, monocle, brass eyepiece, "
+               "ink stains on cheek, brown coat, many pockets, rolled map", ["happy"]),
+    "corvin": (1210, "1boy, solo, mature male, tall, black hair, grey hair at temples, gentle smile, golden eyes, "
+               "white coat, gold trim, high collar, sword at hip", ["serious"]),
+    "ivo": (1211, "1boy, solo, young man, thin, messy dark red hair, red eyes, sunburn, freckles, "
+            "diving suit, brand on hand, rope", ["sad"]),
+    "nadira": (1212, "1girl, solo, adult woman, dark skin, black hair, long hair, gold earrings, loose veil, "
+               "desert clothes, two spears, golden eyes", ["happy"]),
+    "hask": (1213, "1boy, solo, mature male, huge, broad shoulders, buzz cut, beard, stone grey plate armor, "
+             "heavy armor, tower shield", ["serious"]),
+    "mirela": (1214, "1girl, solo, old woman, grey hair, hair bun, stern, ink on cheek, black dress, high collar, "
+               "holding ledger, quill behind ear", ["angry"]),
+})
+
 BG_TAIL = "no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, " + QUALITY
 BACKGROUNDS = {
     "ashen_capital": (12201, "ruins, gothic architecture, city, ash, grey sky, broken spire, cobblestone, plaza, embers"),
@@ -67,6 +99,25 @@ BACKGROUNDS = {
     "scar_desert": (12204, "desert, red sand, giant crack, glowing fissure, giant skeleton, bones, sandstorm"),
     "iron_peaks": (12205, "mountains, snow, rocky peaks, abandoned mine, wooden scaffolding, cold wind, clouds"),
 }
+
+# 0.13: one painting per Tower stratum (data/tower/strata.json -> backdrop "tower_<id>")
+TOWER_TAIL = "no humans, scenery, indoors, inside a giant tower, dark fantasy, wide shot, " + QUALITY
+BACKGROUNDS.update({
+    "tower_threshold": (13301, "stone hall, registry office, long wooden counters, ledgers, lanterns, staircase, "
+                        "purple light, dust"),
+    "tower_grey_orchard": (13302, "indoor orchard, grey trees, bark ceiling, roots, pale fruit, mist, green light"),
+    "tower_drowned_stair": (13303, "flooded staircase, sea water, stone stairs, boats, ropes, teal glow, waves"),
+    "tower_clockless_city": (13304, "city inside a building, stopped clocks, clock tower, narrow streets, "
+                             "ceiling far above, dim lamps"),
+    "tower_ember_reach": (13305, "glass furnaces, molten glass, glowing kilns, chimneys, orange light, heat haze"),
+    "tower_hanging_isles": (13306, "floating rocks, chains, open sky, clouds, silk bridges, kites, wind"),
+    "tower_archive_of_ash": (13307, "burnt library, endless bookshelves, ash, floating embers, scorched books"),
+    "tower_inverted_kingdom": (13308, "upside-down castle, throne room on the ceiling, hanging towers, "
+                               "chandeliers, banners, surreal"),
+    "tower_hollow_choir": (13309, "empty cathedral, pillars, organ pipes, faint light rays, echo, cold blue light"),
+    "tower_unwritten": (13310, "white void, unfinished architecture, floating stairs, blank pages, sketch lines, "
+                        "abstract"),
+})
 
 
 def load_pipes(model):
@@ -126,7 +177,7 @@ def main():
     for name, (seed, tags) in BACKGROUNDS.items():
         if args.only and name not in args.only:
             continue
-        prompt = f"{tags}, {BG_TAIL}"
+        prompt = f"{tags}, {TOWER_TAIL if name.startswith('tower_') else BG_TAIL}"
         out = txt(prompt, negative_prompt=NEGATIVE, width=1344, height=768, guidance_scale=args.cfg,
                   num_inference_steps=args.steps, generator=generator(seed)).images[0]
         path = os.path.join(RAW, f"bg__{name}.webp")

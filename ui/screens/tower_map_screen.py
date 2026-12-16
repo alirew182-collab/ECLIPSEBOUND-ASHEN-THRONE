@@ -120,6 +120,20 @@ class TowerMapScreen(BaseScreen):
         self.menu.handle_event(event, self._act)
 
     # ------------------------------------------------------------ draw
+    def fill(self, surface):
+        """The selected stratum's painting, softened, behind the map (falls back to the menu backdrop)."""
+        from engine import art
+        from engine.postfx import get_postfx
+        name = f"tower_{floors.strata()[self.stratum]['id']}" if self.stratum < len(floors.strata()) else ""
+        if not art.has_painted_background(name):
+            super().fill(surface)
+            return
+        cache = self.__dict__.setdefault("_bg_cache", {})
+        if name not in cache:
+            cache.clear()
+            cache[name] = get_postfx().blurred(art.background(name, "tower").convert(), scale=3, radius=2)
+        surface.blit(cache[name], (0, 0))
+
     def draw(self, surface):
         self.fill(surface)
         self.dim(surface, 150)

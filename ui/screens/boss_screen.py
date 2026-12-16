@@ -15,7 +15,7 @@ from config import (
 )
 from characters.boss import Boss
 from characters.enemy import Enemy
-from engine import session
+from engine import avatar, session
 from localization.localization_manager import loc_text, t
 from progression.class_evolution import TOWER_FLOORS
 from story import content, director
@@ -23,7 +23,7 @@ from tower import challenges, floors
 from ui.field_view import FieldInput, draw_hud
 from ui.screens.base_screen import BaseScreen
 from ui.ui_manager import MenuList
-from ui.side_view import SideView
+from ui.side_view import HERO_HEIGHT, SideView
 from world.side_field import SideBattlefield, build_level
 
 ARENA_W, ARENA_H = 1900, LOGICAL_HEIGHT  # wider than the screen: the camera follows the fight
@@ -61,6 +61,7 @@ class BossScreen(BaseScreen):
         self.mode = request.get("mode", "boss")
         self.daily = request.get("daily")  # tower/daily.py trial: one rule and a time limit
         self.reading = self.asking = None  # an inscription left open on an earlier floor must not pause this fight
+        self.game.scene_backdrop = None
         self.input.reset()
         self.game.in_arena = True
         if self.mode == "boss":
@@ -70,6 +71,7 @@ class BossScreen(BaseScreen):
 
     def on_exit(self):
         self.game.in_arena = False
+        self.game.scene_backdrop = None
         self.game.arena_request = None
 
     def on_resume(self):
@@ -110,6 +112,8 @@ class BossScreen(BaseScreen):
         data = endless.data(self.floor)
         stratum = floors.stratum_of(self.floor) or (floors.strata()[-1] if endless.is_endless(self.floor) else {})
         self.stratum = stratum
+        # dialogues opened on this floor are drawn over the stratum's painting, not the capital's
+        self.game.scene_backdrop = (stratum.get("backdrop"), stratum.get("biome", "tower"))
         self._new_field(stratum.get("biome", "tower"), stratum.get("backdrop"))
         self.boss = None
         self.guardian = None
@@ -631,6 +635,46 @@ class BossScreen(BaseScreen):
             if p is near:
                 self.ui.draw_text(surface, "E", x, y - 118, size=18, color=COLOR_GOLD, center=True, shadow=True)
 
+    def _draw_door(self, surface, p, x, base, color, glow):
+        """An arched wooden door in a stone frame. Lit: the safe one, open and glowing; spent: scorched."""
+        frame = pygame.Rect(0, 0, 92, 150)
+        frame.midbottom = (x, base)
+        stone, stone_dark = (96, 90, 110), (46, 42, 56)
+        pygame.draw.rect(surface, stone, frame, border_top_left_radius=46, border_top_right_radius=46)
+        for i in range(5):  # voussoir joints
+            ang = math.pi * (0.1 + 0.2 * i)
+            cx, cy, r = x, frame.y + 46, 46
+            pygame.draw.line(surface, stone_dark, (cx - math.cos(ang) * (r - 12), cy - math.sin(ang) * (r - 12)),
+                             (cx - math.cos(ang) * r, cy - math.sin(ang) * r), 2)
+        leaf = frame.inflate(-22, -12)
+        leaf.bottom = base
+        if p.lit:  # opened: light spills out
+            pygame.draw.rect(surface, (255, 226, 150), leaf, border_top_left_radius=35, border_top_right_radius=35)
+            spill = pygame.Surface((leaf.w + 60, 40), pygame.SRCALPHA)
+            pygame.draw.ellipse(spill, (255, 220, 140, int(80 + 60 * glow)), spill.get_rect())
+            surface.blit(spill, (leaf.x - 30, base - 20))
+        else:
+            wood = (120, 78, 46) if p.active else (54, 40, 34)
+            pygame.draw.rect(surface, wood, leaf, border_top_left_radius=35, border_top_right_radius=35)
+            for k in range(1, 4):  # planks
+                px = leaf.x + leaf.w * k // 4
+                pygame.draw.line(surface, (80, 50, 30), (px, leaf.y + 10), (px, leaf.bottom - 2), 2)
+            for by in (leaf.y + 38, leaf.bottom - 30):  # iron bands
+                pygame.draw.rect(surface, (58, 56, 64), (leaf.x, by, leaf.w, 7))
+            pygame.draw.circle(surface, (190, 160, 90) if p.active else (90, 80, 70), (leaf.right - 14, leaf.centery + 8), 6, 2)
+        pygame.draw.rect(surface, stone_dark, frame, 3, border_top_left_radius=46, border_top_right_radius=46)
+
+    def _prop_figure(self, p):
+        """Look of a person-like prop: named Tower people use their preset, others are drawn from a seed."""
+        who = p.state.get("master") or p.state.get("person")
+        if who and who in avatar.PRESETS:
+            return avatar.preset(who)
+        tint = tuple(self.stratum.get("tint", (120, 100, 150))) if getattr(self, "stratum", None) else (120, 100, 150)
+        look = avatar.resident(f"{self.floor}:{p.kind}:{p.label}", tint, stone=p.kind == "statue")
+        if p.kind == "warden":
+            look.update({"outfit": "armor", "helmet": True, "weapon": "sword"})
+        return look
+
     def _prop_shape(self, surface, p, x, y, color, glow):
         base = y + 60  # props stand on the ground (y is the centre, 60 px above the floor)
         if p.kind in ("rune", "sigil", "secret"):
@@ -643,19 +687,32 @@ class BossScreen(BaseScreen):
             pygame.draw.polygon(surface, (30, 24, 40), pts, 2)
             if p.kind == "rune":
                 pygame.draw.rect(surface, (60, 54, 70), (x - 22, y + 20, 44, base - y - 20))
-        elif p.kind in ("statue", "warden", "resident", "master"):
-            body = pygame.Rect(0, 0, 40, 92)
-            body.midbottom = (x, base)
-            pygame.draw.ellipse(surface, color, (x - 15, body.y - 22, 30, 30))
-            pygame.draw.rect(surface, color, body, border_radius=14)
-            pygame.draw.rect(surface, (30, 24, 40), body, 2, border_radius=14)
+        elif p.kind in ("statue", "warden", "resident", "master", "person"):
+            fig = self._prop_figure(p)
+            facing = self.field.px >= p.x  # people turn to the hero
+            phase = 0.0 if p.kind == "statue" else (self.stats["time"] * 0.6 + p.x * 0.001) % 1.0
+            surf = avatar.render(fig, HERO_HEIGHT, "idle", phase, facing)
+            if p.kind == "statue":  # carved stone on a plinth
+                surf = surf.copy()
+                surf.fill((150, 148, 160, 255), special_flags=pygame.BLEND_RGBA_MULT)
+                plinth = pygame.Rect(0, 0, 64, 18)
+                plinth.midbottom = (x, base)
+                pygame.draw.rect(surface, (92, 88, 102), plinth, border_radius=3)
+                pygame.draw.rect(surface, (52, 48, 60), plinth, 2, border_radius=3)
+                base -= 16
+            if not p.active and not p.lit:
+                surf = surf.copy()
+                surf.fill((110, 110, 110, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            surface.blit(surf, (x - surf.get_width() // 2, base - surf.get_height()))
             if p.kind == "master":
-                pygame.draw.circle(surface, COLOR_GOLD, (x, body.y - 34), 5)
+                pygame.draw.polygon(surface, COLOR_GOLD, [(x, base - HERO_HEIGHT - 26), (x + 6, base - HERO_HEIGHT - 18),
+                                                          (x, base - HERO_HEIGHT - 10), (x - 6, base - HERO_HEIGHT - 18)])
+            if p.lit or p.highlight > 0:
+                halo = pygame.Surface((90, 30), pygame.SRCALPHA)
+                pygame.draw.ellipse(halo, (*color, int(70 + 60 * glow)), halo.get_rect())
+                surface.blit(halo, (x - 45, base - 15))
         elif p.kind == "door":
-            rect = pygame.Rect(0, 0, 70, 130)
-            rect.midbottom = (x, base)
-            pygame.draw.rect(surface, color, rect, border_top_left_radius=35, border_top_right_radius=35)
-            pygame.draw.rect(surface, (30, 24, 40), rect, 3, border_top_left_radius=35, border_top_right_radius=35)
+            self._draw_door(surface, p, x, base, color, glow)
         else:  # tablet, ward, lantern, altar, parley: a lit pillar
             rect = pygame.Rect(0, 0, 34, 70)
             rect.midbottom = (x, base)

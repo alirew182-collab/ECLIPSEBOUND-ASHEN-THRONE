@@ -290,9 +290,13 @@ class DialogueScreen(BaseScreen):
         return self.world_manager.get_current_region() if self.world_manager else None
 
     def draw(self, surface):
-        region = self._region()
-        surface.blit(art.background(region.id if region else None, region.biome if region else "urban",
-                                    surface.get_size()), (0, 0))
+        scene = getattr(self.game, "scene_backdrop", None)  # set by a Tower floor
+        if scene:
+            surface.blit(art.background(scene[0], scene[1], surface.get_size()), (0, 0))
+        else:
+            region = self._region()
+            surface.blit(art.background(region.id if region else None, region.biome if region else "urban",
+                                        surface.get_size()), (0, 0))
         self._vignette(surface)
         self._draw_portrait(surface)
         self.grade(surface, "dialogue")
