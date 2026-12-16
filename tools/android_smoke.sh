@@ -14,6 +14,13 @@ for t in 15 30 45 60; do
   adb exec-out screencap -p > "smoke/screen_${t}s.png"
   echo "t=${t}s pid=$(adb shell pidof "$PKG" | tr -d '\r')"
 done
+# input: confirm the language (Enter), then the main menu should be on screen
+adb shell input keyevent 66
+sleep 10
+adb exec-out screencap -p > smoke/screen_after_enter.png
+adb shell input tap 320 160
+sleep 6
+adb exec-out screencap -p > smoke/screen_after_tap.png
 adb logcat -d > smoke/logcat.txt
 grep -E "python|SDL|Eclipsebound|AndroidRuntime" smoke/logcat.txt | tail -n 200 > smoke/logcat_game.txt || true
 PID=$(adb shell pidof "$PKG" | tr -d '\r')

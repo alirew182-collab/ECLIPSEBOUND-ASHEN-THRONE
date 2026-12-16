@@ -58,5 +58,17 @@ def text(bid):
     return f"{name(bid)}: {loc_text(BOONS[bid][1], '')}"
 
 
+_FLAGS = {f"boon_{bid}": bid for bid in BOONS}
+_TOTALS = {}
+
+
 def bonus(player, stat):
-    return sum(BOONS[bid][2].get(stat, 0) for bid in taken(player))
+    taken_now = frozenset(player.story_flags.flags.intersection(_FLAGS))
+    totals = _TOTALS.get(taken_now)
+    if totals is None:
+        totals = {}
+        for flag in taken_now:
+            for key, val in BOONS[_FLAGS[flag]][2].items():
+                totals[key] = totals.get(key, 0) + val
+        _TOTALS[taken_now] = totals
+    return totals.get(stat, 0)

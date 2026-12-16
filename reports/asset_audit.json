@@ -1,22 +1,22 @@
 {
  "summary": {
-  "files": 41,
-  "bytes": 14544608,
+  "files": 80,
+  "bytes": 30953196,
   "problems": [],
   "duplicates": [],
   "unreferenced": [],
   "by_kind": {
-   "bg": 6,
+   "bg": 16,
    "fonts": 8,
    "gfx": 3,
    "manifest.json": 1,
-   "portrait": 23
+   "portrait": 52
   }
  },
  "files": [
   {
    "path": "art/manifest.json",
-   "bytes": 17409,
+   "bytes": 40480,
    "referenced": true
   },
   {
@@ -77,6 +77,196 @@
     720
    ],
    "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_archive_of_ash.jpg",
+   "bytes": 219252,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_clockless_city.jpg",
+   "bytes": 230955,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_drowned_stair.jpg",
+   "bytes": 188694,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_ember_reach.jpg",
+   "bytes": 219348,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_grey_orchard.jpg",
+   "bytes": 175474,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_hanging_isles.jpg",
+   "bytes": 201364,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_hollow_choir.jpg",
+   "bytes": 165016,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_inverted_kingdom.jpg",
+   "bytes": 229170,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_threshold.jpg",
+   "bytes": 182174,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/bg/tower_unwritten.jpg",
+   "bytes": 278559,
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGB",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/aurel_neutral.png",
+   "bytes": 428457,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/aurel_sad.png",
+   "bytes": 452645,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/brannoch_angry.png",
+   "bytes": 469850,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/brannoch_neutral.png",
+   "bytes": 456830,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/corvin_neutral.png",
+   "bytes": 515411,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/corvin_serious.png",
+   "bytes": 543582,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/dara_happy.png",
+   "bytes": 472181,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/dara_neutral.png",
+   "bytes": 442986,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/dara_serious.png",
+   "bytes": 465165,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
    "referenced": true
   },
   {
@@ -142,6 +332,66 @@
   {
    "path": "art/portrait/elder_marcus_surprised.png",
    "bytes": 468642,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/hask_neutral.png",
+   "bytes": 534489,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/hask_serious.png",
+   "bytes": 556162,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/hollin_neutral.png",
+   "bytes": 555628,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/hollin_serious.png",
+   "bytes": 578487,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/ivo_neutral.png",
+   "bytes": 475552,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/ivo_sad.png",
+   "bytes": 483312,
    "size": [
     465,
     680
@@ -240,6 +490,46 @@
    "referenced": true
   },
   {
+   "path": "art/portrait/mirela_angry.png",
+   "bytes": 480993,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/mirela_neutral.png",
+   "bytes": 457719,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/nadira_happy.png",
+   "bytes": 515735,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/nadira_neutral.png",
+   "bytes": 495758,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
    "path": "art/portrait/nexus_neutral.png",
    "bytes": 531591,
    "size": [
@@ -252,6 +542,26 @@
   {
    "path": "art/portrait/nexus_surprised.png",
    "bytes": 540838,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/odran_neutral.png",
+   "bytes": 445597,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/odran_serious.png",
+   "bytes": 469726,
    "size": [
     465,
     680
@@ -290,6 +600,46 @@
    "referenced": true
   },
   {
+   "path": "art/portrait/saelis_happy.png",
+   "bytes": 508154,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/saelis_neutral.png",
+   "bytes": 482995,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/tamsin_happy.png",
+   "bytes": 551216,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/tamsin_neutral.png",
+   "bytes": 528228,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
    "path": "art/portrait/tower_keeper_neutral.png",
    "bytes": 492100,
    "size": [
@@ -304,6 +654,46 @@
    "bytes": 528057,
    "size": [
     465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/vey_neutral.png",
+   "bytes": 535504,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/vey_serious.png",
+   "bytes": 555819,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/ysolde_happy.png",
+   "bytes": 434315,
+   "size": [
+    465,
+    680
+   ],
+   "mode": "RGBA",
+   "referenced": true
+  },
+  {
+   "path": "art/portrait/ysolde_neutral.png",
+   "bytes": 403015,
+   "size": [
+    477,
     680
    ],
    "mode": "RGBA",

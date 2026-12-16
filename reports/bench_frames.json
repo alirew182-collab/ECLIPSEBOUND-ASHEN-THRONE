@@ -1,0 +1,61 @@
+{
+ "cpu_count": 1,
+ "results": {
+  "low": {
+   "field": {
+    "median_ms": 2.7,
+    "p95_ms": 8.3,
+    "worst_ms": 29.56,
+    "frames": 240
+   },
+   "tower_floor_12": {
+    "median_ms": 1.92,
+    "p95_ms": 3.27,
+    "worst_ms": 27.5,
+    "frames": 240
+   }
+  },
+  "medium": {
+   "field": {
+    "median_ms": 7.7,
+    "p95_ms": 10.26,
+    "worst_ms": 26.43,
+    "frames": 240
+   },
+   "tower_floor_12": {
+    "median_ms": 5.2,
+    "p95_ms": 8.57,
+    "worst_ms": 20.01,
+    "frames": 240
+   }
+  },
+  "high": {
+   "field": {
+    "median_ms": 12.55,
+    "p95_ms": 21.35,
+    "worst_ms": 45.45,
+    "frames": 240
+   },
+   "tower_floor_12": {
+    "median_ms": 10.01,
+    "p95_ms": 13.34,
+    "worst_ms": 35.37,
+    "frames": 240
+   }
+  },
+  "ultra": {
+   "field": {
+    "median_ms": 13.32,
+    "p95_ms": 21.24,
+    "worst_ms": 30.58,
+    "frames": 240
+   },
+   "tower_floor_12": {
+    "median_ms": 10.8,
+    "p95_ms": 17.72,
+    "worst_ms": 27.32,
+    "frames": 240
+   }
+  }
+ }
+}

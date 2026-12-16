@@ -4,6 +4,26 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.13.0] - 2026-12-16
+
+### Fixed
+- **The APK crashed on its first screen** (`pygame.image.tobytes` does not exist in pygame 2.1.0, which the
+  Android build ships; releases 0.11 and 0.12 were affected). Found by the new emulator check.
+- Nine fusion techniques shared one copied hidden property; each has its own now.
+- Local art generation produced blurry images (the model's second tokenizer had lost its vocabulary).
+- Per-frame waste: settings were read from SQLite twice a frame, the font path checked on disk ~18 times a
+  frame, relic bonuses summed over the whole catalogue ~25 times a frame. Medium p95 frame time 14.7 → 10.3 ms.
+
+### Added
+- CI: the APK is installed and started on an Android 11 emulator (screenshots and logcat kept); every
+  screen is played on Python 3.10 + pygame 2.1.0, the versions inside the APK.
+- Art: portraits for the 14 people of the Tower (two emotions each) and a painting for each of the
+  10 strata, used on floors, in Tower dialogues and behind the Tower map.
+- Residents, wardens, masters and people on Tower floors are animated figures; statues stand on plinths;
+  doors are arched wooden doors. 25 lines of dialogue get facial expressions.
+- `tools/audit_assets.py`, `tools/bench_frames.py`; reports in `reports/` (architecture, assets, graphics,
+  performance, anti-slop audit, tools, builds).
+
 ## [0.12.0] - 2026-12-16
 
 ### Added

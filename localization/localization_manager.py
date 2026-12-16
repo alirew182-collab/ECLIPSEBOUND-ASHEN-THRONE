@@ -227,7 +227,14 @@ class LocalizationManager:
     def _get_font_path(self, lang=None):
         if self.font_override:
             return self.font_override
-        font_type = self.SUPPORTED_LANGUAGES.get(lang or self.current_language, {}).get("font", "default")
+        key = lang or self.current_language
+        cache = self.__dict__.setdefault("_font_path_cache", {})  # os.path.exists ran ~18 times per frame
+        if key not in cache:
+            cache[key] = self._find_font_path(key)
+        return cache[key]
+
+    def _find_font_path(self, lang):
+        font_type = self.SUPPORTED_LANGUAGES.get(lang, {}).get("font", "default")
         for path in self.FONT_CANDIDATES.get(font_type, []) + self.FONT_CANDIDATES["default"]:
             if os.path.exists(path):
                 return path

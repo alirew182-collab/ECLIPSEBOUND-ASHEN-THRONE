@@ -208,17 +208,26 @@ class SaveManager:
         self.conn.commit()
 
     # ---- Settings persistence ----
+    _MISSING = object()
+
     def get_setting(self, key, default=None):
-        cursor = self.conn.execute("SELECT value FROM settings WHERE key = ?", (key,))
-        row = cursor.fetchone()
-        if row is None:
-            return default
-        try:
-            return json.loads(row[0])
-        except ValueError:
-            return row[0]
+        # some settings are read every frame (touch controls); keep them in memory after the first read
+        cache = self.__dict__.setdefault("_settings_cache", {})
+        value = cache.get(key, self._MISSING)
+        if value is self._MISSING:
+            row = self.conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+            if row is None:
+                value = None
+            else:
+                try:
+                    value = json.loads(row[0])
+                except ValueError:
+                    value = row[0]
+            cache[key] = value
+        return default if value is None else value
 
     def set_setting(self, key, value):
+        self.__dict__.setdefault("_settings_cache", {}).pop(key, None)
         payload = json.dumps(value)
         self.conn.execute(
             "INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, payload)

@@ -87,12 +87,27 @@ def carry_over(player):
                                   player.quest_system)
 
 
+_TOTALS = {}
+
+
 def bonus(player, stat):
-    total = 0
-    for rid, item in catalog().items():
-        if has(player, rid):
-            total += item.get("stats", {}).get(stat, 0)
-    return total
+    """Sum of ``stat`` over the relics the hero holds. Called many times per frame, so the totals are
+    kept per set of owned relics (a set intersection finds that set without walking the catalog)."""
+    cat = catalog()
+    flags = _TOTALS.get("_flags")
+    if flags is None or _TOTALS.get("_cat") is not cat:
+        _TOTALS.clear()
+        _TOTALS["_cat"] = cat
+        flags = _TOTALS["_flags"] = {f"relic_{rid}": rid for rid in cat}
+    owned = frozenset(player.story_flags.flags.intersection(flags))
+    totals = _TOTALS.get(owned)
+    if totals is None:
+        totals = {}
+        for flag in owned:
+            for key, val in cat[flags[flag]].get("stats", {}).items():
+                totals[key] = totals.get(key, 0) + val
+        _TOTALS[owned] = totals
+    return totals.get(stat, 0)
 
 
 def persist(player, game):

@@ -23,8 +23,15 @@ that change hidden story variables and lead to one of several endings. New Game+
 | ![creation](docs/screenshots/character_creation.jpg) | ![map](docs/screenshots/world_map.jpg) |
 | **Arabic (right-to-left)** | **Japanese** |
 | ![ar](docs/screenshots/lang_ar.jpg) | ![ja](docs/screenshots/lang_ja.jpg) |
+| **Tower: dialogue over the stratum's painting** | **Tower map: travel, stars, Seals** |
+| ![tower dialogue](docs/screenshots/tower_dialogue.jpg) | ![tower map](docs/screenshots/tower_map.jpg) |
+| **Haven floor: residents and a master** | **Liar riddle: statues and doors** |
+| ![haven](docs/screenshots/tower_haven.jpg) | ![liar](docs/screenshots/tower_liar.jpg) |
+| **A master and their techniques** | **The APK on an Android 11 emulator (CI)** |
+| ![master](docs/screenshots/tower_master.jpg) | ![android](docs/screenshots/android_emulator.jpg) |
 
-*All screenshots were captured from the running game by its self test (`--selftest --screenshot`).*
+*All screenshots were captured from the running game: by its self test (`--selftest --screenshot`), by a
+headless render of the screen, or (the last one) by the emulator job in GitHub Actions.*
 
 ## What is in the game (verified by tests)
 
