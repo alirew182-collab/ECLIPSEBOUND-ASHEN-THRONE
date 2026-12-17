@@ -37,6 +37,8 @@ def _ease_out(k):
     return 1 - (1 - k) ** 3
 
 
+NARRATOR = "narrator"  # second-person narration: no portrait, no name plate
+
 class DialogueScreen(BaseScreen):
     cinematic = True  # scene change: cross-fade in (see Game.render)
     def __init__(self, game):
@@ -338,7 +340,7 @@ class DialogueScreen(BaseScreen):
 
     def _draw_portrait(self, surface):
         speaker = self.line_speaker()
-        if not speaker:
+        if not speaker or speaker == NARRATOR:
             return
         img = art.portrait(speaker, self.line_emotion(), PORTRAIT_H)
         k = _ease_out(self.portrait_t)
@@ -352,6 +354,9 @@ class DialogueScreen(BaseScreen):
 
     def _draw_text_box(self, surface):
         self.ui.draw_panel(surface, *TEXT_BOX, alpha=226, color=(16, 12, 22))
+        if self.line_speaker() == NARRATOR:  # the narrator has no face and no name: only what you see and hear
+            self._draw_line_text(surface)
+            return
         # name plate
         name = self.speaker_name()
         role = loc_text((content.npc_data(self.line_speaker()) or {}).get("role"), "")
@@ -368,9 +373,14 @@ class DialogueScreen(BaseScreen):
                           display=True)
         if role:  # inside the plate: outside it the text landed on the portrait and was hard to read
             self.ui.draw_text(surface, role, plate.x + 22 + name_w + 18, plate.y + 14, size=16, color=COLOR_TEXT_DIM)
+        self._draw_line_text(surface)
+
+    def _draw_line_text(self, surface):
+        """The line, the Auto/Skip/Log buttons and the continue mark (also used for the narrator)."""
         # text
         line = self.current_line()[:int(self.chars)]
-        self.ui.draw_text(surface, line, TEXT_BOX.x + 36, TEXT_BOX.y + 46, size=22, color=COLOR_TEXT,
+        italic_tone = (214, 206, 228) if self.line_speaker() == NARRATOR else COLOR_TEXT
+        self.ui.draw_text(surface, line, TEXT_BOX.x + 36, TEXT_BOX.y + 46, size=22, color=italic_tone,
                           width=TEXT_BOX.width - 72, max_lines=4)
         # buttons
         for name_key, rect in self.button_rects().items():

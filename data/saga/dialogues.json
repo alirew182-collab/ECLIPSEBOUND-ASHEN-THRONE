@@ -1,0 +1,5887 @@
+{
+  "dialogues": [
+    {
+      "dialogue_id": "sg_tam_1",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam lowers the spade. The earth by the gate is loose and dark, still damp from the ash-rain.",
+            "ru": "Тэм опускает лопату. Земля у ворот рыхлая и тёмная, ещё влажная после пепельного дождя."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Forty years I've dug at this gate. Three days ago that hole was yours. You climbed out of it yourself. It does not happen often.",
+            "ru": "Сорок лет я копаю у этих ворот. Три дня назад эта яма была твоя. Ты вылез из неё сам. Так бывает редко."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "The earth by the gate is softer for you. I don't know why. The spade goes in like into dough.",
+            "ru": "Земля у ворот мягче для тебя. Не знаю почему. Лопата входит как в тесто."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "You are at the gate again. I know the step. So does the earth.",
+            "ru": "Ты снова у ворот. Я узнаю шаг. Земля тоже узнаёт."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Last year's hole has not grown over. I did not fill it. I kept it, in case.",
+            "ru": "Яма с прошлого года не заросла. Я её не засыпал. Оставил на случай."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Did you bury me?",
+            "ru": "Ты меня хоронил?"
+          },
+          "result": null,
+          "next": "sg_tam_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Nothing.",
+            "ru": "Ничего."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_1b",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I did. I wrap them in sacking and lay them head to the city. My father taught me that.",
+            "ru": "Хоронил. Заворачиваю в мешковину, кладу головой к городу. Так учил отец."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Nobody asked me to. Nobody pays. It is not a job. It is a debt.",
+            "ru": "Никто не просил. Никто не платит. Это не работа. Это долг."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Tam.",
+            "ru": "Спасибо, Тэм."
+          },
+          "result": "rel:gravedigger_tam.trust+3, mem:gravedigger_tam:thanked",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_job",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "There is a task. On floor ten of the Tower the climbers write their names on the wall. My knees will not take me up there.",
+            "ru": "Есть дело. На десятом этаже Башни те, кто поднялся, пишут имена на стене. Колени не донесут меня туда."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Go up. Come back and tell me which names are worn away. I will check them against my book.",
+            "ru": "Поднимись. Вернёшься — скажешь, какие имена стёрлись. Я сверю их с книжкой."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll do it.",
+            "ru": "Сделаю."
+          },
+          "result": "give_quest:q_saga_graves, flag:tam_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_r",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "The spade is hungry. There is always work.",
+            "ru": "Лопата голодная. Работа всегда найдётся."
+          },
+          "conditions": [
+            "!flag:tam_offered"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Floor ten. Until you come back, the book stays shut.",
+            "ru": "Десятый этаж. Пока ты не вернёшься, книжка закрыта."
+          },
+          "conditions": [
+            "flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "You know the book now. I have nothing to add. Nothing to dig, either, for now.",
+            "ru": "Книжку ты теперь знаешь. Добавить мне нечего. Копать пока тоже нечего."
+          },
+          "conditions": [
+            "quest_done:q_saga_graves"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "I have been to floor ten.",
+            "ru": "Я был на десятом."
+          },
+          "result": null,
+          "next": "sg_tam_report",
+          "conditions": [
+            "flag:tam_offered & !quest_done:q_saga_graves & floor >= 10"
+          ]
+        },
+        {
+          "text": {
+            "en": "Show me the book.",
+            "ru": "Покажи книжку."
+          },
+          "result": null,
+          "next": "sg_tam_book",
+          "conditions": [
+            "quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_report",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam takes a battered book from inside his apron. The pages are filled with columns of short lines.",
+            "ru": "Тэм достаёт из-под фартука потрёпанную книжку. Страницы исписаны столбцами коротких строк."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Say which names are worn away. I will strike them out. Whoever is scraped off the wall is no longer looked for.",
+            "ru": "Скажи, какие имена стёрлись. Я их вычеркну. Кого соскоблили со стены, того больше не ищут."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Almost all of them.",
+            "ru": "Почти все."
+          },
+          "result": "mem:gravedigger_tam:reported_wall",
+          "next": "sg_tam_book",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "One name was scratched in again.",
+            "ru": "Одно имя нацарапали заново."
+          },
+          "result": "mem:gravedigger_tam:reported_wall",
+          "next": "sg_tam_book",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_book",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam lays the book on a coffin lid and opens it. The lines run in columns, each with a date and a small mark like a pit.",
+            "ru": "Тэм кладёт книжку на крышку гроба и раскрывает её. Строки идут столбцами, у каждой дата и знак, похожий на яму."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Here is your line. One. Further back, other names. One of them repeats. I did not read it aloud.",
+            "ru": "Вот твоя строка. Одна. Дальше назад другие имена. Одно повторяется. Я не стал читать вслух."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Your lines are more than one now. I did not strike them out.",
+            "ru": "Строк с твоим именем теперь больше одной. Я их не вычёркивал."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I tied your pages with twine. They are thicker than the others.",
+            "ru": "Страницы с твоим именем я перевязал бечёвкой. Они толще остальных."
+          },
+          "conditions": [
+            "cycle >= 3"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Tam.",
+            "ru": "Спасибо, Тэм."
+          },
+          "result": "knowledge_add_5, rel:gravedigger_tam.trust+4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_2",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam stands by a fresh hole. The spade is stuck in the heap beside it. He does not raise his head.",
+            "ru": "Тэм стоит у свежей ямы. Лопата воткнута в кучу рядом. Он не поднимает головы."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Twice. I wrote it down. You came out of the hole the way you did last time, and you walk faster.",
+            "ru": "Дважды. Я записал. Ты вылез из ямы так же, как в прошлый раз, и ходишь быстрее."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "A man buried yesterday should not walk so sure.",
+            "ru": "Человек, которого вчера закопали, не должен ходить так уверенно."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You remember me.",
+            "ru": "Ты меня помнишь."
+          },
+          "result": "rel:gravedigger_tam.trust+3, mem:gravedigger_tam:remembered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Mind your own hole.",
+            "ru": "Копай свою яму."
+          },
+          "result": "rel:gravedigger_tam.trust-3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_3",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam takes the book out of his apron. The spine is worn to the leather, and the pages are sewn with twine in several places.",
+            "ru": "Тэм достаёт книжку из-под фартука. Корешок стёрт до кожи, страницы в нескольких местах прошиты бечёвкой."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Sit. I will show you.",
+            "ru": "Садись. Я покажу."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "There. This is your name: {player_name}. Ninety-nine times. Every time a hole. Every time a stroke of the pen.",
+            "ru": "Вот. Это твоё имя: {player_name}. Девяносто девять раз. Каждый раз яма. Каждый раз чёрточка пером."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "You are not the first I have shown it to. You are the first who did not look away.",
+            "ru": "Ты не первый, кому я это показываю. Ты первый, кто не отвёл глаз."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Ninety-nine.",
+            "ru": "Девяносто девять."
+          },
+          "result": "mem:gravedigger_tam:book_99, knowledge_add_5, flag:tam_book_99",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Don't show me that.",
+            "ru": "Не показывай мне это."
+          },
+          "result": "rel:gravedigger_tam.trust-1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_4",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The bells of the capital ring at the wrong hours. Tam does not look up at them. He is wiping the spade with a rag.",
+            "ru": "Колокола столицы бьют не в те часы. Тэм не поднимает на них глаз. Он вытирает лопату тряпкой."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "There are no clocks in this city now. I count by holes. The bells lie. A hole does not.",
+            "ru": "В этом городе больше нет часов. Я считаю по ямам. Колокола врут. Яма не врёт."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "They brought the Seedwarden's son in at dawn. Tobin. Corvin carried him himself, in his arms. Corvin was crying.",
+            "ru": "На рассвете принесли сына Хранителей. Тобина. Корвин нёс его сам, на руках. Корвин плакал."
+          },
+          "conditions": [
+            "floor >= 40"
+          ],
+          "emotion": "sad"
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I dug nothing for the gold-ranker. The garden took him. I wrote the day down and kept quiet.",
+            "ru": "Для золотого я ничего не копал. Его забрал сад. Я записал день и промолчал."
+          },
+          "conditions": [
+            "floor >= 40"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Corvin cried?",
+            "ru": "Корвин плакал?"
+          },
+          "result": "mem:gravedigger_tam:corvin_cried",
+          "next": null,
+          "conditions": [
+            "floor >= 40"
+          ]
+        },
+        {
+          "text": {
+            "en": "Bells lie.",
+            "ru": "Колокола врут."
+          },
+          "result": "knowledge_add_2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_5",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam is not digging. He sits on the edge of a pit with the spade across his knees. The boot-prints around him are not his.",
+            "ru": "Тэм не копает. Он сидит на краю ямы, лопата лежит у него на коленях. Следы сапог вокруг не его."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Corvin Vale. He comes at night. He pays in silver, never more than six coins at a time. So that I would not count aloud.",
+            "ru": "Корвин Вейл. Приходит ночью. Платит серебром, не больше шести монет за раз. Чтобы я не считал вслух."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I counted. Under my breath. It lasts longer than aloud.",
+            "ru": "Я считал. Про себя. Так выходит дольше, чем вслух."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "He killed you at this gate. Not I. I only dug afterwards. That is not an excuse. It is the order of the work.",
+            "ru": "Он убивал тебя у этих ворот. Не я. Я только копал потом. Это не оправдание. Это порядок работы."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You kept quiet.",
+            "ru": "Ты молчал."
+          },
+          "result": "flag:tam_confessed, mem:gravedigger_tam:confessed, rel:gravedigger_tam.trust+4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I don't blame you.",
+            "ru": "Я тебя не виню."
+          },
+          "result": "flag:tam_confessed, mem:gravedigger_tam:confessed, rel:gravedigger_tam.trust+8, knowledge_add_4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "You should have said it sooner.",
+            "ru": "Надо было сказать раньше."
+          },
+          "result": "flag:tam_confessed, mem:gravedigger_tam:confessed, rel:gravedigger_tam.trust-2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_6",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam stands at the gate with the spade driven into the ground like a banner. The sky behind him is red as an open forge.",
+            "ru": "Тэм стоит у ворот, лопата воткнута в землю, как знамя. Небо за его спиной красное, как открытый горн."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "You are going by the terrible road. People talk. They whisper at the gate.",
+            "ru": "Ты идёшь страшным путём. Люди говорят. У ворот шепчутся."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I dug your hole ahead of time. Deep. Deeper than needed. You should know there is room for you in this earth.",
+            "ru": "Яму для тебя я выкопал заранее. Глубокую. Глубже, чем нужно. Ты должен знать, что в этой земле тебе места хватит."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "Fire I do not bury. If you do what you are about to do, I will have to dig for the whole city. One spade will not do.",
+            "ru": "Огонь я не хороню. Если ты сделаешь то, что задумал, мне придётся копать всему городу. Одной лопаты не хватит."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You won't need a spade.",
+            "ru": "Лопата не понадобится."
+          },
+          "result": "moral_alignment_add_-3, rel:gravedigger_tam.trust-4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I know.",
+            "ru": "Я знаю."
+          },
+          "result": "rel:gravedigger_tam.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "You are right.",
+            "ru": "Ты прав."
+          },
+          "result": "moral_alignment_add_3, rel:gravedigger_tam.trust+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tam_7",
+      "npc": "gravedigger_tam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The spade leans against the gate. The hole beside it is clean and even, and Tam does not look at it.",
+            "ru": "Лопата прислонена к воротам. Яма рядом чистая и ровная, и Тэм на неё не смотрит."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "This hole I will not dig.",
+            "ru": "Эту яму я не вырою."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "gravedigger_tam",
+          "text": {
+            "en": "I dug it a hundred times. The book is full. There is no page for the hundred and first.",
+            "ru": "Я копал её сто раз. Книжка полна. На сто первую страницы нет."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tam closes the book and puts it back inside his apron. His hands do not shake.",
+            "ru": "Тэм закрывает книжку и убирает её под фартук. Руки у него не дрожат."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Then I will not die.",
+            "ru": "Тогда я не умру."
+          },
+          "result": "flag:tam_refused, mem:gravedigger_tam:refused_grave, rel:gravedigger_tam.trust+6",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Thank you, Tam.",
+            "ru": "Спасибо, Тэм."
+          },
+          "result": "flag:tam_refused, mem:gravedigger_tam:refused_grave, rel:gravedigger_tam.trust+6",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_tam_job",
+          "conditions": [
+            "!flag:tam_offered & !quest_done:q_saga_graves"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_1",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The chapel smells of wax and mint. Adeline unwinds a bandage from someone's arm and does not look up.",
+            "ru": "В часовне пахнет воском и мятой. Аделин разматывает бинт на чьей-то руке и не поднимает головы."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "I know the Returned by their hands. Cold palms, blue nails. After three days they warm. Yours are already warm. Sit, I will look at you.",
+            "ru": "Возвращённых я узнаю по рукам. Ладони холодные, ногти синие. Через три дня теплеют. У тебя уже тёплые. Садись, я посмотрю."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "I write down what you say in your sleep. Not for the Registry. For myself. People forget where they came from. Words they keep.",
+            "ru": "Я записываю, что вы говорите во сне. Не для Реестра. Для себя. Люди забывают, откуда пришли. Слова они помнят."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "There you are again. Sit. Your fingers are colder than last time. Or mine are warmer. I have stopped counting.",
+            "ru": "Вот ты и снова здесь. Садись. Пальцы у тебя холоднее, чем в прошлый раз. Или мои теплее. Я перестала считать."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "What did I say?",
+            "ru": "Что я говорил?"
+          },
+          "result": null,
+          "next": "sg_ade_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "I have to go.",
+            "ru": "Мне пора."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_1b",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "The same words. Night after night. \"Water to the throat.\" Three words, over and over.",
+            "ru": "Одни и те же слова. Ночь за ночью. «Вода по горло». Три слова, снова и снова."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "I do not know what they mean. I write them down. That is what I can do.",
+            "ru": "Что они значат, я не знаю. Я их записываю. Это то, что я умею."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you.",
+            "ru": "Спасибо."
+          },
+          "result": "rel:sister_adeline.trust+3, mem:sister_adeline:told_words",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_job",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "The fever beds need hides. Wolf, fresh, ten of them. The forest is the nearest place to get them.",
+            "ru": "Для лихорадочных коек нужны шкуры. Волчьи, свежие, десять. Ближе, чем в лесу, их не найти."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Bring them and I will read you what I wrote. The first night is the one that matters.",
+            "ru": "Принеси их, и я прочту тебе, что записала. Важна первая ночь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll bring them.",
+            "ru": "Принесу."
+          },
+          "result": "give_quest:q_saga_fever, flag:ade_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_r",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "The cots are never empty. But I make the time. Sit.",
+            "ru": "Койки никогда не пустуют. Но время я найду. Садись."
+          },
+          "conditions": [
+            "!flag:ade_offered"
+          ]
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Ten wolf hides. The cots are cold without them.",
+            "ru": "Десять волчьих шкур. Без них койки остывают."
+          },
+          "conditions": [
+            "flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "The notebook is closed again. But the three words are still in it.",
+            "ru": "Тетрадь снова закрыта. Но три слова в ней остались."
+          },
+          "conditions": [
+            "quest_done:q_saga_fever"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "I have the hides.",
+            "ru": "Шкуры у меня."
+          },
+          "result": null,
+          "next": "sg_ade_report",
+          "conditions": [
+            "flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_report",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Whole, no tears. Good. I will lay them under the cots myself.",
+            "ru": "Целые, без разрывов. Хорошо. Я сама подложу их под койки."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Here. The first night, word for word: \"Water to the throat. They ring and I cannot hear.\" Nothing else.",
+            "ru": "Вот. Первая ночь, слово в слово: «Вода по горло. Звонят, а я не слышу». Больше ничего."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Who rings?",
+            "ru": "Кто звонит?"
+          },
+          "result": "mem:sister_adeline:read_first_night, knowledge_add_4, rel:sister_adeline.trust+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Thank you, Sister.",
+            "ru": "Спасибо, сестра."
+          },
+          "result": "rel:sister_adeline.trust+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_2",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Adeline presses a wet cloth to your side. The cloth darkens. The chapel is full of the smell of vinegar.",
+            "ru": "Аделин прижимает к твоему боку мокрую ткань. Ткань темнеет. Часовня полна запаха уксуса."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "The Cutter. No mistaking it. He cuts the way one cuts rope: level, without malice. One finger more and I would have been sewing something other than a side.",
+            "ru": "Обрезчик. Ни с чем не спутаешь. Режет, как режут верёвку: ровно, без злобы. Ещё палец, и я бы зашивала не бок."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Breathe. One. Two. Three. You talk while I stitch. Do you want to know what?",
+            "ru": "Дыши. Раз. Два. Три. Ты говоришь, пока я штопаю. Хочешь знать что?"
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "\"Water to the throat.\" Again.",
+            "ru": "«Вода по горло». Опять."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "What does it mean?",
+            "ru": "Что это значит?"
+          },
+          "result": "rel:sister_adeline.trust+2, mem:sister_adeline:asked_meaning",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Keep stitching.",
+            "ru": "Шей дальше."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_3",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "A girl with a bow came here to ask about you. Lira. She said she would go after you. I told her: not near the water.",
+            "ru": "Сюда приходила девушка с луком. Спрашивала о тебе. Лира. Сказала, что пойдёт за тобой. Я сказала ей: не к воде."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "She laughed. People who laugh like that listen to nobody.",
+            "ru": "Она засмеялась. Те, кто так смеётся, никого не слушают."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "If you walk beside her, hold her by the sleeve.",
+            "ru": "Если пойдёшь рядом, держи её за рукав."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll watch over her.",
+            "ru": "Я присмотрю за ней."
+          },
+          "result": "mem:sister_adeline:promised_lira, rel:sister_adeline.trust+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "She decides for herself.",
+            "ru": "Она решает сама."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_4",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Adeline sets a notebook in a linen cover on the table. The corners are scorched.",
+            "ru": "Аделин кладёт на стол тетрадь в холщовой обложке. Углы обгорели."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "This is yours. I call it so. Every night of yours I have written down is in it.",
+            "ru": "Это твоя тетрадь. Я её так называю. Здесь все твои ночи, какие я записала."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "You want to forget. It will not work. The words stay. If you want to read it, read. If you want to burn it, the stove is lit.",
+            "ru": "Ты хочешь всё забыть. Не получится. Слова остаются. Хочешь прочесть, читай. Хочешь сжечь, печь горит."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Give it to me.",
+            "ru": "Дай её мне."
+          },
+          "result": "flag:fever_notes, knowledge_add_8, mem:sister_adeline:gave_notebook, rel:sister_adeline.trust+4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Burn it.",
+            "ru": "Сожги."
+          },
+          "result": "flag:adeline_burned_notes, mem:sister_adeline:burned_notebook, rel:sister_adeline.trust-2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Keep it with you.",
+            "ru": "Оставь у себя."
+          },
+          "result": "rel:sister_adeline.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_5",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Three men lie on the cots by the wall. Their arms are wrapped to the shoulder. The Cult's wave is tattooed on their necks.",
+            "ru": "У стены на койках лежат трое. Руки у них замотаны до плеч. На шеях татуировка Культа: волна."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "They are from the Deep. Burned. I treat everyone who has a pulse. That is not a reproach.",
+            "ru": "Они из Глубин. Обожжённые. Я лечу каждого, у кого есть пульс. Это не упрёк."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "You burned them. I say it so that you hear it from someone who sews them up.",
+            "ru": "Ты их жёг. Я говорю это, чтобы ты услышал от той, кто их зашивает."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "They killed people.",
+            "ru": "Они убивали людей."
+          },
+          "result": "rel:sister_adeline.trust-1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I know.",
+            "ru": "Я знаю."
+          },
+          "result": "rel:sister_adeline.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Can you save them?",
+            "ru": "Ты их спасёшь?"
+          },
+          "result": "rel:sister_adeline.trust+3, flag:adeline_saved_cultists",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_6",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Adeline stands in the chapel door and does not let you past the threshold. Her hands are hidden in her sleeves.",
+            "ru": "Аделин стоит в дверях часовни и не пускает тебя за порог. Руки спрятаны в рукавах рясы."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Do not do what you have planned. I do not know what it is. It shows on you. At night your words have changed.",
+            "ru": "Не делай того, что задумал. Я не знаю, что это. По тебе видно. Ночью твои слова изменились."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "\"Water to the throat\" was fear. Now the notebook says another word. \"Crown.\" I wrote it four times. Fire is a decision.",
+            "ru": "«Вода по горло» была страхом. Теперь в тетради другое слово. «Корона». Я записала его четыре раза. Огонь — это решение."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I have to.",
+            "ru": "Я должен."
+          },
+          "result": "rel:sister_adeline.trust-5, flag:adeline_pleaded",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I will think about it.",
+            "ru": "Я подумаю."
+          },
+          "result": "rel:sister_adeline.trust+3, flag:adeline_pleaded",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ade_7",
+      "npc": "sister_adeline",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The chapel is lit with every candle it owns. Adeline is laying out bread and wax on a long table.",
+            "ru": "Часовня освещена всеми свечами, какие в ней есть. Аделин раскладывает хлеб и воск на длинном столе."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "You did not come for bandages. Good.",
+            "ru": "Ты пришёл не за бинтами. Это хорошо."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Marcus told me yesterday. The wedding. I will bring wax and bread. I will bless it, if you let me, with Marcus beside me. He is older than I am and cries louder.",
+            "ru": "Маркус вчера сказал мне. Свадьба. Я принесу воск и хлеб. Благословлю, если позволишь, рядом с Маркусом. Он старше меня и плачет громче."
+          },
+          "conditions": [
+            "romance:lira >= 5"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "sister_adeline",
+          "text": {
+            "en": "Lately the notebook has other words. Not \"water to the throat.\" \"Warm.\" Three times. If there is someone you call to, call.",
+            "ru": "В последнее время в тетради другие слова. Не «вода по горло». «Тепло». Три раза. Если есть кто-то, кого ты зовёшь, зови."
+          },
+          "conditions": [
+            "!romance:lira >= 5"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Bless it.",
+            "ru": "Благослови."
+          },
+          "result": "flag:adeline_blessed, mem:sister_adeline:blessed, rel:sister_adeline.trust+8",
+          "next": null,
+          "conditions": [
+            "romance:lira >= 5"
+          ]
+        },
+        {
+          "text": {
+            "en": "I will call.",
+            "ru": "Я позову."
+          },
+          "result": "rel:sister_adeline.trust+4",
+          "next": null,
+          "conditions": [
+            "!romance:lira >= 5"
+          ]
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_ade_job",
+          "conditions": [
+            "!flag:ade_offered & !quest_done:q_saga_fever"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_1",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Captain Roin stands at the gate with the halberd planted on the stone. The watch behind him does not stir.",
+            "ru": "Капитан Ройн стоит у ворот, алебарда упёрта в камень. Стража за его спиной не шевелится."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "Halt. Name. Where from.",
+            "ru": "Стой. Имя. Откуда."
+          },
+          "conditions": [
+            "cycle == 1"
+          ],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "A Returned. Clear. The gate is shut at night, open by day. Do not climb the wall.",
+            "ru": "Возвращённый. Ясно. Ночью ворота закрыты, днём открыты. На стену не лазить."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "You again. I will write it down. I keep the gate ledger myself. Your line is already in it.",
+            "ru": "Опять ты. Запишу. Журнал ворот я веду сам. Твоя строка в нём уже есть."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "I am Roin Hart. The gate is mine. Nobody dies here unseen. That is the rule.",
+            "ru": "Я Ройн Харт. Ворота мои. Здесь никто не умирает незамеченным. Это правило."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "What does the watch do?",
+            "ru": "Чем занята стража?"
+          },
+          "result": null,
+          "next": "sg_roin_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_1b",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The watch is twelve men and three torches. The Registry pays, I command. The Cult comes from the north. It used to come at night. Now it comes by day.",
+            "ru": "Стража — двенадцать человек и три факела. Реестр платит, я командую. Культ лезет с севера. Раньше по ночам. Теперь днём."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll help.",
+            "ru": "Помогу."
+          },
+          "result": "rel:captain_roin.trust+2",
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_job",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "Cultists at the outskirts. Eight of them. Put them down. Then walk the desert road end to end and report.",
+            "ru": "Культисты на окраинах. Восьмерых убери. Потом пройди дорогу пустыни от края до края и доложи."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The Registry needs a witness, not a report.",
+            "ru": "Реестру нужен свидетель, а не отчёт."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Understood.",
+            "ru": "Понял."
+          },
+          "result": "give_quest:q_saga_gate_watch, flag:roin_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_r",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "Report.",
+            "ru": "Докладывай."
+          },
+          "conditions": [
+            "flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The gate holds. Move along.",
+            "ru": "Ворота держат. Проходи."
+          },
+          "conditions": [
+            "!flag:roin_offered | quest_done:q_saga_gate_watch"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "Eight cultists, the desert road walked.",
+            "ru": "Восемь культистов, пустыня пройдена."
+          },
+          "result": null,
+          "next": "sg_roin_report",
+          "conditions": [
+            "flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "The Registry's thanks?",
+            "ru": "Благодарность Реестра?"
+          },
+          "result": null,
+          "next": "sg_roin_thanks",
+          "conditions": [
+            "quest_done:q_saga_gate_watch & !flag:roin_thanked"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_report",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "Eight. The desert. Good. I will mark it in the ledger.",
+            "ru": "Восемь. Пустыня. Хорошо. Отмечу в журнале."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "A witness who walks back is worth ten reports.",
+            "ru": "Свидетель, который вернулся своими ногами, стоит десяти отчётов."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye, Captain.",
+            "ru": "Прощай, капитан."
+          },
+          "result": "rel:captain_roin.trust+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_thanks",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The Registry sends its thanks. In a letter. I have no use for letters. You have my hand.",
+            "ru": "Реестр шлёт благодарность. Письмом. Письма мне ни к чему. Вот тебе моя рука."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Take it.",
+            "ru": "Пожать."
+          },
+          "result": "faction:registry+10, flag:roin_thanked, rel:captain_roin.respect+5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_2",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The ledger says: a Returned at the gate. Twice, the same man. I dislike repeats. A repeat means someone is swapping someone.",
+            "ru": "В журнале: Возвращённый у ворот. Дважды, один и тот же. Повторы мне не нравятся. Повтор значит, что кого-то подменяют."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "I'm not accusing. I am noting.",
+            "ru": "Я не обвиняю. Я отмечаю."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "It is the same man.",
+            "ru": "Это тот же человек."
+          },
+          "result": "rel:captain_roin.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Note what you like.",
+            "ru": "Отмечай что хочешь."
+          },
+          "result": "rel:captain_roin.trust-1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_5",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Roin stands on the wall at night. The torches are out. He speaks without looking at you.",
+            "ru": "Ройн стоит на стене, факелов нет. Он говорит, не глядя на тебя."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "I saw Corvin Vale. At the gate, after midnight. The champion of the Registry. He raised his hand: do not interfere.",
+            "ru": "Я видел Корвина Вейла. У ворот, за полночь. Чемпион Реестра. Он поднял руку: не мешать."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "I did not interfere. In the morning there was a body at the gate. I wrote: found. Not: who. Not: by whom.",
+            "ru": "Я не мешал. Утром у ворот лежало тело. Я записал: найдено. Не «кто». Не «кем»."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You could not have known.",
+            "ru": "Ты не мог знать."
+          },
+          "result": "flag:roin_doubts, rel:captain_roin.trust+4, mem:captain_roin:confessed_gate",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Now you know.",
+            "ru": "Теперь ты знаешь."
+          },
+          "result": "flag:roin_doubts, rel:captain_roin.respect+3, knowledge_add_4",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_roin_7",
+      "npc": "captain_roin",
+      "lines": [
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "Mirela's list. Six names. Scouts of the Hand. I took four. Two are in the wall.",
+            "ru": "Список Мирелы. Шесть имён. Разведчики Руки. Четверых взял. Двое в стене."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "\"A Registry without the Hand inside it.\" She said it. I am for that Registry.",
+            "ru": "«Реестр без Руки внутри». Это сказала она. Я за такой Реестр."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "captain_roin",
+          "text": {
+            "en": "The gate is clean tonight. Nobody will die unseen.",
+            "ru": "Ворота сегодня чистые. Никто не умрёт незамеченным."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Captain.",
+            "ru": "Спасибо, капитан."
+          },
+          "result": "faction:registry+5, flag:roin_arrested_scouts, rel:captain_roin.trust+6",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_roin_job",
+          "conditions": [
+            "!flag:roin_offered & !quest_done:q_saga_gate_watch"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_1",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A boy in an enormous cap darts out from behind a stall and is at once underfoot. His bare heels are black with ash.",
+            "ru": "Мальчишка в огромной кепке выскакивает из-за лотка и тут же оказывается у вас под ногами. Босые пятки у него чёрные от пепла."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Notes! I carry notes! A coin, and I'll take it wherever you point, quick as a rumour!",
+            "ru": "Записки! Я ношу записки! Монетка, и донесу куда скажешь, быстрее слуха!"
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "You climbed out of Tam's hole, didn't you? I wouldn't have climbed out. I'd have stayed.",
+            "ru": "Ты вылез из Тэмовой ямы, да? Я бы не вылез. Я бы там остался."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "You again! Good. A coin? A note? Anything at all?",
+            "ru": "Опять ты! Здорово. Монета есть? Записка есть? Хоть что-нибудь?"
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Do you have a note for me?",
+            "ru": "Есть записка для меня?"
+          },
+          "result": null,
+          "next": "sg_pip_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_1b",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Maybe! Not mine. Whose, I won't say. Signed K. V. Can't read. But the letters are pretty.",
+            "ru": "Может! Не моя. Чья, не скажу. Подпись «К. В.». Читать не умею. Но буквы красивые."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "It said: wait at floor ten. I remembered, I'm quick.",
+            "ru": "Там было: жди у десятого. Я запомнил, я быстрый."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thanks, Pip.",
+            "ru": "Спасибо, Пип."
+          },
+          "result": "rel:urchin_pip.trust+2, mem:urchin_pip:carried_note",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_job",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Do me a favour! Take this to Elena at the stall. Not me. She sees bare feet and thinks I stole it!",
+            "ru": "Сделай одолжение! Отнеси вот это Елене на лоток. Не я. Она видит босые ноги и думает, что я украл!"
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Then come tell me what she said. I need to know! About a job. And boots.",
+            "ru": "Потом приди и скажи, что она ответила. Мне надо знать! Насчёт работы. И сапог."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "All right.",
+            "ru": "Ладно."
+          },
+          "result": "give_quest:q_saga_messenger, flag:pip_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_r",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Elena! Did she say anything?! Anything?!",
+            "ru": "Елена! Она что-нибудь сказала?! Хоть что-нибудь?!"
+          },
+          "conditions": [
+            "flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "I work at Elena's! A broom! Barefoot, but with a broom!",
+            "ru": "Я у Елены! Метла! Босой, но с метлой!"
+          },
+          "conditions": [
+            "quest_done:q_saga_messenger"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Busy! Always busy!",
+            "ru": "Занят! Вечно занят!"
+          },
+          "conditions": [
+            "!flag:pip_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Elena says you can come on Monday.",
+            "ru": "Елена говорит, можешь приходить в понедельник."
+          },
+          "result": "rel:urchin_pip.trust+4, mem:urchin_pip:got_work",
+          "next": null,
+          "conditions": [
+            "flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_2",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "A note for you! Not mine. From a tall one. Grey temples, kind smile. Signed K. V. He said: tell him I am waiting.",
+            "ru": "Тебе записка! Не моя. От высокого. Виски седые, улыбка добрая. Подпись «К. В.». Сказал: передай, что я жду."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Read it aloud.",
+            "ru": "Прочти вслух."
+          },
+          "result": "rel:urchin_pip.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Burn it.",
+            "ru": "Сожги."
+          },
+          "result": "rel:urchin_pip.trust-1, flag:pip_burned_note",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Give it here.",
+            "ru": "Дай сюда."
+          },
+          "result": "flag:pip_note_taken",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_4",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Another one! The same hand. A stain on the corner. Blood? Ink? I don't know.",
+            "ru": "Ещё одна! Тот же почерк. Пятно на уголке. Кровь? Чернила? Не знаю."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "He gave me two coins this time. Two! Nobody gives two for a note.",
+            "ru": "В этот раз дал две монеты. Две! Никто не даёт две за записку."
+          },
+          "conditions": [],
+          "emotion": "surprised"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Don't take his coins.",
+            "ru": "Не бери его монет."
+          },
+          "result": "rel:urchin_pip.trust+1, flag:pip_warned",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Give it here.",
+            "ru": "Дай сюда."
+          },
+          "result": "flag:pip_note_taken",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_5",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "Two the same, identical! They asked where you sleep. I said I don't know. I'm not telling them anything!",
+            "ru": "Двое одинаковых! Спрашивали, где ты ночуешь. Я сказал, не знаю. Им я ничего не говорю!"
+          },
+          "conditions": [],
+          "emotion": "scared"
+        },
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "They did not give coins. They asked with a knife. One of them.",
+            "ru": "Монет не дали. Спрашивали с ножом. Один из них."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Pip.",
+            "ru": "Спасибо, Пип."
+          },
+          "result": "rel:urchin_pip.trust+6, mem:urchin_pip:kept_quiet",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Stay out of this.",
+            "ru": "Держись подальше."
+          },
+          "result": "rel:urchin_pip.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_pip_7",
+      "npc": "urchin_pip",
+      "lines": [
+        {
+          "speaker": "urchin_pip",
+          "text": {
+            "en": "No notes today! None! The tall one does not come. No coins. No boots. But also no notes, and without them I don't know why to run.",
+            "ru": "Сегодня записок нет! Ни одной! Высокий не приходит. Монет нет. Сапог нет. Но и записок нет, а без них я не знаю, зачем бегать."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Go to Elena. Say it's from me.",
+            "ru": "Иди к Елене. Скажи, что от меня."
+          },
+          "result": "flag:pip_employed, rel:urchin_pip.trust+8, mem:urchin_pip:given_work",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Here's a coin.",
+            "ru": "Держи монету."
+          },
+          "result": "rel:urchin_pip.trust+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_pip_job",
+          "conditions": [
+            "!flag:pip_offered & !quest_done:q_saga_messenger"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_1",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A woman in a wolfskin cloak steps from behind a trunk. The bow is lowered, but the string is drawn tight.",
+            "ru": "Из-за ствола выходит женщина в плаще из волчьей шкуры. Лук опущен, но тетива натянута."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Quiet. Sound carries here.",
+            "ru": "Тише. Здесь далеко слышно."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Those tracks on the road are goblin. But goblins do not walk heel to toe, as if on a rule. Someone drove them.",
+            "ru": "Следы на дороге гоблинские. Но гоблины не ходят пяткой к носку, как по линейке. Их кто-то гнал."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "You walk quieter than you did. Or I hear worse. Come.",
+            "ru": "Ходишь тише, чем раньше. Или я слышу хуже. Подойди."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Who drove them?",
+            "ru": "Кто их гнал?"
+          },
+          "result": null,
+          "next": "sg_orsa_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_1b",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "The Cult. I found its sign: a wave cut into bark. A goblin would have picked another road.",
+            "ru": "Культ. Я нашла знак: волна, вырезанная на коре. Гоблин выбрал бы другую дорогу."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Show me.",
+            "ru": "Покажи."
+          },
+          "result": "rel:ranger_orsa.trust+2, mem:ranger_orsa:shown_sign",
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_job",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Six goblins. Six wolves from the pack. Then come back and I will teach you to read what they leave.",
+            "ru": "Шесть гоблинов. Шесть волков из стаи. Потом вернись, я научу читать, что они оставляют."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I will.",
+            "ru": "Сделаю."
+          },
+          "result": "give_quest:q_saga_tracks, flag:orsa_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_r",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "The forest has been quiet since the road was cleared. Quiet is the best sound.",
+            "ru": "С тех пор как дорогу расчистили, лес молчит. Тишина — лучший звук."
+          },
+          "conditions": [
+            "quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Six and six. Count them out loud only to yourself.",
+            "ru": "Шесть и шесть. Считай про себя."
+          },
+          "conditions": [
+            "flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "A track speaks if you know the language.",
+            "ru": "След говорит, если знаешь язык."
+          },
+          "conditions": [
+            "!flag:orsa_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Six goblins, six wolves.",
+            "ru": "Шесть гоблинов, шесть волков."
+          },
+          "result": null,
+          "next": "sg_orsa_report",
+          "conditions": [
+            "flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_report",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "A beast's track is a beast's. A track left on purpose is a man's. Now you read it.",
+            "ru": "След зверя — звериный. След, оставленный нарочно, — человечий. Теперь ты читаешь."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Heel last, never first. That is the whole art. The rest is patience.",
+            "ru": "Пятку ставь последней, никогда первой. Вот и всё искусство. Остальное — терпение."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Orsa.",
+            "ru": "Спасибо, Орса."
+          },
+          "result": "rel:ranger_orsa.trust+4, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_2",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "You walk the forest as if you knew where everything lies. You do. You also make noise.",
+            "ru": "Ты идёшь по лесу так, будто знаешь, что где лежит. Знаешь. Но шумишь."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "A step is not speed. A step is when you are not where you were.",
+            "ru": "Шаг — это не быстрота. Шаг — это когда тебя нет там, где ты был."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Teach me.",
+            "ru": "Научи."
+          },
+          "result": "rel:ranger_orsa.trust+3, knowledge_add_2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I will manage.",
+            "ru": "Справлюсь."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_4",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "The forest got quiet. The birds are silent though nothing is hunting them. That is not a sound. That is an absence.",
+            "ru": "Лес стал тише. Птицы молчат, хотя на них никто не охотится. Это не звук. Это отсутствие."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "The Cult has stopped driving. They do not need to now.",
+            "ru": "Культ перестал гнать. Теперь это не нужно."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Why not?",
+            "ru": "Почему не нужно?"
+          },
+          "result": "rel:ranger_orsa.trust+1, knowledge_add_2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Show me the sign.",
+            "ru": "Покажи знак."
+          },
+          "result": "rel:ranger_orsa.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_orsa_7",
+      "npc": "ranger_orsa",
+      "lines": [
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "Helga at the Peaks needs charcoal. I know a path. Marks on the bark: a notch, a notch, a ring.",
+            "ru": "Хельге на Пиках нужен уголь. Я знаю тропу. Зарубки на коре: зарубка, зарубка, кольцо."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "ranger_orsa",
+          "text": {
+            "en": "I will carry the first load myself. You carry the news.",
+            "ru": "Первую ношу донесу сама. Ты несёшь новости."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll tell her.",
+            "ru": "Передам ей."
+          },
+          "result": "flag:orsa_path, rel:ranger_orsa.trust+5, mem:ranger_orsa:marked_path",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_orsa_job",
+          "conditions": [
+            "!flag:orsa_offered & !quest_done:q_saga_tracks"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_1",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A woman with a shaved head sits on a broken column above the black water. A wave is tattooed up her neck.",
+            "ru": "Женщина с бритой головой сидит на сломанной колонне над чёрной водой. Вдоль шеи у неё вытатуирована волна."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "The water doesn't care who is right. I learned that at twenty. Have a seat, hunter, I'm not on duty.",
+            "ru": "Воде всё равно, кто прав. Я поняла это в двадцать. Садись, охотник, я не на службе."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Ivo's friend, that's me. Maeve. They call me the Salt, because I do not rust.",
+            "ru": "Я подруга Иво. Мэйв. Меня зовут Солёной, потому что я не ржавею."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "You again. The same face, the same sword. Do you think the water doesn't notice?",
+            "ru": "Опять ты. То же лицо, тот же меч. Думаешь, вода этого не замечает?"
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You are with the Cult.",
+            "ru": "Ты из Культа."
+          },
+          "result": null,
+          "next": "sg_maeve_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_maeve_job",
+          "conditions": [
+            "!flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_1b",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Yes. I dive for it. I carry what it gives. Whether it is right, I haven't said in three winters.",
+            "ru": "Да. Я ныряю для него. Несу, что оно велит. Прав ли Культ, я не говорила вслух три зимы."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Ask me nothing else. The water keeps its own.",
+            "ru": "Больше не спрашивай. Вода держит своё."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I won't tell.",
+            "ru": "Не расскажу."
+          },
+          "result": "rel:diver_maeve.trust+3, mem:diver_maeve:kept_secret",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_job",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "The Drowned Warden holds the stair out. If I try to leave, he drags me back. Put him down.",
+            "ru": "Утопленный Страж держит лестницу наружу. Если я попробую уйти, он затащит меня обратно. Положи его."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Then come tell me. I'll know. The water talks.",
+            "ru": "Потом приди и скажи мне. Я узнаю. Вода болтлива."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll do it.",
+            "ru": "Сделаю."
+          },
+          "result": "give_quest:q_saga_drowned_friend, flag:maeve_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_r",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Still down here. Still wet. Still waiting.",
+            "ru": "Всё ещё здесь. Всё ещё мокрая. Всё ещё жду."
+          },
+          "conditions": [
+            "flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "The stair is open. I don't go up it yet. But I know I can.",
+            "ru": "Лестница открыта. Пока я по ней не иду. Но знаю, что могу."
+          },
+          "conditions": [
+            "quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Salt keeps. Salt doesn't rust.",
+            "ru": "Соль хранит. Соль не ржавеет."
+          },
+          "conditions": [
+            "!flag:maeve_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_maeve_job",
+          "conditions": [
+            "!flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "The Warden is down.",
+            "ru": "Страж повержен."
+          },
+          "result": null,
+          "next": "sg_maeve_report",
+          "conditions": [
+            "flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_report",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "I felt it. The water went slack, like a rope cut.",
+            "ru": "Я почувствовала. Вода обмякла, как перерезанная верёвка."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "I leave the Cult. Not today. Today I only say it aloud. Do not tell Ivo.",
+            "ru": "Я ухожу из Культа. Не сегодня. Сегодня я только говорю это вслух. Не говори Иво."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Not a word.",
+            "ru": "Ни слова."
+          },
+          "result": "rel:diver_maeve.trust+6, flag:maeve_resolved, mem:diver_maeve:left_the_cult",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_3",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Ivo says you have the face of someone who knows how this ends. Does it end well?",
+            "ru": "Иво говорит, у тебя лицо человека, который знает, чем это кончится. Хорошо кончается?"
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "If there is a fire coming, I'd rather hear it from you than from the water.",
+            "ru": "Если идёт огонь, я лучше услышу о нём от тебя, чем от воды."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "There will be a fire.",
+            "ru": "Огонь будет."
+          },
+          "result": "mem:diver_maeve:warned, rel:diver_maeve.trust+3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "It ends. That's all.",
+            "ru": "Кончается. Это всё."
+          },
+          "result": "rel:diver_maeve.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_maeve_job",
+          "conditions": [
+            "!flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_5",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The ruins stink of smoke. Maeve is not on her column. Her diving suit hangs on a rusty nail, cut open from neck to hip.",
+            "ru": "Руины пахнут дымом. Мэйв нет на колонне. Её гидрокостюм висит на ржавом гвозде, разрезанный от шеи до бедра."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The suit sways on its nail. A coil of smoke still hangs over the column, and the water below is warm.",
+            "ru": "Костюм качается на гвозде. Над колонной ещё висит завиток дыма, а вода внизу тёплая."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Take the suit.",
+            "ru": "Забрать костюм."
+          },
+          "result": "flag:maeve_suit, mem:diver_maeve:burned",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Leave it.",
+            "ru": "Оставить."
+          },
+          "result": "knowledge_add_1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_maeve_job",
+          "conditions": [
+            "!flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_maeve_7",
+      "npc": "diver_maeve",
+      "lines": [
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "I brought nine of them. Divers. They put down the tridents. Holline will take them to the harbour.",
+            "ru": "Я привела девятерых. Ныряльщиков. Они положили трезубцы. Холлин возьмёт их в гавань."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "diver_maeve",
+          "text": {
+            "en": "Ivo is still in the Cult. But he saw. Nine faces on the stair and none of them yelling.",
+            "ru": "Иво пока в Культе. Но он видел. Девять лиц на лестнице, и никто не кричит."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Maeve.",
+            "ru": "Спасибо, Мэйв."
+          },
+          "result": "flag:maeve_left_cult, rel:diver_maeve.trust+8, mem:diver_maeve:led_them_out",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_maeve_job",
+          "conditions": [
+            "!flag:maeve_offered & !quest_done:q_saga_drowned_friend"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_1",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A woman with an eyepatch counts sacks on the last camel of the caravan. A mail scarf glints under her chin.",
+            "ru": "Женщина с повязкой на глазу пересчитывает мешки на последнем верблюде каравана. Под подбородком поблёскивает кольчужный платок."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Price first, feelings later. That is not rudeness. That is arithmetic.",
+            "ru": "Сначала цена, потом чувства. Это не грубость. Это арифметика."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Zara. The last caravan of the desert. The others went under the sand or into the Cult. I stayed. I owe the desert.",
+            "ru": "Зара. Последний караван пустыни. Остальные ушли под песок или к Культу. Я осталась. Я в долгу перед пустыней."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "You again. A good face for business. Honest, bad at lying.",
+            "ru": "Опять ты. Хорошее лицо для торговли. Честное, врать не умеет."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "What do you carry?",
+            "ru": "Что везёшь?"
+          },
+          "result": null,
+          "next": "sg_zara_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_zara_job",
+          "conditions": [
+            "!flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_1b",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Water, salt, lamp oil. Whatever the sand has not eaten. A load is a promise, and a promise is the one thing the sand cannot bury.",
+            "ru": "Воду, соль, лампадное масло. Всё, что песок не доел. Груз — это обещание, а обещание — единственное, что песок не может засыпать."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Good words.",
+            "ru": "Хорошо сказано."
+          },
+          "result": "rel:caravan_zara.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_job",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Scorpions took the wells on my route. Ten of them, big as dogs. Clear them out.",
+            "ru": "Скорпионы заняли колодцы на моём маршруте. Десять штук, размером с собаку. Вычисти их."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Eight hundred when it is done. Not before. I have a principle.",
+            "ru": "Восемьсот, когда закончишь. Не раньше. У меня принцип."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Done deal.",
+            "ru": "Договорились."
+          },
+          "result": "give_quest:q_saga_caravan, flag:zara_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_r",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Ten scorpions. The wells are waiting.",
+            "ru": "Десять скорпионов. Колодцы ждут."
+          },
+          "conditions": [
+            "flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "The wells are mine again. I drink to you. With water, so do not think badly.",
+            "ru": "Колодцы снова мои. Пью за тебя. Водой, не думай дурного."
+          },
+          "conditions": [
+            "quest_done:q_saga_caravan"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Business first.",
+            "ru": "Сначала дело."
+          },
+          "conditions": [
+            "!flag:zara_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_zara_job",
+          "conditions": [
+            "!flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "The scorpions are cleared.",
+            "ru": "Скорпионы убиты."
+          },
+          "result": null,
+          "next": "sg_zara_report",
+          "conditions": [
+            "flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_report",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "Ten. I counted the tails you left on the sand. Eight hundred. And a drink for you.",
+            "ru": "Десять. Я пересчитала хвосты, которые ты оставил на песке. Восемьсот. И питьё за мой счёт."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Pleasure doing business.",
+            "ru": "Приятно иметь с тобой дело."
+          },
+          "result": "rel:caravan_zara.trust+4",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_2",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "The lodge on the third mile is mine. Empty, because nobody wants it. If you need a place for the winter, I have the key.",
+            "ru": "Сторожка на третьей миле моя. Пустая, потому что никому не нужна. Если нужно место на зиму, ключ у меня."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "It does not smell good. People died in it. One of them could have been you.",
+            "ru": "Пахнет там нехорошо. В ней умирали. Один из них мог быть тобой."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Give me the key.",
+            "ru": "Дай ключ."
+          },
+          "result": "flag:zara_key, rel:caravan_zara.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I'll pass.",
+            "ru": "Обойдусь."
+          },
+          "result": "rel:caravan_zara.trust+0",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_zara_job",
+          "conditions": [
+            "!flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_4",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "They say you forgot everything you knew. I like such people. Few plans, much money.",
+            "ru": "Говорят, ты забыл всё, что умел. Мне такие нравятся. Мало планов, много денег."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "A sword is a bad load. A sack of salt will not decide to kill the carrier.",
+            "ru": "Меч — плохой груз. Мешок соли не решит убить носильщика."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm in no hurry.",
+            "ru": "Я не тороплюсь."
+          },
+          "result": "rel:caravan_zara.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Not the sword. Not yet.",
+            "ru": "Меч оставлю."
+          },
+          "result": "rel:caravan_zara.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_zara_job",
+          "conditions": [
+            "!flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_zara_7",
+      "npc": "caravan_zara",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Zara stands in the doorway of the lodge on the third mile. The door has new hinges and a lamp burns inside.",
+            "ru": "Зара стоит в дверях сторожки на третьей миле. На двери новые петли, внутри горит лампа."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "You gave me the lodge back alive. I never thought I would say that sentence.",
+            "ru": "Ты вернул мне сторожку живой. Я не думала, что когда-нибудь скажу такую фразу."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "caravan_zara",
+          "text": {
+            "en": "There is a stove now. And a bed. And the smell is gone. Come in, the first night is free. The only one.",
+            "ru": "Теперь там печь. И кровать. И запах ушёл. Заходи, первая ночь бесплатно. Единственная."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Keep the key.",
+            "ru": "Оставь ключ себе."
+          },
+          "result": "flag:zara_lodge_returned, rel:caravan_zara.trust+8, mem:caravan_zara:lodge_alive",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_zara_job",
+          "conditions": [
+            "!flag:zara_offered & !quest_done:q_saga_caravan"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_1",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A hammer falls on glowing iron in the cold forge. The sparks go out before they touch the floor. A massive woman does not turn around.",
+            "ru": "В остывшем горне молот падает на раскалённое железо. Искры гаснут, не долетев до пола. Могучая женщина не оборачивается."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "This forge was my husband's. The Colossus was his last work. It is not evil. It does not know it must not walk.",
+            "ru": "Этот горн принадлежал моему мужу. Колосс — его последняя работа. Он не злой. Он не знает, что ему нельзя ходить."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "The same sword. The same hands. They've had the edge tuned wrong again.",
+            "ru": "Тот же меч. Те же руки. Кромку опять заточили неправильно."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "I do not want it killed. I want it stopped. There is a difference, and you will learn it.",
+            "ru": "Я не хочу, чтобы его убили. Я хочу, чтобы его остановили. Разница есть, и ты её узнаешь."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tell me about your husband.",
+            "ru": "Расскажи о муже."
+          },
+          "result": null,
+          "next": "sg_helga_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_helga_job",
+          "conditions": [
+            "!flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_1b",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Garrick. He sang when he worked. Out of tune. Every plate of the Colossus has his hand on it. His thumb is in the iron.",
+            "ru": "Гаррик. Пел, когда работал. Фальшиво. На каждой пластине Колосса — его рука. Его большой палец отпечатан в железе."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'm sorry.",
+            "ru": "Мне жаль."
+          },
+          "result": "rel:smith_helga.trust+3, mem:smith_helga:heard_husband",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_job",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Six forge golems are breaking my forge. Break them. Then the Colossus. Put it down so I can take it apart. Do not chop it to pieces.",
+            "ru": "Шесть кузнечных големов ломают мой горн. Разбей их. Потом Колосс. Положи его так, чтобы я могла разобрать. Не руби на куски."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll try.",
+            "ru": "Попробую."
+          },
+          "result": "give_quest:q_saga_last_forge, flag:helga_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_r",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Six golems. The Colossus. Then you.",
+            "ru": "Шесть големов. Колосс. Потом ты."
+          },
+          "conditions": [
+            "flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "The anvil rings again. Not much. But it rings.",
+            "ru": "Наковальня снова звенит. Не сильно. Но звенит."
+          },
+          "conditions": [
+            "quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Steel remembers every blow. So should you.",
+            "ru": "Сталь помнит каждый удар. Ты тоже должен."
+          },
+          "conditions": [
+            "!flag:helga_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_helga_job",
+          "conditions": [
+            "!flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "The Colossus is down.",
+            "ru": "Колосс повержен."
+          },
+          "result": null,
+          "next": "sg_helga_report",
+          "conditions": [
+            "flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_report",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "It fell. I heard it. A long way off, a bell without a clapper.",
+            "ru": "Упал. Я слышала. Далеко, как колокол без языка."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "I will go up and take it apart plate by plate. I will keep the thumb.",
+            "ru": "Поднимусь, разберу по пластине. Большой палец оставлю себе."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "You did what had to be done. I do not forgive it. I say thanks. Two different things.",
+            "ru": "Ты сделал, что должен был. Я не прощаю. Я благодарю. Это разные вещи."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I understand.",
+            "ru": "Я понимаю."
+          },
+          "result": "rel:smith_helga.trust+3, flag:helga_resolved",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_2",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Your blade is fine steel and badly balanced. The point is heavy, the heel is light. A man who swings it tires on the third blow.",
+            "ru": "Клинок хорошей стали, но сбалансирован плохо. Остриё тяжёлое, пятка лёгкая. Кто им машет, устаёт на третьем ударе."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "I could fix that. I am not doing it now. Come back when you know why you hold it.",
+            "ru": "Я могла бы исправить. Не сейчас. Вернись, когда будешь знать, зачем ты его держишь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll come back.",
+            "ru": "Вернусь."
+          },
+          "result": "rel:smith_helga.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Fix it now.",
+            "ru": "Исправь сейчас."
+          },
+          "result": "rel:smith_helga.trust-1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_helga_job",
+          "conditions": [
+            "!flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_5",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "The Colossus walks at night. I hear it. My husband gave it a step that found no road. It keeps looking for one.",
+            "ru": "Колосс ходит по ночам. Я слышу. Муж вложил в него шаг, который не нашёл дороги. Он всё ищет её."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Smiths from the lower forges came and left. They said it is a machine. I said: a machine with a thumbprint.",
+            "ru": "Кузнецы из нижних горнов приходили и ушли. Говорили: машина. Я сказала: машина с отпечатком пальца."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Let me help.",
+            "ru": "Позволь помочь."
+          },
+          "result": "rel:smith_helga.trust+3, mem:smith_helga:offered_help",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "What did he want?",
+            "ru": "Чего он хотел?"
+          },
+          "result": "rel:smith_helga.trust+2, knowledge_add_2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_helga_job",
+          "conditions": [
+            "!flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_helga_7",
+      "npc": "smith_helga",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Helga holds out a leather-wrapped hand. The forge is burning for the first time in years. The hammer stands on the anvil.",
+            "ru": "Хельга протягивает руку, обёрнутую кожей. Горн горит впервые за много лет. Молот стоит на наковальне."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "Give me the sword. I will rework the edge for Number One. A single note. No more, or it will break.",
+            "ru": "Дай меч. Перекую кромку под Число Первое. Одна нота. Больше нельзя, сломается."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "smith_helga",
+          "text": {
+            "en": "It will ring when it should. When it should not, it will be silent.",
+            "ru": "Он зазвенит, когда нужно. Когда не нужно, промолчит."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Here.",
+            "ru": "Держи."
+          },
+          "result": "flag:helga_reforged, rel:smith_helga.trust+8, mem:smith_helga:reforged_blade",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Not yet.",
+            "ru": "Ещё нет."
+          },
+          "result": "rel:smith_helga.trust+0",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_helga_job",
+          "conditions": [
+            "!flag:helga_offered & !quest_done:q_saga_last_forge"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_1",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "On the top step of the stair stands an old man in rusted armour. His sword has no scabbard and its point rests on the stone. His beard is white as ash.",
+            "ru": "На верхней ступени лестницы стоит старик в ржавом доспехе. Меч у него без ножен, остриё упёрто в камень. Борода белая, как зола."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "These steps lead to the Oracle. I have kept them for forty years.",
+            "ru": "Эти ступени ведут к Оракулу. Я стерёг их сорок лет."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "I was in the Hand of Ashar once. I walked out. They did not forgive. I did not ask.",
+            "ru": "Я был в Руке Ашара. Давно. Ушёл. Они не простили. Я не просил."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "The Oracle is no seer. She sees every loop of the world. That is not a gift. That is a cell.",
+            "ru": "Оракул — не провидица. Она видит каждую петлю мира. Это не дар. Это камера."
+          },
+          "conditions": [
+            "cycle == 1"
+          ]
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "You have been here before. I know the step.",
+            "ru": "Ты уже бывал здесь. Я знаю шаг."
+          },
+          "conditions": [
+            "cycle >= 2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "A cell?",
+            "ru": "Камера?"
+          },
+          "result": null,
+          "next": "sg_walter_1b",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_1b",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Ask the one who sits above. Not me. I keep a door. I do not know what is behind it.",
+            "ru": "Спроси ту, что сидит выше. Не меня. Я стерегу дверь. Что за ней, я не знаю."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "I know only this: she sees too much. Whoever keeps her has an interest in her blindness.",
+            "ru": "Знаю только: она видит слишком много. Тому, кто её держит, нужна её слепота."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I will remember.",
+            "ru": "Запомню."
+          },
+          "result": "rel:sir_walter.trust+3, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_job",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Speak with me twice. Once, so that I measure you. Once, so that I know you. A knight does not open a door to a stranger.",
+            "ru": "Поговори со мной дважды. Один раз, чтобы я тебя измерил. Второй, чтобы я тебя узнал. Рыцарь не открывает дверь чужому."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Agreed.",
+            "ru": "Согласен."
+          },
+          "result": "give_quest:q_saga_last_knight, flag:walter_offered",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Later.",
+            "ru": "Потом."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_r",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "I have measured you. A little more, and I shall know you.",
+            "ru": "Я измерил тебя. Ещё немного, и я узнаю."
+          },
+          "conditions": [
+            "flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "The door is yours to open or to leave. I will not hinder.",
+            "ru": "Дверь твоя: открыть или оставить. Мешать не стану."
+          },
+          "conditions": [
+            "quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "The stair is not for strangers.",
+            "ru": "Лестница не для чужих."
+          },
+          "conditions": [
+            "!flag:walter_offered"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_2",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "You climb faster than the living climb. You know which steps creak. I have told nobody which they are.",
+            "ru": "Ты поднимаешься быстрее, чем поднимаются живые. Знаешь, какие ступени скрипят. Я никому не говорил, какие."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "I do not ask. A knight does not ask what he will not like to hear.",
+            "ru": "Я не спрашиваю. Рыцарь не спрашивает о том, что ему не понравится услышать."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Some steps always creak.",
+            "ru": "Некоторые ступени скрипят всегда."
+          },
+          "result": "rel:sir_walter.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Step aside.",
+            "ru": "Отойди."
+          },
+          "result": "rel:sir_walter.trust-2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_3",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "A third time I see you turn from the stair. A fourth. I do not ask. But the stair keeps count.",
+            "ru": "В третий раз я вижу, как ты сворачиваешь с лестницы. В четвёртый. Я не спрашиваю. Но лестница ведёт счёт."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "A door that is not opened learns patience. A man who does not enter learns something else.",
+            "ru": "Дверь, которую не открывают, учится терпению. Человек, который не входит, учится другому."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I am not ready.",
+            "ru": "Я не готов."
+          },
+          "result": "rel:sir_walter.trust+2, mem:sir_walter:turned_back",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "The door can wait.",
+            "ru": "Дверь подождёт."
+          },
+          "result": "rel:sir_walter.trust+1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_5",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "There is the smell of cult smoke on you, and the blood of men who could have been saved. I do not argue. I tell you.",
+            "ru": "От тебя пахнет дымом Культа и кровью людей, которых можно было спасти. Я не спорю. Я говорю тебе."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Two oaths I swore in my life. One I broke. The second I have kept so long that it grew into the stone.",
+            "ru": "Две клятвы я давал в жизни. Одну нарушил. Вторую держу так долго, что она вросла в камень."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "They were not saints.",
+            "ru": "Они не были святыми."
+          },
+          "result": "rel:sir_walter.trust-1",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I carry it.",
+            "ru": "Я это несу."
+          },
+          "result": "rel:sir_walter.trust+3, mem:sir_walter:acknowledged_blood",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_6",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Sir Walter has come down three steps. His blade is raised, the point trembling a hand's width above the stone.",
+            "ru": "Сэр Вальтер спустился на три ступени. Клинок поднят, остриё дрожит в ладони над камнем."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Not this road. I will not let you walk it. I broke one oath once. I will not break the second to your crown.",
+            "ru": "Не по этой дороге. Я не позволю по ней идти. Одну клятву я уже нарушал. Вторую к твоей короне не сломаю."
+          },
+          "conditions": [],
+          "emotion": "angry"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Put the crown down and I will open the door. Take it up and you pass over me.",
+            "ru": "Опусти корону, и я открою дверь. Поднимешь её, пройдёшь по мне."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Stand aside.",
+            "ru": "Отойди."
+          },
+          "result": "flag:walter_fought, rel:sir_walter.trust-6, moral_alignment_add_-3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "I will not take it.",
+            "ru": "Я её не возьму."
+          },
+          "result": "flag:walter_heard, rel:sir_walter.trust+6, moral_alignment_add_3",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_walter_7",
+      "npc": "sir_walter",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Sir Walter stands aside from the door. The sword lies on the step, point toward him. Slowly, with a noise of rusted joints, he goes down on one knee.",
+            "ru": "Сэр Вальтер отступает от двери. Меч лежит на ступени остриём к нему. Медленно, со скрипом ржавых суставов, он опускается на одно колено."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "I have kept this stair for forty years for one man. I did not know who. I know now.",
+            "ru": "Я стерёг эту лестницу сорок лет ради одного человека. Не знал, кого. Теперь знаю."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "sir_walter",
+          "text": {
+            "en": "Go up. She has been waiting a very long time for someone to take off her blindfold.",
+            "ru": "Поднимайся. Она давно ждёт, чтобы кто-нибудь снял с неё повязку."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Rise, Sir Walter.",
+            "ru": "Встань, сэр Вальтер."
+          },
+          "result": "flag:walter_kneels, rel:sir_walter.trust+10, mem:sir_walter:knelt",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Thank you for the stair.",
+            "ru": "Спасибо за лестницу."
+          },
+          "result": "flag:walter_kneels, rel:sir_walter.trust+10, mem:sir_walter:knelt",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Is there work?",
+            "ru": "Есть работа?"
+          },
+          "result": null,
+          "next": "sg_walter_job",
+          "conditions": [
+            "!flag:walter_offered & !quest_done:q_saga_last_knight"
+          ]
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tobin_1",
+      "npc": "tobin",
+      "lines": [
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "Ha! Another climber with no boots for the orchard. I am Tobin. I carry seeds up and nothing down.",
+            "ru": "Ха! Ещё один подъёмщик без сапог для сада. Я Тобин. Таскаю семена вверх и ничего вниз."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "The Seedwardens say the Tower is a tree turned inside out. I say: then it must bear something.",
+            "ru": "Хранители семян говорят, что Башня — дерево, вывернутое наизнанку. Я говорю: тогда оно должно приносить плоды."
+          },
+          "conditions": [
+            "cycle < 7"
+          ]
+        },
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "There is a floor above here where I do not go. Floor forty. The roots are cold there. I'll be gone by then.",
+            "ru": "Есть этаж выше, на который я не хожу. Сороковой. Корни там холодные. Я к тому времени уйду."
+          },
+          "conditions": [
+            "cycle < 7"
+          ],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "A good year. Corvin does not come to carry me. They say he has gone away. The orchard stays.",
+            "ru": "Хороший год. Корвин не приходит нести меня. Говорят, он исчез. Сад остаётся."
+          },
+          "conditions": [
+            "cycle >= 7"
+          ],
+          "emotion": "happy"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Be careful on forty.",
+            "ru": "Береги себя на сороковом."
+          },
+          "result": "rel:tobin.trust+3, mem:tobin:warned",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Take a seed from me.",
+            "ru": "Возьми у меня семя."
+          },
+          "result": "rel:tobin.trust+2",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tobin_2",
+      "npc": "tobin",
+      "lines": [
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "Still here. The tree still has no fruit. Give it time. Give me time.",
+            "ru": "Всё ещё здесь. Дерево всё ещё без плодов. Дай ему время. Дай время мне."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_tobin_7",
+      "npc": "tobin",
+      "lines": [
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "You look at me as if I should be dead. I know. I dreamed it, a dozen times. I came anyway.",
+            "ru": "Ты смотришь на меня так, будто я должен быть мёртв. Знаю. Мне это снилось, десятки раз. Я пришёл всё равно."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "tobin",
+          "text": {
+            "en": "Do you know what saved me? Nobody. Nobody came to carry me. I just walked past forty.",
+            "ru": "Знаешь, что меня спасло? Никто. Никто не пришёл меня нести. Я просто прошёл сороковой."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Good.",
+            "ru": "Хорошо."
+          },
+          "result": "rel:tobin.trust+6, mem:tobin:survived_forty",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_petra_1",
+      "npc": "petra",
+      "lines": [
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "Name, floor, rank. In that order. Then speak.",
+            "ru": "Имя, этаж, ранг. В таком порядке. Потом говори."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "I have passed three people on the first try in my life. Their names are under the lid of my inkpot. Yours is not there.",
+            "ru": "За всю жизнь я пропустила с первой попытки троих. Их имена под крышкой чернильницы. Твоего там нет."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "The exam is every tenth floor. Ten, twenty, thirty. Bring a clean sword and an honest answer.",
+            "ru": "Экзамен каждые десять этажей. Десятый, двадцатый, тридцатый. Принеси чистый меч и честный ответ."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Why does nobody pass?",
+            "ru": "Почему никто не проходит?"
+          },
+          "result": null,
+          "next": "sg_petra_why",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_petra_why",
+      "npc": "petra",
+      "lines": [
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "Because a rank is a promise the Registry makes to the dead. I do not make promises lightly.",
+            "ru": "Потому что ранг — это обещание, которое Реестр даёт мёртвым. Я не даю обещаний лёгкой рукой."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Understood.",
+            "ru": "Понятно."
+          },
+          "result": "rel:petra.respect+3, mem:petra:asked_why",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_petra_2",
+      "npc": "petra",
+      "lines": [
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "Have you something for me. A clean sword and an honest answer.",
+            "ru": "Есть что-нибудь для меня. Чистый меч и честный ответ."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_petra_exam",
+      "npc": "petra",
+      "lines": [
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "Your rank is second at least. You may sit the next exam. Sit. Do not talk.",
+            "ru": "Твой ранг не ниже второго. Ты можешь сдавать следующий экзамен. Садись. Не разговаривай."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "petra",
+          "text": {
+            "en": "Result: fail. Not because you were wrong. Because you answered quickly. I will see you at the next floor.",
+            "ru": "Результат: не сдал. Не потому что ошибся. Потому что ответил быстро. Увидимся на следующем этаже."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Fair.",
+            "ru": "Справедливо."
+          },
+          "result": "rel:petra.respect+4, renown+5",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_gideon_1",
+      "npc": "gideon",
+      "lines": [
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "Thirty. That is where I stopped. The bell is not far. I heard it once, and now I smoke.",
+            "ru": "Тридцатый. Здесь я остановился. Колокол недалеко. Я слышал его один раз, и теперь курю."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "It rings at the tide. True tide. If it rings at any other time, do not go to it.",
+            "ru": "Он звонит в прилив. Настоящий прилив. Если звонит в другое время, не иди на звук."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "How do you tell a false one?",
+            "ru": "Как отличить ложный?"
+          },
+          "result": null,
+          "next": "sg_gideon_false",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_gideon_false",
+      "npc": "gideon",
+      "lines": [
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "The false one is too clean. A true bell has a crack in it. You hear the crack and your back goes cold.",
+            "ru": "Ложный слишком чистый. В настоящем есть трещина. Ты слышишь трещину, и спина холодеет."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you.",
+            "ru": "Спасибо."
+          },
+          "result": "rel:gideon.trust+3, mem:gideon:told_crack, knowledge_add_3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_gideon_2",
+      "npc": "gideon",
+      "lines": [
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "Smoke. Stay. The tide is not yet.",
+            "ru": "Дым. Постой. Прилив ещё не пришёл."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_gideon_7",
+      "npc": "gideon",
+      "lines": [
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "There. The bell. Too clean. It is a lie. Do not run to it.",
+            "ru": "Вот. Колокол. Слишком чистый. Это ложь. Не беги к нему."
+          },
+          "conditions": [],
+          "emotion": "angry"
+        },
+        {
+          "speaker": "gideon",
+          "text": {
+            "en": "Wait for the crack. When you hear it, I will tell you.",
+            "ru": "Дождись трещины. Когда услышишь, я скажу."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll wait.",
+            "ru": "Подожду."
+          },
+          "result": "rel:gideon.trust+5, flag:gideon_warned_bell",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_wen_1",
+      "npc": "wen",
+      "lines": [
+        {
+          "speaker": "wen",
+          "text": {
+            "en": "Forgive me for stopping you. I am Wen. My mother is a Warden. She is called Sorrow, because that is what she gave up her name for.",
+            "ru": "Простите, что останавливаю. Я Вэн. Моя мать — Страж. Её зовут Скорбь, потому что ради этого она отказалась от имени."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "wen",
+          "text": {
+            "en": "I write her every year. The letters come back. It is a courtesy, I suppose.",
+            "ru": "Я пишу ей каждый год. Письма возвращаются. Видимо, это такая вежливость."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll carry a letter.",
+            "ru": "Я отнесу письмо."
+          },
+          "result": "rel:wen.trust+4, flag:wen_letter, mem:wen:gave_letter",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_wen_2",
+      "npc": "wen",
+      "lines": [
+        {
+          "speaker": "wen",
+          "text": {
+            "en": "Forgive me. I am still climbing.",
+            "ru": "Простите. Я всё ещё поднимаюсь."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_wen_90",
+      "npc": "wen",
+      "lines": [
+        {
+          "speaker": "wen",
+          "text": {
+            "en": "Floor ninety. She is up there. I know her step. It is quieter than I remember.",
+            "ru": "Девяностый этаж. Она там. Я знаю её шаг. Он тише, чем я помню."
+          },
+          "conditions": [],
+          "emotion": "sad"
+        },
+        {
+          "speaker": "wen",
+          "text": {
+            "en": "If she does not know me, I beg you not to tell me so.",
+            "ru": "Если она меня не узнает, прошу вас, не говорите мне об этом."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I won't.",
+            "ru": "Не скажу."
+          },
+          "result": "rel:wen.trust+5, mem:wen:promised",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ilsabet_kain",
+      "npc": "ilsabet",
+      "lines": [
+        {
+          "speaker": "ilsabet",
+          "text": {
+            "en": "Ha! Look at him. Climbing straight at Kain, with that face. Do you know how many people have laughed at him before you? One. Me.",
+            "ru": "Ха! Смотрите-ка. Лезешь прямо к Каину, с таким лицом. Знаешь, сколько людей смеялись над ним до тебя? Один. Я."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "ilsabet",
+          "text": {
+            "en": "I laugh first. If you laugh first, it cannot laugh at you. That is the whole of the secret.",
+            "ru": "Я смеюсь первой. Если смеёшься первой, оно не может засмеяться над тобой. В этом весь секрет."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Teach me to laugh.",
+            "ru": "Научи смеяться."
+          },
+          "result": "rel:ilsabet.trust+3, mem:ilsabet:laughed_together",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Not funny.",
+            "ru": "Не смешно."
+          },
+          "result": "rel:ilsabet.trust-1",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ilsabet_1",
+      "npc": "ilsabet",
+      "lines": [
+        {
+          "speaker": "ilsabet",
+          "text": {
+            "en": "Sing? Me? Never again. Hum, yes. In my sleep. Sorry, I am not supposed to say that.",
+            "ru": "Петь? Мне? Никогда больше. Напевать — да. Во сне. Ой, простите, это я зря."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "ilsabet",
+          "text": {
+            "en": "Look at my lips. One note did that. One. Imagine what a hundred do.",
+            "ru": "Посмотри на мои губы. Одна нота сделала это. Одна. Представь, что делают сто."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_ilsabet_2",
+      "npc": "ilsabet",
+      "lines": [
+        {
+          "speaker": "ilsabet",
+          "text": {
+            "en": "Back again. Good. Someone to laugh with.",
+            "ru": "Опять ты. Хорошо. Есть с кем посмеяться."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_oswin_1",
+      "npc": "oswin",
+      "lines": [
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "I'm Oswin. S-rank by twenty. Mark it down. I'm nineteen now, but I'm quick!",
+            "ru": "Я Освин. S-ранг до двадцати. Запиши. Мне сейчас девятнадцать, но я быстрый!"
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "My dad carried bodies down. I'll make sure nobody carries mine.",
+            "ru": "Мой отец носил тела вниз. Я позабочусь, чтобы моё никто не нёс."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "Floor twelve is next. It is nothing. Walk, wait, hit the thing, walk on.",
+            "ru": "Двенадцатый этаж следующий. Ерунда. Идёшь, ждёшь, бьёшь, идёшь дальше."
+          },
+          "conditions": [
+            "cycle < 7"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Be careful on twelve.",
+            "ru": "Береги себя на двенадцатом."
+          },
+          "result": "rel:oswin.trust+3, mem:oswin:warned",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Good luck.",
+            "ru": "Удачи."
+          },
+          "result": "rel:oswin.trust+1",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_oswin_2",
+      "npc": "oswin",
+      "lines": [
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "Still here! Not dead! Told you!",
+            "ru": "Всё ещё здесь! Не умер! Говорил же!"
+          },
+          "conditions": [],
+          "emotion": "happy"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_oswin_7",
+      "npc": "oswin",
+      "lines": [
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "You were beside me on twelve. I saw it. Something would have got me. You stood in front.",
+            "ru": "Ты был рядом на двенадцатом. Я видел. Что-то бы меня взяло. Ты встал впереди."
+          },
+          "conditions": [],
+          "emotion": "surprised"
+        },
+        {
+          "speaker": "oswin",
+          "text": {
+            "en": "I owe you. I do not forget a debt. My father taught me. I will carry you up, if it ever comes to that.",
+            "ru": "Я твой должник. Долгов не забываю. Отец научил. Если дойдёт до дела, я тебя вынесу."
+          },
+          "conditions": [],
+          "emotion": "happy"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Keep climbing, Oswin.",
+            "ru": "Поднимайся дальше, Освин."
+          },
+          "result": "rel:oswin.trust+8, flag:oswin_saved, mem:oswin:saved_on_twelve",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_juno_1",
+      "npc": "juno",
+      "lines": [
+        {
+          "speaker": "juno",
+          "text": {
+            "en": "Don't tie me. No rope. The clans cut it, I jumped before they could. Want to hear the wind?",
+            "ru": "Не привязывай меня. Верёвки нет. Кланы её перерезали, я прыгнула раньше. Хочешь послушать ветер?"
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "juno",
+          "text": {
+            "en": "It has no name. Everything has a name except the wind that carries me. I am looking.",
+            "ru": "У него нет имени. У всего есть имя, кроме ветра, который меня несёт. Я ищу."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "I'll listen.",
+            "ru": "Я послушаю."
+          },
+          "result": "rel:juno.trust+3, mem:juno:listened_to_wind",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_juno_2",
+      "npc": "juno",
+      "lines": [
+        {
+          "speaker": "juno",
+          "text": {
+            "en": "Wind from the north. Not yet. Soon.",
+            "ru": "Ветер с севера. Ещё нет. Скоро."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_juno_7",
+      "npc": "juno",
+      "lines": [
+        {
+          "speaker": "juno",
+          "text": {
+            "en": "Tamar! That's what he's called! Tamar, tamar, say it to the wind and it answers!",
+            "ru": "Тамар! Вот как его зовут! Тамар, тамар, скажи ветру, и он отзовётся!"
+          },
+          "conditions": [],
+          "emotion": "happy"
+        },
+        {
+          "speaker": "juno",
+          "text": {
+            "en": "I found it on sixty. You were there when I stopped being afraid. Thank you.",
+            "ru": "Нашла на шестидесятом. Ты был рядом, когда я перестала бояться. Спасибо."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Tamar.",
+            "ru": "Тамар."
+          },
+          "result": "rel:juno.trust+8, flag:juno_named_wind, mem:juno:named_the_wind",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_twins_1",
+      "npc": "twins_kest",
+      "lines": [
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We are looking for one man.",
+            "ru": "Мы ищем одного человека."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We found him. Do not worry, we are not working today.",
+            "ru": "Мы его нашли. Не волнуйся, сегодня мы не работаем."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "A contract is a sentence.",
+            "ru": "Контракт — это фраза."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We finish it together.",
+            "ru": "Мы договариваем её вместе."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Who is the contract from?",
+            "ru": "От кого контракт?"
+          },
+          "result": null,
+          "next": "sg_twins_who",
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_twins_who",
+      "npc": "twins_kest",
+      "lines": [
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "A hand.",
+            "ru": "Рука."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "A different hand. Two hands. We never say which.",
+            "ru": "Другая рука. Две руки. Мы никогда не говорим, какая."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Understood.",
+            "ru": "Понятно."
+          },
+          "result": "rel:twins_kest.rivalry+3, mem:twins_kest:asked_contract",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_twins_2",
+      "npc": "twins_kest",
+      "lines": [
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We are polite until the price is agreed.",
+            "ru": "Мы вежливы, пока не договорились о цене."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Goodbye.",
+            "ru": "Прощай."
+          },
+          "result": null,
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_twins_5",
+      "npc": "twins_kest",
+      "lines": [
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "A contract. The Hand's.",
+            "ru": "Контракт. Рука."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "A second contract. The Registry's. On the same name.",
+            "ru": "Второй контракт. Реестр. На то же имя."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We take both. The first payment is at the gate. The second is later.",
+            "ru": "Берём оба. Первая плата у ворот. Вторая потом."
+          },
+          "conditions": []
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "You'll fail.",
+            "ru": "Не выйдет."
+          },
+          "result": "rel:twins_kest.rivalry+10, mem:twins_kest:threatened",
+          "next": null,
+          "conditions": []
+        },
+        {
+          "text": {
+            "en": "Name your price.",
+            "ru": "Назови цену."
+          },
+          "result": "rel:twins_kest.rivalry+3",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "dialogue_id": "sg_twins_7",
+      "npc": "twins_kest",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Two figures with grey eyes step out of the shadow. A third, with a blade drawn, steps in front of them.",
+            "ru": "Из тени выходят двое с серыми глазами. Третья, с обнажённым клинком, встаёт перед ними."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "Dara.",
+            "ru": "Дара."
+          },
+          "conditions": [],
+          "emotion": "surprised"
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "She is stopping us.",
+            "ru": "Она нас останавливает."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "twins_kest",
+          "text": {
+            "en": "We'll be back when she's tired.",
+            "ru": "Мы вернёмся, когда она устанет."
+          },
+          "conditions": []
+        },
+        {
+          "speaker": "dara",
+          "text": {
+            "en": "Not tonight. And not on this floor. Go.",
+            "ru": "Не сегодня. И не на этом этаже. Идите."
+          },
+          "conditions": [],
+          "emotion": "serious"
+        }
+      ],
+      "choices": [
+        {
+          "text": {
+            "en": "Thank you, Dara.",
+            "ru": "Спасибо, Дара."
+          },
+          "result": "rel:dara.trust+5, mem:twins_kest:stopped_by_dara, flag:twins_stopped",
+          "next": null,
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

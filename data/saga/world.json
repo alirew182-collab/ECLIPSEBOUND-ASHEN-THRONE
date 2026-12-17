@@ -1,0 +1,189 @@
+{
+  "npcs": {
+    "gravedigger_tam": {
+      "name": {
+        "en": "Tam the Gravedigger",
+        "ru": "Тэм-гробовщик"
+      },
+      "role": {
+        "en": "Gravedigger at the gate",
+        "ru": "Гробовщик у ворот"
+      },
+      "dialogue": "sg_tam_1",
+      "dialogue_after": "sg_tam_r"
+    },
+    "sister_adeline": {
+      "name": {
+        "en": "Sister Adeline",
+        "ru": "Сестра Аделин"
+      },
+      "role": {
+        "en": "Healer of the Chapel of the Last Light",
+        "ru": "Целительница часовни Последнего света"
+      },
+      "dialogue": "sg_ade_1",
+      "dialogue_after": "sg_ade_r"
+    },
+    "captain_roin": {
+      "name": {
+        "en": "Captain Roin Hart",
+        "ru": "Капитан Ройн Харт"
+      },
+      "role": {
+        "en": "Captain of the Gate Watch",
+        "ru": "Капитан стражи ворот"
+      },
+      "dialogue": "sg_roin_1",
+      "dialogue_after": "sg_roin_r"
+    },
+    "urchin_pip": {
+      "name": {
+        "en": "Pip",
+        "ru": "Пип"
+      },
+      "role": {
+        "en": "Errand boy of the square",
+        "ru": "Мальчишка-посыльный с площади"
+      },
+      "dialogue": "sg_pip_1",
+      "dialogue_after": "sg_pip_r"
+    },
+    "ranger_orsa": {
+      "name": {
+        "en": "Orsa the Quiet",
+        "ru": "Орса Тихая"
+      },
+      "role": {
+        "en": "Forest warden and tracker",
+        "ru": "Лесничая и следопыт"
+      },
+      "dialogue": "sg_orsa_1",
+      "dialogue_after": "sg_orsa_r"
+    },
+    "diver_maeve": {
+      "name": {
+        "en": "Maeve the Salt",
+        "ru": "Мэйв Солёная"
+      },
+      "role": {
+        "en": "Diver of the Cult of the Deep",
+        "ru": "Ныряльщица Культа Глубин"
+      },
+      "dialogue": "sg_maeve_1",
+      "dialogue_after": "sg_maeve_r"
+    },
+    "caravan_zara": {
+      "name": {
+        "en": "Zara the Caravaner",
+        "ru": "Зара-караванщица"
+      },
+      "role": {
+        "en": "Mistress of the last caravan",
+        "ru": "Хозяйка последнего каравана"
+      },
+      "dialogue": "sg_zara_1",
+      "dialogue_after": "sg_zara_r"
+    },
+    "smith_helga": {
+      "name": {
+        "en": "Helga Anvil",
+        "ru": "Хельга Наковальня"
+      },
+      "role": {
+        "en": "The last smith of the Peaks",
+        "ru": "Последний кузнец Пиков"
+      },
+      "dialogue": "sg_helga_1",
+      "dialogue_after": "sg_helga_r"
+    },
+    "sir_walter": {
+      "name": {
+        "en": "Sir Walter the Ashen",
+        "ru": "Сэр Вальтер Пепельный"
+      },
+      "role": {
+        "en": "The last knight of the castle",
+        "ru": "Последний рыцарь замка"
+      },
+      "dialogue": "sg_walter_1",
+      "dialogue_after": "sg_walter_r"
+    }
+  },
+  "placements": {
+    "ashen_capital": [
+      {
+        "id": "gravedigger_tam",
+        "pos": [
+          480,
+          880
+        ]
+      },
+      {
+        "id": "sister_adeline",
+        "pos": [
+          1420,
+          880
+        ]
+      },
+      {
+        "id": "captain_roin",
+        "pos": [
+          1760,
+          520
+        ]
+      },
+      {
+        "id": "urchin_pip",
+        "pos": [
+          1000,
+          1050
+        ]
+      }
+    ],
+    "ashen_forest": [
+      {
+        "id": "ranger_orsa",
+        "pos": [
+          900,
+          760
+        ]
+      }
+    ],
+    "sunken_ruins": [
+      {
+        "id": "diver_maeve",
+        "pos": [
+          900,
+          940
+        ]
+      }
+    ],
+    "scar_desert": [
+      {
+        "id": "caravan_zara",
+        "pos": [
+          1180,
+          820
+        ]
+      }
+    ],
+    "iron_peak_mountains": [
+      {
+        "id": "smith_helga",
+        "pos": [
+          880,
+          940
+        ]
+      }
+    ],
+    "black_castle": [
+      {
+        "id": "sir_walter",
+        "pos": [
+          1160,
+          940
+        ]
+      }
+    ]
+  }
+}

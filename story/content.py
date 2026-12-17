@@ -24,7 +24,20 @@ def load(name):
 
 
 def world():
-    return load("world")
+    """data/world.json plus the saga's people and their places (data/saga/world.json)."""
+    if "_world" not in _cache:
+        base = load("world")
+        saga = load("saga/world")
+        if saga:
+            base = dict(base)
+            base["npcs"] = dict(base.get("npcs", {}), **saga.get("npcs", {}))
+            regions = []
+            for r in base.get("world_regions", []):
+                extra = saga.get("placements", {}).get(r.get("id"), [])
+                regions.append(dict(r, npcs=list(r.get("npcs", [])) + extra) if extra else r)
+            base["world_regions"] = regions
+        _cache["_world"] = base
+    return _cache["_world"]
 
 
 def region_data(region_id):
@@ -36,11 +49,14 @@ def region_data(region_id):
 
 def npc_data(npc_id):
     """A field NPC from world.json, or a character from data/characters.json (Tower people)."""
-    return world().get("npcs", {}).get(npc_id) or load("characters").get("characters", {}).get(npc_id)
+    return world().get("npcs", {}).get(npc_id) or characters().get(npc_id)
 
 
 def characters():
-    return load("characters").get("characters", {})
+    if "_characters" not in _cache:
+        _cache["_characters"] = dict(load("characters").get("characters", {}),
+                                     **load("saga/characters").get("characters", {}))
+    return _cache["_characters"]
 
 
 def enemy_data(enemy_type):
@@ -55,7 +71,7 @@ def dialogues():
     """Story dialogues plus Tower scenes (floor events, memories) and character dialogues."""
     if "_dialogues" not in _cache:
         merged = {}
-        for name in ("story_dialogues", "tower/events", "tower/character_dialogues"):
+        for name in ("story_dialogues", "tower/events", "tower/character_dialogues", "saga/dialogues"):
             for d in load(name).get("dialogues", []):
                 merged[d["dialogue_id"]] = d
         _cache["_dialogues"] = merged
@@ -68,7 +84,9 @@ def ending_codas():
 
 
 def quests():
-    return load("quests").get("quests", {})
+    if "_quests" not in _cache:
+        _cache["_quests"] = dict(load("quests").get("quests", {}), **load("saga/quests").get("quests", {}))
+    return _cache["_quests"]
 
 
 def skills():

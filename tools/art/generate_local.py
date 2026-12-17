@@ -91,6 +91,44 @@ CHARACTERS.update({
                "holding ledger, quill behind ear", ["angry"]),
 })
 
+# 0.14: the saga's people (appearance from books/eclipsebound-saga/STORY_BIBLE.md, section 2)
+CHARACTERS.update({
+    "gravedigger_tam": (1301, "1boy, solo, old man, tall, thin, stooped, grey stubble, sunken eyes, leather apron, "
+                        "clay dust on hands, holding shovel", ["sad"]),
+    "sister_adeline": (1302, "1girl, solo, mature female, short black hair, brown eyes, grey nun robe, hood down, "
+                       "burn scars on fingers, holding lantern", ["happy"]),
+    "captain_roin": (1303, "1boy, solo, mature male, scar across nose, short brown hair, stubble, brigandine armor, "
+                     "holding halberd, guard captain", ["angry"]),
+    "urchin_pip": (1304, "1boy, solo, child, freckles, messy orange hair, oversized flat cap, ragged shirt, grin, "
+                   "holding letter", ["surprised"]),
+    "ranger_orsa": (1305, "1girl, solo, adult woman, long ash grey braid, grey eyes, wolf pelt cloak, short bow, "
+                    "forest ranger, calm", ["serious"]),
+    "diver_maeve": (1306, "1girl, solo, young woman, buzz cut, wave tattoo on neck, teal eyes, dark leather diving suit, "
+                    "smirk", ["sad"]),
+    "caravan_zara": (1307, "1girl, solo, mature female, dark skin, eyepatch, chainmail scarf, desert clothes, "
+                     "gold earring, confident", ["happy"]),
+    "smith_helga": (1308, "1girl, solo, old woman, muscular, long grey braids, leather apron, burn scars, "
+                    "holding hammer, blacksmith", ["angry"]),
+    "sir_walter": (1309, "1boy, solo, old man, long white beard, rusty plate armor, tattered cape, holding sword, "
+                   "knight, tired eyes", ["serious"]),
+    "tobin": (1310, "1boy, solo, young man, stocky, short red beard, red hair, green tunic, holding axe, "
+              "leaf brooch", ["happy"]),
+    "petra": (1311, "1girl, solo, mature female, round glasses, brown hair in bun, dark blue uniform, "
+              "holding clipboard, stern", ["serious"]),
+    "gideon": (1312, "1boy, solo, middle-aged man, one arm, missing arm, grey hair, pipe in mouth, "
+               "worn coat, retired adventurer", ["sad"]),
+    "wen": (1313, "1boy, solo, young man, white hair, pale blue eyes, slim, light armor, thin sword, "
+            "melancholic", ["serious"]),
+    "ilsabet": (1314, "1girl, solo, young woman, dark skin, black curly hair, scar on lips, choir robe, "
+                "torn sleeves, mischievous smile", ["happy"]),
+    "oswin": (1315, "1boy, solo, teenage boy, short brown hair, freckles, bronze badge, porter clothes, "
+              "eager expression, backpack", ["surprised"]),
+    "juno": (1316, "1girl, solo, young woman, short blonde hair, goggles on head, flight jacket, scarf in wind, "
+             "kite harness, fearless", ["happy"]),
+    "twins_kest": (1317, "1boy, 1girl, twins, siblings, matching black hair, red eyes, black assassin clothes, "
+                   "daggers, cold expression, side by side", ["confident"]),
+})
+
 BG_TAIL = "no humans, scenery, dark fantasy, solar eclipse, black sun, wide shot, " + QUALITY
 BACKGROUNDS = {
     "ashen_capital": (12201, "ruins, gothic architecture, city, ash, grey sky, broken spire, cobblestone, plaza, embers"),

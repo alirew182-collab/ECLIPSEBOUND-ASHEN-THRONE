@@ -117,6 +117,14 @@ class Game:
     def _create_window(self):
         if self.headless:
             self.window = pygame.display.set_mode((LOGICAL_WIDTH, LOGICAL_HEIGHT))
+        elif is_android():
+            # Phones: let SDL scale the 1280x720 frame on the GPU. Scaling it on the CPU every frame
+            # (smoothscale to a 2400x1080 screen) cost more than drawing the frame itself.
+            try:
+                self.window = pygame.display.set_mode((LOGICAL_WIDTH, LOGICAL_HEIGHT),
+                                                      pygame.FULLSCREEN | pygame.SCALED)
+            except pygame.error:
+                self.window = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         elif self.fullscreen:
             self.window = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         else:
@@ -147,6 +155,8 @@ class Game:
     # ------------------------------------------------------------ settings
     def apply_settings(self):
         self.sound_manager.apply_settings(self.save_manager)
+        if is_android() and self.save_manager.get_setting("graphics_quality", None) is None:
+            self.save_manager.set_setting("graphics_quality", "low")  # first start on a phone: fastest
         quality = self.save_manager.get_setting("graphics_quality", DEFAULT_GRAPHICS_QUALITY)
         cfg = GRAPHICS_QUALITY.get(quality, GRAPHICS_QUALITY[DEFAULT_GRAPHICS_QUALITY])
         from engine.graphics import particle_system

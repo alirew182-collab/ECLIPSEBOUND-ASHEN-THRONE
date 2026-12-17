@@ -25,7 +25,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 FILES = ["world", "quests", "skills", "story_dialogues", "story_endings", "story_secrets", "story_routes",
          "characters", "tower/strata", "tower/floors", "tower/factions", "tower/rankers", "tower/timeline",
          "tower/secret_items", "tower/events", "tower/character_dialogues", "abilities/disciplines",
-         "abilities/techniques", "abilities/fusions"]
+         "abilities/techniques", "abilities/fusions", "saga/world", "saga/characters", "saga/dialogues", "saga/quests"]
 CORE = ["en", "ru"]
 TARGETS = ["kk", "de", "fr", "es", "pt", "it", "pl", "tr", "zh", "ja", "ko", "ar"]
 

@@ -1,0 +1,450 @@
+{
+  "quests": {
+    "q_saga_graves": {
+      "name": {
+        "en": "The Book of Pits",
+        "ru": "Книжка ям"
+      },
+      "description": {
+        "en": "Tam the gravedigger keeps a book of every Returned he has buried. Climb to floor 10 of the Tower and come back to him.",
+        "ru": "Тэм-гробовщик ведёт книжку всех Возвращённых, которых он похоронил. Поднимитесь на 10-й этаж Башни и вернитесь к нему."
+      },
+      "type": "side",
+      "level_req": 2,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "tower",
+          "target": "10",
+          "amount": 1,
+          "description": {
+            "en": "Climb to floor 10 of the Tower",
+            "ru": "Поднимитесь на 10-й этаж Башни"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "gravedigger_tam",
+          "amount": 1,
+          "description": {
+            "en": "Show Tam what you saw",
+            "ru": "Расскажите Тэму, что вы видели"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 700,
+        "gold": 150
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "tam_book_read"
+        ],
+        "variables": {
+          "knowledge": 10
+        }
+      },
+      "auto_accept": false
+    },
+    "q_saga_fever": {
+      "name": {
+        "en": "Words in Fever",
+        "ru": "Слова в бреду"
+      },
+      "description": {
+        "en": "Sister Adeline needs fresh wolf hides for the fever beds. Bring ten and hear what she has written down.",
+        "ru": "Сестре Аделин нужны свежие волчьи шкуры для лихорадочных коек. Принесите десять и выслушайте, что она записала."
+      },
+      "type": "side",
+      "level_req": 2,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "wolf",
+          "amount": 10,
+          "description": {
+            "en": "Kill ash wolves",
+            "ru": "Убейте пепельных волков"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "sister_adeline",
+          "amount": 1,
+          "description": {
+            "en": "Return to Sister Adeline",
+            "ru": "Вернитесь к сестре Аделин"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 600,
+        "gold": 120
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "fever_notes"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_gate_watch": {
+      "name": {
+        "en": "The Gate Watch",
+        "ru": "Стража ворот"
+      },
+      "description": {
+        "en": "Captain Roin wants the cultists near the capital gone and the desert road walked end to end. Then report to him.",
+        "ru": "Капитан Ройн хочет, чтобы культисты у столицы исчезли, а дорогу пустыни прошли от края до края. Потом доложите ему."
+      },
+      "type": "side",
+      "level_req": 10,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "cultist",
+          "amount": 8,
+          "description": {
+            "en": "Defeat cultists",
+            "ru": "Победите культистов"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "reach",
+          "target": "scar_desert",
+          "amount": 1,
+          "description": {
+            "en": "Reach the Scar Desert",
+            "ru": "Дойдите до Пустыни Шрама"
+          }
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "target": "captain_roin",
+          "amount": 1,
+          "description": {
+            "en": "Report to Captain Roin",
+            "ru": "Доложите капитану Ройну"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1400,
+        "gold": 400
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "roin_report"
+        ],
+        "variables": {
+          "trust": 5
+        }
+      },
+      "auto_accept": false
+    },
+    "q_saga_messenger": {
+      "name": {
+        "en": "A Note for Elena",
+        "ru": "Записка для Елены"
+      },
+      "description": {
+        "en": "Pip has a note he cannot read and a boot he cannot afford. Take his note to Elena, then tell Pip what she said.",
+        "ru": "У Пипа есть записка, которую он не умеет читать, и сапог, который он не может купить. Отнесите записку Елене, потом расскажите Пипу, что она ответила."
+      },
+      "type": "side",
+      "level_req": 1,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "talk",
+          "target": "merchant_elena",
+          "amount": 1,
+          "description": {
+            "en": "Take the note to Merchant Elena",
+            "ru": "Отнесите записку торговке Елене"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "urchin_pip",
+          "amount": 2,
+          "description": {
+            "en": "Talk to Pip (hear him out, then bring him the answer)",
+            "ru": "Поговорите с Пипом (выслушайте, потом принесите ответ)"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 300,
+        "gold": 60
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "pip_employed"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_tracks": {
+      "name": {
+        "en": "Reading the Tracks",
+        "ru": "Читая следы"
+      },
+      "description": {
+        "en": "Orsa shows you what the goblins left behind and who drove them to the road. Cut down six goblins and six wolves, then come back.",
+        "ru": "Орса показывает, что оставили гоблины и кто пригнал их на дорогу. Убейте шестерых гоблинов и шесть волков и вернитесь."
+      },
+      "type": "side",
+      "level_req": 2,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "goblin",
+          "amount": 6,
+          "description": {
+            "en": "Kill goblins on the road",
+            "ru": "Убейте гоблинов на дороге"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "kill",
+          "target": "wolf",
+          "amount": 6,
+          "description": {
+            "en": "Kill wolves of the pack",
+            "ru": "Убейте волков из стаи"
+          }
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "target": "ranger_orsa",
+          "amount": 1,
+          "description": {
+            "en": "Return to Orsa",
+            "ru": "Вернитесь к Орсе"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 800,
+        "gold": 160
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "orsa_trusts"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_drowned_friend": {
+      "name": {
+        "en": "The Drowned Friend",
+        "ru": "Утонувший друг"
+      },
+      "description": {
+        "en": "Maeve dives for the Cult and wants out. The Drowned Warden holds the stair she must use. Defeat it and tell her.",
+        "ru": "Мэйв ныряет для Культа и хочет уйти. Лестницу, по которой ей уходить, держит Утопленный Страж. Победите его и скажите ей."
+      },
+      "type": "side",
+      "level_req": 7,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "reach",
+          "target": "sunken_ruins",
+          "amount": 1,
+          "description": {
+            "en": "Reach the Sunken Ruins",
+            "ru": "Дойдите до Тонущих руин"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "boss",
+          "target": "drowned_warden",
+          "amount": 1,
+          "description": {
+            "en": "Defeat the Drowned Warden",
+            "ru": "Победите Утопленного Стража"
+          }
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "target": "diver_maeve",
+          "amount": 1,
+          "description": {
+            "en": "Tell Maeve",
+            "ru": "Скажите Мэйв"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1200,
+        "gold": 300
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "maeve_left_cult"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_caravan": {
+      "name": {
+        "en": "The Last Caravan",
+        "ru": "Последний караван"
+      },
+      "description": {
+        "en": "Scorpions have taken the wells on Zara's route. Clear ten of them and collect your pay.",
+        "ru": "Скорпионы заняли колодцы на маршруте Зары. Уничтожьте десятерых и получите плату."
+      },
+      "type": "side",
+      "level_req": 11,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "scorpion",
+          "amount": 10,
+          "description": {
+            "en": "Kill scorpions on the route",
+            "ru": "Убейте скорпионов на маршруте"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "talk",
+          "target": "caravan_zara",
+          "amount": 1,
+          "description": {
+            "en": "Return to Zara",
+            "ru": "Вернитесь к Заре"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1300,
+        "gold": 800
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_last_forge": {
+      "name": {
+        "en": "The Last Forge",
+        "ru": "Последний горн"
+      },
+      "description": {
+        "en": "Helga will light her forge again if the Colossus is stopped, not murdered. Break six golems, put the Colossus down, and tell her how it ended.",
+        "ru": "Хельга снова разожжёт горн, если Колосса остановят, а не убьют. Разбейте шесть големов, остановите Колосса и расскажите ей, чем всё кончилось."
+      },
+      "type": "side",
+      "level_req": 18,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "kill",
+          "target": "golem",
+          "amount": 6,
+          "description": {
+            "en": "Break forge golems",
+            "ru": "Разбейте кузнечных големов"
+          }
+        },
+        {
+          "id": "o1",
+          "type": "boss",
+          "target": "iron_colossus",
+          "amount": 1,
+          "description": {
+            "en": "Defeat the Iron Colossus",
+            "ru": "Победите Железного Колосса"
+          }
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "target": "smith_helga",
+          "amount": 1,
+          "description": {
+            "en": "Return to Helga",
+            "ru": "Вернитесь к Хельге"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2400,
+        "gold": 600
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "helga_forged"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    },
+    "q_saga_last_knight": {
+      "name": {
+        "en": "The Last Knight",
+        "ru": "Последний рыцарь"
+      },
+      "description": {
+        "en": "Sir Walter guards the stair to the Oracle. Speak to him twice: once to be measured, once to be known.",
+        "ru": "Сэр Вальтер стережёт лестницу к Оракулу. Поговорите с ним дважды: чтобы вас измерили и чтобы вас узнали."
+      },
+      "type": "side",
+      "level_req": 22,
+      "objectives": [
+        {
+          "id": "o0",
+          "type": "talk",
+          "target": "sir_walter",
+          "amount": 2,
+          "description": {
+            "en": "Speak with Sir Walter (twice)",
+            "ru": "Поговорите с сэром Вальтером (дважды)"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2000,
+        "gold": 400
+      },
+      "next": [],
+      "on_complete": {
+        "flags": [
+          "walter_met"
+        ],
+        "variables": {}
+      },
+      "auto_accept": false
+    }
+  }
+}

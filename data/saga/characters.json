@@ -1,0 +1,1142 @@
+{
+  "characters": {
+    "tobin": {
+      "name": {
+        "en": "Tobin Ashgrove",
+        "ru": "Тобин Эшгроув"
+      },
+      "role": {
+        "en": "Gold ranker, Seedwarden-born",
+        "ru": "Золотой ранкер, сын Хранителей"
+      },
+      "age": 25,
+      "origin": {
+        "en": "The Seedwardens' orchard",
+        "ru": "Сад Хранителей семян"
+      },
+      "faction": "seedwardens",
+      "appearance": {
+        "en": "Stocky, a red beard, a pruning axe on his belt, soil under his nails.",
+        "ru": "Коренастый, рыжая борода, садовый топор на поясе, земля под ногтями."
+      },
+      "personality": {
+        "en": "Cheerful, stubborn, talks to trees.",
+        "ru": "Весёлый, упрямый, разговаривает с деревьями."
+      },
+      "goal": {
+        "en": "Reach the top and bring the orchard a seed from it.",
+        "ru": "Дойти до вершины и принести саду семя оттуда."
+      },
+      "fear": {
+        "en": "Dying before the orchard blooms.",
+        "ru": "Умереть раньше, чем зацветёт сад."
+      },
+      "secret": {
+        "en": "He has dreamed his own death on floor 40 a dozen times and goes up anyway.",
+        "ru": "Он десяток раз видел во сне собственную смерть на 40-м этаже и всё равно идёт вверх."
+      },
+      "history": {
+        "en": "Tobin climbs for the orchard's sake and dies on floor 40 in every cycle you remember.",
+        "ru": "Тобин поднимается ради сада и в каждом цикле, который ты помнишь, гибнет на 40-м этаже."
+      },
+      "philosophy": {
+        "en": "What you plant, you owe.",
+        "ru": "Что посадил, то и должен."
+      },
+      "speech": {
+        "en": "Booming, laughs at the end of his sentences.",
+        "ru": "Басом, смеётся в конце фраз."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:38"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_tobin_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_tobin_1",
+      "dialogue_after": "sg_tobin_2"
+    },
+    "petra": {
+      "name": {
+        "en": "Petra Linn",
+        "ru": "Петра Линн"
+      },
+      "role": {
+        "en": "Gold ranker, Registry examiner",
+        "ru": "Золотой ранкер, экзаменатор Реестра"
+      },
+      "age": 40,
+      "origin": {
+        "en": "The Registry's examination hall",
+        "ru": "Экзаменационный зал Реестра"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Round spectacles, a Registry uniform buttoned to the throat, an inkpot on a chain.",
+        "ru": "Круглые очки, мундир Реестра, застёгнутый до горла, чернильница на цепочке."
+      },
+      "personality": {
+        "en": "Dry, fair, impossible to flatter.",
+        "ru": "Сухая, справедливая, лести не поддаётся."
+      },
+      "goal": {
+        "en": "Fail anyone who has not earned it, and pass anyone who has.",
+        "ru": "Не пропустить того, кто не заслужил, и пропустить того, кто заслужил."
+      },
+      "fear": {
+        "en": "A rank given by mistake.",
+        "ru": "Ранг, выданный по ошибке."
+      },
+      "secret": {
+        "en": "She has passed three people on the first try in her whole life. She wrote their names on the inside of her inkpot lid.",
+        "ru": "За всю жизнь она пропустила с первой попытки троих. Их имена написаны под крышкой её чернильницы."
+      },
+      "history": {
+        "en": "Petra grades the rank exams and has never passed anyone on the first try.",
+        "ru": "Петра принимает экзамены на ранг и ни разу никого не пропустила с первой попытки."
+      },
+      "philosophy": {
+        "en": "An exam is a mirror that charges a fee.",
+        "ru": "Экзамен — это зеркало, которое берёт плату."
+      },
+      "speech": {
+        "en": "Dry, precise, numbers before adjectives.",
+        "ru": "Сухо, точно, числа раньше прилагательных."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:20"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_petra_exam",
+          "if": "rank >= 2"
+        }
+      ],
+      "dialogue": "sg_petra_1",
+      "dialogue_after": "sg_petra_2"
+    },
+    "gideon": {
+      "name": {
+        "en": "Gideon Marr",
+        "ru": "Гидеон Марр"
+      },
+      "role": {
+        "en": "Diamond ranker, retired at floor 30",
+        "ru": "Алмазный ранкер, ушедший на покой на 30-м"
+      },
+      "age": 55,
+      "origin": {
+        "en": "The Brine Compact docks",
+        "ru": "Доки Соляного договора"
+      },
+      "faction": "brine_compact",
+      "appearance": {
+        "en": "One-armed, a pipe clenched in his teeth, a captain's coat with one sleeve pinned.",
+        "ru": "Однорукий, трубка в зубах, капитанский плащ с одним пришпиленным рукавом."
+      },
+      "personality": {
+        "en": "Calm, sardonic, afraid of nothing except one sound.",
+        "ru": "Спокойный, язвительный, не боится ничего, кроме одного звука."
+      },
+      "goal": {
+        "en": "Keep climbers from the Tide-Bell until they are ready.",
+        "ru": "Не пустить подъёмщиков к Колоколу Прилива, пока они не готовы."
+      },
+      "fear": {
+        "en": "The bell ringing at the wrong hour.",
+        "ru": "Колокол, звонящий не в тот час."
+      },
+      "secret": {
+        "en": "He knows when the bell rings falsely. He has never told anyone how.",
+        "ru": "Он знает, когда колокол звонит ложно. Никому не говорил, как."
+      },
+      "history": {
+        "en": "Gideon stopped climbing when he saw the Tide-Bell. He will not say what he saw.",
+        "ru": "Гидеон бросил подъём, когда увидел Колокол Прилива. Что он увидел, не говорит."
+      },
+      "philosophy": {
+        "en": "A bell is a promise. A false bell is a lie told by a promise.",
+        "ru": "Колокол — обещание. Ложный колокол — ложь, сказанная обещанием."
+      },
+      "speech": {
+        "en": "Slow, through the pipe, the pauses are the sentences.",
+        "ru": "Медленно, сквозь трубку, паузы и есть фразы."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:30"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_gideon_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_gideon_1",
+      "dialogue_after": "sg_gideon_2"
+    },
+    "wen": {
+      "name": {
+        "en": "Wen Sorrow",
+        "ru": "Вэн Скорбный"
+      },
+      "role": {
+        "en": "Sapphire ranker, Warden's son",
+        "ru": "Сапфировый ранкер, сын Стража"
+      },
+      "age": 30,
+      "origin": {
+        "en": "The Wardens of the Loom",
+        "ru": "Стражи Станка"
+      },
+      "faction": "wardens_of_loom",
+      "appearance": {
+        "en": "White hair, a thin straight sword, a face the colour of paper.",
+        "ru": "Белые волосы, тонкий прямой меч, лицо цвета бумаги."
+      },
+      "personality": {
+        "en": "Quiet, formal, apologises before he speaks.",
+        "ru": "Тихий, церемонный, извиняется, прежде чем заговорить."
+      },
+      "goal": {
+        "en": "Reach floor 90 and meet his mother.",
+        "ru": "Дойти до 90-го этажа и увидеть мать."
+      },
+      "fear": {
+        "en": "That she will not know him.",
+        "ru": "Что она его не узнает."
+      },
+      "secret": {
+        "en": "He has written to his mother every year. The letters come back unopened.",
+        "ru": "Он писал матери каждый год. Письма возвращаются нераспечатанными."
+      },
+      "history": {
+        "en": "Wen is the son of the Warden called Sorrow. He climbs to reach his mother.",
+        "ru": "Вэн — сын Стража по имени Скорбь. Он поднимается, чтобы дойти до матери."
+      },
+      "philosophy": {
+        "en": "Grief is a debt you pay in small coins, and you do not get to see the till.",
+        "ru": "Скорбь — долг, который платят мелкой монетой, и кассы не видно."
+      },
+      "speech": {
+        "en": "Soft, formal, each sentence ends with a small bow.",
+        "ru": "Мягко, церемонно, каждая фраза заканчивается лёгким поклоном."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:88"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_wen_90",
+          "if": "floor >= 85"
+        }
+      ],
+      "dialogue": "sg_wen_1",
+      "dialogue_after": "sg_wen_2"
+    },
+    "ilsabet": {
+      "name": {
+        "en": "Ilsabet Crane",
+        "ru": "Ильзабет Крейн"
+      },
+      "role": {
+        "en": "Silver ranker, Choir defector",
+        "ru": "Серебряный ранкер, беглянка из хора"
+      },
+      "age": 28,
+      "origin": {
+        "en": "The Hour Choir",
+        "ru": "Хор Часов"
+      },
+      "faction": "hour_choir",
+      "appearance": {
+        "en": "Dark-skinned, the lips scarred in a thin line where a note once cut them.",
+        "ru": "Тёмная кожа, на губах тонкая линия шрамов от ноты."
+      },
+      "personality": {
+        "en": "Sharp, restless, laughs in the wrong places.",
+        "ru": "Резкая, беспокойная, смеётся не к месту."
+      },
+      "goal": {
+        "en": "Sing one note that is her own.",
+        "ru": "Спеть одну ноту, которая принадлежит ей."
+      },
+      "fear": {
+        "en": "The held note coming back.",
+        "ru": "Что вернётся тянущаяся нота."
+      },
+      "secret": {
+        "en": "She hums the held note in her sleep and wakes with blood on her lips.",
+        "ru": "Во сне она напевает тянущуюся ноту и просыпается с кровью на губах."
+      },
+      "history": {
+        "en": "Ilsabet sang in the held note for a year and escaped. She still hums it in her sleep.",
+        "ru": "Ильзабет год пела тянущуюся ноту и сбежала. Во сне до сих пор её напевает."
+      },
+      "philosophy": {
+        "en": "If you laugh at it first, it cannot laugh at you.",
+        "ru": "Если засмеёшься первой, оно не засмеётся над тобой."
+      },
+      "speech": {
+        "en": "Quick, ironic, ends on a laugh.",
+        "ru": "Быстро, иронично, кончает смехом."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:36"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_ilsabet_kain",
+          "if": "floor >= 35"
+        }
+      ],
+      "dialogue": "sg_ilsabet_1",
+      "dialogue_after": "sg_ilsabet_2"
+    },
+    "oswin": {
+      "name": {
+        "en": "Oswin Hale",
+        "ru": "Освин Хейл"
+      },
+      "role": {
+        "en": "Bronze ranker, porter's son",
+        "ru": "Бронзовый ранкер, сын носильщика"
+      },
+      "age": 19,
+      "origin": {
+        "en": "The porters' quarter",
+        "ru": "Квартал носильщиков"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Skinny, freckled, a porter's belt with a sword sword-knotted onto it, scraped knuckles.",
+        "ru": "Тощий, веснушчатый, носильщицкий пояс с привязанным к нему мечом, сбитые костяшки."
+      },
+      "personality": {
+        "en": "Eager, loud, sure he is immortal.",
+        "ru": "Горячий, громкий, уверен, что бессмертен."
+      },
+      "goal": {
+        "en": "Become S-rank before twenty.",
+        "ru": "Стать S-рангом до двадцати."
+      },
+      "fear": {
+        "en": "Being carried like his father.",
+        "ru": "Что его будут носить, как отца."
+      },
+      "secret": {
+        "en": "His father carried climbers' bodies down for a living. Oswin has never told anyone.",
+        "ru": "Его отец носил тела подъёмщиков вниз за плату. Освин никому об этом не говорил."
+      },
+      "history": {
+        "en": "Oswin is nineteen and sure he will be S-rank. In your last life he died on floor 12.",
+        "ru": "Освину девятнадцать, и он уверен, что станет S-рангом. В прошлой жизни он погиб на 12-м."
+      },
+      "philosophy": {
+        "en": "Floors are numbers. I'm a bigger number.",
+        "ru": "Этажи — числа. Я — число побольше."
+      },
+      "speech": {
+        "en": "Fast, shouting, finishes your sentence.",
+        "ru": "Быстро, громко, договаривает за тебя."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:12"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_oswin_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_oswin_1",
+      "dialogue_after": "sg_oswin_2"
+    },
+    "juno": {
+      "name": {
+        "en": "Juno Var",
+        "ru": "Юно Вар"
+      },
+      "role": {
+        "en": "Silver ranker, Kite Clan flyer",
+        "ru": "Серебряный ранкер, лётчица Воздушных кланов"
+      },
+      "age": 26,
+      "origin": {
+        "en": "The Kite Clans",
+        "ru": "Воздушные кланы"
+      },
+      "faction": "kite_clans",
+      "appearance": {
+        "en": "Wiry, a wind-bitten face, a patched flight coat, goggles pushed up into black hair.",
+        "ru": "Жилистая, обветренное лицо, залатанный лётный плащ, очки подняты на чёрные волосы."
+      },
+      "personality": {
+        "en": "Reckless, funny, listens to the wind more than to people.",
+        "ru": "Безрассудная, смешная, ветер слушает больше, чем людей."
+      },
+      "goal": {
+        "en": "Find the name of the wind that carries her.",
+        "ru": "Найти имя ветра, который её несёт."
+      },
+      "fear": {
+        "en": "Falling silent mid-air.",
+        "ru": "Замолчать в воздухе."
+      },
+      "secret": {
+        "en": "The clans cut her rope themselves. She jumped before they could.",
+        "ru": "Верёвку ей перерезали сами кланы. Она прыгнула раньше, чем они успели."
+      },
+      "history": {
+        "en": "Juno flies between the isles without a rope. The clans think she is mad.",
+        "ru": "Юно летает между островами без верёвки. Кланы считают её сумасшедшей."
+      },
+      "philosophy": {
+        "en": "A name is what the wind answers to.",
+        "ru": "Имя — это то, на что отзывается ветер."
+      },
+      "speech": {
+        "en": "Quick, laughing, half the words get lost to the wind.",
+        "ru": "Быстро, со смехом, половина слов теряется ветром."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:58"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_juno_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_juno_1",
+      "dialogue_after": "sg_juno_2"
+    },
+    "twins_kest": {
+      "name": {
+        "en": "The Twins of Kest",
+        "ru": "Близнецы из Кеста"
+      },
+      "role": {
+        "en": "Ruby rankers, contract killers",
+        "ru": "Рубиновые ранкеры, наёмные убийцы"
+      },
+      "age": 24,
+      "origin": {
+        "en": "Kest",
+        "ru": "Кест"
+      },
+      "faction": "hand_of_ashar",
+      "appearance": {
+        "en": "Two of them, identical, grey eyes, lean, one scar each on opposite cheeks.",
+        "ru": "Их двое, одинаковые, серые глаза, поджарые, у каждого по шраму на противоположной щеке."
+      },
+      "personality": {
+        "en": "Polite, complete each other's sentences, laugh at the same time.",
+        "ru": "Вежливые, договаривают друг за друга, смеются в одно время."
+      },
+      "goal": {
+        "en": "Fulfil the contract.",
+        "ru": "Исполнить контракт."
+      },
+      "fear": {
+        "en": "Being told apart.",
+        "ru": "Что их различат."
+      },
+      "secret": {
+        "en": "They sell the same contract twice and always keep the second payment.",
+        "ru": "Они продают один и тот же контракт дважды и вторую плату всегда оставляют себе."
+      },
+      "history": {
+        "en": "The Twins took Brannoch's ear. They take Hand contracts and Registry contracts in the same week.",
+        "ru": "Близнецы отняли у Бранноха ухо. Берут контракты Руки и Реестра в одну и ту же неделю."
+      },
+      "philosophy": {
+        "en": "A contract is a sentence we finish together.",
+        "ru": "Контракт — это фраза, которую мы договариваем вместе."
+      },
+      "speech": {
+        "en": "Duet. The second line is always the first one's end.",
+        "ru": "Дуэтом. Вторая реплика всегда договаривает первую."
+      },
+      "schedule": [
+        {
+          "until_floor": 999,
+          "where": "floor:47"
+        }
+      ],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_twins_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_twins_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_twins_1",
+      "dialogue_after": "sg_twins_2"
+    },
+    "gravedigger_tam": {
+      "name": {
+        "en": "Tam the Gravedigger",
+        "ru": "Тэм-гробовщик"
+      },
+      "role": {
+        "en": "Gravedigger at the gate",
+        "ru": "Гробовщик у ворот"
+      },
+      "age": 71,
+      "origin": {
+        "en": "The capital, the gate quarter",
+        "ru": "Столица, воротный квартал"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Tall, stooped, grey stubble, a leather apron, clay dust in the creases of his hands.",
+        "ru": "Высокий, сутулый, седая щетина, кожаный фартук, глиняная пыль в складках рук."
+      },
+      "personality": {
+        "en": "Slow, patient, never asks anything.",
+        "ru": "Медленный, терпеливый, ничего не спрашивает."
+      },
+      "goal": {
+        "en": "Dig every grave that is owed, and write it down.",
+        "ru": "Выкопать каждую положенную яму и записать её."
+      },
+      "fear": {
+        "en": "A grave nobody can fill.",
+        "ru": "Яму, которую некому засыпать."
+      },
+      "secret": {
+        "en": "Corvin paid him for years to stop counting aloud. He never stopped counting.",
+        "ru": "Корвин годами платил ему, чтобы он не считал вслух. Считать он не перестал."
+      },
+      "history": {
+        "en": "Forty years at the gate. Keeps a book of pits: one line for every Returned he buried.",
+        "ru": "Сорок лет у ворот. Ведёт книжку ям: по строчке на каждого Возвращённого, которого он зарыл."
+      },
+      "philosophy": {
+        "en": "The dead are owed a hole and a name. Nothing else.",
+        "ru": "Мёртвым положены яма и имя. Больше ничего."
+      },
+      "speech": {
+        "en": "Slow. Statements only. A question is a door he does not open.",
+        "ru": "Медленно. Только утверждения. Вопрос — дверь, которую он не открывает."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_tam_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_tam_3",
+          "if": "cycle == 3"
+        },
+        {
+          "id": "sg_tam_4",
+          "if": "cycle == 4"
+        },
+        {
+          "id": "sg_tam_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_tam_6",
+          "if": "cycle == 6"
+        },
+        {
+          "id": "sg_tam_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_tam_1",
+      "dialogue_after": "sg_tam_r"
+    },
+    "sister_adeline": {
+      "name": {
+        "en": "Sister Adeline",
+        "ru": "Сестра Аделин"
+      },
+      "role": {
+        "en": "Healer of the Chapel of the Last Light",
+        "ru": "Целительница часовни Последнего света"
+      },
+      "age": 40,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "A woman of forty, short dark hair, a grey habit, burned fingertips.",
+        "ru": "Женщина лет сорока, короткие тёмные волосы, серая ряса, обожжённые пальцы."
+      },
+      "personality": {
+        "en": "Warm and exact. Writes everything down.",
+        "ru": "Тёплая и точная. Записывает всё."
+      },
+      "goal": {
+        "en": "Keep every Returned alive long enough to be heard.",
+        "ru": "Поставить на ноги каждого Возвращённого и дослушать его до конца."
+      },
+      "fear": {
+        "en": "A fever she cannot name.",
+        "ru": "Лихорадка, у которой нет имени."
+      },
+      "secret": {
+        "en": "In every cycle you rave the same words in your sleep: water to the throat.",
+        "ru": "В каждом цикле ты в бреду говоришь одни и те же слова: вода по горло."
+      },
+      "history": {
+        "en": "Heals the Returned at the chapel and keeps a notebook of what they say in fever.",
+        "ru": "Лечит Возвращённых в часовне и ведёт тетрадь того, что они говорят в бреду."
+      },
+      "philosophy": {
+        "en": "A wound is a sentence. Read it before you close it.",
+        "ru": "Рана — это фраза. Прочти её, прежде чем зашивать."
+      },
+      "speech": {
+        "en": "Warm, level, counts doses aloud.",
+        "ru": "Тепло, ровно, дозы считает вслух."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_ade_2",
+          "if": "cycle == 2 & floor >= 15"
+        },
+        {
+          "id": "sg_ade_3",
+          "if": "cycle == 3"
+        },
+        {
+          "id": "sg_ade_4",
+          "if": "cycle == 4"
+        },
+        {
+          "id": "sg_ade_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_ade_6",
+          "if": "cycle == 6"
+        },
+        {
+          "id": "sg_ade_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_ade_1",
+      "dialogue_after": "sg_ade_r"
+    },
+    "captain_roin": {
+      "name": {
+        "en": "Captain Roin Hart",
+        "ru": "Капитан Ройн Харт"
+      },
+      "role": {
+        "en": "Captain of the Gate Watch",
+        "ru": "Капитан стражи ворот"
+      },
+      "age": 50,
+      "origin": {
+        "en": "The capital",
+        "ru": "Столица"
+      },
+      "faction": "registry",
+      "appearance": {
+        "en": "Fifty, a scar across the nose, a brigandine, a halberd that has seen use.",
+        "ru": "Лет пятидесяти, шрам через нос, бригантина, алебарда, которой часто пользовались."
+      },
+      "personality": {
+        "en": "Loud, short, honest to the point of rudeness.",
+        "ru": "Громкий, короткий, честный до грубости."
+      },
+      "goal": {
+        "en": "A gate nobody dies at unseen.",
+        "ru": "Ворота, у которых никто не умирает незамеченным."
+      },
+      "fear": {
+        "en": "Learning he served the wrong side.",
+        "ru": "Узнать, что он служил не тем."
+      },
+      "secret": {
+        "en": "In the fifth cycle he watches Corvin walk to the gate at night and does not stop him.",
+        "ru": "В пятом цикле он видит, как Корвин ночью идёт к воротам, и не останавливает его."
+      },
+      "history": {
+        "en": "Serves the Registry and knows nothing of the Hand. He keeps the gate ledger himself.",
+        "ru": "Служит Реестру и ничего не знает о Руке. Журнал ворот ведёт сам."
+      },
+      "philosophy": {
+        "en": "An order is an order until it is a crime. Then it is still an order, and you are the crime.",
+        "ru": "Приказ — приказ, пока он не станет преступлением. Тогда это всё ещё приказ, а преступление — ты."
+      },
+      "speech": {
+        "en": "Loud. Four words where others use ten.",
+        "ru": "Громко. Четыре слова там, где другим нужно десять."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_roin_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_roin_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_roin_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_roin_1",
+      "dialogue_after": "sg_roin_r"
+    },
+    "urchin_pip": {
+      "name": {
+        "en": "Pip",
+        "ru": "Пип"
+      },
+      "role": {
+        "en": "Errand boy of the square",
+        "ru": "Мальчишка-посыльный с площади"
+      },
+      "age": 12,
+      "origin": {
+        "en": "The capital, the square",
+        "ru": "Столица, площадь"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Red hair, bare feet, a cap three sizes too big.",
+        "ru": "Рыжий, босой, кепка на три размера больше."
+      },
+      "personality": {
+        "en": "Quick, cheerful, sells his attention to anyone.",
+        "ru": "Быстрый, весёлый, продаёт своё внимание любому."
+      },
+      "goal": {
+        "en": "A pair of boots.",
+        "ru": "Пара сапог."
+      },
+      "fear": {
+        "en": "Being nobody's.",
+        "ru": "Остаться ничьим."
+      },
+      "secret": {
+        "en": "The Hand pays him to carry notes signed K. V. He has never read one.",
+        "ru": "Рука платит ему за записки с подписью «К. В.». Он ни разу их не читал."
+      },
+      "history": {
+        "en": "Carries notes for coins and runs between the stalls of the square.",
+        "ru": "Носит записки за монеты и бегает между лотками площади."
+      },
+      "philosophy": {
+        "en": "Whoever pays first is right.",
+        "ru": "Прав тот, кто заплатил первым."
+      },
+      "speech": {
+        "en": "Fast, swallows words, always already leaving.",
+        "ru": "Быстро, глотает слова, всегда уже уходит."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_pip_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_pip_4",
+          "if": "cycle == 4"
+        },
+        {
+          "id": "sg_pip_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_pip_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_pip_1",
+      "dialogue_after": "sg_pip_r"
+    },
+    "ranger_orsa": {
+      "name": {
+        "en": "Orsa the Quiet",
+        "ru": "Орса Тихая"
+      },
+      "role": {
+        "en": "Forest warden and tracker",
+        "ru": "Лесничая и следопыт"
+      },
+      "age": 35,
+      "origin": {
+        "en": "The Ashen Forest",
+        "ru": "Пепельный лес"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Thirty-five, an ash-coloured braid, a wolfskin cloak, a short bow.",
+        "ru": "Тридцать пять, пепельная коса, плащ из волчьей шкуры, короткий лук."
+      },
+      "personality": {
+        "en": "Quiet as a trap. Trusts tracks over words.",
+        "ru": "Тихая, как капкан. Верит следам, а не словам."
+      },
+      "goal": {
+        "en": "Keep the forest road open and the goblins out of it.",
+        "ru": "Сохранить лесную дорогу открытой, а гоблинов — вдали от неё."
+      },
+      "fear": {
+        "en": "A forest with no sound in it.",
+        "ru": "Лес, в котором нет ни звука."
+      },
+      "secret": {
+        "en": "She knows the Cult drove the goblins onto the road.",
+        "ru": "Она знает, что гоблинов на дорогу пригнал Культ."
+      },
+      "history": {
+        "en": "Reads the forest. She will teach whoever listens the way a footprint speaks.",
+        "ru": "Читает лес. Научит всякого, кто слушает, как говорит след."
+      },
+      "philosophy": {
+        "en": "Every track is a sentence. Do not step on the last word.",
+        "ru": "Каждый след — фраза. Не наступай на последнее слово."
+      },
+      "speech": {
+        "en": "A whisper, always. Even when she is angry.",
+        "ru": "Всегда шёпотом. Даже когда сердита."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_orsa_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_orsa_4",
+          "if": "cycle == 4"
+        },
+        {
+          "id": "sg_orsa_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_orsa_1",
+      "dialogue_after": "sg_orsa_r"
+    },
+    "diver_maeve": {
+      "name": {
+        "en": "Maeve the Salt",
+        "ru": "Мэйв Солёная"
+      },
+      "role": {
+        "en": "Diver of the Cult of the Deep",
+        "ru": "Ныряльщица Культа Глубин"
+      },
+      "age": 23,
+      "origin": {
+        "en": "The Sunken Ruins",
+        "ru": "Тонущие руины"
+      },
+      "faction": "cult_of_deep",
+      "appearance": {
+        "en": "Twenty-three, a shaved head, a wave tattooed up the neck, an eel-leather diving suit.",
+        "ru": "Двадцать три, бритая голова, татуировка волн на шее, гидрокостюм из угриной кожи."
+      },
+      "personality": {
+        "en": "Mocking, brave, doubts everything she was taught.",
+        "ru": "Насмешливая, смелая, сомневается во всём, чему её учили."
+      },
+      "goal": {
+        "en": "Pull Ivo out of the Cult before the water keeps him.",
+        "ru": "Вытащить Иво из Культа, пока его не оставила себе вода."
+      },
+      "fear": {
+        "en": "That the Cult is right.",
+        "ru": "Что Культ прав."
+      },
+      "secret": {
+        "en": "She has not spoken the Cult's prayer since the winter she turned eighteen.",
+        "ru": "Она не произносила молитву Культа с зимы, когда ей исполнилось восемнадцать."
+      },
+      "history": {
+        "en": "Ivo's friend. Dives for the Cult and doubts it in secret.",
+        "ru": "Подруга Иво. Ныряет для Культа и втайне в нём сомневается."
+      },
+      "philosophy": {
+        "en": "The water does not care who is right.",
+        "ru": "Воде всё равно, кто прав."
+      },
+      "speech": {
+        "en": "Mocking. Laughs first, means it second.",
+        "ru": "Насмешливо. Сначала смеётся, потом говорит всерьёз."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_maeve_3",
+          "if": "cycle == 3"
+        },
+        {
+          "id": "sg_maeve_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_maeve_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_maeve_1",
+      "dialogue_after": "sg_maeve_r"
+    },
+    "caravan_zara": {
+      "name": {
+        "en": "Zara the Caravaner",
+        "ru": "Зара-караванщица"
+      },
+      "role": {
+        "en": "Mistress of the last caravan",
+        "ru": "Хозяйка последнего каравана"
+      },
+      "age": 45,
+      "origin": {
+        "en": "The Scar Desert",
+        "ru": "Пустыня Шрама"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Forty-five, dark-skinned, an eyepatch, a mail scarf.",
+        "ru": "Сорок пять, смуглая, повязка на глазу, кольчужный платок."
+      },
+      "personality": {
+        "en": "Brisk, laughing, counts everything in coin.",
+        "ru": "Деловая, смешливая, всё считает в монетах."
+      },
+      "goal": {
+        "en": "Get one more caravan across the sand.",
+        "ru": "Провести через пески ещё один караван."
+      },
+      "fear": {
+        "en": "An empty road.",
+        "ru": "Пустая дорога."
+      },
+      "secret": {
+        "en": "The empty lodge on her route is the one where you died in your second cycle.",
+        "ru": "Пустая сторожка на её маршруте — та, где ты умер во втором цикле."
+      },
+      "history": {
+        "en": "The last caravan of the desert; the others have gone under the sand or into the Cult.",
+        "ru": "Последний караван пустыни; остальные ушли под песок или в Культ."
+      },
+      "philosophy": {
+        "en": "A load is a promise, and a promise is the only thing the sand cannot bury.",
+        "ru": "Груз — это обещание, а обещание — единственное, что песок не может засыпать."
+      },
+      "speech": {
+        "en": "Quick, funny, price first, feelings last.",
+        "ru": "Быстро, смешно, сначала цена, потом чувства."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_zara_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_zara_4",
+          "if": "cycle == 4"
+        },
+        {
+          "id": "sg_zara_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_zara_1",
+      "dialogue_after": "sg_zara_r"
+    },
+    "smith_helga": {
+      "name": {
+        "en": "Helga Anvil",
+        "ru": "Хельга Наковальня"
+      },
+      "role": {
+        "en": "The last smith of the Peaks",
+        "ru": "Последний кузнец Пиков"
+      },
+      "age": 60,
+      "origin": {
+        "en": "The Iron Peaks",
+        "ru": "Железные пики"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Sixty, massive, grey braids, a leather apron, old burns to the elbow, a hammer.",
+        "ru": "Шестьдесят, могучая, седые косы, кожаный фартук, старые ожоги до локтей, молот."
+      },
+      "personality": {
+        "en": "Low voice, long silences, hands that do the talking.",
+        "ru": "Низкий голос, долгие паузы, говорят её руки."
+      },
+      "goal": {
+        "en": "Stop the Colossus, not kill it.",
+        "ru": "Остановить Колосса, а не убить его."
+      },
+      "fear": {
+        "en": "A forge gone cold.",
+        "ru": "Остывший горн."
+      },
+      "secret": {
+        "en": "The Colossus was her husband's last work. His hand is in every plate.",
+        "ru": "Колосс — последняя работа её мужа. Его рука в каждой пластине."
+      },
+      "history": {
+        "en": "Her husband built the Iron Colossus. She stayed when the forges went dark.",
+        "ru": "Её муж строил Железного Колосса. Она осталась, когда горны погасли."
+      },
+      "philosophy": {
+        "en": "Steel remembers every blow. So should you.",
+        "ru": "Сталь помнит каждый удар. Ты тоже должен."
+      },
+      "speech": {
+        "en": "Low. Short. A hammer after every sentence.",
+        "ru": "Низко. Коротко. После каждой фразы удар молота."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_helga_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_helga_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_helga_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_helga_1",
+      "dialogue_after": "sg_helga_r"
+    },
+    "sir_walter": {
+      "name": {
+        "en": "Sir Walter the Ashen",
+        "ru": "Сэр Вальтер Пепельный"
+      },
+      "role": {
+        "en": "The last knight of the castle",
+        "ru": "Последний рыцарь замка"
+      },
+      "age": 70,
+      "origin": {
+        "en": "The Black Castle",
+        "ru": "Чёрный замок"
+      },
+      "faction": null,
+      "appearance": {
+        "en": "Seventy, rusted armour, a white beard, a sword without a scabbard.",
+        "ru": "Семьдесят, ржавый доспех, белая борода, меч без ножен."
+      },
+      "personality": {
+        "en": "Solemn and tired. Keeps his word like a wall.",
+        "ru": "Торжественный и усталый. Держит слово, как стену."
+      },
+      "goal": {
+        "en": "Keep the stair to the Oracle until someone worth opening it for comes.",
+        "ru": "Стеречь лестницу к Оракулу, пока не придёт тот, ради кого её стоит открыть."
+      },
+      "fear": {
+        "en": "Opening it for the wrong one.",
+        "ru": "Открыть её не тому."
+      },
+      "secret": {
+        "en": "Forty years ago he served in the Hand of Ashar and walked out of it. He knows the Oracle is Stan's prisoner.",
+        "ru": "Сорок лет назад он служил в Руке Ашара и ушёл из неё. Он знает, что Оракул — пленница Стана."
+      },
+      "history": {
+        "en": "The last of the castle's knights. He swore two oaths in his life and kept the second.",
+        "ru": "Последний из рыцарей замка. Он давал в жизни две клятвы и сдержал вторую."
+      },
+      "philosophy": {
+        "en": "An oath is the only door that opens from both sides.",
+        "ru": "Клятва — единственная дверь, которая открывается с обеих сторон."
+      },
+      "speech": {
+        "en": "Solemn, slow, every sentence a verdict he has already served.",
+        "ru": "Торжественно, медленно, каждая фраза — приговор, который он уже отбыл."
+      },
+      "schedule": [],
+      "relations": {},
+      "scenes": [
+        {
+          "id": "sg_walter_2",
+          "if": "cycle == 2"
+        },
+        {
+          "id": "sg_walter_3",
+          "if": "cycle == 3 | cycle == 4"
+        },
+        {
+          "id": "sg_walter_5",
+          "if": "cycle == 5"
+        },
+        {
+          "id": "sg_walter_6",
+          "if": "cycle == 6"
+        },
+        {
+          "id": "sg_walter_7",
+          "if": "cycle >= 7"
+        }
+      ],
+      "dialogue": "sg_walter_1",
+      "dialogue_after": "sg_walter_r"
+    }
+  }
+}
