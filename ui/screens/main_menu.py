@@ -67,6 +67,14 @@ class MainMenuScreen(BaseScreen):
         for x in range(0, 760, 4):  # dark band behind the menu column, fading into the art
             a = 225 if x < 470 else int(225 * (1 - (x - 470) / 290))
             pygame.draw.rect(self.shade, (8, 6, 12, a), (x, 0, 4, LOGICAL_HEIGHT))
+        # Top and bottom vignettes on their own layer, blended over the band (draw.rect would overwrite its alpha)
+        edges = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
+        for y in range(0, 100, 2):
+            pygame.draw.rect(edges, (4, 3, 8, int(80 * (1 - y / 100) ** 2)), (0, y, LOGICAL_WIDTH, 2))
+        for y in range(LOGICAL_HEIGHT - 60, LOGICAL_HEIGHT, 2):
+            a = int(60 * ((y - (LOGICAL_HEIGHT - 60)) / 60) ** 1.5)
+            pygame.draw.rect(edges, (4, 3, 8, a), (0, y, LOGICAL_WIDTH, 2))
+        self.shade.blit(edges, (0, 0))
         self.atmosphere.set_biome("castle", self.game.quality.get("particles", 0.5)
                                   if self.game.quality.get("ambient", True) else 0.0)
 
@@ -124,8 +132,17 @@ class MainMenuScreen(BaseScreen):
         else:
             self.ui.draw_text(surface, t("menu.title"), MENU_X, 80, size=64, color=COLOR_GOLD, shadow=True)
             logo_bottom = 160
-        self.ui.draw_text(surface, t("menu.tagline"), MENU_X, logo_bottom + 8, size=19, color=(210, 190, 150),
-                          shadow=True, width=PANEL_W)
+        tagline_bounds = self.ui.draw_text(
+            surface, t("menu.tagline"), MENU_X, logo_bottom + 8, size=19, color=(210, 190, 150),
+            shadow=True, width=PANEL_W)
+        # Thin horizontal rule under the tagline — creates a natural visual break before the menu
+        if not hasattr(self, "_hrule"):
+            hrule = pygame.Surface((PANEL_W, 1), pygame.SRCALPHA)
+            for x in range(PANEL_W):
+                a = int(55 * math.sin(math.pi * x / PANEL_W))
+                hrule.set_at((x, 0), (180, 140, 70, a))
+            self._hrule = hrule
+        surface.blit(self._hrule, (MENU_X, tagline_bounds.bottom + 14))
         self.menu.draw(surface, self.ui)
         if self.message_timer > 0:
             self.ui.draw_text(surface, self.message, MENU_X, self.menu.top_y - 34, size=18, color=(240, 110, 100),

@@ -7,6 +7,7 @@ class BaseScreen:
     """Common helpers for every screen. Overlays set ``transparent = True``."""
 
     transparent = False
+    _dim_cache: dict = {}   # class-level: shared by all screens, keyed by (w, h, alpha)
 
     def __init__(self, game):
         self.game = game
@@ -44,8 +45,15 @@ class BaseScreen:
             (event.type == pygame.MOUSEBUTTONDOWN and event.button == 3)
 
     def dim(self, surface, alpha=170):
-        shade = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
-        shade.fill((8, 6, 12, alpha))
+        w, h = surface.get_size()
+        key = (w, h, alpha)
+        shade = self._dim_cache.get(key)
+        if shade is None:
+            shade = pygame.Surface((w, h), pygame.SRCALPHA)
+            shade.fill((8, 6, 12, alpha))
+            if len(self._dim_cache) > 16:
+                self._dim_cache.clear()
+            self._dim_cache[key] = shade
         surface.blit(shade, (0, 0))
 
     def fill(self, surface):

@@ -62,6 +62,7 @@ class DialogueScreen(BaseScreen):
         self.time = 0.0
         self.portrait_t = 0.0  # entrance tween of the current speaker
         self.speaker = None
+        self._vignette_surf = None   # cached bottom-gradient overlay
 
     # ------------------------------------------------------------ flow
     def on_enter(self):
@@ -332,11 +333,13 @@ class DialogueScreen(BaseScreen):
             y += 42
 
     def _vignette(self, surface):
-        shade = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
-        for i in range(10):
-            a = 14 + i * 9
-            pygame.draw.rect(shade, (6, 4, 10, a), (0, LOGICAL_HEIGHT - 260 + i * 26, LOGICAL_WIDTH, 26))
-        surface.blit(shade, (0, 0))
+        if self._vignette_surf is None:
+            shade = pygame.Surface((LOGICAL_WIDTH, LOGICAL_HEIGHT), pygame.SRCALPHA)
+            for i in range(10):
+                a = 14 + i * 9
+                pygame.draw.rect(shade, (6, 4, 10, a), (0, LOGICAL_HEIGHT - 260 + i * 26, LOGICAL_WIDTH, 26))
+            self._vignette_surf = shade
+        surface.blit(self._vignette_surf, (0, 0))
 
     def _draw_portrait(self, surface):
         speaker = self.line_speaker()
@@ -354,6 +357,14 @@ class DialogueScreen(BaseScreen):
 
     def _draw_text_box(self, surface):
         self.ui.draw_panel(surface, *TEXT_BOX, alpha=226, color=(16, 12, 22))
+        # Subtle glow line above the text box — anchors the panel to the scene
+        if not hasattr(self, "_topline_surf"):
+            tl = pygame.Surface((TEXT_BOX.width, 1), pygame.SRCALPHA)
+            for i in range(TEXT_BOX.width):
+                a = int(60 * math.sin(math.pi * i / TEXT_BOX.width))
+                tl.set_at((i, 0), (*COLOR_GOLD[:3], a))
+            self._topline_surf = tl
+        surface.blit(self._topline_surf, (TEXT_BOX.x, TEXT_BOX.y - 1))
         if self.line_speaker() == NARRATOR:  # the narrator has no face and no name: only what you see and hear
             self._draw_line_text(surface)
             return

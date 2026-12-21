@@ -152,7 +152,8 @@ class UIManager:
         surface.blit(self._plate(w, h, tuple(color[:3]), 232 if alpha is None else alpha, border, cut), panel.topleft)
         return panel
 
-    def draw_button(self, surface, rect, text, hovered=False, size=24, enabled=True):
+    def draw_button(self, surface, rect, text, hovered=False, size=24, enabled=True, hover_t=1.0):
+        """Draw a chamfered button.  ``hover_t`` in [0,1] eases the hover glow in."""
         rect = pygame.Rect(rect)
         if not enabled:
             color, fg = (22, 20, 26), (92, 86, 96)
@@ -162,8 +163,9 @@ class UIManager:
             color, fg = COLOR_PANEL, COLOR_TEXT
         surface.blit(self._plate(rect.w, rect.h, color, 236, True, 7, glow=hovered and enabled), rect.topleft)
         if hovered and enabled and rect.w > 90:
+            r = max(1, round(4 * min(1.0, hover_t)))
             for cx in (rect.x + 15, rect.right - 16):
-                _lozenge(surface, cx, rect.centery, 4, COLOR_GOLD)
+                _lozenge(surface, cx, rect.centery, r, COLOR_GOLD)
         self.draw_text(surface, text, rect.centerx, rect.centery, size=size, color=fg, center=True, display=True)
         return rect
 
@@ -189,14 +191,22 @@ class UIManager:
         self.draw_text(surface, text, w // 2, y, size=size, color=COLOR_GOLD, center=True, shadow=True, display=True)
         half = min(self.text_width(text, size, display=True) // 2 + 22, w // 2 - 160)
         cy = y + 2
+        rule_r = self._shape_cache.get("_title_rule_r")
+        if rule_r is None:
+            rule_r = pygame.Surface((14 * 10, 1), pygame.SRCALPHA)
+            for i in range(14):
+                a = int(200 * (1 - i / 14))
+                rule_r.fill((*COLOR_GOLD_DARK, a), (i * 10, 0, 10, 1))
+            self._shape_cache["_title_rule_r"] = rule_r
+            self._shape_cache["_title_rule_l"] = pygame.transform.flip(rule_r, True, False)
+        rule_l = self._shape_cache["_title_rule_l"]
         for side in (-1, 1):
             x0 = w // 2 + side * half
             _lozenge(surface, x0, cy, 5, COLOR_GOLD)
-            for i in range(14):  # rule that fades away from the title
-                a = int(200 * (1 - i / 14))
-                seg = pygame.Surface((10, 1), pygame.SRCALPHA)
-                seg.fill((*COLOR_GOLD_DARK, a))
-                surface.blit(seg, (x0 + side * (10 + i * 10) - (10 if side < 0 else 0), cy))
+            if side == 1:
+                surface.blit(rule_r, (x0 + 10, cy))
+            else:
+                surface.blit(rule_l, (x0 - 10 - rule_l.get_width(), cy))
 
     def draw_hint(self, surface, text):
         w, h = surface.get_size()
@@ -227,10 +237,14 @@ class MenuList:
     ``on_select(action)`` is called when an item is activated.
     """
 
+    _HOVER_MS = 150  # hover ease-in time in milliseconds
+
     def __init__(self, game, items, center_x, top_y, width=340, height=52, gap=14, size=24):
         self.game = game
         self.items = []
         self.index = 0
+        self._prev_index = -1   # tracks when the selection changed
+        self._hover_enter_ms = 0  # pygame.time.get_ticks() when current index was entered
         self.width = width
         self.height = height
         self.gap = gap
@@ -244,6 +258,8 @@ class MenuList:
         self.index = min(self.index, max(0, len(self.items) - 1))
         if self.items and not self.items[self.index][2]:
             self._move(1)
+        self._prev_index = self.index
+        self._hover_enter_ms = pygame.time.get_ticks()
 
     def rect(self, i):
         return pygame.Rect(self.center_x - self.width // 2, self.top_y + i * (self.height + self.gap), self.width, self.height)
@@ -258,6 +274,9 @@ class MenuList:
             self.index = (self.index + delta) % len(self.items)
             if self.items[self.index][2]:
                 break
+        if self.index != self._prev_index:
+            self._hover_enter_ms = pygame.time.get_ticks()
+            self._prev_index = self.index
 
     def handle_event(self, event, on_select):
         """Returns True if the event was consumed."""
@@ -278,6 +297,9 @@ class MenuList:
         elif event.type == pygame.MOUSEMOTION:
             for i in range(len(self.items)):
                 if self.rect(i).collidepoint(event.pos) and self.items[i][2]:
+                    if i != self._prev_index:
+                        self._hover_enter_ms = pygame.time.get_ticks()
+                        self._prev_index = i
                     self.index = i
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, (_label, action, enabled) in enumerate(self.items):
@@ -289,8 +311,12 @@ class MenuList:
         return False
 
     def draw(self, surface, ui):
+        now = pygame.time.get_ticks()
+        hover_t = min(1.0, (now - self._hover_enter_ms) / self._HOVER_MS)
         for i, (label, _action, enabled) in enumerate(self.items):
-            ui.draw_button(surface, self.rect(i), label, hovered=(i == self.index), size=self.size, enabled=enabled)
+            ht = hover_t if i == self.index else 0.0
+            ui.draw_button(surface, self.rect(i), label, hovered=(i == self.index),
+                           size=self.size, enabled=enabled, hover_t=ht)
 
 
 class ListView:

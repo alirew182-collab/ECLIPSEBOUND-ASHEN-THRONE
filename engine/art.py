@@ -79,7 +79,7 @@ def portrait(char_id, emotion="neutral", height=None):
         surf = silhouette(char_id, height or 600)
     elif height and surf.get_height() != height:
         w = round(surf.get_width() * height / surf.get_height())
-        surf = pygame.transform.smoothscale(surf, (w, height))
+        surf = pygame.transform.smoothscale(surf, (w, height)).convert_alpha()
     _cache[key] = surf
     return surf
 

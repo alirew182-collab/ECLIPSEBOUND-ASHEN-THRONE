@@ -1,7 +1,8 @@
 import pygame
 
 from config import (
-    COLOR_TEXT_DIM, LOGICAL_WIDTH, STATE_CHARACTER_SCREEN, STATE_INVENTORY, STATE_QUEST_LOG, STATE_SAVE_LOAD,
+    COLOR_TEXT_DIM, LOGICAL_WIDTH,
+    STATE_CHARACTER_SCREEN, STATE_INVENTORY, STATE_QUEST_LOG, STATE_SAVE_LOAD,
     STATE_ARTS, STATE_CODEX, STATE_SECRET_JOURNAL, STATE_SETTINGS, STATE_SKILL_TREE, STATE_WORLD_MAP,
 )
 from localization.localization_manager import t
@@ -18,6 +19,7 @@ class PauseScreen(BaseScreen):
         super().__init__(game)
         self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 110, width=360, height=40, gap=8, size=20)
         self.confirm_quit = False
+        self._overlay = None   # cached gradient overlay surface
 
     def on_enter(self):
         self.confirm_quit = False
@@ -83,8 +85,23 @@ class PauseScreen(BaseScreen):
             return
         self.menu.handle_event(event, self._select)
 
+    def _build_overlay(self, w, h):
+        """Dark overlay that is a little lighter at the centre and darker at the edges (smooth, no hard rim)."""
+        surf = pygame.Surface((w, h), pygame.SRCALPHA)
+        surf.fill((8, 6, 12, 205))
+        cx, cy = w // 2, h // 2
+        rmax = int((cx * cx + cy * cy) ** 0.5)
+        for r in range(rmax, 0, -3):  # concentric rings overwrite inward: alpha falls smoothly from 205 to 150
+            k = r / rmax
+            pygame.draw.ellipse(surf, (8, 6, 12, int(150 + 55 * k * k)),
+                                (cx - int(r * 1.25), cy - r, int(r * 2.5), r * 2))
+        return surf
+
     def draw(self, surface):
-        self.dim(surface, 175)
+        w, h = surface.get_size()
+        if self._overlay is None or self._overlay.get_size() != (w, h):
+            self._overlay = self._build_overlay(w, h)
+        surface.blit(self._overlay, (0, 0))
         self.ui.draw_title(surface, t("pause.title"), 50)
         if self.confirm_quit:
             self.ui.draw_text(surface, t("pause.quit_confirm"), LOGICAL_WIDTH // 2, 300, size=20,
