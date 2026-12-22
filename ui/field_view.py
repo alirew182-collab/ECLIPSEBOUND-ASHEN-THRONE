@@ -356,7 +356,7 @@ class FieldView:
 
 
 # ---------------------------------------------------------------- HUD
-def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_keys=True):
+def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_keys=True, covered=False):
     stats = player.stats
     # status panel
     panel = pygame.Surface((330, 112), pygame.SRCALPHA)
@@ -387,7 +387,7 @@ def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_key
         ui.draw_text(surface, quest_line, LOGICAL_WIDTH - 16, 42, size=15, color=COLOR_TEXT, align="right",
                      shadow=True)
     # combo
-    if field.combo >= 3:
+    if field.combo >= 3 and not covered:  # not under the pause menu
         ui.draw_text(surface, t("hud.combo", count=field.combo), LOGICAL_WIDTH // 2, 150, size=26,
                      color=(255, 200, 90), center=True, shadow=True)
     draw_hotbar(ui, surface, player, field, show_keys)

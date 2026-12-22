@@ -465,7 +465,8 @@ class GameScreen(BaseScreen):
             day, hour, minute = scheduler.clock()
             place = f"{place}  ·  {t('hud.clock', day=day, time=f'{hour:02d}:{minute:02d}')}"
         goal_text, goal_x = self._goal()
-        draw_hud(self.ui, surface, self.player, self.field, place, goal_text, show_keys=not touch)
+        draw_hud(self.ui, surface, self.player, self.field, place, goal_text, show_keys=not touch,
+                 covered=getattr(self, "covered", False))
         if goal_x is not None and not self.dead_timer > 0:
             self._draw_goal_arrow(surface, goal_x)
         if not touch:

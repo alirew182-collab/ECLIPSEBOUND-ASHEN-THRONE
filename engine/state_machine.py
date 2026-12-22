@@ -56,7 +56,9 @@ class StateMachine:
         start = len(self.stack) - 1
         while start > 0 and getattr(self.stack[start], "transparent", False):
             start -= 1
+        top = self.stack[-1]
         for state in self.stack[start:]:
+            state.covered = state is not top  # a screen under an overlay hides its transient pop-ups
             state.draw(surface)
 
     def handle_event(self, event):

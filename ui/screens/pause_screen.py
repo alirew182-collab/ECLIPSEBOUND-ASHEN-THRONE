@@ -20,6 +20,7 @@ class PauseScreen(BaseScreen):
         self.menu = MenuList(game, [], LOGICAL_WIDTH // 2, 110, width=360, height=40, gap=8, size=20)
         self.confirm_quit = False
         self._overlay = None   # cached gradient overlay surface
+        self._column = None    # cached soft column behind the menu
 
     def on_enter(self):
         self.confirm_quit = False
@@ -88,12 +89,12 @@ class PauseScreen(BaseScreen):
     def _build_overlay(self, w, h):
         """Dark overlay that is a little lighter at the centre and darker at the edges (smooth, no hard rim)."""
         surf = pygame.Surface((w, h), pygame.SRCALPHA)
-        surf.fill((8, 6, 12, 205))
+        surf.fill((8, 6, 12, 238))
         cx, cy = w // 2, h // 2
         rmax = int((cx * cx + cy * cy) ** 0.5)
-        for r in range(rmax, 0, -3):  # concentric rings overwrite inward: alpha falls smoothly from 205 to 150
+        for r in range(rmax, 0, -3):  # concentric rings overwrite inward: alpha falls smoothly from 238 to 200
             k = r / rmax
-            pygame.draw.ellipse(surf, (8, 6, 12, int(150 + 55 * k * k)),
+            pygame.draw.ellipse(surf, (8, 6, 12, int(200 + 38 * k * k)),
                                 (cx - int(r * 1.25), cy - r, int(r * 2.5), r * 2))
         return surf
 
@@ -102,6 +103,12 @@ class PauseScreen(BaseScreen):
         if self._overlay is None or self._overlay.get_size() != (w, h):
             self._overlay = self._build_overlay(w, h)
         surface.blit(self._overlay, (0, 0))
+        if self._column is None:  # a darker column behind the buttons, so nothing of the field reads through
+            self._column = pygame.Surface((420, 600), pygame.SRCALPHA)
+            for x in range(420):
+                edge = min(x, 419 - x)
+                self._column.fill((6, 4, 10, min(70, edge * 2)), (x, 0, 1, 600))
+        surface.blit(self._column, (LOGICAL_WIDTH // 2 - 210, 108))
         self.ui.draw_title(surface, t("pause.title"), 50)
         if self.confirm_quit:
             self.ui.draw_text(surface, t("pause.quit_confirm"), LOGICAL_WIDTH // 2, 300, size=20,

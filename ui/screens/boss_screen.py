@@ -548,7 +548,8 @@ class BossScreen(BaseScreen):
         title = self.boss.display_name if self.boss else t("arena.floor", floor=self.floor, total=TOWER_FLOORS)
         if self.mode == "tower":
             title = self.floor_title()
-        draw_hud(self.ui, surface, self.player, self.field, title, "", show_keys=not touch)
+        draw_hud(self.ui, surface, self.player, self.field, title, "", show_keys=not touch,
+                 covered=getattr(self, "covered", False))
         if self.boss is not None:
             w = 620
             x = LOGICAL_WIDTH // 2 - w // 2
