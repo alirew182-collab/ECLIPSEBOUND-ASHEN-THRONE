@@ -23,6 +23,7 @@ from xml.dom import minidom
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SLUG = "eclipsebound-novella"
+COVER_PORTRAIT = "lira_neutral.png"
 BOOK = os.path.join(ROOT, "books", SLUG)
 DIST = os.path.join(BOOK, "dist")
 
@@ -158,7 +159,7 @@ def cover_jpeg(lang):
     ImageDraw.Draw(sun).ellipse((cx - r, cy - r, cx + r, cy + r), fill=(6, 4, 10, 255))
     img.paste(sun, (0, 0), sun)
     try:
-        portrait = Image.open(os.path.join(ROOT, "assets", "art", "portrait", "lira_neutral.png")).convert("RGBA")
+        portrait = Image.open(os.path.join(ROOT, "assets", "art", "portrait", COVER_PORTRAIT)).convert("RGBA")
         portrait = portrait.resize((int(portrait.width * 1560 / portrait.height), 1560))
         # soft oval vignette: the source portrait is cropped at its edges (hair at the top, arrows at the sides)
         pw, ph = portrait.size
@@ -378,8 +379,9 @@ SAGA_META = {
 
 def use_saga():
     """Switch the builder to the full saga (books/eclipsebound-saga)."""
-    global SLUG, BOOK, DIST, META
+    global SLUG, BOOK, DIST, META, COVER_PORTRAIT
     SLUG = "eclipsebound-saga"
+    COVER_PORTRAIT = "kairen_neutral.png"
     BOOK = os.path.join(ROOT, "books", SLUG)
     DIST = os.path.join(BOOK, "dist")
     META = SAGA_META

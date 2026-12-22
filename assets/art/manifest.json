@@ -384,6 +384,20 @@
     "prompt": "img2img from neutral, strength 0.5: 1boy, solo, adult male, black hair, short hair, blue eyes, thin smile, blue robe, silver trim, scholar, holding book, closed book, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
     "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
   },
+  "portrait/kairen_neutral": {
+    "file": "assets/art/portrait/kairen_neutral.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1401",
+    "prompt": "1boy, solo, adult male, 27 years old, dark hair, messy hair, grey eyes, scar on cheek, stubble, ash grey long coat, leather armor, holding sword, dark red ribbon tied on sword hilt, ash particles, serious, looking at viewer, calm, closed mouth, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
+  "portrait/kairen_serious": {
+    "file": "assets/art/portrait/kairen_serious.png",
+    "model": "animagine-xl-4.0",
+    "seed": "1401",
+    "prompt": "img2img from neutral, strength 0.5: 1boy, solo, adult male, 27 years old, dark hair, messy hair, grey eyes, scar on cheek, stubble, ash grey long coat, leather armor, holding sword, dark red ribbon tied on sword hilt, ash particles, serious, looking at viewer, serious, closed mouth, furrowed brow, upper body, looking at viewer, simple background, white background, dark fantasy, masterpiece, high score, great score, absurdres",
+    "license": "Generated locally with Animagine XL 4.0 (CreativeML Open RAIL++-M); output owned by the project, used within the model's use restrictions"
+  },
   "portrait/lira_confident": {
     "file": "assets/art/portrait/lira_confident.png",
     "model": "animagine-xl-4.0",

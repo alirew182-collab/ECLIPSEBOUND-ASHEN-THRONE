@@ -31,7 +31,7 @@ def check(path):
         n = low.count(b)
         if n:
             problems.append(f"штамп «{b}» ×{n}")
-    paras = [p.strip() for p in text.split("\n\n") if len(p.strip()) > 60]
+    paras = [p.strip() for p in text.split("\n\n") if len(p.strip()) > 60 and not p.strip().startswith("*")]  # Memory lines may repeat on purpose
     dup = [p for p, c in collections.Counter(paras).items() if c > 1]
     if dup:
         problems.append(f"повтор абзаца ×{len(dup)}: «{dup[0][:50]}…»")
