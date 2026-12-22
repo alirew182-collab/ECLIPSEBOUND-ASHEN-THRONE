@@ -4,6 +4,19 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.14.0] - 2026-12-22
+
+### Added
+- **The saga in the game**: every one of the 65 book scenes is playable, told by a narrator in the second
+  person; seventeen new people with painted portraits and nine quests. A test checks no scene is empty.
+- **The book** "Затмение: Пепельный трон. Семь циклов Кайрена" (Russian): 115 chapters, about 339 000 words
+  (≈1 230 pages), EPUB and FB2 in `books/eclipsebound-saga/`. `tools/book/check_chapters.py` checks every
+  chapter; `tools/book/build_book.py --saga` builds the e-books with a cover painted locally.
+
+### Changed
+- Premium look: cached overlays and vignettes, smooth vignette on the pause screen, eased menu hover,
+  gold rule under the title. Dialogue frame ~7.1 → 5.1 ms, menu ~5.7 → 5.3 ms.
+
 ## [0.13.0] - 2026-12-16
 
 ### Fixed
