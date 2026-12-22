@@ -47,7 +47,7 @@ Hero: Кайрен -> Kairen (NOT Cairn). Second-person 'Memory' lines in *itali
 - Возвращённый / Возвращённые -> the Returned; Хранители семян -> the Seedwardens
 - Колосс -> the Colossus; Печать -> Seal; Сердце Горна -> the Heart of the Forge; Сердца -> the Hearts
 - Полый хор -> the Hollow Choir; Последний очаг -> the Last Hearth; Глубины -> the Depths
-- Ашрон -> Ashron; Ашара -> Ashara; Ольвар -> Olvar; Кест -> Kest; Дорн -> Dorn; Фенн -> Fenn
+- Ашрон -> Ashron; Ашар (gen. Ашара, «Рука Ашара») -> Ashar, the Hand of Ashar; Ольвар -> Olvar; Кест -> Kest; Дорн -> Dorn; Фенн -> Fenn
 - Йорин -> Yorin; Нира -> Nira; Тео -> Teo; Данмор -> Dunmore; Кадм -> Cadmus; Хейл -> Hale
 - Children (ch115): Ивель -> Ivel, Тамир -> Tamir, Аура -> Aura, Саид -> Said, Лис -> Lis, Мэйв -> Maeve, Оро -> Oro
 - Ranks/titles: keep meaning, plain English (e.g. «Золотой ранкер» -> Gold ranker).
