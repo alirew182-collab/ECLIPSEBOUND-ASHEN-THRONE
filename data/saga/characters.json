@@ -56,6 +56,10 @@
       "relations": {},
       "scenes": [
         {
+          "id": "sg_tobin_3",
+          "if": "cycle >= 7 & flag:choir_released"
+        },
+        {
           "id": "sg_tobin_7",
           "if": "cycle >= 7"
         }
@@ -434,6 +438,10 @@
       "relations": {},
       "scenes": [
         {
+          "id": "sg_juno_3",
+          "if": "cycle >= 7 & relic:kite_spool"
+        },
+        {
           "id": "sg_juno_7",
           "if": "cycle >= 7"
         }
@@ -637,32 +645,32 @@
       "relations": {},
       "scenes": [
         {
-          "id": "sg_ade_2",
+          "id": "sg_adeline_2",
           "if": "cycle == 2 & floor >= 15"
         },
         {
-          "id": "sg_ade_3",
+          "id": "sg_adeline_3",
           "if": "cycle == 3"
         },
         {
-          "id": "sg_ade_4",
+          "id": "sg_adeline_4",
           "if": "cycle == 4"
         },
         {
-          "id": "sg_ade_5",
+          "id": "sg_adeline_5",
           "if": "cycle == 5"
         },
         {
-          "id": "sg_ade_6",
+          "id": "sg_adeline_6",
           "if": "cycle == 6"
         },
         {
-          "id": "sg_ade_7",
+          "id": "sg_adeline_7",
           "if": "cycle >= 7"
         }
       ],
-      "dialogue": "sg_ade_1",
-      "dialogue_after": "sg_ade_r"
+      "dialogue": "sg_adeline_1",
+      "dialogue_after": "sg_adeline_r"
     },
     "captain_roin": {
       "name": {
@@ -717,6 +725,14 @@
         {
           "id": "sg_roin_2",
           "if": "cycle == 2"
+        },
+        {
+          "id": "sg_roin_3",
+          "if": "cycle == 3 & flag:lira_died_again"
+        },
+        {
+          "id": "sg_roin_4",
+          "if": "cycle == 5 & flag:index_read"
         },
         {
           "id": "sg_roin_5",
@@ -785,12 +801,20 @@
           "if": "cycle == 2"
         },
         {
+          "id": "sg_pip_3",
+          "if": "cycle == 3"
+        },
+        {
           "id": "sg_pip_4",
           "if": "cycle == 4"
         },
         {
           "id": "sg_pip_5",
           "if": "cycle == 5"
+        },
+        {
+          "id": "sg_pip_6",
+          "if": "cycle >= 7 & flag:pip_employed"
         },
         {
           "id": "sg_pip_7",
@@ -855,8 +879,16 @@
           "if": "cycle == 2"
         },
         {
+          "id": "sg_orsa_3",
+          "if": "cycle == 2 & floor >= 24"
+        },
+        {
           "id": "sg_orsa_4",
           "if": "cycle == 4"
+        },
+        {
+          "id": "sg_orsa_5",
+          "if": "cycle == 5 & floor >= 69"
         },
         {
           "id": "sg_orsa_7",
@@ -917,8 +949,16 @@
       "relations": {},
       "scenes": [
         {
+          "id": "sg_maeve_2",
+          "if": "cycle == 1 & quest_done:q_saga_drowned_friend"
+        },
+        {
           "id": "sg_maeve_3",
           "if": "cycle == 3"
+        },
+        {
+          "id": "sg_maeve_4",
+          "if": "cycle == 5 & floor >= 70"
         },
         {
           "id": "sg_maeve_5",
@@ -987,6 +1027,10 @@
           "if": "cycle == 2"
         },
         {
+          "id": "sg_zara_3",
+          "if": "cycle >= 7 & flag:maeve_left_cult"
+        },
+        {
           "id": "sg_zara_4",
           "if": "cycle == 4"
         },
@@ -1051,6 +1095,14 @@
         {
           "id": "sg_helga_2",
           "if": "cycle == 2"
+        },
+        {
+          "id": "sg_helga_3",
+          "if": "cycle == 6 & flag:crown_taken"
+        },
+        {
+          "id": "sg_helga_4",
+          "if": "cycle >= 7 & relic:seal_1"
         },
         {
           "id": "sg_helga_5",
@@ -1121,6 +1173,10 @@
         {
           "id": "sg_walter_3",
           "if": "cycle == 3 | cycle == 4"
+        },
+        {
+          "id": "sg_walter_4",
+          "if": "cycle == 6 & flag:crown_taken"
         },
         {
           "id": "sg_walter_5",

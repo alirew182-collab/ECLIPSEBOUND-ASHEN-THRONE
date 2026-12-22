@@ -21,8 +21,8 @@
         "en": "Healer of the Chapel of the Last Light",
         "ru": "Целительница часовни Последнего света"
       },
-      "dialogue": "sg_ade_1",
-      "dialogue_after": "sg_ade_r"
+      "dialogue": "sg_adeline_1",
+      "dialogue_after": "sg_adeline_r"
     },
     "captain_roin": {
       "name": {

@@ -91,7 +91,7 @@ def person(cid, region, pos, name, role, age, origin, faction, appearance, perso
     }
 
 
-SHORT = {"gravedigger_tam": "tam", "sister_adeline": "ade", "captain_roin": "roin", "urchin_pip": "pip",
+SHORT = {"gravedigger_tam": "tam", "sister_adeline": "adeline", "captain_roin": "roin", "urchin_pip": "pip",
          "ranger_orsa": "orsa", "diver_maeve": "maeve", "caravan_zara": "zara", "smith_helga": "helga",
          "sir_walter": "walter"}
 
@@ -132,8 +132,8 @@ person("sister_adeline", "ashen_capital", [1420, 880],
        L("A wound is a sentence. Read it before you close it.", "Рана — это фраза. Прочти её, прежде чем зашивать."),
        L("Warm, level, counts doses aloud.", "Тепло, ровно, дозы считает вслух."),
        "ysolde",
-       [("sg_ade_2", "cycle == 2 & floor >= 15"), ("sg_ade_3", "cycle == 3"), ("sg_ade_4", "cycle == 4"),
-        ("sg_ade_5", "cycle == 5"), ("sg_ade_6", "cycle == 6"), ("sg_ade_7", "cycle >= 7")])
+       [("sg_adeline_2", "cycle == 2 & floor >= 15"), ("sg_adeline_3", "cycle == 3"), ("sg_adeline_4", "cycle == 4"),
+        ("sg_adeline_5", "cycle == 5"), ("sg_adeline_6", "cycle == 6"), ("sg_adeline_7", "cycle >= 7")])
 
 person("captain_roin", "ashen_capital", [1760, 520],
        L("Captain Roin Hart", "Капитан Ройн Харт"), L("Captain of the Gate Watch", "Капитан стражи ворот"), 50,
@@ -151,7 +151,8 @@ person("captain_roin", "ashen_capital", [1760, 520],
          "Приказ — приказ, пока он не станет преступлением. Тогда это всё ещё приказ, а преступление — ты."),
        L("Loud. Four words where others use ten.", "Громко. Четыре слова там, где другим нужно десять."),
        "brannoch",
-       [("sg_roin_2", "cycle == 2"), ("sg_roin_5", "cycle == 5"), ("sg_roin_7", "cycle >= 7")])
+       [("sg_roin_2", "cycle == 2"), ("sg_roin_3", "cycle == 3 & flag:lira_died_again"),
+        ("sg_roin_4", "cycle == 5 & flag:index_read"), ("sg_roin_5", "cycle == 5"), ("sg_roin_7", "cycle >= 7")])
 
 person("urchin_pip", "ashen_capital", [1000, 1050],
        L("Pip", "Пип"), L("Errand boy of the square", "Мальчишка-посыльный с площади"), 12,
@@ -167,7 +168,8 @@ person("urchin_pip", "ashen_capital", [1000, 1050],
        L("Whoever pays first is right.", "Прав тот, кто заплатил первым."),
        L("Fast, swallows words, always already leaving.", "Быстро, глотает слова, всегда уже уходит."),
        "tamsin",
-       [("sg_pip_2", "cycle == 2"), ("sg_pip_4", "cycle == 4"), ("sg_pip_5", "cycle == 5"), ("sg_pip_7", "cycle >= 7")])
+       [("sg_pip_2", "cycle == 2"), ("sg_pip_3", "cycle == 3"), ("sg_pip_4", "cycle == 4"),
+        ("sg_pip_5", "cycle == 5"), ("sg_pip_6", "cycle >= 7 & flag:pip_employed"), ("sg_pip_7", "cycle >= 7")])
 
 person("ranger_orsa", "ashen_forest", [900, 760],
        L("Orsa the Quiet", "Орса Тихая"), L("Forest warden and tracker", "Лесничая и следопыт"), 35,
@@ -183,7 +185,8 @@ person("ranger_orsa", "ashen_forest", [900, 760],
        L("Every track is a sentence. Do not step on the last word.", "Каждый след — фраза. Не наступай на последнее слово."),
        L("A whisper, always. Even when she is angry.", "Всегда шёпотом. Даже когда сердита."),
        "mirela",
-       [("sg_orsa_2", "cycle == 2"), ("sg_orsa_4", "cycle == 4"), ("sg_orsa_7", "cycle >= 7")])
+       [("sg_orsa_2", "cycle == 2"), ("sg_orsa_3", "cycle == 2 & floor >= 24"),
+        ("sg_orsa_4", "cycle == 4"), ("sg_orsa_5", "cycle == 5 & floor >= 69"), ("sg_orsa_7", "cycle >= 7")])
 
 person("diver_maeve", "sunken_ruins", [900, 940],
        L("Maeve the Salt", "Мэйв Солёная"), L("Diver of the Cult of the Deep", "Ныряльщица Культа Глубин"), 23,
@@ -199,7 +202,9 @@ person("diver_maeve", "sunken_ruins", [900, 940],
        L("The water does not care who is right.", "Воде всё равно, кто прав."),
        L("Mocking. Laughs first, means it second.", "Насмешливо. Сначала смеётся, потом говорит всерьёз."),
        "dara",
-       [("sg_maeve_3", "cycle == 3"), ("sg_maeve_5", "cycle == 5"), ("sg_maeve_7", "cycle >= 7")])
+       [("sg_maeve_2", "cycle == 1 & quest_done:q_saga_drowned_friend"),
+        ("sg_maeve_3", "cycle == 3"), ("sg_maeve_4", "cycle == 5 & floor >= 70"),
+        ("sg_maeve_5", "cycle == 5"), ("sg_maeve_7", "cycle >= 7")])
 
 person("caravan_zara", "scar_desert", [1180, 820],
        L("Zara the Caravaner", "Зара-караванщица"), L("Mistress of the last caravan", "Хозяйка последнего каравана"), 45,
@@ -216,7 +221,8 @@ person("caravan_zara", "scar_desert", [1180, 820],
          "Груз — это обещание, а обещание — единственное, что песок не может засыпать."),
        L("Quick, funny, price first, feelings last.", "Быстро, смешно, сначала цена, потом чувства."),
        "nadira",
-       [("sg_zara_2", "cycle == 2"), ("sg_zara_4", "cycle == 4"), ("sg_zara_7", "cycle >= 7")])
+       [("sg_zara_2", "cycle == 2"), ("sg_zara_3", "cycle >= 7 & flag:maeve_left_cult"),
+        ("sg_zara_4", "cycle == 4"), ("sg_zara_7", "cycle >= 7")])
 
 person("smith_helga", "iron_peak_mountains", [880, 940],
        L("Helga Anvil", "Хельга Наковальня"), L("The last smith of the Peaks", "Последний кузнец Пиков"), 60,
@@ -233,7 +239,8 @@ person("smith_helga", "iron_peak_mountains", [880, 940],
        L("Steel remembers every blow. So should you.", "Сталь помнит каждый удар. Ты тоже должен."),
        L("Low. Short. A hammer after every sentence.", "Низко. Коротко. После каждой фразы удар молота."),
        "ysolde",
-       [("sg_helga_2", "cycle == 2"), ("sg_helga_5", "cycle == 5"), ("sg_helga_7", "cycle >= 7")])
+       [("sg_helga_2", "cycle == 2"), ("sg_helga_3", "cycle == 6 & flag:crown_taken"),
+        ("sg_helga_4", "cycle >= 7 & relic:seal_1"), ("sg_helga_5", "cycle == 5"), ("sg_helga_7", "cycle >= 7")])
 
 person("sir_walter", "black_castle", [1160, 940],
        L("Sir Walter the Ashen", "Сэр Вальтер Пепельный"), L("The last knight of the castle", "Последний рыцарь замка"), 70,
@@ -252,7 +259,8 @@ person("sir_walter", "black_castle", [1160, 940],
        L("Solemn, slow, every sentence a verdict he has already served.",
          "Торжественно, медленно, каждая фраза — приговор, который он уже отбыл."),
        "odran",
-       [("sg_walter_2", "cycle == 2"), ("sg_walter_3", "cycle == 3 | cycle == 4"), ("sg_walter_5", "cycle == 5"),
+       [("sg_walter_2", "cycle == 2"), ("sg_walter_3", "cycle == 3 | cycle == 4"),
+        ("sg_walter_4", "cycle == 6 & flag:crown_taken"), ("sg_walter_5", "cycle == 5"),
         ("sg_walter_6", "cycle == 6"), ("sg_walter_7", "cycle >= 7")])
 
 # --------------------------------------------------------------------------- the nine quests (bible, section 3)
@@ -497,7 +505,7 @@ tam_scene("sg_tam_7", [
 
 # =========================================================================== ADELINE
 npc = "sister_adeline"
-D("sg_ade_1", npc, [
+D("sg_adeline_1", npc, [
     nar("The chapel smells of wax and mint. Adeline unwinds a bandage from someone's arm and does not look up.",
         "В часовне пахнет воском и мятой. Аделин разматывает бинт на чьей-то руке и не поднимает головы."),
     s("I know the Returned by their hands. Cold palms, blue nails. After three days they warm. Yours are already warm. Sit, I will look at you.",
@@ -509,12 +517,12 @@ D("sg_ade_1", npc, [
       "Вот ты и снова здесь. Садись. Пальцы у тебя холоднее, чем в прошлый раз. Или мои теплее. Я перестала считать.",
       c="cycle >= 2"),
 ], [
-    ch("What did I say?", "Что я говорил?", nxt="sg_ade_1b"),
-    job("ade", "fever"),
+    ch("What did I say?", "Что я говорил?", nxt="sg_adeline_1b"),
+    job("adeline", "fever"),
     bye("I have to go.", "Мне пора."),
 ])
 
-D("sg_ade_1b", npc, [
+D("sg_adeline_1b", npc, [
     s("The same words. Night after night. \"Water to the throat.\" Three words, over and over.",
       "Одни и те же слова. Ночь за ночью. «Вода по горло». Три слова, снова и снова.", "serious"),
     s("I do not know what they mean. I write them down. That is what I can do.",
@@ -524,29 +532,29 @@ D("sg_ade_1b", npc, [
     bye(),
 ])
 
-D("sg_ade_job", npc, [
+D("sg_adeline_job", npc, [
     s("The fever beds need hides. Wolf, fresh, ten of them. The forest is the nearest place to get them.",
       "Для лихорадочных коек нужны шкуры. Волчьи, свежие, десять. Ближе, чем в лесу, их не найти."),
     s("Bring them and I will read you what I wrote. The first night is the one that matters.",
       "Принеси их, и я прочту тебе, что записала. Важна первая ночь."),
 ], [
-    ch("I'll bring them.", "Принесу.", "give_quest:q_saga_fever, flag:ade_offered"),
+    ch("I'll bring them.", "Принесу.", "give_quest:q_saga_fever, flag:adeline_offered"),
     ch("Later.", "Потом."),
 ])
 
-D("sg_ade_r", npc, [
-    s("The cots are never empty. But I make the time. Sit.", "Койки никогда не пустуют. Но время я найду. Садись.", c="!flag:ade_offered"),
+D("sg_adeline_r", npc, [
+    s("The cots are never empty. But I make the time. Sit.", "Койки никогда не пустуют. Но время я найду. Садись.", c="!flag:adeline_offered"),
     s("Ten wolf hides. The cots are cold without them.", "Десять волчьих шкур. Без них койки остывают.",
-      c="flag:ade_offered & !quest_done:q_saga_fever"),
+      c="flag:adeline_offered & !quest_done:q_saga_fever"),
     s("The notebook is closed again. But the three words are still in it.",
       "Тетрадь снова закрыта. Но три слова в ней остались.", c="quest_done:q_saga_fever"),
 ], [
-    job("ade", "fever"),
-    ch("I have the hides.", "Шкуры у меня.", nxt="sg_ade_report", c="flag:ade_offered & !quest_done:q_saga_fever"),
+    job("adeline", "fever"),
+    ch("I have the hides.", "Шкуры у меня.", nxt="sg_adeline_report", c="flag:adeline_offered & !quest_done:q_saga_fever"),
     bye(),
 ])
 
-D("sg_ade_report", npc, [
+D("sg_adeline_report", npc, [
     s("Whole, no tears. Good. I will lay them under the cots myself.", "Целые, без разрывов. Хорошо. Я сама подложу их под койки."),
     s("Here. The first night, word for word: \"Water to the throat. They ring and I cannot hear.\" Nothing else.",
       "Вот. Первая ночь, слово в слово: «Вода по горло. Звонят, а я не слышу». Больше ничего.", "serious"),
@@ -556,9 +564,9 @@ D("sg_ade_report", npc, [
 ])
 
 def ade_scene(did, lines, choices):
-    D(did, npc, lines, choices + [job("ade", "fever"), bye()])
+    D(did, npc, lines, choices + [job("adeline", "fever"), bye()])
 
-ade_scene("sg_ade_2", [
+ade_scene("sg_adeline_2", [
     nar("Adeline presses a wet cloth to your side. The cloth darkens. The chapel is full of the smell of vinegar.",
         "Аделин прижимает к твоему боку мокрую ткань. Ткань темнеет. Часовня полна запаха уксуса."),
     s("The Cutter. No mistaking it. He cuts the way one cuts rope: level, without malice. One finger more and I would have been sewing something other than a side.",
@@ -571,7 +579,7 @@ ade_scene("sg_ade_2", [
     ch("Keep stitching.", "Шей дальше."),
 ])
 
-ade_scene("sg_ade_3", [
+ade_scene("sg_adeline_3", [
     s("A girl with a bow came here to ask about you. Lira. She said she would go after you. I told her: not near the water.",
       "Сюда приходила девушка с луком. Спрашивала о тебе. Лира. Сказала, что пойдёт за тобой. Я сказала ей: не к воде."),
     s("She laughed. People who laugh like that listen to nobody.", "Она засмеялась. Те, кто так смеётся, никого не слушают.", "sad"),
@@ -581,7 +589,7 @@ ade_scene("sg_ade_3", [
     ch("She decides for herself.", "Она решает сама.", None),
 ])
 
-ade_scene("sg_ade_4", [
+ade_scene("sg_adeline_4", [
     nar("Adeline sets a notebook in a linen cover on the table. The corners are scorched.",
         "Аделин кладёт на стол тетрадь в холщовой обложке. Углы обгорели."),
     s("This is yours. I call it so. Every night of yours I have written down is in it.",
@@ -594,7 +602,7 @@ ade_scene("sg_ade_4", [
     ch("Keep it with you.", "Оставь у себя.", "rel:sister_adeline.trust+2"),
 ])
 
-ade_scene("sg_ade_5", [
+ade_scene("sg_adeline_5", [
     nar("Three men lie on the cots by the wall. Their arms are wrapped to the shoulder. The Cult's wave is tattooed on their necks.",
         "У стены на койках лежат трое. Руки у них замотаны до плеч. На шеях татуировка Культа: волна."),
     s("They are from the Deep. Burned. I treat everyone who has a pulse. That is not a reproach.",
@@ -607,7 +615,7 @@ ade_scene("sg_ade_5", [
     ch("Can you save them?", "Ты их спасёшь?", "rel:sister_adeline.trust+3, flag:adeline_saved_cultists"),
 ])
 
-ade_scene("sg_ade_6", [
+ade_scene("sg_adeline_6", [
     nar("Adeline stands in the chapel door and does not let you past the threshold. Her hands are hidden in her sleeves.",
         "Аделин стоит в дверях часовни и не пускает тебя за порог. Руки спрятаны в рукавах рясы."),
     s("Do not do what you have planned. I do not know what it is. It shows on you. At night your words have changed.",
@@ -619,7 +627,7 @@ ade_scene("sg_ade_6", [
     ch("I will think about it.", "Я подумаю.", "rel:sister_adeline.trust+3, flag:adeline_pleaded"),
 ])
 
-ade_scene("sg_ade_7", [
+ade_scene("sg_adeline_7", [
     nar("The chapel is lit with every candle it owns. Adeline is laying out bread and wax on a long table.",
         "Часовня освещена всеми свечами, какие в ней есть. Аделин раскладывает хлеб и воск на длинном столе."),
     s("You did not come for bandages. Good.", "Ты пришёл не за бинтами. Это хорошо."),
@@ -721,6 +729,32 @@ roin_scene("sg_roin_7", [
     ch("Thank you, Captain.", "Спасибо, капитан.", "faction:registry+5, flag:roin_arrested_scouts, rel:captain_roin.trust+6"),
 ])
 
+roin_scene("sg_roin_3", [
+    nar("Roin stands at the cemetery gate. His halberd is planted in the ground. He does not look at the grave.",
+        "Ройн стоит у кладбищенских ворот. Алебарда воткнута в землю. На могилу он не смотрит."),
+    s("I saw her go past the gate the morning before it happened. Quick step, a bow on the back. I did not stop her.",
+      "Я видел, как она прошла мимо ворот за утро до того, как это случилось. Быстрый шаг, лук за спиной. Не остановил.", "sad"),
+    s("The ledger has her name. I put a mark beside it I have not put before. I do not want to explain the mark.",
+      "В журнале есть её имя. Я поставил рядом отметку, которую не ставил раньше. Объяснять её не хочу.", "serious"),
+], [
+    ch("She knew the risk.", "Она знала риск.", "rel:captain_roin.trust+1"),
+    ch("You couldn't have known.", "Ты не мог знать.", "rel:captain_roin.trust+3, mem:captain_roin:lira_grave"),
+])
+
+roin_scene("sg_roin_4", [
+    nar("Roin spreads the night ledger on the gatehouse table. His finger follows a line without touching it.",
+        "Ройн раскладывает ночной журнал на столе у ворот. Палец ведёт по строке, не касаясь."),
+    s("Light coat. Came at the second hour. Gave the Registry countersign and walked through. I had no reason to stop him.",
+      "Светлое пальто. Пришёл в два. Назвал ответный пароль Реестра и прошёл. Оснований задерживать не было.", "serious"),
+    s("The countersign is for captains only. Nobody else should have it. I have been standing here since dawn counting who could have passed it on.",
+      "Ответный пароль знают только капитаны. Больше никому знать не положено. Я стою здесь с рассвета и считаю, кто мог его передать."),
+    s("Tonight I will watch the gate myself. If the light coat comes again, I will have something to put in the other ledger.",
+      "Ночью я стану у ворот сам. Если светлое пальто придёт снова, мне будет что внести во вторую книгу."),
+], [
+    ch("Who else knows the countersign?", "Кто ещё знает пароль?", "rel:captain_roin.trust+3, knowledge_add_4, mem:captain_roin:night_ledger"),
+    ch("Wait for him.", "Жди его.", "rel:captain_roin.trust+2"),
+])
+
 # =========================================================================== PIP
 npc = "urchin_pip"
 D("sg_pip_1", npc, [
@@ -805,6 +839,30 @@ pip_scene("sg_pip_7", [
     ch("Here's a coin.", "Держи монету.", "rel:urchin_pip.trust+3"),
 ])
 
+pip_scene("sg_pip_3", [
+    nar("Pip stands at the well with his cap in his hands. The stone beside the curb is new, without moss.",
+        "Пип стоит у колодца, кепка в руках. Камень у сруба новый, без мха."),
+    s("I carried a note to the girl with the bow. The same tall man gave it. It said: Ivo is on twenty-eight, go to him.",
+      "Я носил записку девушке с луком. Всё тот же высокий дал. Там было: Иво на двадцать восьмом, иди к нему.", "scared"),
+    s("She went. She did not come back. I did not read the note. I never read them. But I carried it.",
+      "Она пошла. Не вернулась. Я записки не читал. Никогда не читаю. Но я её нёс.", "sad"),
+    s("I am sorry. I didn't know. I swear I didn't know.", "Прости. Я не знал. Клянусь, не знал."),
+], [
+    ch("I believe you.", "Я тебе верю.", "rel:urchin_pip.trust+6, mem:urchin_pip:confessed_note"),
+    ch("You should have read it.", "Надо было прочитать.", "rel:urchin_pip.trust-2, mem:urchin_pip:confessed_note"),
+])
+
+pip_scene("sg_pip_6", [
+    nar("Pip stands at Elena's stall. He wears boots. They are too big, stuffed with cloth at the toes. He grins.",
+        "Пип стоит у лотка Елены. На нём сапоги. Слишком большие, с набитыми тряпкой носками. Он ухмыляется."),
+    s("No notes! Not one! The tall man stopped coming when I started sweeping here. Elena said: a man who earns does not carry.",
+      "Никаких записок! Ни одной! Высокий перестал приходить, когда я начал мести здесь. Елена сказала: кто зарабатывает, тот не носит.", "happy"),
+    s("I have a broom. And boots. And I know where everything is in the square. That is a whole life.",
+      "У меня есть метла. И сапоги. И я знаю, где что лежит на площади. Это целая жизнь."),
+], [
+    ch("Good, Pip.", "Молодец, Пип.", "flag:pip_employed, rel:urchin_pip.trust+8, mem:urchin_pip:found_work"),
+])
+
 # =========================================================================== ORSA
 npc = "ranger_orsa"
 D("sg_orsa_1", npc, [
@@ -880,6 +938,33 @@ orsa_scene("sg_orsa_7", [
     s("I will carry the first load myself. You carry the news.", "Первую ношу донесу сама. Ты несёшь новости."),
 ], [
     ch("I'll tell her.", "Передам ей.", "flag:orsa_path, rel:ranger_orsa.trust+5, mem:ranger_orsa:marked_path"),
+])
+
+orsa_scene("sg_orsa_3", [
+    nar("Orsa steps out of the trees with someone over her shoulder. The wolfskin cloak is dark with blood.",
+        "Орса выходит из деревьев с кем-то на плече. Волчий плащ потемнел от крови."),
+    s("She is breathing. The bolt went wide of the lung. I packed it with moss. That is all I could do out there.",
+      "Дышит. Болт прошёл мимо лёгкого. Я заткнула мхом. Это всё, что я могла сделать там.", "serious"),
+    nar("Orsa lowers Lira onto the ground. Her hands move quickly, checking, counting.",
+        "Орса опускает Лиру на землю. Руки движутся быстро, проверяют, считают."),
+    s("Take this. Leather cord, knotted once. If you find water where there should be none, tie a second knot and leave it where I can see.",
+      "Возьми вот это. Кожаный шнурок, один узел. Если найдёшь воду там, где её не должно быть, завяжи второй узел и оставь там, где я увижу.", "serious"),
+], [
+    ch("I'll take her to Adeline.", "Отнесу её к Аделин.", "rel:ranger_orsa.trust+5, mem:ranger_orsa:carried_lira"),
+    ch("Who did this?", "Кто это сделал?", "rel:ranger_orsa.trust+3, knowledge_add_3"),
+])
+
+orsa_scene("sg_orsa_5", [
+    nar("Smoke hangs over the mill quarter. Orsa blocks the cellar steps. The bow is raised.",
+        "Над мельничным кварталом висит дым. Орса стоит на ступенях подвала, лук поднят."),
+    s("There are children in that cellar. Cult families. Some of them were carried in.",
+      "В этом подвале дети. Семьи Культа. Некоторых внесли на руках.", "serious"),
+    s("You are burning families. I know what the Cult is. I know. But a child is not a chapter of a book you close.",
+      "Ты выжигаешь семьи. Я знаю, что такое Культ. Знаю. Но ребёнок — это не глава книги, которую ты закрываешь.", "angry"),
+    s("If you go in, go in with water. Not fire.", "Если пойдёшь туда, иди с водой. Не с огнём."),
+], [
+    ch("Stand aside.", "Отойди.", "rel:ranger_orsa.trust-6, moral_alignment_add_-3, mem:ranger_orsa:chose_fire"),
+    ch("Show me another way.", "Покажи другой путь.", "rel:ranger_orsa.trust+5, moral_alignment_add_3, mem:ranger_orsa:chose_water"),
 ])
 
 # =========================================================================== MAEVE
@@ -964,6 +1049,35 @@ maeve_scene("sg_maeve_7", [
     ch("Thank you, Maeve.", "Спасибо, Мэйв.", "flag:maeve_left_cult, rel:diver_maeve.trust+8, mem:diver_maeve:led_them_out"),
 ])
 
+maeve_scene("sg_maeve_2", [
+    nar("Maeve sits on the broken column. The black water below is still. The Drowned Warden's shape is gone from it.",
+        "Мэйв сидит на сломанной колонне. Чёрная вода внизу спокойна. Силуэта Утопленного Стража в ней больше нет."),
+    s("He kept the stair. For years. I never understood why. He was not in the Cult when he was alive.",
+      "Он держал лестницу. Годами. Я никогда не понимала зачем. При жизни он не был в Культе.", "serious"),
+    s("You put him down without taking his teeth. That is a thing I will remember.",
+      "Ты положил его, не взяв зубов. Это я запомню."),
+    s("Ivo needs to hear this. That the stair is open. I cannot go to him, they are watching me. Tell him: the stair is open.",
+      "Иво должен это услышать. Что лестница открыта. Я не могу идти к нему, за мной следят. Скажи ему: лестница открыта.", "sad"),
+], [
+    ch("I'll tell him.", "Скажу ему.", "rel:diver_maeve.trust+5, mem:diver_maeve:told_ivo_stair"),
+    ch("He won't come.", "Он не придёт.", "rel:diver_maeve.trust+2, knowledge_add_2"),
+])
+
+maeve_scene("sg_maeve_4", [
+    nar("Maeve stands between you and the settlement gate. Her hands are empty. Smoke rises from the mill behind her.",
+        "Мэйв стоит между тобой и воротами посёлка. Руки пустые. За её спиной из мельницы поднимается дым."),
+    s("There are forty people in there. Children. Old ones. They joined the Cult because the Cult fed them.",
+      "Там сорок человек. Дети. Старики. Они вступили в Культ, потому что Культ их кормил.", "serious"),
+    s("Not today. You do not burn this today.", "Не сегодня. Это ты сегодня не жжёшь.", "angry"),
+    nar("Maeve does not move. The fire at the mill takes the roof. A child's voice calls from inside the gate.",
+        "Мэйв не двигается. Огонь на мельнице захватывает крышу. Из-за ворот доносится детский голос."),
+    s("I am going in for them. You do what you have to.", "Я иду за ними. Ты делай, что должен.", "sad"),
+], [
+    ch("I'll cover you.", "Я прикрою тебя.", "rel:diver_maeve.trust+8, moral_alignment_add_3, mem:diver_maeve:covered_children"),
+    ch("Go. I'll hold the gate.", "Иди. Я держу ворота.", "rel:diver_maeve.trust+6, moral_alignment_add_2, mem:diver_maeve:held_gate"),
+    ch("I cannot stop the fire.", "Я не могу остановить огонь.", "rel:diver_maeve.trust-4, moral_alignment_add_-3, mem:diver_maeve:did_not_stop"),
+])
+
 # =========================================================================== ZARA
 npc = "caravan_zara"
 D("sg_zara_1", npc, [
@@ -1046,6 +1160,19 @@ zara_scene("sg_zara_7", [
     ch("Keep the key.", "Оставь ключ себе.", "flag:zara_lodge_returned, rel:caravan_zara.trust+8, mem:caravan_zara:lodge_alive"),
 ])
 
+zara_scene("sg_zara_3", [
+    nar("Zara counts coins on the saddlebag. She counts them again, then sets them in a row on the stone.",
+        "Зара пересчитывает монеты на седельной сумке. Пересчитывает снова, затем выкладывает в ряд на камень."),
+    s("That diver — Maeve — she went from the ruins to Holline. The Cult's hold on this road is broken. Nine people walked out.",
+      "Эта ныряльщица — Мэйв — ушла из руин к Холлин. Хватка Культа на этой дороге сломана. Девять человек вышли оттуда.", "happy"),
+    s("That lodge on the third mile was cursed, they said. Cursed is a word merchants use for Cult. No Cult, no curse.",
+      "Говорили, та сторожка на третьей миле проклята. Проклята — это слово, которым торговцы называют Культ. Нет Культа, нет проклятия."),
+    s("Here. What I owe you. And a little more. For the road.", "Держи. Что должна. И немного сверху. За дорогу."),
+], [
+    ch("I didn't do it for the gold.", "Я делал это не ради золота.", "rel:caravan_zara.trust+5, mem:caravan_zara:paid_gold"),
+    ch("Much obliged.", "Благодарю.", "rel:caravan_zara.trust+3"),
+])
+
 # =========================================================================== HELGA
 npc = "smith_helga"
 D("sg_helga_1", npc, [
@@ -1114,6 +1241,44 @@ helga_scene("sg_helga_5", [
 ], [
     ch("Let me help.", "Позволь помочь.", "rel:smith_helga.trust+3, mem:smith_helga:offered_help"),
     ch("What did he want?", "Чего он хотел?", "rel:smith_helga.trust+2, knowledge_add_2"),
+])
+
+helga_scene("sg_helga_3", [
+    nar("Helga sets the hammer down without a word. She looks at the crown, not at you. A long silence fills the forge.",
+        "Хельга кладёт молот без слов. Смотрит на корону, а не на тебя. Долгая тишина заполняет кузницу."),
+    s("You are not the one who came before.",
+      "Ты не тот, кто приходил.", "serious"),
+    s("The one who came before asked how to stop it. The one standing here is asking something else. I hear it.",
+      "Тот, кто приходил, спрашивал, как остановить. Тот, кто стоит здесь, спрашивает другое. Я слышу."),
+    nar("She goes to the far wall, lifts a key from a wooden peg, and hangs it on a nail above the door. The bow is shaped like a gear, the iron worn smooth.",
+        "Она идёт к дальней стене, снимает с колышка ключ и вешает его на гвоздь над дверью. Дужка в форме шестерёнки, железо отполировано."),
+    s("Olvár's key. The Colossus stops for it. Not for a blade.",
+      "Ключ Ольвара. Колосс останавливается на него. Не на клинок."),
+    s("That key is not for the crown. It is for the hand that knows what it is stopping.",
+      "Этот ключ не для короны. Он для руки, которая знает, что она останавливает.", "serious"),
+], [
+    ch("I'll come back without the crown.", "Вернусь без короны.", "rel:smith_helga.trust+3, mem:smith_helga:heard_key"),
+    ch("I'll take it now.", "Возьму сейчас.", "flag:helga_key_taken, rel:smith_helga.trust-2"),
+])
+
+helga_scene("sg_helga_4", [
+    nar("The forge is burning for the first time in years. The heat reaches you in the doorway. Helga stands at the anvil with her hammer already in her hand.",
+        "Горн горит впервые за многие годы. Жара достаёт тебя ещё в дверях. Хельга стоит у наковальни с молотом уже в руке."),
+    s("Seal of Count. Iron Line. Forge Spark. Put them on the iron.",
+      "Печать Счёта. Железная линия. Искра печи. Положи их на железо.", "serious"),
+    nar("She does not look at you. The fire changes when the relics touch the anvil — from orange to a cold blue that has no colour in it.",
+        "Она не смотрит на тебя. Огонь меняется, когда реликвии касаются наковальни, — из оранжевого в холодный синий, у которого нет цвета."),
+    s("I told you on the second cycle the balance was wrong. You did not come back with what I needed.",
+      "Я говорила тебе на втором цикле, что баланс неверный. Ты не вернулся с тем, что мне было нужно."),
+    s("Give me the sword. I will tune it to Number One. One note, no more. More than one note and the steel splits.",
+      "Давай меч. Я настрою его под Число Первое. Одна нота, не больше. Больше одной ноты, и сталь расколется."),
+    nar("She works in silence. The hammer falls seven times. Each strike is shorter and quieter than the last. When she stops, the blade is the same length and the weight has moved.",
+        "Она работает молча. Молот падает семь раз. Каждый удар короче и тише предыдущего. Когда она останавливается, клинок той же длины, а вес сместился."),
+    s("It will ring once at the right moment. If it rings at any other time, do not follow the sound.",
+      "Он зазвенит один раз в нужный момент. Если зазвенит в любое другое время, не иди на звук."),
+], [
+    ch("Thank you, Helga.", "Спасибо, Хельга.", "flag:helga_forged_7, rel:smith_helga.trust+5, mem:smith_helga:number_one"),
+    ch("Will it hold?", "Выдержит?", "rel:smith_helga.trust+2, knowledge_add_2"),
 ])
 
 helga_scene("sg_helga_7", [
@@ -1193,6 +1358,24 @@ walter_scene("sg_walter_3", [
     ch("The door can wait.", "Дверь подождёт.", "rel:sir_walter.trust+1"),
 ])
 
+walter_scene("sg_walter_4", [
+    nar("Sir Walter is on the top step, his sword drawn and held level. His eyes do not leave the crown.",
+        "Сэр Вальтер на верхней ступени, меч обнажён и держится горизонтально. Глаза не отрываются от короны."),
+    s("Not with that on your head. I will not stand aside for it.",
+      "Не с этим на голове. Я не отойду ради него.", "serious"),
+    s("I kept this stair forty years. I did not keep it for this.",
+      "Я стерёг эту лестницу сорок лет. Не ради этого.", "angry"),
+    nar("He comes down. He fights the way old stone holds — without noise, without hesitation. When you wound him, he falls against the wall and does not fall further.",
+        "Он спускается. Он сражается, как держит старый камень, — без звука, без колебаний. Когда ты его ранишь, он падает к стене и дальше не падает."),
+    s("She is Stan's prisoner. She sees every loop of the world and cannot change any of it. That is not sight. That is a cage.",
+      "Она пленница Стана. Она видит каждую петлю мира и не может ничего изменить. Это не дар. Это клетка.", "sad"),
+    s("You want to break her only door. I am telling you so you cannot say you were not told.",
+      "Ты хочешь разбить её единственную дверь. Я говорю тебе это, чтобы ты не сказал, что тебе не говорили."),
+], [
+    ch("I heard you.", "Я услышал.", "flag:walter_heard_oracle, knowledge_add_6, rel:sir_walter.trust+1"),
+    ch("Move.", "Уйди.", "flag:walter_pushed_past, moral_alignment_add_-2, rel:sir_walter.trust-3"),
+])
+
 walter_scene("sg_walter_5", [
     s("There is the smell of cult smoke on you, and the blood of men who could have been saved. I do not argue. I tell you.",
       "От тебя пахнет дымом Культа и кровью людей, которых можно было спасти. Я не спорю. Я говорю тебе.", "serious"),
@@ -1251,7 +1434,7 @@ ranker("tobin", 25, L("The Seedwardens' orchard", "Сад Хранителей �
          "Он десяток раз видел во сне собственную смерть на 40-м этаже и всё равно идёт вверх."),
        L("What you plant, you owe.", "Что посадил, то и должен."),
        L("Booming, laughs at the end of his sentences.", "Басом, смеётся в конце фраз."),
-       "hask", 38, [("sg_tobin_7", "cycle >= 7")])
+       "hask", 38, [("sg_tobin_3", "cycle >= 7 & flag:choir_released"), ("sg_tobin_7", "cycle >= 7")])
 
 ranker("petra", 40, L("The Registry's examination hall", "Экзаменационный зал Реестра"),
        L("Round spectacles, a Registry uniform buttoned to the throat, an inkpot on a chain.",
@@ -1325,7 +1508,7 @@ ranker("juno", 26, L("The Kite Clans", "Воздушные кланы"),
          "Верёвку ей перерезали сами кланы. Она прыгнула раньше, чем они успели."),
        L("A name is what the wind answers to.", "Имя — это то, на что отзывается ветер."),
        L("Quick, laughing, half the words get lost to the wind.", "Быстро, со смехом, половина слов теряется ветром."),
-       "dara", 58, [("sg_juno_7", "cycle >= 7")])
+       "dara", 58, [("sg_juno_3", "cycle >= 7 & relic:kite_spool"), ("sg_juno_7", "cycle >= 7")])
 
 ranker("twins_kest", 24, L("Kest", "Кест"),
        L("Two of them, identical, grey eyes, lean, one scar each on opposite cheeks.",
@@ -1363,6 +1546,22 @@ rk("sg_tobin_1", "tobin", [
 rk("sg_tobin_2", "tobin", [
     s("Still here. The tree still has no fruit. Give it time. Give me time.", "Всё ещё здесь. Дерево всё ещё без плодов. Дай ему время. Дай время мне."),
 ], [bye()])
+rk("sg_tobin_3", "tobin", [
+    nar("The choir hall is silent. Tobin stands near the far pillar with an apple in his hand, turning it over. The pruning axe is at his belt.",
+        "Зал хора замолк. Тобин стоит у дальней колонны с яблоком в руке, вертит его. Садовый топор на поясе."),
+    s("I have nothing to fear with you. I told myself that at thirty. I believe it now.",
+      "Мне нечего опасаться с тобой. Я говорил себе это с тридцатого. Теперь я верю.", "happy"),
+    s("At thirty-nine you said: the informant is exposed, let the note finish. I did not understand what it meant. I do now. The note finished.",
+      "На тридцать девятом ты сказал: осведомитель раскрыт, дай ноте закончиться. Я не понял, что это значило. Теперь понял. Нота закончилась."),
+    nar("He bites the apple. The sound carries in the empty hall.",
+        "Он откусывает яблоко. Звук разносится по пустому залу."),
+    s("I dreamed this floor a dozen times. It never sounded like an apple.",
+      "Мне снился этот этаж десятки раз. Он никогда не звучал как яблоко.", "happy"),
+], [
+    ch("Good to see you standing.", "Рад видеть тебя живым.", "rel:tobin.trust+5, flag:tobin_alive_40, mem:tobin:survived_choir"),
+    ch("Take the stairs slowly.", "Иди по ступеням осторожно.", "rel:tobin.trust+3"),
+])
+
 rk("sg_tobin_7", "tobin", [
     s("You look at me as if I should be dead. I know. I dreamed it, a dozen times. I came anyway.",
       "Ты смотришь на меня так, будто я должен быть мёртв. Знаю. Мне это снилось, десятки раз. Я пришёл всё равно."),
@@ -1489,6 +1688,22 @@ rk("sg_juno_1", "juno", [
 rk("sg_juno_2", "juno", [
     s("Wind from the north. Not yet. Soon.", "Ветер с севера. Ещё нет. Скоро."),
 ], [bye()])
+rk("sg_juno_3", "juno", [
+    nar("Juno drops from a rope before you can call out. She lands on the stone without sound and pulls her goggles up.",
+        "Юно соскальзывает с верёвки, прежде чем ты успеваешь позвать. Приземляется без звука и поднимает очки."),
+    s("The spool! You have it! Is the name inside the bow? I looked for it at seventeen, I could not read the marks.",
+      "Катушка! У тебя есть! Имя внутри дужки? Я искала его с семнадцати, не могла прочесть знаки.", "happy"),
+    s("The clans said the wind has no name. The wind knows otherwise. It has been carrying me and I do not know what to call it.",
+      "Кланы говорили, у ветра нет имени. Ветер знает иначе. Он несёт меня, а я не знаю, как его называть.", "serious"),
+    s("Do you know the name?",
+      "Ты знаешь имя?"),
+    nar("She holds out her hand, palm up. She is not asking for the spool. She is asking for the word.",
+        "Она протягивает ладонь вверх. Она просит не катушку. Она просит слово."),
+], [
+    ch("Tamar.", "Тамар.", "flag:wind_named, rel:juno.trust+8, mem:juno:told_the_name"),
+    ch("Read it yourself.", "Прочти сама.", "rel:juno.trust+5, mem:juno:told_to_read"),
+])
+
 rk("sg_juno_7", "juno", [
     s("Tamar! That's what he's called! Tamar, tamar, say it to the wind and it answers!",
       "Тамар! Вот как его зовут! Тамар, тамар, скажи ветру, и он отзовётся!", "happy"),
