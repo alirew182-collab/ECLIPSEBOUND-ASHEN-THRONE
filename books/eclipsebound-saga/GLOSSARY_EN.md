@@ -1,6 +1,7 @@
 # Glossary RU -> EN (use exactly these spellings)
 
 Hero: Кайрен -> Kairen (NOT Cairn). Second-person 'Memory' lines in *italics* stay italic.
+Каин -> Kain (NEVER "Cain").
 
 - Память -> Memory
 - Одран -> Odran

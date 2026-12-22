@@ -37,6 +37,16 @@ def check(lang, n):
     ratio = words(text) / max(1, words(ru))
     if ratio < MIN_RATIO:
         out.append(f"короче оригинала: {words(text)} слов против {words(ru)} (×{ratio:.2f}) — сокращено?")
+    paras = lambda t: len([q for q in t.split("\n\n") if q.strip()])  # noqa: E731
+    if paras(text) < paras(ru) * 0.95:
+        out.append(f"абзацев {paras(text)}, в оригинале {paras(ru)} — пропущены?")
+    if lang == "en":
+        ws = re.findall(r"[A-Za-z']+", text.lower())
+        share = sum(w in ("the", "a", "an") for w in ws) / max(1, len(ws))
+        if share < 0.075:  # healthy chapters run 8.5-12 %; broken "telegraph" English drops to 2-7 %
+            out.append(f"ломаный английский: артиклей {share:.1%} (норма от 8 %)")
+        if re.search(r"\bCain\b", text):
+            out.append("«Cain» вместо Kain")
     for src, dst in PART.get(lang, {}).items():
         if src in ru and dst not in text:
             out.append(f"нет строки «{dst}»")
