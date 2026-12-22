@@ -23,3 +23,12 @@
 - «Чтобы выглядело очень дорого, за это можно было отдать деньги»: премиальная полировка игры — меню, HUD, переходы, частицы, свет, шрифты, звук интерфейса; ускорить EXE и APK; сюжет игры по книге (не хватает 20 сцен sg_).
 - Graphify установлен (pip graphifyy 0.9.132, скилл /graphify для Claude). Использовать `/graphify .` в корне игры перед правками кода — экономит чтение файлов.
 - Ponytail: два разных репозитория с этим именем, ставится только командами /plugin, которые вводит пользователь.
+
+## State on 2026-12-22 (end of session)
+- Book RU: 115 chapters, ~339k words, all pass tools/book/check_chapters.py. Book EN: 115 chapters, ~400k
+  words, all pass tools/book/check_translation.py en (now also rejects broken English and "Cain").
+- Release v0.14.0 (pre-release) has: windows exe, android apk (emulator smoke ok), saga ru+en epub/fb2.
+- Game: 65 saga scenes playable; pause no longer shows the combo counter.
+- Lessons: Haiku translates well in short batches (2-8 chapters) but degrades late in long runs — always run
+  the checker myself. Sonnet 5-hour limit can run out; Haiku kept working.
+- Open: other languages of the book; more premium polish of HUD/combat; further EXE/APK speed-ups.
