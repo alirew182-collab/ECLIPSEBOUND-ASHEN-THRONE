@@ -374,6 +374,14 @@ SAGA_META = {
            "сто этажей Башни Испытаний, город, где все помнят его чуть дольше, чем должны, и человек в белом пальто, "
            "который всегда рядом. Полная сага по игре «Eclipsebound: Ashen Throne».",
            "toc": "Оглавление", "lang_name": "Русский"},
+    "en": {"title": "Eclipse: The Ashen Throne. Kairen's Seven Cycles", "short": "Eclipse: The Ashen Throne",
+           "sub": "Kairen's Seven Cycles", "author_first": "Eclipsebound", "author_last": "Team",
+           "genre": "sf_fantasy", "annotation": "Kairen the hunter wakes in a pit by the gates of the Ashen Capital "
+           "with a sword on his chest and someone else's scream in his ears. He has died many times, and each time "
+           "the world began again. Seven cycles, a hundred floors of the Tower of Trials, a city where everyone "
+           "remembers him a little longer than they should, and a man in a white coat who is always close by. The "
+           "complete saga of the game Eclipsebound: Ashen Throne.",
+           "toc": "Contents", "lang_name": "English"},
 }
 
 
