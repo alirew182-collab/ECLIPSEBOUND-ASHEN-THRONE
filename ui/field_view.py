@@ -17,6 +17,7 @@ from engine import avatar
 from engine.graphics import DamageNumber, particle_system, sprite_generator
 from engine.icons import skill_icon
 from localization.localization_manager import t
+from ui.hud_panels import get_hud_panel, draw_portrait_ring
 from world.field import PLAYER_RADIUS
 
 BIOMES = {
@@ -358,14 +359,16 @@ class FieldView:
 # ---------------------------------------------------------------- HUD
 def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_keys=True, covered=False):
     stats = player.stats
-    # status panel
-    panel = pygame.Surface((330, 112), pygame.SRCALPHA)
-    panel.fill((14, 12, 18, 200))
+    # status panel (cached gradient with gold border and corner diamonds)
+    panel_w, panel_h = 330, 112
+    panel = get_hud_panel(panel_w, panel_h, "default")
     surface.blit(panel, (12, 12))
-    pygame.draw.rect(surface, (60, 50, 70), (12, 12, 330, 112), 1, border_radius=6)
+
+    # Portrait circle background and ring
     pygame.draw.circle(surface, (34, 30, 44), (44, 44), 25)
     surface.blit(avatar.bust(avatar.hero_look(getattr(player, "appearance", None), player.class_name), 48), (20, 20))
-    pygame.draw.circle(surface, (120, 100, 70), (44, 44), 25, 2)
+    draw_portrait_ring(surface, 44, 44, radius=25)
+
     ui.draw_text(surface, player.name, 76, 18, size=18, color=COLOR_GOLD)
     ui.draw_text(surface, t("hud.level", level=stats.level), 334, 20, size=15, color=COLOR_TEXT_DIM, align="right")
     ui.draw_bar(surface, 76, 44, 256, 16, stats.hp / max(1, stats.max_hp()), COLOR_HEALTH,
@@ -388,8 +391,9 @@ def draw_hud(ui, surface, player, field, region_name="", quest_line="", show_key
                      shadow=True)
     # combo
     if field.combo >= 3 and not covered:  # not under the pause menu
-        ui.draw_text(surface, t("hud.combo", count=field.combo), LOGICAL_WIDTH // 2, 150, size=26,
-                     color=(255, 200, 90), center=True, shadow=True)
+        # top right under the quest line, clear of the notifications in the centre
+        ui.draw_text(surface, t("hud.combo", count=field.combo), LOGICAL_WIDTH - 16, 70, size=26,
+                     color=(255, 200, 90), align="right", shadow=True)
     draw_hotbar(ui, surface, player, field, show_keys)
 
 
@@ -400,11 +404,15 @@ def hotbar_rects():
 
 def draw_hotbar(ui, surface, player, field, show_keys=True):
     for i, rect in enumerate(hotbar_rects()):
-        pygame.draw.rect(surface, (20, 18, 26), rect, border_radius=8)
-        pygame.draw.rect(surface, COLOR_GOLD_DARK, rect, 2, border_radius=8)
         skill = player.hotbar_skill(i)
+        # Get cached frame panel (filled or empty)
+        panel_type = "frame" if skill is not None else "frame_empty"
+        frame = get_hud_panel(rect.width, rect.height, panel_type)
+        surface.blit(frame, rect.topleft)
+
         if skill is None:
             continue
+
         icon = skill_icon(skill, 46)
         surface.blit(icon, icon.get_rect(center=rect.center))
         cd = field.skill_cd.get(skill.skill_id, 0.0)
@@ -431,27 +439,32 @@ def draw_minimap(surface, field, npcs=(), gates=(), lair=None, rect=None):
     if solids is not None:  # side view: a long strip with the level profile
         rect = rect or pygame.Rect(LOGICAL_WIDTH - 296, LOGICAL_HEIGHT - 112, 280, 64)
     rect = rect or pygame.Rect(LOGICAL_WIDTH - 196, LOGICAL_HEIGHT - 150, 180, 120)
-    s = pygame.Surface(rect.size, pygame.SRCALPHA)
-    s.fill((10, 8, 14, 170))
+
+    # Get cached frame panel for the minimap
+    frame = get_hud_panel(rect.width, rect.height, "frame")
+    surface.blit(frame, rect.topleft)
+
+    # Draw minimap content on the main surface with offset, clipped to the frame
+    prev_clip = surface.get_clip()
+    surface.set_clip(rect.inflate(-4, -4))
     sx, sy = rect.width / field.width, rect.height / field.height
     for sol in solids or ():
-        r = pygame.Rect(int(sol.x * sx), int(sol.y * sy), max(1, int(sol.w * sx)),
+        r = pygame.Rect(int(sol.x * sx) + rect.x, int(sol.y * sy) + rect.y, max(1, int(sol.w * sx)),
                         2 if sol.oneway else rect.height)
-        pygame.draw.rect(s, (90, 84, 100) if sol.oneway else (46, 42, 54), r)
+        pygame.draw.rect(surface, (90, 84, 100) if sol.oneway else (46, 42, 54), r)
     for ob in field.obstacles:
-        pygame.draw.circle(s, (60, 56, 66), (int(ob.x * sx), int(ob.y * sy)), max(1, int(ob.r * sx)))
+        pygame.draw.circle(surface, (60, 56, 66), (int(ob.x * sx) + rect.x, int(ob.y * sy) + rect.y), max(1, int(ob.r * sx)))
     for g in gates:
-        pygame.draw.circle(s, (120, 160, 255), (int(g["x"] * sx), int(g["y"] * sy)), 4)
+        pygame.draw.circle(surface, (120, 160, 255), (int(g["x"] * sx) + rect.x, int(g["y"] * sy) + rect.y), 4)
     if lair and not lair.get("cleared"):
-        pygame.draw.circle(s, (230, 60, 60), (int(lair["x"] * sx), int(lair["y"] * sy)), 5)
+        pygame.draw.circle(surface, (230, 60, 60), (int(lair["x"] * sx) + rect.x, int(lair["y"] * sy) + rect.y), 5)
     for n in npcs:
-        pygame.draw.circle(s, (120, 200, 255), (int(n["x"] * sx), int(n["y"] * sy)), 3)
+        pygame.draw.circle(surface, (120, 200, 255), (int(n["x"] * sx) + rect.x, int(n["y"] * sy) + rect.y), 3)
     for fe in field.enemies:
         if fe.alive:
-            pygame.draw.circle(s, (230, 90, 80), (int(fe.x * sx), int(fe.y * sy)), 2)
-    pygame.draw.circle(s, (255, 230, 120), (int(field.px * sx), int(field.py * sy)), 4)
-    surface.blit(s, rect.topleft)
-    pygame.draw.rect(surface, (70, 60, 80), rect, 1)
+            pygame.draw.circle(surface, (230, 90, 80), (int(fe.x * sx) + rect.x, int(fe.y * sy) + rect.y), 2)
+    pygame.draw.circle(surface, (255, 230, 120), (int(field.px * sx) + rect.x, int(field.py * sy) + rect.y), 4)
+    surface.set_clip(prev_clip)
 
 
 # ---------------------------------------------------------------- input

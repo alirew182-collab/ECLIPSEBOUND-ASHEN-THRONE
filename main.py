@@ -320,18 +320,22 @@ class Game:
         self.toasts = [x for x in self.toasts if x[2] > 0]
 
     def _draw_toasts(self, surface):
+        from ui.hud_panels import get_hud_panel
         y = 96
         for text, color, left, _owner in self._visible_toasts():
             surf = self.ui_manager.render_text(text, 18, color)
             alpha = 255 if left > 0.5 else int(510 * left)
-            bg = pygame.Surface((surf.get_width() + 24, surf.get_height() + 10), pygame.SRCALPHA)
-            bg.fill((10, 8, 14, min(200, alpha)))
+            # Use cached notification panel (gradient with gold border)
+            panel_w = surf.get_width() + 24
+            panel_h = surf.get_height() + 10
+            bg = get_hud_panel(panel_w, panel_h, "notification")  # cached, shared: only its alpha changes
+            bg.set_alpha(min(200, alpha))
             surf = surf.copy()
             surf.set_alpha(alpha)
-            x = LOGICAL_WIDTH // 2 - bg.get_width() // 2
+            x = LOGICAL_WIDTH // 2 - panel_w // 2
             surface.blit(bg, (x, y))
             surface.blit(surf, (x + 12, y + 5))
-            y += bg.get_height() + 4
+            y += panel_h + 4
 
     # ------------------------------------------------------------ states
     def change_state(self, name):

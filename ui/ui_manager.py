@@ -173,14 +173,18 @@ class UIManager:
         """Slanted gauge: dark trough, coloured fill with a lighter top band, crisp black edge."""
         pct = max(0.0, min(1.0, pct))
         slant = min(6, h // 2)
+        # Dark background trough
         pygame.draw.polygon(surface, bg, _slanted(x, y, w, h, slant))
+        # Thin dark inset line for track definition
+        if h >= 10:
+            pygame.draw.polygon(surface, (12, 8, 12), _slanted(x, y + 1, w, 1, slant), 0)
         if pct > 0:
             fw = max(slant + 2, int(w * pct))
             pygame.draw.polygon(surface, color, _slanted(x, y, fw, h, slant))
+            # Lighter top highlight (1px)
             hi = tuple(min(255, c + 55) for c in color)
-            band = max(1, h // 3)
-            pygame.draw.polygon(surface, hi, [(x + slant, y + 1), (x + fw - 1, y + 1),
-                                              (x + fw - 1 - band * slant // h, y + band), (x + slant - band * slant // h, y + band)])
+            pygame.draw.line(surface, hi, (x + slant, y + 1), (x + fw - slant // 2 - 1, y + 1), 1)
+        # Outline
         pygame.draw.polygon(surface, (6, 4, 8), _slanted(x, y, w, h, slant), 1)
         if label:
             self.draw_text(surface, label, x + w // 2, y + h // 2, size=label_size, color=COLOR_TEXT, center=True, shadow=True)

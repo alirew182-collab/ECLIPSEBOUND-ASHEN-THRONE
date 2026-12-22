@@ -4,6 +4,20 @@ Version numbers follow [Semantic Versioning](https://semver.org/). The game is p
 Save files keep format 1.1.0 throughout 0.9, so saves from earlier builds still load. Fields added later
 (story paths, hero appearance) are optional and filled in when an older save is loaded.
 
+## [0.14.1] - 2026-12-22
+
+### Changed
+- Premium HUD: the hero panel, notifications, minimap and hotbar share one cached style (dark gradient,
+  gold hairline, corner diamonds, gold portrait ring); empty hotbar slots are darker than filled ones.
+  Panels are drawn once and cached, so the low-quality field frame is a little faster (2.72 → 2.62 ms).
+- The combo counter sits top right under the quest line and no longer overlaps notifications or shows
+  through the pause menu; the pause backdrop is darker.
+- The minimap is clipped to its frame.
+
+### Added
+- The saga in English: 115 chapters, about 400 000 words, EPUB and FB2 (`books/eclipsebound-saga/en/`),
+  checked by `tools/book/check_translation.py`.
+
 ## [0.14.0] - 2026-12-22
 
 ### Added
