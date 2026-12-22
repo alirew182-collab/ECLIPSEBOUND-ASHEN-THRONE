@@ -42,6 +42,10 @@ EXPRESSIONS = {
 
 # character id -> (seed, identity tags, emotions the dialogues use besides neutral)
 CHARACTERS = {
+    # the hero, for the saga cover (not shown in game: the player is the hero)
+    "kairen": (1401, "1boy, solo, adult male, 27 years old, dark hair, messy hair, grey eyes, scar on cheek, stubble, "
+               "ash grey long coat, leather armor, holding sword, dark red ribbon tied on sword hilt, ash particles, "
+               "serious, looking at viewer", ["serious"]),
     "elder_marcus": (1101, "1boy, solo, old man, long beard, white beard, white hair, wrinkled skin, kind eyes, "
                      "grey hooded robe, gold trim, holding staff, wooden staff",
                      ["happy", "sad", "serious", "surprised", "scared", "angry"]),

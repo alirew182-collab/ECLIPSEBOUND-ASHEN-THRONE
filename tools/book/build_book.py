@@ -1,5 +1,6 @@
 """Build the novella into e-book files: EPUB 3 and FB2, one pair per language.
 
+    python tools/book/build_book.py --saga     # the full saga in books/eclipsebound-saga/<lang>/ch*.md
     python tools/book/build_book.py            # all languages found in books/eclipsebound-novella/<lang>/
     python tools/book/build_book.py --check    # build, then re-open every file and validate the XML
 
@@ -21,7 +22,8 @@ import zipfile
 from xml.dom import minidom
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BOOK = os.path.join(ROOT, "books", "eclipsebound-novella")
+SLUG = "eclipsebound-novella"
+BOOK = os.path.join(ROOT, "books", SLUG)
 DIST = os.path.join(BOOK, "dist")
 
 META = {
@@ -239,9 +241,9 @@ def xhtml(lang, title, level, blocks):
 
 def build_epub(lang, chaps, cover):
     m = META[lang]
-    book_id = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'eclipsebound-novella-' + lang)}"
+    book_id = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, SLUG + '-' + lang)}"
     modified = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    path = os.path.join(DIST, f"eclipsebound-novella-{lang}.epub")
+    path = os.path.join(DIST, f"{SLUG}-{lang}.epub")
     files = [(f"ch{i:02d}.xhtml", t, lv, b) for i, (t, lv, b) in enumerate(chaps, 1)]
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
@@ -342,11 +344,11 @@ def build_fb2(lang, chaps, cover):
            f'<book-title>{html.escape(m["title"])}</book-title><annotation><p>{html.escape(m["annotation"])}</p></annotation>'
            f'<coverpage><image l:href="#cover.jpg"/></coverpage><lang>{lang}</lang></title-info>'
            f'<document-info><author><nickname>Eclipsebound</nickname></author><program-used>tools/book/build_book.py'
-           f'</program-used><date value="{date}">{date}</date><id>eclipsebound-novella-{lang}</id><version>1.0</version>'
+           f'</program-used><date value="{date}">{date}</date><id>{SLUG}-{lang}</id><version>1.0</version>'
            f'</document-info></description><body><title><p>{html.escape(m["short"])}</p><p>{html.escape(m["sub"])}</p>'
            f'</title>{"".join(sections)}</body>'
            f'<binary id="cover.jpg" content-type="image/jpeg">{base64.b64encode(cover).decode()}</binary></FictionBook>')
-    path = os.path.join(DIST, f"eclipsebound-novella-{lang}.fb2")
+    path = os.path.join(DIST, f"{SLUG}-{lang}.fb2")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(doc)
     return path
@@ -363,7 +365,29 @@ def check(epub, fb2):
     return len(names)
 
 
+SAGA_META = {
+    "ru": {"title": "Затмение: Пепельный трон. Семь циклов Кайрена", "short": "Затмение: Пепельный трон",
+           "sub": "Семь циклов Кайрена", "author_first": "Eclipsebound", "author_last": "Team",
+           "genre": "sf_fantasy", "annotation": "Охотник Кайрен просыпается в яме у ворот Пепельной столицы с мечом "
+           "на груди и чужим криком в ушах. Он умирал уже много раз, и каждый раз мир начинался заново. Семь циклов, "
+           "сто этажей Башни Испытаний, город, где все помнят его чуть дольше, чем должны, и человек в белом пальто, "
+           "который всегда рядом. Полная сага по игре «Eclipsebound: Ashen Throne».",
+           "toc": "Оглавление", "lang_name": "Русский"},
+}
+
+
+def use_saga():
+    """Switch the builder to the full saga (books/eclipsebound-saga)."""
+    global SLUG, BOOK, DIST, META
+    SLUG = "eclipsebound-saga"
+    BOOK = os.path.join(ROOT, "books", SLUG)
+    DIST = os.path.join(BOOK, "dist")
+    META = SAGA_META
+
+
 def main():
+    if "--saga" in sys.argv:
+        use_saga()
     os.makedirs(DIST, exist_ok=True)
     langs = [d for d in sorted(os.listdir(BOOK)) if d in META and glob.glob(os.path.join(BOOK, d, "*.md"))]
     for lang in langs:
