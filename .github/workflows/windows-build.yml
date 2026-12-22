@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # only used to attach the EXE to a pre-release on tags
+  contents: read
 
 jobs:
   build:
@@ -49,11 +49,5 @@ jobs:
             Eclipsebound-Windows-x64.zip
             SHA256.txt
           retention-days: 30
-      - name: Attach to pre-release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          prerelease: true
-          files: |
-            Eclipsebound-Windows-x64.zip
-            SHA256.txt
+      # Releases are published by hand with the build that passed the checks, so tagged
+      # runs no longer attach a second copy.
